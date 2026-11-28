@@ -1,6 +1,6 @@
 pkgbase = cadcraft
 	pkgdesc = Clean-room computer-aided design and drafting app for 2D drawings (DXF/DWG)
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/storytold/cadcraft
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = cadcraft
 	optdepends = mesa: Vulkan drivers for GPU rendering
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
 	optdepends = systemd-libs: SpaceMouse 3D input support (libudev)
-	source = https://github.com/storytold/cadcraft/archive/refs/tags/v0.20.1.tar.gz
+	source = https://github.com/storytold/cadcraft/archive/refs/tags/v0.21.0.tar.gz
 	source = craft-fonts-b076417b5880bd4154bd22f00695b1d28c6bea83.tar.gz::https://github.com/storytold/craft-fonts/archive/b076417b5880bd4154bd22f00695b1d28c6bea83.tar.gz
-	sha256sums = 9956ef16e0670339db148d60975ebab2c10b394ee566ead11b29fd614e788144
+	sha256sums = e498ea16f8ff5dafe5cd34535aa4e0f36480b0ef909cd4535e21a2c08c8959b2
 	sha256sums = 35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb
 
 pkgname = cadcraft

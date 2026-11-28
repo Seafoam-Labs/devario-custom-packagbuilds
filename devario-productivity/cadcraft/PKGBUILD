@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=cadcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Clean-room computer-aided design and drafting app for 2D drawings (DXF/DWG)"
 arch=('x86_64' 'aarch64')
@@ -36,12 +36,10 @@ source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=(
-    '9956ef16e0670339db148d60975ebab2c10b394ee566ead11b29fd614e788144'
-    '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb'
-)
+sha256sums=('e498ea16f8ff5dafe5cd34535aa4e0f36480b0ef909cd4535e21a2c08c8959b2'
+            '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb')
 
-_commit=7526dc62c14e71b3c8d46e73bbf1fa29ef506af1
+_commit=8c0f7658a3cadea9c9b303bd1cc80b5108328bc6
 _releasedate=2026-11-11
 _appid=ai.storyteller.cadcraft
 
