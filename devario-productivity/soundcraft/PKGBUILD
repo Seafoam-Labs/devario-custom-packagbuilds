@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=soundcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Clean-room reimplementation of Avid Pro Tools: multitrack audio and MIDI"
 arch=('x86_64' 'aarch64')
@@ -35,9 +35,9 @@ optdepends=(
     'pulseaudio-alsa: ALSA output through PulseAudio'
   )
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f0ebdb92df0e25806ec7e4678e054e88f49dd4f2e0084d251dbac2c147ec4393')
+sha256sums=('cb62f2802ef562a50bab5625a8829d89d36e23852d1d33ed6f4d963448f200ce')
 
-_commit=a52bbdc
+_commit=8e70093
 _releasedate=2026-11-12
 _appid=ai.storyteller.soundcraft
 
