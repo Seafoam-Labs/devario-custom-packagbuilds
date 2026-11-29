@@ -1,6 +1,6 @@
 {
   "name": "nvtop",
-  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/nvtop/-/archive/main/nvtop-main.tar.gz",
-  "sha256": "2f6aac3f169a5ca2ebea4f194ff22bf225dd03998f89b8c016059dcbb3176d01",
-  "bytes": 1696
+  "url": "https://codeload.github.com/Syllo/nvtop/tar.gz/fbe10276768919657ea608e48b92569727d67c99",
+  "sha256": "d1d4a0bd74e66944accf1f42ddbff8bd353f9b01e89a2cf4d227ae45290ff3a0",
+  "bytes": 385014
 }

@@ -1,3 +1,4 @@
 [nvtop]
-source = "git"
-git = "https://github.com/Syllo/nvtop.git"
+source = "github"
+github = "Syllo/nvtop"
+use_latest_release = true
