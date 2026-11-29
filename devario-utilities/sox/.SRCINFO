@@ -1,6 +1,6 @@
 pkgbase = sox
 	pkgdesc = The Swiss Army knife of sound processing tools
-	pkgver = 14.9.0
+	pkgver = 14.9.0.1
 	pkgrel = 1
 	url = https://codeberg.org/sox_ng/sox_ng/
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = sox
 	optdepends = speexdsp: speexdsp plugin/effect
 	provides = libsox.so
 	provides = libsox_ng.so
-	source = sox-14.9.0.tar.gz::https://codeberg.org/sox_ng/sox_ng/archive/sox_ng-14.9.0.tar.gz
-	sha512sums = 9a2da9b8c3de9ce48936fb9a1d753b8d17e9b80618e6fe86619994ac04c9cbe2aa682e523a14be71c511ddea5cffe190f712240d9948c298da022a823b0d4977
+	source = sox-14.9.0.1.tar.gz::https://codeberg.org/sox_ng/sox_ng/archive/sox_ng-14.9.0.1.tar.gz
+	sha512sums = 376b09bb3d3a47c2b07f2519ce0eb857ec31c84799a640712e36b54adeb8ec453e9687e350e9929a7f5f95fffd8b4f3392c833b213c54aa7f950a1de3b413132
 
 pkgname = sox
