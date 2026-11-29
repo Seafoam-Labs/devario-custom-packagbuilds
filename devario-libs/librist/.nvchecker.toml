@@ -1,0 +1,4 @@
+[librist]
+source = "git"
+git = "https://code.videolan.org/rist/librist.git"
+prefix = "v"
