@@ -53,7 +53,7 @@ desktop testing is still required before publishing a release.
 
 ## Per-application Zink
 
-Release 1-9 adds Zink (OpenGL over Vulkan) for one OpenGL application:
+Release 1-7 adds Zink (OpenGL over Vulkan) for one OpenGL application:
 
 ```sh
 devario-gpu-run zink -- COMMAND [ARG ...]
