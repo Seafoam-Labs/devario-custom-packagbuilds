@@ -4,7 +4,7 @@
 
 pkgname=cherrytree
 pkgver=1.7.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Hierarchical note-taking application"
 arch=('x86_64')
 url="https://www.giuspen.com/cherrytree/"
@@ -31,6 +31,7 @@ depends=(
   'libxml2'
   'pango'
   'pangomm'
+  'spdlog'
   'sqlite'
   'uchardet'
   'vte3'
@@ -39,7 +40,6 @@ makedepends=(
   'cmake'
   'libb2'
   'python'
-  'spdlog'
 )
 checkdepends=(
   'aspell'
