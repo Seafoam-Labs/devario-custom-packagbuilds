@@ -1,6 +1,6 @@
 pkgbase = python-pyzstd
 	pkgdesc = Python bindings to Zstandard (zstd) compression library
-	pkgver = 0.20.0
+	pkgver = 0.20.1
 	pkgrel = 1
 	url = https://pypi.org/project/pyzstd
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = python-pyzstd
 	makedepends = python-hatch-vcs
 	makedepends = python-hatchling
 	depends = python>=3.11
-	source = https://files.pythonhosted.org/packages/source/p/pyzstd/pyzstd-0.20.0.tar.gz
-	sha256sums = f6647f7e7026970551f97cafa2340f88b42cb25d0fcffcc3cd93dd78e5f27504
+	source = https://files.pythonhosted.org/packages/source/p/pyzstd/pyzstd-0.20.1.tar.gz
+	sha256sums = 391dc2042e2a377e562f4d63373d6a2445dcf6cb5ff540488e87445de956e12a
 
 pkgname = python-pyzstd
