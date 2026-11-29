@@ -3,15 +3,15 @@
 # Contributor: Jian Zeng <anonymousknight96 AT gmail.com>
 
 pkgname=cargo-expand
-pkgver=1.0.127
+pkgver=1.0.128
 pkgrel=1
 pkgdesc="Subcommand to show result of macro expansion"
 arch=('x86_64')
 url='https://github.com/dtolnay/cargo-expand'
 license=('MIT' 'Apache-2.0')
 depends=('cargo' 'glibc' 'libgcc')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('8b462a65b4f3291c99ca7312447e0b7550654a02d8964d4000612447e6870b6d')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('55e1870d2d3283f0bb65168018994751f06a126f214814dc385e58d950a02fe2')
 
 prepare() {
   cd "$pkgname-$pkgver"
