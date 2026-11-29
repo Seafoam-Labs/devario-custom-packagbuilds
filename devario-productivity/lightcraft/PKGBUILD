@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=lightcraft
-pkgver=0.21.1
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Non-destructive photo library and raw developer, written from scratch in pure Rust"
 arch=('x86_64' 'aarch64')
@@ -35,12 +35,10 @@ source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=(
-    'd635ea3de98b299686511b5663f6bd978353e0f491dcdbfe4b6f34267366e5e1'
-    '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb'
-)
+sha256sums=('4ae4a80baf282625d076e82cc72b279f1ea78073e030ee9f497dd95f89144c06'
+            '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb')
 
-_commit=361e3bc
+_commit=84fad67
 _releasedate=2026-11-12
 _appid=ai.storyteller.lightcraft
 

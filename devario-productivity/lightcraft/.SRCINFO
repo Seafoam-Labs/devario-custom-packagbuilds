@@ -1,6 +1,6 @@
 pkgbase = lightcraft
 	pkgdesc = Non-destructive photo library and raw developer, written from scratch in pure Rust
-	pkgver = 0.21.1
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/storytold/lightcraft
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = lightcraft
 	optdepends = libxrandr: multi-monitor and DPI change handling
 	optdepends = mesa: Vulkan drivers for GPU rendering
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
-	source = https://github.com/storytold/lightcraft/archive/refs/tags/v0.21.1.tar.gz
+	source = https://github.com/storytold/lightcraft/archive/refs/tags/v0.22.0.tar.gz
 	source = craft-fonts-b076417b5880bd4154bd22f00695b1d28c6bea83.tar.gz::https://github.com/storytold/craft-fonts/archive/b076417b5880bd4154bd22f00695b1d28c6bea83.tar.gz
-	sha256sums = d635ea3de98b299686511b5663f6bd978353e0f491dcdbfe4b6f34267366e5e1
+	sha256sums = 4ae4a80baf282625d076e82cc72b279f1ea78073e030ee9f497dd95f89144c06
 	sha256sums = 35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb
 
 pkgname = lightcraft
