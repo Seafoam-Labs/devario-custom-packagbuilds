@@ -1,0 +1,4 @@
+[zinc-term]
+source = "git"
+git = "https://github.com/Mvkweb/zinc"
+prefix = "v"

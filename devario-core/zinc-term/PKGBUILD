@@ -1,0 +1,73 @@
+# Maintainer: Devario maintainers
+# Contributor: Mvkweb <https://github.com/Mvkweb>
+# Contributor: Dan Griffiths <me at evertiro dot com>
+#
+# Based on the upstream recipe (PKGBUILD/zinc-term in the zinc repository,
+# also published on the AUR as zinc-term).
+
+_pkgname=zinc
+pkgname=zinc-term
+pkgver=0.2.1
+pkgrel=1
+pkgdesc='Wayland terminal emulator written in Zig'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Mvkweb/zinc'
+license=('MIT')
+depends=(
+  'fontconfig'
+  'freetype2'
+  'glibc'
+  'hicolor-icon-theme'
+  'libxkbcommon'
+  'wayland'
+)
+# Requires Zig 0.17.x (see build.zig.zon minimum_zig_version).
+makedepends=(
+  'zig>=0.17.0' 'zig<0.18'
+  'pkgconf'
+)
+conflicts=('zinc-term-git')
+source=("https://github.com/Mvkweb/zinc/releases/download/v$pkgver/zinc-v$pkgver.tar.gz")
+sha256sums=('325bdd0bfb73ddf9cbf235ade80b46caa60eb7ab312989816c250ca8bdc4383c')
+
+prepare() {
+  case "$(zig version)" in
+    0.17.*) ;;
+    *) printf '%s\n' 'This PKGBUILD requires Zig 0.17.x.' >&2; return 1 ;;
+  esac
+}
+
+build() {
+  cd "$srcdir/$_pkgname-v$pkgver"
+  export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache"
+
+  # Baseline CPU so the package runs anywhere, not just the build host.
+  # Staging prefix: package() copies the tree into $pkgdir.
+  zig build \
+    --cache-dir "$srcdir/zig-cache" \
+    -Doptimize=ReleaseSafe \
+    -Dcpu=baseline \
+    -Dversion="$pkgver" \
+    --prefix "$srcdir/stage"
+}
+
+check() {
+  cd "$srcdir/$_pkgname-v$pkgver"
+  export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache"
+
+  zig build test \
+    --cache-dir "$srcdir/zig-cache" \
+    -Doptimize=ReleaseSafe \
+    -Dcpu=baseline
+  "$srcdir/stage/bin/zinc" --version
+}
+
+package() {
+  cd "$srcdir/$_pkgname-v$pkgver"
+
+  # bin/zinc plus desktop entry, hicolor icons, pixmaps and AppStream metainfo.
+  cp -a "$srcdir/stage/." "$pkgdir/usr/"
+  # The release tarball ships LICENSE only; THIRD_PARTY.md exists upstream
+  # but is not part of the v0.2.1 archive.
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
