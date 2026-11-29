@@ -1,5 +1,5 @@
 pkgname=qwen-code
-pkgver=0.29.0
+pkgver=0.29.1
 pkgrel=1
 pkgdesc='Qwen Code: AI coding agent CLI for the terminal (Qwen3-Coder), forked from Gemini CLI'
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=('npm')
 options=('!strip')
 source=("https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-${pkgver}.tgz")
 noextract=("qwen-code-${pkgver}.tgz")
-sha256sums=('c4c453267d95929a8ebf684dc1648ea6f7baf104ed5acd3108503115a0a9663e')
+sha256sums=('42b8cd2949aaf6ae4940fcd85fee17b3674372b8505fecf36f75d1c4b65cdf21')
 
 package() {
   npm install -g \
