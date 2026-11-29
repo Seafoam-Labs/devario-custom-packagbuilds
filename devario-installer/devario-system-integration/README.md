@@ -53,32 +53,34 @@ desktop testing is still required before publishing a release.
 
 ## Per-application Zink
 
-Use Zink (OpenGL over Vulkan) for one OpenGL application:
+Release 1-9 adds Zink (OpenGL over Vulkan) for one OpenGL application:
 
 ```sh
 devario-gpu-run zink -- COMMAND [ARG ...]
 ```
 
-For an OpenGL game launched by Steam, use `devario-gpu-run zink -- %command%`.
 `zink` requests Mesa for GLX and EGL and selects the Zink loader driver. It
-does not select a GPU; inherited Vulkan driver and device selectors are left
-intact. It does not change the desktop session or enable the virtio-specific
-`LIBGL_KOPPER_DRI2` workaround.
+passes inherited Vulkan driver and device selectors through without selecting
+a GPU itself. It leaves the desktop session and any inherited virtio-specific
+`LIBGL_KOPPER_DRI2` setting unchanged.
 
 The application needs Mesa with Zink, the Vulkan loader, and a compatible
 Vulkan driver for its architecture (including 32-bit libraries for 32-bit
-apps). EGL needs the Mesa vendor manifest at
-`/usr/share/glvnd/egl_vendor.d/50_mesa.json`. See
+apps). If EGL fails to initialize, check that the Mesa vendor manifest
+`/usr/share/glvnd/egl_vendor.d/50_mesa.json` is visible to the application. See
 [Mesa's Zink documentation](https://docs.mesa3d.org/drivers/zink.html).
-Check for `zink` in the OpenGL renderer reported by the applicable probe:
+Check for `zink` and the intended GPU in the OpenGL renderer reported by the
+applicable probe (compare with the same probe without the wrapper):
 
 ```sh
 devario-gpu-run zink -- glxinfo -B                   # X11 / Xwayland
 devario-gpu-run zink -- eglinfo -B -a gl -p wayland   # Wayland
 ```
 
-This mode is for OpenGL, not a replacement for DXVK or VKD3D-Proton, which
-already use Vulkan.
+For an OpenGL game in Steam, the launch option is
+`devario-gpu-run zink -- %command%`. Steam runtime and 32-bit launches have not
+been verified. This mode is for OpenGL, not a replacement for DXVK or
+VKD3D-Proton, which already use Vulkan.
 
 ## Disk-backed temporary files
 
