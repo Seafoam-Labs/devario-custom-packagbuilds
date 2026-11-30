@@ -1,76 +1,56 @@
 # Maintainer: wllclngn <https://github.com/wllclngn>
 #
-# The package installs the launcher binary, the installer and the patches
-# under /usr/lib/quark. The compatibility tool itself is built per user by
-# `quark-install`: It deploys the system Wine tree, builds the patched
-# modules from the matching Wine source, bakes the prefix template from the
-# user's Proton 11.0 and fetches DXVK and VKD3D-Proton, all under
-# ~/.local/share/Steam/compatibilitytools.d/quark. That is why the Wine
-# build toolchain is a runtime dependency of this package.
+# The package builds quark-wayland, quark's Windows game runtime with no Wine
+# in the process, and lays it under
+# /usr/share/steam/compatibilitytools.d/quark-wayland, where Steam finds it
+# with no step of the player's: The runtime, Wine's preloader vendored beside
+# it, DXVK's and VKD3D-Proton's Direct3D and the Steam bridge built from
+# Proton's source. It carries none of Microsoft's files: The first launch that
+# finds no C runtime has quark-install fetch the player's own copy from
+# Microsoft into ~/.cache/quark/wayland, saying what it fetches.
 pkgname=quark
 pkgver=0.4.0
 pkgrel=1
 epoch=1
-pkgdesc="Proton replacement launcher on the stock Wine wineserver, for Steam"
+pkgdesc="quark-wayland, a Windows game runtime for Steam with no Wine: ntsync, io_uring, Wayland, PipeWire and Vulkan"
 arch=('x86_64')
 url="https://github.com/wllclngn/quark"
-license=('GPL-2.0-only')
+# quark's own; Wine's preloader's and VKD3D-Proton's; DXVK's; and the Steam
+# bridge's, Valve's Steamworks SDK license.
+license=('GPL-2.0-only' 'LGPL-2.1-or-later' 'Zlib' 'LicenseRef-Steamworks-SDK')
 depends=(
-    'wine'
     'steam'
-    'python'
-    'git'
-    # quark-install builds the tier0/vstdlib stubs and the patched Wine
-    # modules on the user's machine: The host side with gcc, the PE side
-    # with clang and lld.
-    'gcc'
-    'make'
-    'patch'
-    'pkgconf'
-    'clang'
-    'lld'
-    'llvm'
-    'autoconf'
-    'bison'
-    'flex'
-    'gnutls'
-    'libxslt'
-    'libgphoto2'
-    'libpulse'
-    'alsa-lib'
-    'alsa-plugins'
-    'openal'
-    'libxcomposite'
-    'libxinerama'
-    'libxrandr'
-    'libxcursor'
-    'libxi'
-    'libxxf86vm'
-    'libxdamage'
-    'libxfixes'
-    'libxkbcommon'
     'wayland'
-    'fontconfig'
-    'freetype2'
-    'sdl2-compat'
-    'v4l-utils'
-    'libusb'
-    'gst-plugins-base'
-    'gst-plugins-good'
+    'libxkbcommon'
+    'libglvnd'
+    'pipewire'
     'vulkan-icd-loader'
-    'lib32-vulkan-icd-loader'
+    # /dev/ntsync, which every wait runs on: Its module loads at boot.
+    'ntsync-autoload'
+    # d3dcompiler_47 compiles HLSL on vkd3d-shader, loaded at run time.
+    'vkd3d'
+    # schannel, secur32's TLS, runs on the system's OpenSSL.
+    'openssl'
+    # quark-install, which fetches a player's own copy of Microsoft's C
+    # runtimes at the first launch, and the bsdtar that unpacks them.
+    'python'
+    'libarchive'
 )
 makedepends=(
     'cargo'
+    'git'
+    'gcc'
+    'pkgconf'
+    'wayland-protocols'
+    # The Steam bridge's Windows half.
+    'mingw-w64-gcc'
 )
 optdepends=(
-    'wine-mono: the runtime .NET and FNA games run on; quark-install warns without it'
-    'lib32-vulkan-driver: 32-bit Vulkan for the GPU (lib32-nvidia-utils, lib32-vulkan-radeon, lib32-vulkan-intel)'
-    'lib32-libpulse: 32-bit audio through PulseAudio or pipewire-pulse'
-    'montauk: the launch observer (QUARK_TRACE=1) and the eBPF captures the test harness reads'
+    'wine-mono: the CLR .NET and FNA games run on'
+    "montauk: eBPF captures of a launch, and silica's live state"
 )
 source=("git+https://github.com/wllclngn/quark.git#tag=v${pkgver}")
-sha256sums=('a448262e8558e599bb3bb03854386f3d0207718eaf3dcc03bf76bbaa9e080a19')
+sha256sums=('SKIP')
 # The release profile strips the binary itself (Cargo.toml), so a split
 # debug package would hold nothing.
 options=('!debug')
@@ -79,38 +59,69 @@ prepare() {
     cd "${srcdir}/${pkgname}"
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+    cargo fetch --locked --manifest-path tests/rust/Cargo.toml --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
     cd "${srcdir}/${pkgname}"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    cargo build --release --frozen -p quark
+    # quark-wayland's release tree, built under a staging HOME so every path
+    # the installer derives lands inside it: What the build fetches, the
+    # runtime and its deploy. cargo and rustup keep the caller's.
+    export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}" RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+    HOME="${srcdir}/stage" python install.py --package
 }
 
 check() {
     cd "${srcdir}/${pkgname}"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    cargo test --release --frozen -p quark
+    export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}" RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+    # quark's own hashes against the RFC and FIPS vectors, from the Rust
+    # tests' crate, over quark-wayland's library built from build()'s HOME and
+    # caches, which its build.rs reads. The other tests start a compositor and
+    # need /dev/ntsync and a running Steam.
+    local stage="${srcdir}/stage"
+    local wayland="${stage}/.cache/quark/wayland"
+    HOME="${stage}" QUARK_KHRONOS="${wayland}/khronos" QUARK_SDK="${wayland}/sdk" \
+        cargo test --release --frozen --manifest-path tests/rust/Cargo.toml --test crypt
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
+    local tools="${pkgdir}/usr/share/steam/compatibilitytools.d"
     local lib="${pkgdir}/usr/lib/quark"
+    local licenses="${pkgdir}/usr/share/licenses/${pkgname}"
 
-    install -Dm755 target/release/quark "${lib}/quark"
+    install -d "${tools}"
+    cp -a "${srcdir}/stage/.local/share/Steam/compatibilitytools.d/quark-wayland" "${tools}/quark-wayland"
+    # A launch that finds no C runtime for its player goes through this link.
+    ln -s /usr/lib/quark/install.py "${tools}/quark-wayland/quark-install"
+
+    # The player's installer: The version from the manifest, the C runtimes
+    # through their fetcher in deps/.
     install -Dm755 install.py "${lib}/install.py"
     install -Dm644 quark_common.py "${lib}/quark_common.py"
-    # The installer reads the version from here.
     install -Dm644 rust/Cargo.toml "${lib}/rust/Cargo.toml"
-    install -d "${lib}/patches/wine" "${lib}/patches/lsteamclient"
-    install -m644 patches/wine/*.patch "${lib}/patches/wine/"
-    install -m644 patches/lsteamclient/*.patch "${lib}/patches/lsteamclient/"
+    install -Dm644 rust/src/quark-wayland/deps/ucrt.py "${lib}/deps/ucrt.py"
 
     install -d "${pkgdir}/usr/bin"
     ln -s /usr/lib/quark/install.py "${pkgdir}/usr/bin/quark-install"
 
-    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 LICENSE "${licenses}/LICENSE"
+    # Wine's preloader keeps its own license, its holders named beside it.
+    install -Dm644 -t "${licenses}/preloader" \
+        rust/src/quark-wayland/csrc/preloader/COPYING.LIB \
+        rust/src/quark-wayland/csrc/preloader/PROVENANCE \
+        rust/src/quark-wayland/csrc/preloader/*.license \
+        rust/src/quark-wayland/csrc/preloader/wine/asm.h.license
+    # The rest of what the package redistributes keeps its terms: DXVK's and
+    # VKD3D-Proton's from their source at the pinned tags, the Steam bridge's
+    # from the Proton source it is built from.
+    local stage="${srcdir}/stage"
+    install -Dm644 "${stage}/.cache/quark/wayland/d3d/licenses/dxvk/LICENSE" "${licenses}/dxvk/LICENSE"
+    install -Dm644 "${stage}/.cache/quark/wayland/d3d/licenses/vkd3d-proton/COPYING" "${licenses}/vkd3d-proton/COPYING"
+    install -Dm644 "${stage}"/.cache/quark/proton-source/proton-*/lsteamclient/LICENSE "${licenses}/lsteamclient/LICENSE"
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
