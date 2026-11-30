@@ -8,7 +8,7 @@ _mode=release
 
 pkgname=scx-scheds-git
 _gitname=scx
-pkgver=1.1.5.devario.8.r13.g28517219f
+pkgver=1.1.5.devario.8.r15.gaa229fdca
 pkgrel=1
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
@@ -35,10 +35,10 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-d5d2290b911ea3c76f2bb7ffd3fdfaeaa1ce539c # scx_utils: Drop three more dependencies that nothing uses
-c5bd15bd471763aca7e0e604dd98a39c078090dc # scheds: Drop dependencies that no scheduler source refers to
-89c48bee066914b4f1cd0ac321696e9af6c6e5c8 # scx_utils: Drop build-dependencies the build script does not use
-4d1b183e3709ef3c3ad7b0b9f3ae065ae320d7ce # scx_flow: bump to 5.3.5
+15090d580e720973362c6750515b07fee8426e37 # scx_utils: Drop three more dependencies that nothing uses
+36ebdfa0718c794ca1d5abd725e6193009ef1b71 # scheds: Drop dependencies that no scheduler source refers to
+e3a5e83ad8619538d7c712fa66516feac9754aab # scx_utils: Drop build-dependencies the build script does not use
+ce8bb126d4f67977f1029e1b7eb37f5c83080609 # scx_flow: bump to 5.3.5
 )
 
 _reverts=(
