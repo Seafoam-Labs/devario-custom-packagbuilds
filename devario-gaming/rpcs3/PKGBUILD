@@ -46,6 +46,8 @@ makedepends=(
   # clang+lld is required because audio is broken with latest gcc
   clang
   lld
+  # llvm-gtest ships libLLVMTesting{Annotations,Support}.a required by LLVMExports.cmake
+  llvm-gtest
   vulkan-headers
 )
 source=(
