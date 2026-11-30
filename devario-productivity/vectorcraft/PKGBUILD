@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=vectorcraft
-pkgver=0.24.1
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Vector illustration editor for SVG and PDF, written from scratch in pure Rust"
 arch=('x86_64' 'aarch64')
@@ -36,12 +36,10 @@ source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=(
-    '529bbf6a3ee7349fef75c4d04a5db2dca78b6116d2fa42cf1caa5d95677f1292'
-    '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb'
-)
+sha256sums=('5fd6226991b259eaae72700d528099ea89ed6639415e23199dd773b23ac98427'
+            '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb')
 
-_commit=f4922aa7ac99a4f6d56fc68a83a44945207ec610
+_commit=acaa80fc42aaa766b60ed7bf2f6a0b54852331c1
 _releasedate=2026-11-12
 _appid=ai.storyteller.vectorcraft
 
