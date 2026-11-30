@@ -6,7 +6,7 @@
 pkgname=ente-auth
 _app_id=io.ente.auth
 pkgver=4.4.27
-pkgrel=2
+pkgrel=3
 _flutter_ver=3.47.8
 pkgdesc='Open source 2FA authenticator, with end-to-end encrypted backups'
 arch=('x86_64')
@@ -36,7 +36,7 @@ makedepends=(
   'ninja'
   'patchelf'
   'pkgconf'
-  'rust'
+  'rustup'
   'unzip'
   'xz'
 )
@@ -64,6 +64,8 @@ _setup_flutter() {
   export HOME="${srcdir}/build-home"
   export XDG_CONFIG_HOME="${HOME}/.config"
   export XDG_CACHE_HOME="${HOME}/.cache"
+  # cargokit drives the Rust build through rustup's stable toolchain.
+  export RUSTUP_TOOLCHAIN=stable
   export CI=true
   export FLUTTER_SUPPRESS_ANALYTICS=true
   export DART_SUPPRESS_ANALYTICS=true
@@ -90,6 +92,13 @@ prepare() {
   git -c protocol.file.allow=always submodule update -- mobile/apps/auth/assets/simple-icons
 
   _setup_flutter
+
+  # Ente 4.4.27 builds its Rust bindings through cargokit, which runs
+  # `rustup run stable cargo`, and its codegen formats the generated
+  # bindings with cargo fmt.
+  rustup toolchain install stable --profile minimal
+  rustup component add rustfmt --toolchain stable
+
   cd mobile/apps/auth
   flutter config --no-analytics
   dart --disable-analytics
