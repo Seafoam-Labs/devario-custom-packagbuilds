@@ -5,7 +5,7 @@
 # Contributor: Giovanni Scafora <giovanni@archlinux.org>
 
 pkgname=wine
-pkgver=11.21
+pkgver=11.23
 pkgrel=1
 
 _pkgbasever=${pkgver/rc/-rc}
@@ -13,7 +13,7 @@ _pkgbasever=${pkgver/rc/-rc}
 source=("git+https://gitlab.winehq.org/wine/wine.git?signed#tag=wine-$_pkgbasever"
         30-win32-aliases.conf
         wine-binfmt.conf)
-sha512sums=('9c06abd56c6f27bc88a375b919e9fade088b89b69badbde27c768d635965389deeae1e63be85976010ad400eca84c2d3afd5becaaec0dc83b81dfcfc06242890'
+sha512sums=('063952af1509fba9ef61a3727fd65d216485633b1902cc676798d8c58fdd1b63f4666f852d670712b2be89a2578aa9b0668d0818d48dc6dcbb85aa6be8a43f53'
             '6e54ece7ec7022b3c9d94ad64bdf1017338da16c618966e8baf398e6f18f80f7b0576edf1d1da47ed77b96d577e4cbb2bb0156b0b11c183a0accf22654b0a2bb'
             'bdde7ae015d8a98ba55e84b86dc05aca1d4f8de85be7e4bd6187054bfe4ac83b5a20538945b63fb073caab78022141e9545685e4e3698c97ff173cf30859e285')
 validpgpkeys=(5AC1A08B03BD7A313E0A955AF5E6E9EEB9461DD7
@@ -26,6 +26,7 @@ options=(!lto pestrip)
 license=(LGPL-2.1-or-later)
 depends=(
   desktop-file-utils
+  hicolor-icon-theme
   fontconfig
   freetype2
   libgcc
@@ -77,6 +78,7 @@ optdepends=(
   dosbox
   ffmpeg
   gnutls
+  gst-libav
   gst-plugins-bad
   gst-plugins-base
   gst-plugins-base-libs
@@ -142,6 +144,7 @@ package() {
   install -m644 "$srcdir/30-win32-aliases.conf" "$pkgdir/usr/share/fontconfig/conf.avail"
   ln -s ../conf.avail/30-win32-aliases.conf "$pkgdir/usr/share/fontconfig/conf.default/30-win32-aliases.conf"
   install -Dm 644 "$srcdir/wine-binfmt.conf" "$pkgdir/usr/lib/binfmt.d/wine.conf"
+  install -Dm 644 "$srcdir/wine/dlls/wineandroid.drv/wine.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/wine.svg"
 }
 
 # vim:set ts=8 sts=2 sw=2 et:
