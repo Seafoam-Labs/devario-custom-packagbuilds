@@ -9,7 +9,7 @@ _mode=release
 pkgname=scx-scheds-git
 _gitname=scx
 pkgver=1.1.5.devario.8.r15.gaa229fdca
-pkgrel=1
+pkgrel=2
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
 arch=('x86_64')
@@ -39,6 +39,7 @@ _backports=(
 36ebdfa0718c794ca1d5abd725e6193009ef1b71 # scheds: Drop dependencies that no scheduler source refers to
 e3a5e83ad8619538d7c712fa66516feac9754aab # scx_utils: Drop build-dependencies the build script does not use
 ce8bb126d4f67977f1029e1b7eb37f5c83080609 # scx_flow: bump to 5.3.5
+05af1cba068d148ab8c409ce9bc97c54b73ff69d # scx_flow: bump to 5.3.9
 )
 
 _reverts=(
