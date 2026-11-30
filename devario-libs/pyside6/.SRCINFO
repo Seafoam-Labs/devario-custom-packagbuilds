@@ -11,6 +11,7 @@ pkgbase = pyside6
 	makedepends = cmake
 	makedepends = git
 	makedepends = llvm
+	makedepends = llvm-gtest
 	makedepends = ninja
 	makedepends = python-numpy
 	makedepends = python-setuptools
