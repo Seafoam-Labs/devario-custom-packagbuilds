@@ -7,7 +7,10 @@ pkgname=(pyside6
          shiboken6
          shiboken6-generator)
 pkgver=6.12.0
-pkgrel=1
+# Qt tags its private ABI with the full version (qobject_p.h: QObjectPrivate
+# takes QtPrivate_<major>_<minor>_<patch>), so these bindings stop resolving on
+# any qt6-base patch bump and must be rebuilt each time.
+pkgrel=2
 arch=(x86_64)
 url='https://www.qt.io'
 license=(GPL-3.0-only
