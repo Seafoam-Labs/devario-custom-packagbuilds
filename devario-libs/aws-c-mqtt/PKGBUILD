@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=aws-c-mqtt
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc='C99 implementation of the MQTT 3.1.1 specification'
 arch=(x86_64)
@@ -16,7 +16,7 @@ depends=(
 )
 makedepends=(cmake)
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('ea65a68a6b74e5c25847f816025e951ff35303fb6944c2ead84965e407c8c92c1f6251fe09630788fe84f4874a50614535fbc2bd79240b03b487103bb53b9c73')
+b2sums=('958bbd46a4b91d1b04e42cde09d2c1db01ed783bf76f8aac4be564351b8ec09d480ea55801b2e3367827e59c0923909457b960f97ceabc0c31cf2bb858f25ac9')
 
 build() {
   cmake -S $pkgname-$pkgver -B build \
