@@ -17,12 +17,10 @@ license=(GPL-3.0-only
          LGPL-3.0-only
          LicenseRef-Qt-Commercial
          Qt-GPL-exception-1.0)
-# llvm-gtest ships libLLVMTesting{Annotations,Support}.a required by LLVMExports.cmake
 makedepends=(clang
              cmake
              git
              llvm
-             llvm-gtest
              ninja
              python-numpy
              python-setuptools

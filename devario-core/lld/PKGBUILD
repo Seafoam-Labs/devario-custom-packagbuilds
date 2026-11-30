@@ -9,7 +9,7 @@ arch=('x86_64')
 url="https://lld.llvm.org/"
 license=('Apache-2.0 WITH LLVM-exception')
 depends=("llvm-libs=$pkgver" 'libstdc++' 'glibc' 'zlib' 'zstd' )
-makedepends=("llvm=$pkgver" "llvm-gtest=$pkgver" 'cmake>=3.20.0' 'ninja' 'python-sphinx' 'python-myst-parser')
+makedepends=("llvm=$pkgver" 'cmake>=3.20.0' 'ninja' 'python-sphinx' 'python-myst-parser')
 _source_base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver
 source=($_source_base/llvm-project-$pkgver.src.tar.xz{,.sig})
 sha256sums=('d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da'

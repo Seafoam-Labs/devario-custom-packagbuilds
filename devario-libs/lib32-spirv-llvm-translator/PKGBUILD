@@ -24,9 +24,6 @@ makedepends=(
   'cmake>=3.13.4'
   git
   'lib32-llvm>=23.1.0'
-  # llvm-gtest ships libLLVMTesting{Annotations,Support}.a required by LLVMExports.cmake,
-  # which the 64-bit llvm package (pulled in by lib32-llvm) exposes to find_package(LLVM)
-  'llvm-gtest>=23.1.0'
   ninja
 )
 checkdepends=(
