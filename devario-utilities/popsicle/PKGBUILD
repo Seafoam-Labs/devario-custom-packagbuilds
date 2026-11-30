@@ -1,27 +1,33 @@
 # Maintainer: Fabio 'Lolix' Loli <lolix@disroot.org> -> https://github.com/FabioLolix
 
 pkgname=popsicle
-pkgver=1.3.3
-pkgrel=2
-pkgdesc="Linux utility for flashing multiple USB devices in parallel, written in Rust"
+pkgver=1.12.0
+pkgrel=1
+pkgdesc="USB flasher for the COSMIC desktop environment"
 url="https://github.com/pop-os/popsicle"
-arch=(x86_64 i686 aarch64 armv7h)
-license=(MIT)
-depends=(gtk3)
-makedepends=(git cargo clang help2man)
+arch=(x86_64)
+license=(GPL-2.0-only MIT)
+depends=(glibc libgcc hicolor-icon-theme libxkbcommon udisks2 wayland)
+makedepends=(git cargo help2man just)
 source=("git+https://github.com/pop-os/popsicle.git#tag=${pkgver}")
 sha256sums=('SKIP')
 
-build() {
-  cd "popsicle"
+prepare() {
+  cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
-  make vendor
-  make VENDORED=1
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  # Upstream replaced the Makefile with a justfile; --frozen keeps the build
+  # offline with the dependencies fetched above.
+  just build-release --frozen
 }
 
 package() {
-  cd "popsicle"
-  make DESTDIR="${pkgdir}/" prefix=/usr install
-  install -D LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  cd "$pkgname"
+  just rootdir="$pkgdir" prefix=/usr install
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
-
