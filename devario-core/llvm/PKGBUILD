@@ -3,7 +3,7 @@
 
 pkgname=('llvm' 'llvm-libs' 'llvm-gtest')
 pkgver=23.1.6
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://llvm.org/"
 license=('Apache-2.0 WITH LLVM-exception')
@@ -117,7 +117,9 @@ check() {
 
 package_llvm() {
   pkgdesc="Compiler infrastructure"
-  depends=('llvm-libs' 'curl' 'perl' 'libstdc++' 'glibc' 'libgcc')
+  # LLVMExports.cmake imports the four testing archives unconditionally, so
+  # find_package(LLVM) fails without llvm-gtest
+  depends=('llvm-libs' 'llvm-gtest' 'curl' 'perl' 'libstdc++' 'glibc' 'libgcc')
 
   cd llvm-project-$pkgver.src/llvm/build
 
