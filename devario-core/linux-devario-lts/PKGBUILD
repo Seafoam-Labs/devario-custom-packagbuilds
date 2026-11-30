@@ -11,7 +11,7 @@
 
 _pkgsuffix=devario-lts
 _major=6.18
-_minor=65
+_minor=66
 # Release channel of the source tag, as created by release-kernel.sh:
 #   ""        stable    devario-<version>-<N>
 #   dev       dev       devario-dev-<version>-<N>
@@ -426,5 +426,5 @@ for _p in "${pkgname[@]}"; do
   }"
 done
 
-b2sums=('7ded08278154b29012edb506e868a13e93b0dfcdc9c89d5d8e80ed69789bce86f47ca65e243dc46d1b46edd058d336f6a2a369388a335e6b9745e2f0e85409c5'
+b2sums=('5008e2b1f203dc8b1fa8cd95826f5b2b070f7847356a70c88281cbf96a7a4c086cd2d442c877163d44af865dfee8bb50ae6e55ba1d0a1de54e3f544ec4998b26'
         'c0b639110254db7ecd0c8e70c0c05ffa4473745e28f33e2882aa84a36f74660ca0f11011ac9c7388d7c641e663905ef80e277670778e625ecc84af20ca872370')
