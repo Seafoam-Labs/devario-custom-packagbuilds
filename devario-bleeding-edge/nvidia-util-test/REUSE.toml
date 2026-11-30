@@ -1,0 +1,33 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".SRCINFO",
+    "PKGBUILD",
+    "README.md",
+    "nvidia-drm-outputclass.conf",
+    "nvidia-utils.conf",
+    "nvidia-util-test.install",
+    "nvidia-utils.sysusers",
+    "nvidia.rules",
+    "systemd-homed-override.conf",
+    "systemd-suspend-override.conf",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "fix-runtime-D3-620.patch",
+    "fix-supported-sensor-limits.patch",
+]
+SPDX-FileCopyrightText = "2026 treshaun"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "fix-semsurf-already-signalled-leak.patch",
+    "fix-semsurf-fence-poll-safety-net.patch",
+]
+SPDX-FileCopyrightText = "2026 Devario"
+SPDX-License-Identifier = "0BSD"

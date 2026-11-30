@@ -1,0 +1,353 @@
+# Adapted for Devario from Arch Linux and devario-core packaging.
+# See README.md for provenance and promotion notes.
+# Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Maintainer: Peter Jung <ptr1337@archlinux.org>
+# Contributor: James Rayner <iphitus@gmail.com>
+# Contributor: Vasiliy Stelmachenok <ventureo@yandex.ru>
+# Contributor: Thomas Baechler <thomas@archlinux.org>
+
+pkgbase=nvidia-util-test
+pkgname=('nvidia-util-test' 'opencl-nvidia-test' 'lib32-opencl-nvidia-test' 'nvidia-open-dkms-test')
+pkgver=620.73.04
+pkgrel=1
+pkgdesc='NVIDIA driver utilities (explicit-sync test fix)'
+arch=('x86_64')
+url='https://www.nvidia.com/'
+license=('LicenseRef-NVIDIA-Driver-License-Agreement')
+options=('!strip')
+makedepends=('binutils' 'patch')
+
+_pkg="NVIDIA-Linux-x86_64-${pkgver}"
+_pkg_open="NVIDIA-kernel-module-source-${pkgver}"
+_ngx_dlssd=310.9.0
+noextract=("${_pkg}.run")
+
+source=("https://download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.run"
+        "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/${_pkg_open}.tar.xz"
+        'nvidia-drm-outputclass.conf'
+        'nvidia-utils.sysusers'
+        'nvidia.rules'
+        'systemd-homed-override.conf'
+        'systemd-suspend-override.conf'
+        'nvidia-utils.conf'
+        'fix-runtime-D3-620.patch'
+        'fix-supported-sensor-limits.patch'
+        'fix-semsurf-already-signalled-leak.patch'
+        'fix-semsurf-fence-poll-safety-net.patch')
+sha512sums=('9c960eea40ec043874852fd81002fbed8f64c467842387c99f0a40a0de7cf9d9ce891ae03d34c0f9983031e268a764ed01e8370457d2067c4d7d228e15ae2569'
+            '522401015644182271547bf4017ee9a078bb637afb4fb43e359fd9b679fead0a0d57c166a3d4ff7a8c37efaa050e378a962f3d219229e9959394d44692f91c1b'
+            'de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770'
+            '1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891'
+            '7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250'
+            'a0183adce78e40853edf7e6b73867e7a8ea5dabac8e8164e42781f64d5232fbe869f850ab0697c3718ebced5cde760d0e807c05da50a982071dfe1157c31d6b8'
+            '55def6319f6abb1a4ccd28a89cd60f1933d155c10ba775b8dfa60a2dc5696b4b472c14b252dc0891f956e70264be87c3d5d4271e929a4fc4b1a68a6902814cee'
+            'a380e5faeb19293c90f613cd92bcd1cef7597ee52f79f03ffdffe5d37d2badc05b6bdb4c26a9d610868ae4c16eafd56e7d16f769e849dc0335d0d248c6235fe9'
+            'c084c215ac2866928c0d9657ea5d018ff57e5cd464d1cdf17b7ac603501ad751bc481cc3574ff3c5d3d586fea48ceb1bdab3423167a24e6f3e0d8d363e16fe37'
+            'a754da3da76cb368716f2045c6a9203c192fb581f2a5e6abc702c125336cf53636b123c987d0a8652394b1e495aa8738255550e24f8e088230e9211981fe0329'
+            '29302f311872ae2e377252c25fc10c988188df8ee97d6cf7f9027bc29bf5e7e419fb41a3b1c8530c3097663f1a4d2068a21caf717418c75f8bef040246ba4aa9'
+            '3feca37ce45e468b6ca5524e874d6ba6c28175bb5bcc20faed58f6e3249501090a96b47534df4c1748ba4f33c273dea96d31988caf0350e90e4e578408e92222')
+
+create_links() {
+    # Create soname and unversioned links, skipping the X extension module.
+    local lib soname base
+    while IFS= read -r -d '' lib; do
+        soname=$(LC_ALL=C readelf -d "$lib" | sed -n 's/.*(SONAME).*\[\(.*\)\].*/\1/p')
+        [[ -n $soname ]] || continue
+        base=${soname%%.so*}.so
+        [[ $(basename "$lib") == "$soname" ]] || ln -sf "$(basename "$lib")" "$(dirname "$lib")/$soname"
+        [[ $base == "$soname" ]] || ln -sf "$soname" "$(dirname "$lib")/$base"
+    done < <(find "$pkgdir" -type f -name '*.so*' ! -path '*/xorg/*' -print0)
+}
+
+prepare() {
+    cd "$srcdir"
+    sh "${_pkg}.run" --extract-only --target "${_pkg}"
+    (cd "${_pkg}" && bsdtar -xf nvidia-persistenced-init.tar.bz2)
+
+    # 620.73.04 fails to open sysfs under Linux 7.3 without this.
+    patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-runtime-D3-620.patch"
+    patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-supported-sensor-limits.patch"
+    # Explicit-sync semaphore-surface fixes (NVIDIA issue #1331).
+    patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-semsurf-already-signalled-leak.patch"
+    patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-semsurf-fence-poll-safety-net.patch"
+
+    # Use a source timestamp rather than the time of each DKMS build.
+    sed -i 's/^DATE.*/DATE = date -r version.mk/' "$_pkg_open/utils.mk"
+
+    # Complete NVIDIA's installer template for standalone DKMS use.
+    # Keep kernelver and the parallel job count evaluated at DKMS build time.
+    local conf="$_pkg_open/kernel-open/dkms.conf" index module
+    sed -i -e "s/__VERSION_STRING/${pkgver}/g" \
+           -e 's/__JOBS/${parallel_jobs:-1}/g' \
+           -e 's/__EXCLUDE_MODULES//g' \
+           -e '/__DKMS_MODULES/d' \
+           -e 's/NV_EXCLUDE_BUILD_MODULES/IGNORE_PREEMPT_RT_PRESENCE=1 NV_EXCLUDE_BUILD_MODULES/' "$conf"
+    index=0
+    for module in nvidia nvidia-uvm nvidia-modeset nvidia-drm nvidia-peermem; do
+        printf 'BUILT_MODULE_NAME[%s]="%s"\nDEST_MODULE_LOCATION[%s]="/kernel/drivers/video"\nBUILT_MODULE_LOCATION[%s]="kernel-open"\n' \
+            "$index" "$module" "$index" "$index" >> "$conf"
+        index=$((index + 1))
+    done
+}
+
+package_nvidia-util-test() {
+    pkgdesc='NVIDIA driver utilities (explicit-sync test fix)'
+    depends=('libglvnd' 'egl-wayland>=1.1.9' 'egl-wayland2' 'egl-gbm' 'egl-x11'
+             'libx11' 'libxext' 'wayland' 'lib32-zlib' 'lib32-gcc-libs' 'lib32-libglvnd')
+    optdepends=('nvidia-settings: configuration tool'
+                'xorg-server: Xorg support'
+                'xorg-server-devel: nvidia-xconfig'
+                'opencl-nvidia-test: OpenCL support'
+                'lib32-opencl-nvidia-test: 32-bit OpenCL support'
+                'nvidia-open-dkms-test: kernel modules for this driver')
+    conflicts=('nvidia-utils' 'nvidia-libgl' 'lib32-nvidia-utils' 'lib32-nvidia-libgl')
+    provides=("nvidia-utils=${pkgver}" 'vulkan-driver' 'opengl-driver' 'nvidia-libgl'
+              "lib32-nvidia-utils=${pkgver}" 'lib32-vulkan-driver' 'lib32-opengl-driver' 'lib32-nvidia-libgl')
+    replaces=('nvidia-libgl' 'lib32-nvidia-utils' 'lib32-nvidia-libgl')
+    install="${pkgname}.install"
+
+    cd "${srcdir}/${_pkg}"
+
+    # Check https://download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/README/installedcomponents.html
+    # for hints on what needs to be installed where.
+
+    # X driver
+    install -Dm755 nvidia_drv.so "${pkgdir}/usr/lib/xorg/modules/drivers/nvidia_drv.so"
+
+    # Wayland/GBM
+    mkdir -p "${pkgdir}/usr/lib/gbm"
+    ln -sr "${pkgdir}/usr/lib/libnvidia-allocator.so.${pkgver}" "${pkgdir}/usr/lib/gbm/nvidia-drm_gbm.so"
+
+    # firmware
+    install -Dm644 -t "${pkgdir}/usr/lib/firmware/nvidia/${pkgver}/" firmware/*.bin
+
+    # GLX extension module for X
+    install -Dm755 "libglxserver_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/nvidia/xorg/libglxserver_nvidia.so.${pkgver}"
+    # Ensure that X finds glx
+    ln -s "libglxserver_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/nvidia/xorg/libglxserver_nvidia.so.1"
+    ln -s "libglxserver_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/nvidia/xorg/libglxserver_nvidia.so"
+
+    install -Dm755 "libGLX_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/libGLX_nvidia.so.${pkgver}"
+
+    # OpenGL libraries
+    install -Dm755 "libEGL_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/libEGL_nvidia.so.${pkgver}"
+    install -Dm755 "libGLESv1_CM_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/libGLESv1_CM_nvidia.so.${pkgver}"
+    install -Dm755 "libGLESv2_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/libGLESv2_nvidia.so.${pkgver}"
+    install -Dm644 "10_nvidia.json" "${pkgdir}/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+
+    # OpenGL core library
+    install -Dm755 "libnvidia-glcore.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-glcore.so.${pkgver}"
+    install -Dm755 "libnvidia-eglcore.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-eglcore.so.${pkgver}"
+    install -Dm755 "libnvidia-glsi.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-glsi.so.${pkgver}"
+
+    # misc
+    install -Dm755 "libnvidia-api.so.1" "${pkgdir}/usr/lib/libnvidia-api.so.1"
+    install -Dm755 "libnvidia-fbc.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-fbc.so.${pkgver}"
+    install -Dm755 "libnvidia-encode.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-encode.so.${pkgver}"
+    install -Dm755 "libnvidia-cfg.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-cfg.so.${pkgver}"
+    install -Dm755 "libnvidia-ml.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-ml.so.${pkgver}"
+    install -Dm755 "libnvidia-fmdrv.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-fmdrv.so.${pkgver}"
+    install -Dm755 "libnvidia-imex.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-imex.so.${pkgver}"
+    install -Dm755 "libnvidia-glvkspirv.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-glvkspirv.so.${pkgver}"
+    install -Dm755 "libnvidia-allocator.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-allocator.so.${pkgver}"
+    install -Dm755 "libnvidia-gpucomp.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-gpucomp.so.${pkgver}"
+    install -Dm755 "libnvidia-wayland-client.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-wayland-client.so.${pkgver}"
+
+    # Vulkan ICD
+    install -Dm644 "nvidia_icd.json" "${pkgdir}/usr/share/vulkan/icd.d/nvidia_icd.json"
+    install -Dm644 "nvidia_layers.json" "${pkgdir}/usr/share/vulkan/implicit_layer.d/nvidia_layers.json"
+
+    if [[ $CARCH = x86_64 ]]; then
+      # VulkanSC
+      install -D -m755 nvidia-pcc -t "${pkgdir}/usr/bin"
+      install -D -m755 "libnvidia-vksc-core.so.${pkgver}" -t "${pkgdir}/usr/lib"
+      install -D -m644 nvidia_icd_vksc.json -t "${pkgdir}/usr/share/vulkansc/icd.d"
+    fi
+
+    # VDPAU
+    install -Dm755 "libvdpau_nvidia.so.${pkgver}" "${pkgdir}/usr/lib/vdpau/libvdpau_nvidia.so.${pkgver}"
+
+    # nvidia-tls library
+    install -Dm755 "libnvidia-tls.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-tls.so.${pkgver}"
+
+    # CUDA
+    install -Dm755 "libcuda.so.${pkgver}" "${pkgdir}/usr/lib/libcuda.so.${pkgver}"
+    install -Dm755 "libnvcuvid.so.${pkgver}" "${pkgdir}/usr/lib/libnvcuvid.so.${pkgver}"
+    install -Dm755 "libcudadebugger.so.${pkgver}" "${pkgdir}/usr/lib/libcudadebugger.so.${pkgver}"
+
+    # NVVM Compiler library loaded by the CUDA driver to do JIT link-time-optimization
+    install -Dm644 "libnvidia-nvvm.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-nvvm.so.${pkgver}"
+    install -Dm755 "libnvidia-nvvm70.so.4" "${pkgdir}/usr/lib/libnvidia-nvvm70.so.4"
+
+    # PTX JIT Compiler (Parallel Thread Execution (PTX) is a pseudo-assembly language for CUDA)
+    install -Dm755 "libnvidia-ptxjitcompiler.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-ptxjitcompiler.so.${pkgver}"
+
+    # raytracing
+    install -Dm755 "nvoptix.bin" "${pkgdir}/usr/share/nvidia/nvoptix.bin"
+    install -Dm755 "libnvoptix.so.${pkgver}" "${pkgdir}/usr/lib/libnvoptix.so.${pkgver}"
+    install -Dm755 "libnvidia-rtcore.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-rtcore.so.${pkgver}"
+
+    # NGX
+    install -Dm755 nvidia-ngx-updater "${pkgdir}/usr/bin/nvidia-ngx-updater"
+    install -Dm755 "libnvidia-ngx.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-ngx.so.${pkgver}"
+    install -Dm755 "libnvidia-ngx-builtin-dlssd.so.${_ngx_dlssd}" "${pkgdir}/usr/lib/libnvidia-ngx-builtin-dlssd.so.${_ngx_dlssd}"
+    if [[ $CARCH = x86_64 ]]; then
+      install -Dm755 _nvngx.dll "${pkgdir}/usr/lib/nvidia/wine/_nvngx.dll"
+      install -Dm755 nvngx.dll "${pkgdir}/usr/lib/nvidia/wine/nvngx.dll"
+      install -Dm755 nvngx_dlssg.dll "${pkgdir}/usr/lib/nvidia/wine/nvngx_dlssg.dll"
+      install -Dm755 ngx-builtins/nvngx_dlssd.dll "${pkgdir}/usr/lib/nvidia/wine/ngx-builtins/nvngx_dlssd.dll"
+    fi
+
+    # Optical flow
+    install -Dm755 "libnvidia-opticalflow.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-opticalflow.so.${pkgver}"
+
+    if [[ $CARCH = x86_64 ]]; then
+      # Cryptography library wrapper
+      install -Dm755 "libnvidia-pkcs11.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-pkcs11.so.${pkgver}"
+      install -Dm755 "libnvidia-pkcs11-openssl3.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-pkcs11-openssl3.so.${pkgver}"
+    fi
+
+    # Sandboxhelper
+    install -Dm755 "libnvidia-sandboxutils.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-sandboxutils.so.${pkgver}"
+
+    # Present Helper
+    install -Dm755 "libnvidia-present.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-present.so.${pkgver}"
+
+    # https://github.com/microsoft/TileIR
+    install -Dm755 "libnvidia-tileiras.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-tileiras.so.${pkgver}"
+
+    # Debug
+    install -Dm755 nvidia-debugdump "${pkgdir}/usr/bin/nvidia-debugdump"
+
+    # nvidia-xconfig
+    install -Dm755 nvidia-xconfig "${pkgdir}/usr/bin/nvidia-xconfig"
+    install -Dm644 nvidia-xconfig.1.gz "${pkgdir}/usr/share/man/man1/nvidia-xconfig.1.gz"
+
+    # nvidia-bug-report
+    install -Dm755 nvidia-bug-report.sh "${pkgdir}/usr/bin/nvidia-bug-report.sh"
+
+    # nvidia-smi
+    install -Dm755 nvidia-smi "${pkgdir}/usr/bin/nvidia-smi"
+    install -Dm644 nvidia-smi.1.gz "${pkgdir}/usr/share/man/man1/nvidia-smi.1.gz"
+
+    # nvidia-cuda-mps
+    install -Dm755 nvidia-cuda-mps-server "${pkgdir}/usr/bin/nvidia-cuda-mps-server"
+    install -Dm755 nvidia-cuda-mps-control "${pkgdir}/usr/bin/nvidia-cuda-mps-control"
+    install -Dm644 nvidia-cuda-mps-control.1.gz "${pkgdir}/usr/share/man/man1/nvidia-cuda-mps-control.1.gz"
+
+    # nvidia-modprobe
+    # This should be removed if nvidia fixed their uvm module!
+    install -Dm4755 nvidia-modprobe "${pkgdir}/usr/bin/nvidia-modprobe"
+    install -Dm644 nvidia-modprobe.1.gz "${pkgdir}/usr/share/man/man1/nvidia-modprobe.1.gz"
+
+    # nvidia-persistenced
+    install -Dm755 nvidia-persistenced "${pkgdir}/usr/bin/nvidia-persistenced"
+    install -Dm644 nvidia-persistenced.1.gz "${pkgdir}/usr/share/man/man1/nvidia-persistenced.1.gz"
+    install -Dm644 nvidia-persistenced-init/systemd/nvidia-persistenced.service.template "${pkgdir}/usr/lib/systemd/system/nvidia-persistenced.service"
+    sed -i 's/__USER__/nvidia-persistenced/' "${pkgdir}/usr/lib/systemd/system/nvidia-persistenced.service"
+
+    # application profiles
+    install -Dm644 "nvidia-application-profiles-${pkgver}-rc" "${pkgdir}/usr/share/nvidia/nvidia-application-profiles-${pkgver}-rc"
+    install -Dm644 "nvidia-application-profiles-${pkgver}-key-documentation" "${pkgdir}/usr/share/nvidia/nvidia-application-profiles-${pkgver}-key-documentation"
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/nvidia-util-test/LICENSE"
+    install -Dm644 README.txt "${pkgdir}/usr/share/doc/nvidia/README"
+    install -Dm644 supported-gpus/supported-gpus.json "${pkgdir}/usr/share/doc/nvidia/supported-gpus.json"
+    install -Dm644 NVIDIA_Changelog "${pkgdir}/usr/share/doc/nvidia/NVIDIA_Changelog"
+    cp -r html "${pkgdir}/usr/share/doc/nvidia/"
+    ln -s nvidia "${pkgdir}/usr/share/doc/nvidia-util-test"
+
+    # new power management support
+    install -Dm644 systemd/system/*.service -t "${pkgdir}/usr/lib/systemd/system"
+    install -Dm755 systemd/system-sleep/nvidia "${pkgdir}/usr/lib/systemd/system-sleep/nvidia"
+    install -Dm755 systemd/nvidia-sleep.sh "${pkgdir}/usr/bin/nvidia-sleep.sh"
+    install -Dm755 nvidia-powerd "${pkgdir}/usr/bin/nvidia-powerd"
+    install -Dm644 dlsnetparams.csv "${pkgdir}/usr/share/nvidia/nvidia-powerd/dlsnetparams.csv"
+    install -Dm644 nvidia-dbus.conf "${pkgdir}/usr/share/dbus-1/system.d/nvidia-dbus.conf"
+    install -Dm644 "${srcdir}/systemd-homed-override.conf" "${pkgdir}/usr/lib/systemd/system/systemd-homed.service.d/10-nvidia-no-freeze-session.conf"
+    install -Dm644 "${srcdir}/systemd-suspend-override.conf" "${pkgdir}/usr/lib/systemd/system/systemd-suspend.service.d/10-nvidia-no-freeze-session.conf"
+    install -Dm644 "${srcdir}/systemd-suspend-override.conf" "${pkgdir}/usr/lib/systemd/system/systemd-suspend-then-hibernate.service.d/10-nvidia-no-freeze-session.conf"
+    install -Dm644 "${srcdir}/systemd-suspend-override.conf" "${pkgdir}/usr/lib/systemd/system/systemd-hibernate.service.d/10-nvidia-no-freeze-session.conf"
+    install -Dm644 "${srcdir}/systemd-suspend-override.conf" "${pkgdir}/usr/lib/systemd/system/systemd-hybrid-sleep.service.d/10-nvidia-no-freeze-session.conf"
+
+    # distro specific files must be installed in /usr/share/X11/xorg.conf.d
+    install -Dm644 "${srcdir}/nvidia-drm-outputclass.conf" "${pkgdir}/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf"
+
+    install -Dm644 "${srcdir}/nvidia-utils.sysusers" "${pkgdir}/usr/lib/sysusers.d/$pkgname.conf"
+
+    install -Dm644 "${srcdir}/nvidia.rules" "$pkgdir"/usr/lib/udev/rules.d/60-nvidia.rules
+
+    # Enable kernel suspend notifiers for open modules and override TemporaryFilePath
+    # from default /tmp to /var/tmp
+    install -Dm644 "${srcdir}/nvidia-utils.conf" "${pkgdir}/usr/lib/modprobe.d/nvidia-utils.conf"
+
+    # Lists NVIDIA driver files for container runtimes like nvidia-container-toolkit
+    install -Dm644 sandboxutils-filelist.json "${pkgdir}/usr/share/nvidia/files.d/sandboxutils-filelist.json"
+
+    # Bundle the 32-bit driver payload formerly shipped as lib32-nvidia-utils.
+    cd "${srcdir}/${_pkg}/32"
+    local lib
+    for lib in libGLX_nvidia libEGL_nvidia libGLESv1_CM_nvidia libGLESv2_nvidia \
+               libnvidia-glcore libnvidia-eglcore libnvidia-glsi libnvidia-fbc \
+               libnvidia-encode libnvidia-ml libnvidia-glvkspirv libnvidia-allocator \
+               libnvidia-gpucomp libnvidia-tileiras libnvidia-tls libcuda libnvcuvid \
+               libnvidia-ptxjitcompiler libnvidia-opticalflow; do
+        install -Dm755 "${lib}.so.${pkgver}" "${pkgdir}/usr/lib32/${lib}.so.${pkgver}"
+    done
+    install -Dm644 "libnvidia-nvvm.so.${pkgver}" "${pkgdir}/usr/lib32/libnvidia-nvvm.so.${pkgver}"
+    install -Dm755 "libvdpau_nvidia.so.${pkgver}" "${pkgdir}/usr/lib32/vdpau/libvdpau_nvidia.so.${pkgver}"
+    mkdir -p "${pkgdir}/usr/lib32/gbm"
+    ln -sr "${pkgdir}/usr/lib32/libnvidia-allocator.so.${pkgver}" "${pkgdir}/usr/lib32/gbm/nvidia-drm_gbm.so"
+
+    create_links
+}
+
+package_lib32-opencl-nvidia-test() {
+    pkgdesc='NVIDIA OpenCL implementation (32-bit)'
+    depends=('lib32-zlib' 'lib32-gcc-libs')
+    optdepends=('opencl-headers: headers necessary for OpenCL development')
+    provides=("lib32-opencl-nvidia=${pkgver}" 'lib32-opencl-driver')
+    conflicts=('lib32-opencl-nvidia')
+
+    cd "${srcdir}/${_pkg}/32"
+    install -Dm755 "libnvidia-opencl.so.${pkgver}" "${pkgdir}/usr/lib32/libnvidia-opencl.so.${pkgver}"
+
+    create_links
+
+    install -dm755 "${pkgdir}/usr/share/licenses"
+    ln -s nvidia-util-test "${pkgdir}/usr/share/licenses/${pkgname}"
+}
+
+package_opencl-nvidia-test() {
+    pkgdesc='NVIDIA OpenCL implementation'
+    depends=('zlib')
+    optdepends=('opencl-headers: headers necessary for OpenCL development')
+    provides=("opencl-nvidia=${pkgver}" 'opencl-driver')
+    conflicts=('opencl-nvidia')
+
+    cd "${srcdir}/${_pkg}"
+
+    install -Dm644 nvidia.icd "${pkgdir}/etc/OpenCL/vendors/nvidia.icd"
+    install -Dm755 "libnvidia-opencl.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-opencl.so.${pkgver}"
+
+    create_links
+
+    install -dm755 "${pkgdir}/usr/share/licenses"
+    ln -s nvidia-util-test "${pkgdir}/usr/share/licenses/${pkgname}"
+}
+
+package_nvidia-open-dkms-test() {
+    pkgdesc='NVIDIA open kernel modules - module sources (explicit-sync test fix)'
+    depends=('dkms' "nvidia-util-test=${pkgver}")
+    optdepends=('linux-headers: headers for the target kernel (use its matching headers package)')
+    license=('MIT AND GPL-2.0-only')
+    conflicts=('nvidia-open' 'nvidia-open-dkms' 'nvidia-dkms' 'NVIDIA-MODULE')
+    provides=("nvidia-open-dkms=${pkgver}" 'nvidia-open' 'NVIDIA-MODULE' 'nvidia-dkms')
+    replaces=('nvidia-dkms')
+
+    install -dm755 "${pkgdir}/usr/src"
+    cp -dr --no-preserve=ownership "${srcdir}/${_pkg_open}" "${pkgdir}/usr/src/nvidia-${pkgver}"
+    mv "${pkgdir}/usr/src/nvidia-${pkgver}/kernel-open/dkms.conf" \
+        "${pkgdir}/usr/src/nvidia-${pkgver}/dkms.conf"
+    install -Dm644 "${srcdir}/${_pkg_open}/COPYING" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

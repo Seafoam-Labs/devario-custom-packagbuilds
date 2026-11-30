@@ -1,0 +1,82 @@
+From: Devario bleeding-edge <nvidia@devario>
+Subject: nvidia-drm: bound semsurf fence missed-callback stalls (EXPERIMENTAL)
+
+Mitigation for the periodic Wayland explicit-sync freeze. The semsurf fence
+context keeps a single in-flight RM callback slot and assumes a callback that
+cannot be unregistered will fire and free itself; orphaned waiters violate that
+assumption, stalling a fence until its <=5s timeout. This re-arms the context
+timer to a 16ms safety-net poll while fences are pending so process_completed()
+signals reached fences even if the RM callback is missed. It does NOT change
+callback ownership (UAF-safe) and does not reclaim orphaned waiters (the deeper
+upstream fix). UNVERIFIED on hardware; build and test before relying on it.
+See NVIDIA/open-gpu-kernel-modules issue #1331. Applies to 620.73.04.
+
+--- a/kernel-open/nvidia-drm/nvidia-drm-fence.c
++++ b/kernel-open/nvidia-drm/nvidia-drm-fence.c
+@@ -42,6 +42,17 @@
+ 
+ #define NV_DRM_SEMAPHORE_SURFACE_FENCE_MAX_TIMEOUT_MS 5000
+ 
++/*
++ * Safety-net poll interval. A registered RM waiter can be orphaned (its wait
++ * value is superseded by nvidia-drm's own seqno polling) and never fire, which
++ * would otherwise stall a fence until its <=5s timeout. While fences are
++ * pending, re-arm the context timer to at most this interval so
++ * __nv_drm_semsurf_ctx_process_completed() re-reads the semaphore and signals
++ * reached fences promptly even when the RM callback is missed. Mitigation for
++ * the periodic explicit-sync stall; see NVIDIA issue #1331.
++ */
++#define NV_DRM_SEMAPHORE_SURFACE_FENCE_POLL_MS 16
++
+ struct nv_drm_fence_context;
+ 
+ struct nv_drm_fence_context_ops {
+@@ -870,9 +881,10 @@
+              * The context already has a waiter registered, or in the process of
+              * being registered, for this fence. Indicate to the caller no new
+              * waiter registration is needed, and leave the ctx state alone.
++             * Keep fenceTimeout so the caller still re-arms the safety-net poll
++             * timer; an orphaned waiter may never fire to signal this fence.
+              */
+             fenceSeqno = 0;
+-            fenceTimeout = 0;
+         } else {
+             /* A new waiter must be registered. Prep the context */
+             ctx->current_wait_value = fenceSeqno;
+@@ -1030,9 +1042,21 @@
+                                                &newTimeout);
+ 
+         if (newWaitValue == 0) {
+-            /* No fences remain, so no callback is needed. */
++            /* No new waiter is needed. */
+             nv_drm_free(newCallback);
+             newCallback = NULL;
++            /*
++             * Fences may still be pending with a waiter already registered
++             * (possibly orphaned). Re-arm the safety-net poll timer so a missed
++             * RM callback is recovered within POLL_MS instead of the full fence
++             * timeout. newTimeout is 0 only when no fences remain.
++             */
++            if (newTimeout != 0) {
++                unsigned long poll =
++                    nv_drm_timeout_from_ms(NV_DRM_SEMAPHORE_SURFACE_FENCE_POLL_MS);
++                nv_drm_mod_timer(&ctx->timer,
++                                 (newTimeout < poll) ? newTimeout : poll);
++            }
+             return;
+         }
+ 
+@@ -1077,7 +1101,12 @@
+         return;
+     }
+ 
+-    nv_drm_mod_timer(&ctx->timer, newTimeout);
++    {
++        unsigned long poll =
++            nv_drm_timeout_from_ms(NV_DRM_SEMAPHORE_SURFACE_FENCE_POLL_MS);
++        nv_drm_mod_timer(&ctx->timer,
++                         (newTimeout < poll) ? newTimeout : poll);
++    }
+ 
+     if (!__nv_drm_semsurf_ctx_store_callback(ctx,
+                                              newWaitValue,

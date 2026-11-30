@@ -1,0 +1,24 @@
+From: Devario bleeding-edge <nvidia@devario>
+Subject: nvkms: free semaphore surface callback on ALREADY_SIGNALLED
+
+Fixes the kmalloc-64 leak in nvKmsKapiRegisterSemaphoreSurfaceCallback()
+when RM reports the wait value already reached. Verified direction from
+NVIDIA/open-gpu-kernel-modules issue #1331. Applies to 620.73.04.
+
+--- a/src/nvidia-modeset/kapi/src/nvkms-kapi-sync.c
++++ b/src/nvidia-modeset/kapi/src/nvkms-kapi-sync.c
+@@ -445,6 +445,14 @@
+         }
+         return NVKMS_KAPI_REG_WAITER_SUCCESS;
+     case NVOS_STATUS_ERROR_ALREADY_SIGNALLED:
++        /*
++         * RM returned NV_ERR_ALREADY_SIGNALLED before storing &cb->rmCallback
++         * in any waiter list (sem_surf.c jumps to failureUnlock ahead of
++         * registerEventNotification()), so this callback can never run and no
++         * handle escapes to the caller (*pCallbackHandle is written only on
++         * success). Free it here or it leaks. See NVIDIA issue #1331.
++         */
++        nvKmsKapiFree(cb);
+         return NVKMS_KAPI_REG_WAITER_ALREADY_SIGNALLED;
+     default:
+         break;
