@@ -5,6 +5,7 @@
   "bytes": 19682,
   "local_adaptations": [
     "24.22.0 local adaptation: bundled libuv, matching inspector layout, TERM=xterm and child-subreaper; test failures propagate.",
-    "24.22.3 version bump: Git tag v24.22.3 retained with signed verification; all Devario adaptations preserved."
+    "24.22.3 version bump: Git tag v24.22.3 retained with signed verification; all Devario adaptations preserved.",
+    "24.23.0 version bump: Git tag v24.23.0 with signed verification; all Devario adaptations preserved."
   ]
 }
