@@ -17,14 +17,14 @@ depends=(
     'libstdc++')
 makedepends=(
     'cmake'
-    'igsc<1.0.0'
+    'igsc<2.0.0'
     'level-zero-headers'
     'libnl>=3.0.0'
     'libnl<4.0.0'
     'libva'
     'systemd-libs')
 optdepends=(
-    'igsc<1.0.0: for discrete GPU firmware enumeration through Level Zero' # libigsc.so.0
+    'igsc<2.0.0: for discrete GPU firmware enumeration through Level Zero' # libigsc.so.1
     'libdrm: for cl_intel_va_api_media_sharing OpenCL extension'
     'libnl>=3.0.0: for using Fabric related APIs in Level Zero' # libnl-genl-3.so.200
     'libnl<4.0.0: for using Fabric related APIs in Level Zero' # libnl-genl-3.so.200

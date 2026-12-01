@@ -6,7 +6,7 @@ pkgbase = intel-compute-runtime
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
-	makedepends = igsc<1.0.0
+	makedepends = igsc<2.0.0
 	makedepends = level-zero-headers
 	makedepends = libnl>=3.0.0
 	makedepends = libnl<4.0.0
@@ -17,7 +17,7 @@ pkgbase = intel-compute-runtime
 	depends = intel-graphics-compiler
 	depends = libgcc
 	depends = libstdc++
-	optdepends = igsc<1.0.0: for discrete GPU firmware enumeration through Level Zero
+	optdepends = igsc<2.0.0: for discrete GPU firmware enumeration through Level Zero
 	optdepends = libdrm: for cl_intel_va_api_media_sharing OpenCL extension
 	optdepends = libnl>=3.0.0: for using Fabric related APIs in Level Zero
 	optdepends = libnl<4.0.0: for using Fabric related APIs in Level Zero
