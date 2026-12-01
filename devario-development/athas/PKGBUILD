@@ -1,5 +1,5 @@
 pkgname=athas
-pkgver=0.19.1
+pkgver=0.20.0
 pkgrel=1
 pkgdesc='Lightweight code editor with Git, a terminal and AI agents'
 url='https://athas.dev'
@@ -47,8 +47,8 @@ optdepends=(
 # (profile.release) is unaffected. `!strip`: upstream's release profile
 # keeps the symbol table (strip = "debuginfo") so crash reports name frames.
 options=('!debug' '!lto' '!strip')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v0.19.1.tar.gz")
-sha256sums=('fecf1c7b48cce8b120da33c13d15e4e5da2787f8c8ef4161539755c6470020f6')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v0.20.0.tar.gz")
+sha256sums=('12bbacff1928c443c624766c3e79dffa4cd39df77350472b8985f826afbbf56b')
 
 _srcenv() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -68,7 +68,7 @@ prepare() {
   # The tag archive carries the development version (0.1.0); the release
   # workflow stamps [workspace.package] version from the tag. Do the same,
   # then sync the workspace member versions in the lockfile.
-  sed -i '/^\[workspace\.package\]/,/^\[/ s/^version = "[^"]*"/version = "'"$pkgver"'"/' Cargo.toml
+  sed -i '/^\[workspace\.package\]/,/^\[/ s/^version = "[^"]*"/version = "'"${pkgver}"'"/' Cargo.toml
   cargo update --workspace --offline
 }
 
