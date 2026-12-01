@@ -17,7 +17,7 @@
 # and not the version; a build in a network-isolated chroot will still fail.
 
 pkgname=xpcog
-pkgver=4.4.2
+pkgver=4.4.3
 pkgrel=1
 pkgdesc="Audio player for the formats other players do not open"
 arch=('x86_64')
@@ -58,12 +58,12 @@ makedepends=('cmake' 'ninja' 'git' 'pkgconf' 'zip' 'unzip' 'curl' 'tar'
 _vcpkg_commit=17f35ad2418007a895ced8a4cece4ab34068a58d
 
 source=(
-  "$pkgname-$pkgver.tar.gz::https://github.com/losnoco/XPCog/archive/refs/tags/v4.4.2.tar.gz"
+  "$pkgname-$pkgver.tar.gz::https://github.com/losnoco/XPCog/archive/refs/tags/v4.4.3.tar.gz"
   "vcpkg::git+https://github.com/microsoft/vcpkg.git#commit=$_vcpkg_commit"
 )
 # The release tarball is checksummed; the vcpkg tree is not, because a git
 # source is pinned by its commit and makepkg wants SKIP for one.
-sha256sums=('48b1d34e2bddbaab4b92c58913d5866e057364aa73d7839bb45d5cc8e5950431'
+sha256sums=('9bb0c4531b8bf57b5ab88db45cc5bd30e001ffce53a44853d35b089ad67c99cb'
             '4c530ea42c3a97eab5f0dab11146ff3a496605e54f8f57172b1c4a9d85a955f5')
 
 prepare() {
