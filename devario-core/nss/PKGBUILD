@@ -1,13 +1,13 @@
 # Based on Arch Linux's NSS packaging by Jan Alexander Steffens and Jan de Groot.
 pkgbase=nss
 pkgname=('nss' 'ca-certificates-mozilla')
-pkgver=3.132
+pkgver=3.134
 pkgrel=1
 pkgdesc='Network Security Services'
 url='https://firefox-source-docs.mozilla.org/security/nss/index.html'
 arch=('x86_64')
 license=('MPL-2.0')
-depends=('glibc' 'nspr>=4.39' 'p11-kit' 'sh' 'sqlite' 'zlib')
+depends=('glibc' 'libgcc' 'libstdc++' 'nspr>=4.41' 'p11-kit' 'sh' 'sqlite' 'zlib')
 makedepends=('gyp' 'ninja' 'openssl' 'perl' 'pkgconf' 'python')
 
 # Shelly supports HTTPS archives, but not Arch's hg+https source protocol.
@@ -17,7 +17,7 @@ source=(
   bundle.sh
   certdata2pem.py
 )
-sha256sums=('ee9cf4837ba801141a804321c4462ad8f452ff4314275c6d5108a6b05af227ff'
+sha256sums=('bb3b300b457f44da9a9486917c3b33bbc5935ae3cdf60aa759a6880889439c50'
             '3bfadf722da6773bdabdd25bdf78158648043d1b7e57615574f189a88ca865dd'
             'd2a1579dae05fd16175fac27ef08b54731ecefdf414085c610179afcf62b096c')
 
@@ -73,11 +73,13 @@ package_nss() {
     -e "s,@MOD_PATCH_VERSION@,${vpatch},g" |
     install -D /dev/stdin "${pkgdir}/usr/bin/nss-config"
 
+  # NSS 3.134 removed signtool along with libjar (Bug 2089738) and added
+  # the C++ nss tool, which needs libgcc/libstdc++ at runtime.
   install -Dt "${pkgdir}/usr/bin" \
-    dist/Release/bin/{*util,shlibsign,signtool,signver,ssltap}
+    dist/Release/bin/{*util,nss,shlibsign,signver,ssltap}
   install -Dt "${pkgdir}${includedir}" -m644 dist/public/nss/*.h
   install -Dt "${pkgdir}/usr/share/man/man1" -m644 \
-    nss/doc/nroff/{*util,signtool,signver,ssltap}.1
+    nss/doc/nroff/{*util,signver,ssltap}.1
 
   # Keep system trust integration through p11-kit, as in Arch's package.
   ln -sf pkcs11/p11-kit-trust.so "${pkgdir}${libdir}/libnssckbi.so"
