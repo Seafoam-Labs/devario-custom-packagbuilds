@@ -3,34 +3,39 @@
 # Contributor : Giedrius Slavinskas <giedrius25@gmail.com>
 
 pkgname=python-babel
-pkgver=2.18.0
+pkgver=2.19.0
 # See the number here
 # https://github.com/python-babel/babel/blob/master/scripts/download_import_cldr.py#L13
-_core=46
-pkgrel=2
+_cldr=49
+pkgrel=1
 pkgdesc="A collection of tools for internationalizing Python applications"
 url="http://babel.pocoo.org/"
 license=("BSD-3-Clause")
 arch=('any')
-depends=('python' 'python-pytz')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-noextract=("cldr-core-$_core.zip")
+depends=('python')
+optdepends=('python-pytz: prefer pytz over zoneinfo for timezone lookups')
+makedepends=('python-build' 'python-hatchling>=1.27.0' 'python-installer' 'python-wheel')
+noextract=("cldr-common-$_cldr.zip" "cldr-exemplars-delta-$_cldr.zip")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/python-babel/babel/archive/v$pkgver.tar.gz"
-        "cldr-core-$_core.zip::http://unicode.org/Public/cldr/$_core/core.zip"
-        "cldr-common-$_core.0.zip::http://unicode.org/Public/cldr/$_core/cldr-common-$_core.0.zip")
-sha256sums=('e3afb21416ea7694744c1a18ad47db64257fb717ebca2d96b920d1ec5767e925'
-            'fbce9c2275862ad26668fb34783fe6c339f3d92ddfeb5a10a1775fb58181a15d'
-            'fbce9c2275862ad26668fb34783fe6c339f3d92ddfeb5a10a1775fb58181a15d')
+        "cldr-common-$_cldr.zip::https://unicode.org/Public/cldr/$_cldr/cldr-common-$_cldr.zip"
+        "cldr-exemplars-delta-$_cldr.zip::https://unicode.org/Public/cldr/$_cldr/cldr-exemplars-delta-$_cldr.zip")
+sha256sums=('68f863ec6d7335f6df133f4aa94e0fd284489224c1b5f600d64fde403079c2df'
+            '78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89'
+            '431005849467937da777c8ee70009a8d45042fcd5a25e9e5b432b50d081d8c67')
 
 prepare() {
-  cp "$srcdir"/cldr-core-$_core.zip babel-$pkgver/cldr/cldr-core-$_core.zip
-  cp "$srcdir"/cldr-common-$_core.0.zip babel-$pkgver/cldr/cldr-common-$_core.0.zip
+  # `make import-cldr` verifies and extracts these archives itself; shipping
+  # them keeps the CLDR step offline.
+  cp "$srcdir"/cldr-common-$_cldr.zip babel-$pkgver/cldr/cldr-common-$_cldr.zip
+  cp "$srcdir"/cldr-exemplars-delta-$_cldr.zip babel-$pkgver/cldr/cldr-exemplars-delta-$_cldr.zip
 }
 
 build(){
   cd "babel-$pkgver"
   make import-cldr
-  python -m build --wheel --no-isolation
+  # Babel caps hatchling at ~=1.27.0 only to keep Python 3.9 support; the
+  # distro backend is 1.32.x and builds this release.
+  python -m build --wheel --no-isolation --skip-dependency-check
 }
 
 package_python-babel() {

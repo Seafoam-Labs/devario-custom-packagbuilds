@@ -1,22 +1,23 @@
 pkgbase = python-babel
 	pkgdesc = A collection of tools for internationalizing Python applications
-	pkgver = 2.18.0
-	pkgrel = 2
+	pkgver = 2.19.0
+	pkgrel = 1
 	url = http://babel.pocoo.org/
 	arch = any
 	license = BSD-3-Clause
 	makedepends = python-build
+	makedepends = python-hatchling>=1.27.0
 	makedepends = python-installer
-	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
-	depends = python-pytz
-	noextract = cldr-core-46.zip
-	source = python-babel-2.18.0.tar.gz::https://github.com/python-babel/babel/archive/v2.18.0.tar.gz
-	source = cldr-core-46.zip::http://unicode.org/Public/cldr/46/core.zip
-	source = cldr-common-46.0.zip::http://unicode.org/Public/cldr/46/cldr-common-46.0.zip
-	sha256sums = e3afb21416ea7694744c1a18ad47db64257fb717ebca2d96b920d1ec5767e925
-	sha256sums = fbce9c2275862ad26668fb34783fe6c339f3d92ddfeb5a10a1775fb58181a15d
-	sha256sums = fbce9c2275862ad26668fb34783fe6c339f3d92ddfeb5a10a1775fb58181a15d
+	optdepends = python-pytz: prefer pytz over zoneinfo for timezone lookups
+	noextract = cldr-common-49.zip
+	noextract = cldr-exemplars-delta-49.zip
+	source = python-babel-2.19.0.tar.gz::https://github.com/python-babel/babel/archive/v2.19.0.tar.gz
+	source = cldr-common-49.zip::https://unicode.org/Public/cldr/49/cldr-common-49.zip
+	source = cldr-exemplars-delta-49.zip::https://unicode.org/Public/cldr/49/cldr-exemplars-delta-49.zip
+	sha256sums = 68f863ec6d7335f6df133f4aa94e0fd284489224c1b5f600d64fde403079c2df
+	sha256sums = 78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89
+	sha256sums = 431005849467937da777c8ee70009a8d45042fcd5a25e9e5b432b50d081d8c67
 
 pkgname = python-babel
