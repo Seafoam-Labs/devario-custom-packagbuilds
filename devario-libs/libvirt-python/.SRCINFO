@@ -1,6 +1,6 @@
 pkgbase = libvirt-python
 	pkgdesc = libvirt python binding
-	pkgver = 12.9.0
+	pkgver = 12.10.0
 	pkgrel = 1
 	epoch = 1
 	url = https://pypi.python.org/pypi/libvirt-python
@@ -16,7 +16,7 @@ pkgbase = libvirt-python
 	depends = python
 	depends = libvirt
 	options = emptydirs
-	source = git+https://gitlab.com/libvirt/libvirt-python.git#tag=v12.9.0
-	sha512sums = c135ad580c76c19ccf4768ad31929501f69a3a18fbcbdc0a96d0b13121da457945488a8f11d37b0fb5894ad5bf75831f03f8533557b19902f64ef9f959bf18a6
+	source = git+https://gitlab.com/libvirt/libvirt-python.git#tag=v12.10.0
+	sha512sums = 67d4e698cb24a5ab1aead0ca50dbe1aa9e8f77d88ae43daeca3be775f7058263b457290881a4417bbee50b9ab36b957524e99cd997bff7654f8a80813ea36255
 
 pkgname = libvirt-python
