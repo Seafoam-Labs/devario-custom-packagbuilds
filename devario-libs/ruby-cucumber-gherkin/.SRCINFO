@@ -1,6 +1,6 @@
 pkgbase = ruby-cucumber-gherkin
 	pkgdesc = Gherkin for Ruby
-	pkgver = 43.0.0
+	pkgver = 43.1.0
 	pkgrel = 1
 	url = https://github.com/cucumber/gherkin/blob/main/ruby
 	arch = any
@@ -12,8 +12,8 @@ pkgbase = ruby-cucumber-gherkin
 	depends = ruby
 	depends = ruby-cucumber-messages
 	options = !emptydirs
-	source = git+https://github.com/cucumber/gherkin.git#tag=v43.0.0
-	sha512sums = 97f0dd714264239f94a1484a4a0f76f7a485aa3a304d4df571bb8040dc5653fe3d22a7c8c291630c1ec726353542e99e6390eecc0c8a983742fbb04737b4d660
-	b2sums = b0dc741e47ee0b356566f09478bcc469338819657ec76d62607d1e06d4fb1cb2c8991480777116c0761ea250079da60be59c5dbed47dd6818ef7ca874df181f5
+	source = git+https://github.com/cucumber/gherkin.git#tag=v43.1.0
+	sha512sums = 318014457a1c9b821243615d82225b1ef21f46d09cb7000ee6d8d2e0f299c4821bb1b40cae958c49585df6ce85801f7ea24b6cc7983b01b2050d80d08c92a2f7
+	b2sums = 3980370b27f325e900f97916d9c1dd4727570f2e77567cab3802d541dec8d68ae1bf37a1b3d55453087f159f561533ffa9fd3edd924b2413a89acc4f6cae27ed
 
 pkgname = ruby-cucumber-gherkin
