@@ -1,6 +1,6 @@
 pkgbase = vectorcraft
 	pkgdesc = Vector illustration editor for SVG and PDF, written from scratch in pure Rust
-	pkgver = 0.25.0
+	pkgver = 0.25.1
 	pkgrel = 1
 	url = https://github.com/storytold/vectorcraft
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = vectorcraft
 	optdepends = libxrandr: multi-monitor and DPI change handling
 	optdepends = mesa: Vulkan drivers for GPU rendering
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
-	source = https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.0.tar.gz
+	source = https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.1.tar.gz
 	source = craft-fonts-b076417b5880bd4154bd22f00695b1d28c6bea83.tar.gz::https://github.com/storytold/craft-fonts/archive/b076417b5880bd4154bd22f00695b1d28c6bea83.tar.gz
-	sha256sums = 5fd6226991b259eaae72700d528099ea89ed6639415e23199dd773b23ac98427
+	sha256sums = 9aa0ad83a79c440d9baba103581d648e37c1ffeaf711515eff82794d851b80d8
 	sha256sums = 35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb
 
 pkgname = vectorcraft
