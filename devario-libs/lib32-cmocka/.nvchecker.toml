@@ -1,4 +1,4 @@
 [lib32-cmocka]
 source = 'git'
-git = 'https://git.cryptomilk.org/projects/cmocka.git/'
+git = 'https://gitlab.com/cmocka/cmocka.git'
 prefix = 'cmocka-'
