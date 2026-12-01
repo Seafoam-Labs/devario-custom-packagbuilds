@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=floorp-bin
-pkgver=12.21.3
+pkgver=12.21.4
 pkgrel=1
 pkgdesc="Firefox-based web browser focused on performance and customizability"
 arch=(x86_64 aarch64)
@@ -56,11 +56,13 @@ conflicts=(floorp)
 options=(!strip !debug)
 # User-editable update policy; keep local changes as .pacnew on upgrade.
 backup=(usr/lib/floorp/distribution/policies.json)
-# Firefox runtime revision this release was built from (daily-1180), pinned by
+# Firefox runtime revision this release was built from, pinned by
 # floorp-runtime.lock.json at the tag; used only for the MPL source notice.
-# NOTE: carried over from the previous recipe; the runtime lock file for this
-# tag was not available as release evidence, so this commit is unverified for
-# v12.21.3 and affects only the license NOTICE text, not any source.
+# NOTE: carried over from the previous recipe; floorp-runtime.lock.json is not
+# among the release evidence for v12.21.4 either, so this commit remains
+# unverified for the current tag and affects only the license NOTICE text, not
+# any source. Re-verify it against the lock file at this tag before trusting
+# the NOTICE URL.
 _runtime_commit=741c4537e89b550b0297ed7ea493026506930d4d
 _release="https://github.com/Floorp-Projects/Floorp/releases/download/v$pkgver"
 source=(
@@ -71,8 +73,8 @@ source_x86_64=("floorp-$pkgver-linux-x86_64.tar.xz::$_release/floorp-linux-x86_6
 source_aarch64=("floorp-$pkgver-linux-aarch64.tar.xz::$_release/floorp-linux-aarch64.tar.xz")
 sha256sums=('076d85367a4291cd2be96075dd993cda40f8edc6f3b22750139692078c0475c1'
             '1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5')
-sha256sums_x86_64=('08b0ac1f558dd40e9941ab7a8b6fd5136d8cc27f44e642f78876b10c52644073')
-sha256sums_aarch64=('18954dd2f5a76ededde42666e7dbe689e6fb09d6530fe9df4e58fb9dc879f8a6')
+sha256sums_x86_64=('e25db109d5cb43b848b6302fb1978c043288da94e02cea286fd34a92fedd74fb')
+sha256sums_aarch64=('43c356e7ee9c5d68d855a246e6c1a36e010e38c84895359e64c1cac3eaa13d30')
 
 package() {
   local appdir="$pkgdir/usr/lib/floorp"
