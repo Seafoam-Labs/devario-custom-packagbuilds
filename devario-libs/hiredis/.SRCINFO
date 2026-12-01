@@ -1,13 +1,13 @@
 pkgbase = hiredis
 	pkgdesc = Minimalistic C client library for Redis
-	pkgver = 1.5.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://github.com/redis/hiredis/
 	arch = x86_64
 	license = BSD-3-Clause
 	checkdepends = valkey
 	depends = glibc
-	source = https://github.com/redis/hiredis//archive/v1.5.0/hiredis-1.5.0.tar.gz
-	b2sums = 9a24fb55d0a7875b0c95dffcd3449c3e4e8a12ed3894793d1537223dfd822590206ac49af97dd9d8276fc9e209087850c8f5e54b93425e8064714062ef5dd09e
+	source = https://github.com/redis/hiredis//archive/v1.5.1/hiredis-1.5.1.tar.gz
+	b2sums = b4661c9da5e191eb9edac212940d3d19b45109a3e51e1d971e987dc24d4574e816e5f66b140aeb4409e75abf7978a106ff77ddb09eacf92d167de8fc75aa06e7
 
 pkgname = hiredis
