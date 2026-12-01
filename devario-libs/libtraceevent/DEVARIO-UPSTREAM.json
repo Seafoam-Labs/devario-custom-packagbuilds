@@ -1,6 +1,6 @@
 {
   "name": "libtraceevent",
   "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/libtraceevent/-/archive/main/libtraceevent-main.tar.gz",
-  "sha256": "eecfd6068a7940ec9f181638c611bd0ac2631eca429cbf2995a1ddf6831cb117",
-  "bytes": 2508
+  "sha256": "01e5687965a67537e1ef2952872f5d796cce5ca63682563f5efb84b79e253bae",
+  "bytes": 2509
 }
