@@ -1,6 +1,6 @@
 pkgbase = intel-compute-runtime
 	pkgdesc = Intel(R) Graphics Compute Runtime for oneAPI Level Zero and OpenCL(TM) Driver
-	pkgver = 26.40.40196.8
+	pkgver = 26.44.40734.8
 	pkgrel = 1
 	url = https://github.com/intel/compute-runtime/
 	arch = x86_64
@@ -25,11 +25,11 @@ pkgbase = intel-compute-runtime
 	optdepends = systemd-libs: for using Sysman events API in Level Zero
 	provides = level-zero-driver
 	provides = opencl-driver
-	source = https://github.com/intel/compute-runtime/archive/refs/tags/26.40.40196.8.tar.gz
+	source = https://github.com/intel/compute-runtime/archive/refs/tags/26.44.40734.8.tar.gz
 	source = 010-intel-compute-runtime-disable-werror.patch
 	source = 020-intel-compute-runtime-align-visit-ext-with-level-zero-spec.patch
-	sha256sums = 4e543ecef2d2842b42811795120bc3e2f4b8d17f088bb87456104653ab5e274f
+	sha256sums = 3c4ed09220a23548d15f364e6034a434cd5ecd4189de8452490407b3d54a591c
 	sha256sums = df9794f17f30ff8d7567a8bc4a953b2aeb0a5ebec393ff552a3a958b186fe304
-	sha256sums = 3ae990aefff445613bee373064300b39d16a0618e74a286e3c1193f6511fa7c4
+	sha256sums = 7ba221e594aedf72cfc136ca623b626a459bedfc1a2e592b407e29250df6cb41
 
 pkgname = intel-compute-runtime

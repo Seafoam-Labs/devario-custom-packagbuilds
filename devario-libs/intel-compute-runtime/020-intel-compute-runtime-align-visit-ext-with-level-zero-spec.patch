@@ -1,8 +1,21 @@
 diff --git a/level_zero/api/core/ze_graph_api_entrypoints.cpp b/level_zero/api/core/ze_graph_api_entrypoints.cpp
-index 601f4ba..469d864 100644
+index 51948d5c20e7f..da7b4b24309db 100644
 --- a/level_zero/api/core/ze_graph_api_entrypoints.cpp
 +++ b/level_zero/api/core/ze_graph_api_entrypoints.cpp
-@@ -279,7 +279,7 @@ ze_result_t ZE_APICALL zeGraphGetPrimaryCommandListExt(ze_graph_handle_t hGraph,
+@@ -162,9 +162,9 @@ static ze_result_t executeGraphEagerly(ze_command_list_handle_t hCommandList, L0
+     }
+ 
+     // reappend recorded commands one by one - root level commands to target command list, forks to their original command lists
+-    ze_visit_ext_desc_t visitDesc{ZEX_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC};
+-    visitDesc.hReappendTargetCmdList = hCommandList;
+-    visitDesc.defaultOp = ZE_VISIT_EXT_DEFAULT_OP_REAPPEND;
++    ze_command_visit_ext_desc_t visitDesc{ZE_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC};
++    visitDesc.hReappendTargetCommandList = hCommandList;
++    visitDesc.defaultOp = ZE_COMMAND_VISIT_EXT_DEFAULT_OP_REAPPEND;
+     auto ret = sourceGraph.visit(&visitDesc);
+     if (ret != ZE_RESULT_SUCCESS) {
+         return ret;
+@@ -315,7 +315,7 @@ ze_result_t ZE_APICALL zeGraphGetPrimaryCommandListExt(ze_graph_handle_t hGraph,
      return ZE_RESULT_SUCCESS;
  }
  
@@ -12,7 +25,7 @@ index 601f4ba..469d864 100644
      if (nullptr == graph) {
          return ZE_RESULT_ERROR_INVALID_NULL_HANDLE;
 diff --git a/level_zero/api/driver_experimental/public/zex_cmdlist.cpp b/level_zero/api/driver_experimental/public/zex_cmdlist.cpp
-index 39fee38..337ee39 100644
+index 39fee38bcb0f3..337ee390f957c 100644
 --- a/level_zero/api/driver_experimental/public/zex_cmdlist.cpp
 +++ b/level_zero/api/driver_experimental/public/zex_cmdlist.cpp
 @@ -139,7 +139,7 @@ zexCommandListVerifyMemory(ze_command_list_handle_t hCommandList,
@@ -25,7 +38,7 @@ index 39fee38..337ee39 100644
  
      if (nullptr == commandList) {
 diff --git a/level_zero/api/internal/l0_cmdlist.h b/level_zero/api/internal/l0_cmdlist.h
-index bd8035f..4fd89f6 100644
+index bd8035f224cd6..4fd89f688e2ea 100644
 --- a/level_zero/api/internal/l0_cmdlist.h
 +++ b/level_zero/api/internal/l0_cmdlist.h
 @@ -72,6 +72,6 @@ zexCommandListVerifyMemory(
@@ -37,7 +50,7 @@ index bd8035f..4fd89f6 100644
  
  } // namespace L0
 diff --git a/level_zero/api/internal/l0_graph.h b/level_zero/api/internal/l0_graph.h
-index 2033ef1..35d6b25 100644
+index 2033ef1cd3da7..35d6b25fcfa01 100644
 --- a/level_zero/api/internal/l0_graph.h
 +++ b/level_zero/api/internal/l0_graph.h
 @@ -29,6 +29,6 @@ ze_result_t ZE_APICALL zeCommandListGetGraphExp(ze_command_list_handle_t hComman
@@ -48,24 +61,37 @@ index 2033ef1..35d6b25 100644
 +                                       const ze_command_visit_ext_desc_t *desc);
  
  } // namespace L0
+diff --git a/level_zero/core/source/cmdlist/cmdlist.cpp b/level_zero/core/source/cmdlist/cmdlist.cpp
+index d185e61ef065e..ed5b840e85f8e 100644
+--- a/level_zero/core/source/cmdlist/cmdlist.cpp
++++ b/level_zero/core/source/cmdlist/cmdlist.cpp
+@@ -139,7 +139,7 @@ CommandList::~CommandList() {
+     }
+ }
+ 
+-ze_result_t CommandList::visit(const ze_visit_ext_desc_t *desc) {
++ze_result_t CommandList::visit(const ze_command_visit_ext_desc_t *desc) {
+     if (nullptr == this->flatCapture) {
+         return ZE_RESULT_ERROR_UNSUPPORTED_FEATURE;
+     }
 diff --git a/level_zero/core/source/cmdlist/cmdlist.h b/level_zero/core/source/cmdlist/cmdlist.h
-index 45d3ea0..5250235 100644
+index 6b0c01863a315..347d83b2fcc34 100644
 --- a/level_zero/core/source/cmdlist/cmdlist.h
 +++ b/level_zero/core/source/cmdlist/cmdlist.h
-@@ -274,7 +274,7 @@ struct CommandList : _ze_command_list_handle_t {
+@@ -295,7 +295,7 @@ struct CommandList : _ze_command_list_handle_t {
      ze_result_t getImmediatePriority(ze_command_queue_priority_t *pPriority);
      virtual ze_result_t isImmediate(ze_bool_t *pIsImmediate);
      ze_result_t isMutableExp(ze_bool_t *pIsMutable);
--    MOCKABLE_VIRTUAL ze_result_t visit(const ze_visit_ext_desc_t *desc) {
-+    MOCKABLE_VIRTUAL ze_result_t visit(const ze_command_visit_ext_desc_t *desc) {
-         if (nullptr == this->flatCapture) {
-             return ZE_RESULT_ERROR_UNSUPPORTED_FEATURE;
-         }
+-    MOCKABLE_VIRTUAL ze_result_t visit(const ze_visit_ext_desc_t *desc);
++    MOCKABLE_VIRTUAL ze_result_t visit(const ze_command_visit_ext_desc_t *desc);
+ 
+     virtual ze_result_t appendCommandLists(uint32_t numCommandLists, ze_command_list_handle_t *phCommandLists,
+                                            ze_event_handle_t hSignalEvent, uint32_t numWaitEvents, ze_event_handle_t *phWaitEvents,
 diff --git a/level_zero/core/source/cmdlist/cmdlist_hw.inl b/level_zero/core/source/cmdlist/cmdlist_hw.inl
-index 6114b48..3b7bfd1 100644
+index 9e036dbf5cc63..a154fddbc0913 100644
 --- a/level_zero/core/source/cmdlist/cmdlist_hw.inl
 +++ b/level_zero/core/source/cmdlist/cmdlist_hw.inl
-@@ -410,8 +410,8 @@ ze_result_t CommandListCoreFamily<gfxCoreFamily>::initialize(Device *device, NEO
+@@ -428,8 +428,8 @@ ze_result_t CommandListCoreFamily<gfxCoreFamily>::initialize(Device *device, NEO
      }
  
      if (isImmediateType() == false) {
@@ -73,14 +99,14 @@ index 6114b48..3b7bfd1 100644
 -            this->flags |= ZE_COMMAND_LIST_FLAG_ENABLE_CMD_VISITING;
 +        if ((this->flags & ZE_COMMAND_LIST_FLAG_ENABLE_COMMAND_VISIT) || NEO::debugManager.flags.ExperimentalFlatCommandListApiRecording.get()) {
 +            this->flags |= ZE_COMMAND_LIST_FLAG_ENABLE_COMMAND_VISIT;
-             this->flatCapture = std::make_unique<RecordedApiCommands>();
+             this->initializeFlatCapture();
          }
      }
 diff --git a/level_zero/core/test/black_box_tests/common/zello_common.h b/level_zero/core/test/black_box_tests/common/zello_common.h
-index 1a3449e..5636113 100644
+index 83b07d2068f1f..8d1049aac8c7b 100644
 --- a/level_zero/core/test/black_box_tests/common/zello_common.h
 +++ b/level_zero/core/test/black_box_tests/common/zello_common.h
-@@ -401,8 +401,8 @@ void prepareScratchTestValues(uint32_t &arraySize, uint32_t &vectorSize, uint32_
+@@ -409,8 +409,8 @@ void prepareScratchTestValues(uint32_t &arraySize, uint32_t &vectorSize, uint32_
  void prepareScratchTestBuffers(void *srcBuffer, void *idxBuffer, void *expectedMemory, uint32_t arraySize, uint32_t vectorSize, uint32_t expectedMemorySize, uint32_t srcAdditionalMul);
  
  namespace VisitExtension {
@@ -92,10 +118,10 @@ index 1a3449e..5636113 100644
  struct VisitApi {
      zeCommandListVisitExtFP commandListVisit = nullptr;
 diff --git a/level_zero/core/test/black_box_tests/zello_graph.cpp b/level_zero/core/test/black_box_tests/zello_graph.cpp
-index b12225c..814aba4 100644
+index 83e19b1840fe5..9e9e3c760b443 100644
 --- a/level_zero/core/test/black_box_tests/zello_graph.cpp
 +++ b/level_zero/core/test/black_box_tests/zello_graph.cpp
-@@ -1639,8 +1639,8 @@ bool testMultipleLevelGraph(LevelZeroBlackBoxTests::VisitExtension::VisitApi *vi
+@@ -1728,8 +1728,8 @@ bool testMultipleLevelGraph(LevelZeroBlackBoxTests::VisitExtension::VisitApi *vi
          if (executeUsingVisitor == false) {
              SUCCESS_OR_TERMINATE(zeCommandListAppendGraphExt(cmdListRoot, physicalGraph, nullptr, nullptr, 0, nullptr));
          } else {
@@ -107,7 +133,7 @@ index b12225c..814aba4 100644
          }
      }
 diff --git a/level_zero/core/test/black_box_tests/zello_visit.cpp b/level_zero/core/test/black_box_tests/zello_visit.cpp
-index da541b0..1ce9a26 100644
+index da541b0aaadaa..1ce9a2668afa5 100644
 --- a/level_zero/core/test/black_box_tests/zello_visit.cpp
 +++ b/level_zero/core/test/black_box_tests/zello_visit.cpp
 @@ -35,14 +35,14 @@ struct VisitProfilingData {
@@ -249,10 +275,10 @@ index da541b0..1ce9a26 100644
  
      SUCCESS_OR_TERMINATE(visitApi.commandListVisit(recordCmdList, &visitDesc));
 diff --git a/level_zero/core/test/unit_tests/experimental/test_cmdlist_exp.cpp b/level_zero/core/test/unit_tests/experimental/test_cmdlist_exp.cpp
-index 20619eb..20192d1 100644
+index 65337b72110e0..7bbdc62cabb76 100644
 --- a/level_zero/core/test/unit_tests/experimental/test_cmdlist_exp.cpp
 +++ b/level_zero/core/test/unit_tests/experimental/test_cmdlist_exp.cpp
-@@ -33,29 +33,29 @@ struct VisitExtCounters {
+@@ -35,29 +35,29 @@ struct VisitExtCounters {
      ze_event_handle_t injectedWaitEvents[2] = {nullptr, nullptr};
  };
  
@@ -297,7 +323,7 @@ index 20619eb..20192d1 100644
      auto *state = static_cast<VisitExtCounters *>(userData);
      ++state->beforeCalled;
      *numWaitEvents = 2;
-@@ -63,11 +63,11 @@ static void VISITOR_CCONV beforeDefaultBarrierVisitor(const char *,
+@@ -65,11 +65,11 @@ static void VISITOR_CCONV beforeDefaultBarrierVisitor(const char *,
      *hSignalEvent = state->injectedSignalEvent;
  }
  
@@ -314,7 +340,7 @@ index 20619eb..20192d1 100644
      auto *state = static_cast<VisitExtCounters *>(userData);
      ++state->afterCalled;
      state->observedNumWaitEvents = *numWaitEvents;
-@@ -132,7 +132,7 @@ HWTEST_F(CommandListExpTest, givenRegularCmdListWithSimulatedCsrWhenVerifyMemory
+@@ -134,7 +134,7 @@ HWTEST_F(CommandListExpTest, givenRegularCmdListWithSimulatedCsrWhenVerifyMemory
  }
  
  HWTEST_F(CommandListExpTest, givenVisitExtWhenNullParametersArePassedThenErrorIsReturned) {
@@ -323,9 +349,9 @@ index 20619eb..20192d1 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_NULL_HANDLE, L0::zeCommandListVisitExt(nullptr, &desc));
  
-@@ -146,9 +146,9 @@ HWTEST_F(CommandListExpTest, givenVisitExtWhenCalledForBaseCommandListThenItForw
+@@ -148,9 +148,9 @@ HWTEST_F(CommandListExpTest, givenVisitExtWhenCalledForBaseCommandListThenItForw
      ze_result_t returnValue;
-     std::unique_ptr<L0::CommandList> commandList(CommandList::create(productFamily, device, NEO::EngineGroupType::renderCompute, 0, returnValue, false));
+     std::unique_ptr<L0::CommandList> commandList(CommandList::create(device, NEO::EngineGroupType::renderCompute, 0, returnValue, false));
  
 -    ze_visit_ext_desc_t desc = {};
 -    desc.stype = ZEX_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC;
@@ -336,7 +362,7 @@ index 20619eb..20192d1 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_UNSUPPORTED_FEATURE, L0::zeCommandListVisitExt(commandList->toHandle(), &desc));
  }
-@@ -161,10 +161,10 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithInvalidPnextStypeThenInvalidEnumer
+@@ -163,10 +163,10 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithInvalidPnextStypeThenInvalidEnumer
      ze_base_desc_t invalidDesc{};
      invalidDesc.stype = ZE_STRUCTURE_TYPE_DEVICE_PROPERTIES;
  
@@ -350,7 +376,7 @@ index 20619eb..20192d1 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_ENUMERATION, L0::zeCommandListVisitExt(cmdList.toHandle(), &desc));
  }
-@@ -175,14 +175,14 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorNullFunctionNameThe
+@@ -177,14 +177,14 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorNullFunctionNameThe
      ASSERT_EQ(ZE_RESULT_SUCCESS, zeCommandListAppendBarrier(cmdList.toHandle(), nullptr, 0, nullptr));
  
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -369,7 +395,7 @@ index 20619eb..20192d1 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_NULL_POINTER, L0::zeCommandListVisitExt(cmdList.toHandle(), &desc));
  }
-@@ -193,14 +193,14 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorUnknownFunctionName
+@@ -195,14 +195,14 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorUnknownFunctionName
      ASSERT_EQ(ZE_RESULT_SUCCESS, zeCommandListAppendBarrier(cmdList.toHandle(), nullptr, 0, nullptr));
  
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -388,7 +414,7 @@ index 20619eb..20192d1 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_ARGUMENT, L0::zeCommandListVisitExt(cmdList.toHandle(), &desc));
  }
-@@ -214,16 +214,16 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorWhenCallbackMatches
+@@ -216,16 +216,16 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorWhenCallbackMatches
      VisitExtCounters state{};
  
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -410,7 +436,7 @@ index 20619eb..20192d1 100644
      desc.beforeDefaultOpClb = beforeDefaultBarrierVisitor;
      desc.afterDefaultOpClb = afterDefaultBarrierVisitor;
  
-@@ -240,14 +240,14 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorWhenCallbackFailsTh
+@@ -242,14 +242,14 @@ HWTEST_F(CommandListExpTest, givenVisitExtWithConcreteVisitorWhenCallbackFailsTh
      ASSERT_EQ(ZE_RESULT_SUCCESS, zeCommandListAppendBarrier(srcCmdList.toHandle(), nullptr, 0, nullptr));
  
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -429,7 +455,7 @@ index 20619eb..20192d1 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_UNKNOWN, L0::zeCommandListVisitExt(srcCmdList.toHandle(), &desc));
  }
-@@ -262,10 +262,10 @@ HWTEST_F(CommandListExpTest, givenVisitExtIgnoreDefaultOpWithBeforeAfterCallback
+@@ -264,10 +264,10 @@ HWTEST_F(CommandListExpTest, givenVisitExtIgnoreDefaultOpWithBeforeAfterCallback
      state.injectedWaitEvents[0] = reinterpret_cast<ze_event_handle_t>(static_cast<uintptr_t>(0x111));
      state.injectedWaitEvents[1] = reinterpret_cast<ze_event_handle_t>(static_cast<uintptr_t>(0x121));
  
@@ -443,7 +469,7 @@ index 20619eb..20192d1 100644
      desc.beforeDefaultOpClb = beforeDefaultBarrierVisitor;
      desc.afterDefaultOpClb = afterDefaultBarrierVisitor;
  
-@@ -291,11 +291,11 @@ HWTEST_F(CommandListExpTest, givenVisitExtReappendDefaultOpWithBeforeAfterCallba
+@@ -293,11 +293,11 @@ HWTEST_F(CommandListExpTest, givenVisitExtReappendDefaultOpWithBeforeAfterCallba
      state.injectedWaitEvents[0] = waitEvent0.toHandle();
      state.injectedWaitEvents[1] = waitEvent1.toHandle();
  
@@ -460,10 +486,10 @@ index 20619eb..20192d1 100644
      desc.afterDefaultOpClb = afterDefaultBarrierVisitor;
  
 diff --git a/level_zero/core/test/unit_tests/experimental/test_graph.cpp b/level_zero/core/test/unit_tests/experimental/test_graph.cpp
-index 19dbb7d..5048673 100644
+index 9336168016e41..f21ccec2a9f45 100644
 --- a/level_zero/core/test/unit_tests/experimental/test_graph.cpp
 +++ b/level_zero/core/test/unit_tests/experimental/test_graph.cpp
-@@ -93,7 +93,7 @@ struct LaunchKernelWithArgumentsVisitorCapture {
+@@ -111,7 +111,7 @@ struct LaunchKernelWithArgumentsVisitorCapture {
      bool wasCalled = false;
  };
  
@@ -472,7 +498,20 @@ index 19dbb7d..5048673 100644
      ze_command_list_handle_t hCommandList,
      ze_kernel_handle_t hKernel,
      ze_group_count_t groupCounts,
-@@ -5491,14 +5491,14 @@ TEST(GraphTestZeGraphGetPrimaryCommandListExt, GivenStoppedGraphCaptureWhenQuery
+@@ -1350,9 +1350,9 @@ TEST_F(GraphInstantiation, GivenForkedGraphWhenVisitingWithReappendTargetCommand
+         subCmdlist.appendBarrierCalled = 0;
+         targetCmdlist.appendBarrierCalled = 0;
+ 
+-        ze_visit_ext_desc_t desc{ZEX_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC};
+-        desc.defaultOp = ZE_VISIT_EXT_DEFAULT_OP_REAPPEND;
+-        desc.hReappendTargetCmdList = explicitTarget ? targetCmdlist.toHandle() : nullptr;
++        ze_command_visit_ext_desc_t desc{ZE_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC};
++        desc.defaultOp = ZE_COMMAND_VISIT_EXT_DEFAULT_OP_REAPPEND;
++        desc.hReappendTargetCommandList = explicitTarget ? targetCmdlist.toHandle() : nullptr;
+         EXPECT_EQ(ZE_RESULT_SUCCESS, srcGraph.visit(&desc));
+ 
+         EXPECT_EQ(explicitTarget ? 0U : 2U, cmdlist.appendBarrierCalled);
+@@ -7561,14 +7561,14 @@ TEST(GraphTestZeGraphGetPrimaryCommandListExt, GivenStoppedGraphCaptureWhenQuery
  struct TestableGraphForVisitApi : public L0::Graph {
      using L0::Graph::Graph;
  
@@ -489,7 +528,7 @@ index 19dbb7d..5048673 100644
      ze_result_t returnValue = ZE_RESULT_SUCCESS;
  };
  
-@@ -5506,7 +5506,7 @@ TEST(GraphTestZeGraphVisitExt, GivenInvalidParametersThenReturnsAppropriateError
+@@ -7576,7 +7576,7 @@ TEST(GraphTestZeGraphVisitExt, GivenInvalidParametersThenReturnsAppropriateError
      GraphsCleanupGuard graphCleanup;
      ContextStubMock ctx;
      TestableGraphForVisitApi graph{&ctx, true};
@@ -498,7 +537,7 @@ index 19dbb7d..5048673 100644
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_NULL_HANDLE, L0::zeGraphVisitExt(nullptr, &desc));
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_NULL_POINTER, L0::zeGraphVisitExt(graph.toHandle(), nullptr));
-@@ -5516,8 +5516,8 @@ TEST(GraphTestZeGraphVisitExt, GivenValidParametersThenForwardsToGraphVisitAndRe
+@@ -7586,8 +7586,8 @@ TEST(GraphTestZeGraphVisitExt, GivenValidParametersThenForwardsToGraphVisitAndRe
      GraphsCleanupGuard graphCleanup;
      ContextStubMock ctx;
      TestableGraphForVisitApi graph{&ctx, true};
@@ -509,7 +548,38 @@ index 19dbb7d..5048673 100644
  
      graph.returnValue = ZE_RESULT_ERROR_UNSUPPORTED_FEATURE;
      EXPECT_EQ(ZE_RESULT_ERROR_UNSUPPORTED_FEATURE, L0::zeGraphVisitExt(graph.toHandle(), &desc));
-@@ -5593,10 +5593,10 @@ TEST(GraphTestVisit, GivenExternalCbEventsWhenReappendingThenPreserveEventsWitho
+@@ -7598,14 +7598,14 @@ TEST(GraphTestZeGraphVisitExt, GivenValidParametersThenForwardsToGraphVisitAndRe
+ struct TestableGraphForEagerSubmit : public L0::Graph {
+     using L0::Graph::Graph;
+ 
+-    ze_result_t visit(const ze_visit_ext_desc_t *desc) override {
++    ze_result_t visit(const ze_command_visit_ext_desc_t *desc) override {
+         ++visitCalled;
+         passedDesc = *desc;
+         return returnValue;
+     }
+ 
+     uint32_t visitCalled = 0;
+-    ze_visit_ext_desc_t passedDesc{};
++    ze_command_visit_ext_desc_t passedDesc{};
+     ze_result_t returnValue = ZE_RESULT_SUCCESS;
+ };
+ 
+@@ -7622,10 +7622,10 @@ TEST(GraphTestEagerSubmit, GivenGraphEagerSubmitEnabledWhenAppendingGraphThenSou
+ 
+     EXPECT_EQ(ZE_RESULT_SUCCESS, L0::zeCommandListAppendGraphExt(cmdlist.toHandle(), execGraph.toHandle(), nullptr, nullptr, 0, nullptr));
+     EXPECT_EQ(1u, srcGraph.visitCalled);
+-    EXPECT_EQ(ZEX_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC, srcGraph.passedDesc.stype);
++    EXPECT_EQ(ZE_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC, srcGraph.passedDesc.stype);
+     EXPECT_EQ(nullptr, srcGraph.passedDesc.pNext);
+-    EXPECT_EQ(ZE_VISIT_EXT_DEFAULT_OP_REAPPEND, srcGraph.passedDesc.defaultOp);
+-    EXPECT_EQ(cmdlist.toHandle(), srcGraph.passedDesc.hReappendTargetCmdList);
++    EXPECT_EQ(ZE_COMMAND_VISIT_EXT_DEFAULT_OP_REAPPEND, srcGraph.passedDesc.defaultOp);
++    EXPECT_EQ(cmdlist.toHandle(), srcGraph.passedDesc.hReappendTargetCommandList);
+     EXPECT_EQ(nullptr, srcGraph.passedDesc.beforeDefaultOpClb);
+     EXPECT_EQ(nullptr, srcGraph.passedDesc.afterDefaultOpClb);
+     EXPECT_EQ(0u, cmdlist.appendWaitOnEventsCalled);
+@@ -7785,10 +7785,10 @@ TEST(GraphTestVisit, GivenExternalCbEventsWhenReappendingThenPreserveEventsWitho
              ASSERT_EQ(ZE_RESULT_SUCCESS, commands.capture<CaptureApi::zeCommandListAppendSignalExternalSemaphoreExt>(hOriginalCmdList, 1u, &hSemaphore, &signalParams, hSignalEvent, numWaitEvents, phWaitEvents));
              ASSERT_EQ(ZE_RESULT_SUCCESS, commands.capture<CaptureApi::zeCommandListAppendWaitExternalSemaphoreExt>(hOriginalCmdList, 1u, &hSemaphore, &waitParams, hSignalEvent, numWaitEvents, phWaitEvents));
  
@@ -524,7 +594,7 @@ index 19dbb7d..5048673 100644
              ASSERT_EQ(ZE_RESULT_SUCCESS, commands.visit(&desc)) << "explicitTarget: " << explicitTarget << ", numWaitEvents: " << numWaitEvents;
  
              EXPECT_EQ(1u, target.appendMetricQueryEndCalled);
-@@ -5621,8 +5621,8 @@ TEST(GraphTestVisit, GivenInvalidPnextStypeWhenVisitingThenReturnsInvalidEnumera
+@@ -7813,8 +7813,8 @@ TEST(GraphTestVisit, GivenInvalidPnextStypeWhenVisitingThenReturnsInvalidEnumera
      MockGraph graph{&ctx, true};
      ze_base_desc_t invalidDesc{};
      invalidDesc.stype = ZE_STRUCTURE_TYPE_DEVICE_PROPERTIES;
@@ -535,7 +605,7 @@ index 19dbb7d..5048673 100644
      desc.pNext = &invalidDesc;
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_ENUMERATION, graph.visit(&desc));
-@@ -5633,10 +5633,10 @@ TEST(GraphTestVisit, GivenConcreteVisitorWithNullFunctionNameWhenVisitingThenRet
+@@ -7825,10 +7825,10 @@ TEST(GraphTestVisit, GivenConcreteVisitorWithNullFunctionNameWhenVisitingThenRet
      ContextStubMock ctx;
      MockGraph graph{&ctx, true};
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -549,7 +619,7 @@ index 19dbb7d..5048673 100644
      desc.pNext = &concreteVisitor;
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_NULL_POINTER, graph.visit(&desc));
-@@ -5647,11 +5647,11 @@ TEST(GraphTestVisit, GivenConcreteVisitorWithUnknownFunctionNameWhenVisitingThen
+@@ -7839,11 +7839,11 @@ TEST(GraphTestVisit, GivenConcreteVisitorWithUnknownFunctionNameWhenVisitingThen
      ContextStubMock ctx;
      MockGraph graph{&ctx, true};
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -564,7 +634,7 @@ index 19dbb7d..5048673 100644
      desc.pNext = &concreteVisitor;
  
      EXPECT_EQ(ZE_RESULT_ERROR_INVALID_ARGUMENT, graph.visit(&desc));
-@@ -5663,11 +5663,27 @@ TEST(GraphTestVisit, GivenConcreteVisitorForGetNextCommandIdWhenVisitingThenInit
+@@ -7855,11 +7855,27 @@ TEST(GraphTestVisit, GivenConcreteVisitorForGetNextCommandIdWhenVisitingThenInit
      MockGraph graph{&ctx, true};
      graph.stopCapturing();
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -595,7 +665,7 @@ index 19dbb7d..5048673 100644
      desc.pNext = &concreteVisitor;
  
      EXPECT_EQ(ZE_RESULT_SUCCESS, graph.visit(&desc));
-@@ -5679,11 +5695,11 @@ TEST(GraphTestVisit, GivenConcreteVisitorForGetNextCommandIdWithKernelsWhenVisit
+@@ -7871,11 +7887,11 @@ TEST(GraphTestVisit, GivenConcreteVisitorForGetNextCommandIdWithKernelsWhenVisit
      MockGraph graph{&ctx, true};
      graph.stopCapturing();
      ze_concrete_visitor_ext_desc_t concreteVisitor{};
@@ -611,10 +681,10 @@ index 19dbb7d..5048673 100644
  
      EXPECT_EQ(ZE_RESULT_SUCCESS, graph.visit(&desc));
 diff --git a/level_zero/core/test/unit_tests/sources/cmdlist/test_cmdlist_1.cpp b/level_zero/core/test/unit_tests/sources/cmdlist/test_cmdlist_1.cpp
-index 9919633..9aea575 100644
+index e85e41684cea5..11d1c67a1e78a 100644
 --- a/level_zero/core/test/unit_tests/sources/cmdlist/test_cmdlist_1.cpp
 +++ b/level_zero/core/test/unit_tests/sources/cmdlist/test_cmdlist_1.cpp
-@@ -297,12 +297,12 @@ TEST_F(CommandListCreateTests, givenRegularCommandListWhenFlatApiRecordingDebugF
+@@ -300,12 +300,12 @@ TEST_F(CommandListCreateTests, givenRegularCommandListWhenFlatApiRecordingDebugF
      auto *whiteBoxCmdList = CommandList::whiteboxCast(commandList.get());
      EXPECT_NE(nullptr, whiteBoxCmdList->flatCapture);
  
@@ -624,16 +694,16 @@ index 9919633..9aea575 100644
  
  TEST_F(CommandListCreateTests, givenRegularCommandListWhenFlatApiRecordingApiFlagEnabledThenFlatCaptureIsAllocated) {
      ze_result_t returnValue;
--    std::unique_ptr<L0::CommandList> commandList(CommandList::create(productFamily, device, NEO::EngineGroupType::renderCompute, ZE_COMMAND_LIST_FLAG_ENABLE_CMD_VISITING, returnValue, false));
-+    std::unique_ptr<L0::CommandList> commandList(CommandList::create(productFamily, device, NEO::EngineGroupType::renderCompute, ZE_COMMAND_LIST_FLAG_ENABLE_COMMAND_VISIT, returnValue, false));
+-    std::unique_ptr<L0::CommandList> commandList(CommandList::create(device, NEO::EngineGroupType::renderCompute, ZE_COMMAND_LIST_FLAG_ENABLE_CMD_VISITING, returnValue, false));
++    std::unique_ptr<L0::CommandList> commandList(CommandList::create(device, NEO::EngineGroupType::renderCompute, ZE_COMMAND_LIST_FLAG_ENABLE_COMMAND_VISIT, returnValue, false));
  
      ASSERT_NE(nullptr, commandList);
      EXPECT_EQ(ZE_RESULT_SUCCESS, returnValue);
 diff --git a/level_zero/core/test/unit_tests/sources/driver/test_driver.cpp b/level_zero/core/test/unit_tests/sources/driver/test_driver.cpp
-index 23bc973..f50067e 100644
+index 6db20e44e21d1..bc570ba561bdf 100644
 --- a/level_zero/core/test/unit_tests/sources/driver/test_driver.cpp
 +++ b/level_zero/core/test/unit_tests/sources/driver/test_driver.cpp
-@@ -2191,7 +2191,7 @@ TEST_F(DriverExtensionsTest, givenDriverHandleWhenAskingForExtensionsThenReturnC
+@@ -2469,7 +2469,7 @@ TEST_F(DriverExtensionsTest, givenDriverHandleWhenAskingForExtensionsThenReturnC
      verifyExtensionDefinition(ZE_EU_COUNT_EXT_NAME, ZE_EU_COUNT_EXT_VERSION_CURRENT);
      verifyExtensionDefinition(ZE_EVENT_QUERY_KERNEL_TIMESTAMPS_EXT_NAME, ZE_EVENT_QUERY_KERNEL_TIMESTAMPS_EXT_VERSION_CURRENT);
      verifyExtensionDefinition(ZE_EXTERNAL_MEMORY_MAPPING_EXT_NAME, ZE_EXTERNAL_MEMMAP_SYSMEM_EXT_VERSION_CURRENT);
@@ -643,10 +713,10 @@ index 23bc973..f50067e 100644
      verifyExtensionDefinition(ZE_IMAGE_COPY_EXT_NAME, ZE_IMAGE_COPY_EXT_VERSION_CURRENT);
      verifyExtensionDefinition(ZE_IMAGE_QUERY_ALLOC_PROPERTIES_EXT_NAME, ZE_IMAGE_QUERY_ALLOC_PROPERTIES_EXT_VERSION_CURRENT);
 diff --git a/level_zero/experimental/source/graph/graph.cpp b/level_zero/experimental/source/graph/graph.cpp
-index 7e8ef57..b7c8cb8 100644
+index 48df6db295130..aea92cd389a7a 100644
 --- a/level_zero/experimental/source/graph/graph.cpp
 +++ b/level_zero/experimental/source/graph/graph.cpp
-@@ -1161,51 +1161,51 @@ ze_result_t Closure<CaptureApi::zeCommandListGetNextCommandIdWithKernelsExp>::in
+@@ -1326,51 +1326,51 @@ ze_result_t Closure<CaptureApi::zeCommandListGetNextCommandIdWithKernelsExp>::in
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendMemoryCopy>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -706,7 +776,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendMemoryCopyRegion>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.dstptr, externalStorage.getCopyRegion(indirectArgs.dstRegion), apiArgs.dstPitch, apiArgs.dstSlicePitch,
                apiArgs.srcptr, externalStorage.getCopyRegion(indirectArgs.srcRegion), apiArgs.srcPitch, apiArgs.srcSlicePitch,
-@@ -1213,21 +1213,21 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendMemoryCopyRegion>::invokeVisi
+@@ -1378,21 +1378,21 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendMemoryCopyRegion>::invokeVisi
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendMemoryCopyFromContext>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -731,7 +801,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendImageCopyRegion>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.hDstImage, apiArgs.hSrcImage,
                externalStorage.getImageRegion(indirectArgs.dstRegion), externalStorage.getImageRegion(indirectArgs.srcRegion),
-@@ -1235,46 +1235,46 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyRegion>::invokeVisit
+@@ -1400,46 +1400,46 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyRegion>::invokeVisit
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyToMemory>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -786,7 +856,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendQueryKernelTimestamps>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.numEvents,
                const_cast<ze_event_handle_t *>(getOptionalData(indirectArgs.events)),
-@@ -1283,7 +1283,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendQueryKernelTimestamps>::invok
+@@ -1448,7 +1448,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendQueryKernelTimestamps>::invok
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendSignalExternalSemaphoreExt>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -795,7 +865,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendSignalExternalSemaphoreExt>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.numSemaphores,
                const_cast<ze_external_semaphore_ext_handle_t *>(getOptionalData(indirectArgs.semaphores)),
-@@ -1292,7 +1292,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendSignalExternalSemaphoreExt>::
+@@ -1457,7 +1457,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendSignalExternalSemaphoreExt>::
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendWaitExternalSemaphoreExt>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -804,7 +874,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendWaitExternalSemaphoreExt>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.numSemaphores,
                const_cast<ze_external_semaphore_ext_handle_t *>(getOptionalData(indirectArgs.semaphores)),
-@@ -1301,7 +1301,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendWaitExternalSemaphoreExt>::in
+@@ -1466,7 +1466,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendWaitExternalSemaphoreExt>::in
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyToMemoryExt>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -813,7 +883,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendImageCopyToMemoryExt>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.dstptr, apiArgs.hSrcImage, externalStorage.getImageRegion(indirectArgs.srcRegion),
                apiArgs.destRowPitch, apiArgs.destSlicePitch,
-@@ -1309,7 +1309,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyToMemoryExt>::invoke
+@@ -1474,7 +1474,7 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyToMemoryExt>::invoke
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyFromMemoryExt>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -822,7 +892,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendImageCopyFromMemoryExt>(apiArgs, indirectArgs, externalStorage);
      return cb(apiArgs.hCommandList, apiArgs.hDstImage, apiArgs.srcptr, externalStorage.getImageRegion(indirectArgs.dstRegion),
                apiArgs.srcRowPitch, apiArgs.srcSlicePitch,
-@@ -1317,28 +1317,28 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyFromMemoryExt>::invo
+@@ -1482,28 +1482,28 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendImageCopyFromMemoryExt>::invo
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendLaunchKernel>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -855,7 +925,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendLaunchMultipleKernelsIndirect>(apiArgs, indirectArgs, externalStorage);
      std::vector<ze_kernel_handle_t> phKernelClones(apiArgs.numKernels);
      for (uint32_t i{0U}; i < apiArgs.numKernels; ++i) {
-@@ -1349,14 +1349,14 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendLaunchMultipleKernelsIndirect
+@@ -1514,14 +1514,14 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendLaunchMultipleKernelsIndirect
  }
  
  ze_result_t Closure<CaptureApi::zeCommandListAppendLaunchKernelWithParameters>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -872,7 +942,7 @@ index 7e8ef57..b7c8cb8 100644
      auto waitEventsList = getClosureWaitEventsList<CaptureApi::zeCommandListAppendLaunchKernelWithArguments>(apiArgs, indirectArgs, externalStorage);
      auto *kernelHandle = this->indirectArgs.capturedKernel.get();
      auto kernel = static_cast<KernelImp *>(Kernel::fromHandle(kernelHandle));
-@@ -1367,61 +1367,61 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendLaunchKernelWithArguments>::i
+@@ -1532,61 +1532,61 @@ ze_result_t Closure<CaptureApi::zeCommandListAppendLaunchKernelWithArguments>::i
  }
  
  ze_result_t Closure<CaptureApi::zetCommandListAppendMetricStreamerMarker>::invokeVisitor(void *visitorCallback, void *userData, ClosureExternalStorage &externalStorage) const {
@@ -944,7 +1014,7 @@ index 7e8ef57..b7c8cb8 100644
      uint64_t commandId = indirectArgs.commandId;
      auto kernelHandles = indirectArgs.kernels.empty() ? nullptr : const_cast<ze_kernel_handle_t *>(indirectArgs.kernels.data());
      return cb(apiArgs.hCommandList, &indirectArgs.desc, static_cast<uint32_t>(indirectArgs.kernels.size()), kernelHandles, &commandId, userData);
-@@ -1854,10 +1854,10 @@ bool usesForkEventsFromOtherSession(const Graph *session, std::span<ze_event_han
+@@ -2227,10 +2227,10 @@ bool getGraphExternalSignalEventFlagFromPNext(const void *pNext) {
  }
  
  struct VisitContext {
@@ -957,7 +1027,7 @@ index 7e8ef57..b7c8cb8 100644
            preAction(desc->beforeDefaultOpClb),
            defaultOp(desc->defaultOp),
            postAction(desc->afterDefaultOpClb) {
-@@ -1866,7 +1866,7 @@ struct VisitContext {
+@@ -2239,7 +2239,7 @@ struct VisitContext {
      ze_result_t initialize() {
          L0::PNextRange pnexts{desc->pNext};
          for (auto &pnext : pnexts) {
@@ -966,7 +1036,7 @@ index 7e8ef57..b7c8cb8 100644
                  return ZE_RESULT_ERROR_INVALID_ENUMERATION;
              }
              const auto &concreteVisitor = reinterpret_cast<const ze_concrete_visitor_ext_desc_t &>(pnext);
-@@ -1891,16 +1891,16 @@ struct VisitContext {
+@@ -2264,16 +2264,16 @@ struct VisitContext {
          return ZE_RESULT_SUCCESS;
      }
  
@@ -989,7 +1059,16 @@ index 7e8ef57..b7c8cb8 100644
      if (nullptr == desc) {
          return ZE_RESULT_ERROR_INVALID_NULL_POINTER;
      }
-@@ -1924,7 +1924,7 @@ ze_result_t Graph::visit(const ze_visit_ext_desc_t *desc) {
+@@ -2287,7 +2287,7 @@ ze_result_t Graph::visit(const ze_visit_ext_desc_t *desc) {
+     for (auto &seg : *orderedCommands) {
+         // explicit reappend target applies only to root level recording, forks reappend to their original command lists
+         bool isRootLevelSegment = (seg.subgraph->getRootGraph() == seg.subgraph);
+-        visitContext.hReappendTargetCmdList = isRootLevelSegment ? desc->hReappendTargetCmdList : nullptr;
++        visitContext.hReappendTargetCommandList = isRootLevelSegment ? desc->hReappendTargetCommandList : nullptr;
+ 
+         auto &allCommands = seg.subgraph->recordedApiCommands;
+         for (CapturedCommandId cmdId = seg.subBegin; cmdId < seg.subBegin + seg.numCommands; ++cmdId) {
+@@ -2301,7 +2301,7 @@ ze_result_t Graph::visit(const ze_visit_ext_desc_t *desc) {
      return ZE_RESULT_SUCCESS;
  }
  
@@ -998,7 +1077,7 @@ index 7e8ef57..b7c8cb8 100644
      VisitContext visitContext{desc};
      auto visitCtxInitResult = visitContext.initialize();
      if (ZE_RESULT_SUCCESS != visitCtxInitResult) {
-@@ -1950,34 +1950,34 @@ ze_result_t RecordedApiCommands::visit(CapturedCommandId id, VisitContext &visit
+@@ -2327,34 +2327,34 @@ ze_result_t RecordedApiCommands::visit(CapturedCommandId id, VisitContext &visit
  
      auto &cmdIt = this->commands[id];
      switch (static_cast<CaptureApi>(cmdIt.index())) {
@@ -1062,10 +1141,10 @@ index 7e8ef57..b7c8cb8 100644
  
          RR_CAPTURED_APIS()
 diff --git a/level_zero/experimental/source/graph/graph.h b/level_zero/experimental/source/graph/graph.h
-index 5f9638d..714034e 100644
+index 966c373d1d454..603dd18039d59 100644
 --- a/level_zero/experimental/source/graph/graph.h
 +++ b/level_zero/experimental/source/graph/graph.h
-@@ -186,7 +186,7 @@ struct RecordedApiCommands {
+@@ -196,7 +196,7 @@ struct RecordedApiCommands {
      void updateWaitEvents(MclCommandId commandId, uint32_t numWaitEvents, ze_event_handle_t *phWaitEvents);
      void updateKernel(MclCommandId commandId, ze_kernel_handle_t kernelHandle);
  
@@ -1074,7 +1153,7 @@ index 5f9638d..714034e 100644
      ze_result_t visit(CapturedCommandId id, VisitContext &visitCtx);
  
      template <CaptureApi api, typename... TArgs>
-@@ -407,7 +407,7 @@ struct Graph : _ze_graph_handle_t {
+@@ -416,7 +416,7 @@ struct Graph : _ze_graph_handle_t {
          return multiEngineGraph;
      }
  
@@ -1084,7 +1163,7 @@ index 5f9638d..714034e 100644
      ze_result_t addDestructorCallback(zex_mem_graph_free_callback_fn_t pfnCallback, void *pUserData, void *pNext) {
          if (pNext) {
 diff --git a/level_zero/include/level_zero/driver_experimental/zex_visit.h b/level_zero/include/level_zero/driver_experimental/zex_visit.h
-index 1daf4f2..70e63da 100644
+index 8fbf97ff10371..70e63daf14f5b 100644
 --- a/level_zero/include/level_zero/driver_experimental/zex_visit.h
 +++ b/level_zero/include/level_zero/driver_experimental/zex_visit.h
 @@ -16,77 +16,99 @@
@@ -1111,10 +1190,9 @@ index 1daf4f2..70e63da 100644
  extern "C" {
  #endif
  
--#ifdef _WIN32
--#define VISITOR_CCONV __cdecl
 +#ifndef ZE_VISITOR_CCONV
-+#if defined(_WIN32)
+ #if defined(_WIN32)
+-#define VISITOR_CCONV __cdecl
 +/// @brief Calling convention for visit extension callbacks
 +#define ZE_VISITOR_CCONV __cdecl
  #else
@@ -1230,7 +1308,7 @@ index 1daf4f2..70e63da 100644
  #if defined(__cplusplus)
  } // extern "C"
 diff --git a/level_zero/include/level_zero/ze_stypes.h b/level_zero/include/level_zero/ze_stypes.h
-index b4d898f..b9d3ca5 100644
+index e6c4f99c5ae95..06136d019baeb 100644
 --- a/level_zero/include/level_zero/ze_stypes.h
 +++ b/level_zero/include/level_zero/ze_stypes.h
 @@ -46,6 +46,10 @@ using zes_structure_type_ext_t = uint32_t;
