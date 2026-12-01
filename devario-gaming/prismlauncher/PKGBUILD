@@ -12,8 +12,8 @@
 # Contributor: dada513 <dada513@protonmail.com>
 
 pkgname=prismlauncher
-pkgver=11.1.1
-pkgrel=1.2
+pkgver=12.0.0
+pkgrel=1
 pkgdesc="Minecraft launcher with ability to manage multiple instances"
 arch=(x86_64)
 url='https://prismlauncher.org'
@@ -59,10 +59,10 @@ source=("https://github.com/PrismLauncher/PrismLauncher/releases/download/$pkgve
   "lionshead.license::https://gitlab.archlinux.org/archlinux/packaging/packages/prismlauncher/-/raw/a4090b94e7237c51a68acf2f8990e7864ec50ddf/lionshead.license"
   "batch.license::https://gitlab.archlinux.org/archlinux/packaging/packages/prismlauncher/-/raw/a4090b94e7237c51a68acf2f8990e7864ec50ddf/batch.license"
   "mdi.license::https://gitlab.archlinux.org/archlinux/packaging/packages/prismlauncher/-/raw/a4090b94e7237c51a68acf2f8990e7864ec50ddf/mdi.license")
-b2sums=('86007fa6940430d5ed3d94edf6ea6d13e7129a38288b4384348aa0f1c5c16160b6ddf80075e958bf733dd674138c21aef55c02c29da7bde22be346741898dd62'
-        'be4289832af95b1cd6e721dc16b84a034533de9718d9b43a49bd08dd6fe4e28eaa15228bfb311867b18fddbda1c9fc4c91f04c6d5c1a3bcc39aaa5161425e3ba'
-        '356248a6b86f06d260e0920b49d34034f79f9bc504c7fdc1849d929d2ff9b169e693a8269a2c0b34656b3802970d9b8be41a92b35177eaa3c4ccc89a702f5c9d'
-        'b35c447cd9223e096a2bb75e0741a7d0a3a1606af54c957e4f276f4e6861a9b3f06ae1d646137e8d2f24ba2238c9967c76eff8cc631a68d7e48e376056982cc6')
+b2sums=('a0fd2e9d1c4c706707adee9bd170b1c2caae1fc201b1b22158c9b1ebc205e4362921af3ae65fb77b2da85efecf8d2b653330c89622e10564d0a6bcac609e1a23'
+            'be4289832af95b1cd6e721dc16b84a034533de9718d9b43a49bd08dd6fe4e28eaa15228bfb311867b18fddbda1c9fc4c91f04c6d5c1a3bcc39aaa5161425e3ba'
+            '356248a6b86f06d260e0920b49d34034f79f9bc504c7fdc1849d929d2ff9b169e693a8269a2c0b34656b3802970d9b8be41a92b35177eaa3c4ccc89a702f5c9d'
+            'b35c447cd9223e096a2bb75e0741a7d0a3a1606af54c957e4f276f4e6861a9b3f06ae1d646137e8d2f24ba2238c9967c76eff8cc631a68d7e48e376056982cc6')
 
 build() {
   export PATH="/usr/lib/jvm/java-17-openjdk/bin/:$PATH"
