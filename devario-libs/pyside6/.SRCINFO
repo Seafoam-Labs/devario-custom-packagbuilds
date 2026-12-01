@@ -1,6 +1,6 @@
 pkgbase = pyside6
-	pkgver = 6.12.0
-	pkgrel = 2
+	pkgver = 6.12.1
+	pkgrel = 1
 	url = https://www.qt.io
 	arch = x86_64
 	license = GPL-3.0-only
@@ -39,8 +39,8 @@ pkgbase = pyside6
 	makedepends = qt6-webengine
 	makedepends = qt6-websockets
 	makedepends = qt6-webview
-	source = git+https://code.qt.io/pyside/pyside-setup#tag=v6.12.0
-	sha256sums = 0265a43f5717dde0b303909863b3d800f57e6528bd9283f6c15ba23bcca2eab8
+	source = git+https://code.qt.io/pyside/pyside-setup#tag=v6.12.1
+	sha256sums = 040c9fbbeca13bfb64ef601825146e1815ea7674dbcb40da46c564b113c7c555
 
 pkgname = pyside6
 	pkgdesc = Enables the use of Qt6 APIs in Python applications

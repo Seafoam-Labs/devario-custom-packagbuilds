@@ -6,11 +6,11 @@ pkgname=(pyside6
          pyside6-tools
          shiboken6
          shiboken6-generator)
-pkgver=6.12.0
+pkgver=6.12.1
 # Qt tags its private ABI with the full version (qobject_p.h: QObjectPrivate
 # takes QtPrivate_<major>_<minor>_<patch>), so these bindings stop resolving on
 # any qt6-base patch bump and must be rebuilt each time.
-pkgrel=2
+pkgrel=1
 arch=(x86_64)
 url='https://www.qt.io'
 license=(GPL-3.0-only
@@ -50,7 +50,7 @@ makedepends=(clang
              qt6-websockets
              qt6-webview)
 source=(git+https://code.qt.io/pyside/pyside-setup#tag=v$pkgver)
-sha256sums=('0265a43f5717dde0b303909863b3d800f57e6528bd9283f6c15ba23bcca2eab8')
+sha256sums=('040c9fbbeca13bfb64ef601825146e1815ea7674dbcb40da46c564b113c7c555')
 
 build() {
   cmake -B build -S pyside-setup -G Ninja \
