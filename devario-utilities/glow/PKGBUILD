@@ -4,17 +4,17 @@
 # Contributor: Stephen Gregoratto <dev@sgregoratto.me>
 
 pkgname=glow
-pkgver=3.0.0
-pkgrel=2
+pkgver=3.1.0
+pkgrel=1
 pkgdesc="Command-line markdown renderer"
 url="https://github.com/charmbracelet/glow"
 arch=('x86_64')
 license=('MIT')
 depends=('glibc')
-makedepends=('git' 'go')
+makedepends=('git' 'go>=1.27.4')
 options=('!lto')
 source=("git+${url}.git#tag=v${pkgver}")
-b2sums=('63a972f3b64da121fb54b90cb9aae937c227e6f880d20d8f670933724cc9547148b6afed86f62acce6552ac6e85b979a412b657c7db062b6bae38f8e42bf7f0c')
+b2sums=('91cea475d08aa6da795d11ac5712bc38397e7472ab5bf84a62548ff664b70069f77ef60a47a3178e4179dd2a864245dabf913729e5556f44cd7d4ba2d914cac3')
 
 prepare() {
 	cd "${pkgname}"
