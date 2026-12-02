@@ -1,7 +1,7 @@
 pkgbase = devario-filesystem
 	pkgdesc = Devario filesystem hierarchy and distribution identity
 	pkgver = 1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/Seafoam-Labs/devario-os
 	arch = any
 	license = GPL-3.0-or-later
