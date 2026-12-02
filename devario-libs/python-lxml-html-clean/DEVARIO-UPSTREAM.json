@@ -1,6 +1,6 @@
 {
   "name": "python-lxml-html-clean",
-  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/python-lxml-html-clean/-/archive/main/python-lxml-html-clean-main.tar.gz",
-  "sha256": "61701c75d78e36f0a94bf2b37127d7b2bda5cc5c27e50994bde20386fb1c5d56",
-  "bytes": 1931
+  "url": "https://github.com/fedora-python/lxml_html_clean/archive/refs/tags/0.4.7.tar.gz",
+  "sha256": "cf47a9081cf97172760c57908b85c523f5fbb14a4537ac9f0b867dbfbe69164c",
+  "bytes": 31590
 }
