@@ -127,7 +127,7 @@ pkgname = libblockdev-fs
 	depends = parted
 	depends = util-linux-libs
 	depends = libblkid.so
-	depends = libmount.so
+	depends = libmount.so=1-64
 	depends = libuuid.so=1-64
 	optdepends = btrfs-progs: for BTRFS filesystem support
 	optdepends = dosfstools: for VFAT filesystem support

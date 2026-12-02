@@ -129,6 +129,12 @@ PINNED = {
         "libdevmapper-event.so": "libdevmapper-event.so=1.02-64",
     },
     "udisks2": {"libudisks2.so": "libudisks2.so=0-64"},
+    # util-linux-libs carries the two pins its storage and GObject consumers name. libblkid.so
+    # and libfdisk.so stay unpinned here, so they remain listed below until their own bump.
+    "util-linux": {
+        "libmount.so": "libmount.so=1-64",
+        "libuuid.so": "libuuid.so=1-64",
+    },
     # No provision of their own, but every .so they depend on is pinned above or
     # by a published provider, so their depends belong in this guard too.
     "efibootmgr": {},
@@ -331,6 +337,8 @@ PINNED = {
     # System utilities, HID, and console. Every value here is the SONAME the published
     # archive carries, read with `readelf -d`, paired beside the bare name upstream declares.
     "gpm": {"libgpm.so": "libgpm.so=2-64"},
+    # file 5.48-1 publishes libmagic.so=1-64, which is why util-linux names that form.
+    "file": {"libmagic.so": "libmagic.so=1-64"},
     "hidapi": {
         "libhidapi-hidraw.so": "libhidapi-hidraw.so=0-64",
         "libhidapi-libusb.so": "libhidapi-libusb.so=0-64",
@@ -393,8 +401,9 @@ PROBE_PATH = {"sdl_image": {"libSDL_image-1.2.so": "libSDL_image.so"}}
 
 # Providers outside these recipes that publish only an unpinned provision, so a consumer here
 # cannot name a versioned form of them without making itself uninstallable. util-linux-libs
-# (libblkid, libmount, libfdisk), kmod (libkmod) and polkit (libpolkit-*) own recipe folders
-# but no versioned provision, so their pins are a separate change with their own pkgrel bump.
+# pinned libuuid.so in 2.42.4-3 and libmount.so in 2.42.4-4, which is what glib2 needs; its
+# libblkid.so and libfdisk.so pins, and kmod (libkmod) and polkit (libpolkit-*) still own recipe
+# folders with no versioned provision, so those are separate changes with their own pkgrel bump.
 # nettle3's SONAMEs are libnettle.so.8 and libhogweed.so.6, and its import lands
 # the pair as 3.10.2-3. devario-utilities/sequoia-sqv names libnettle.so and
 # libhogweed.so bare today: its binary needs libnettle.so.8, so it switches to
@@ -415,7 +424,6 @@ UNPINNED_PROVIDERS = {
     "libgdk-3.so",
     "libgtk-3.so",
     "libblkid.so",
-    "libmount.so",
     "libfdisk.so",
     "libkmod.so",
     "libpolkit-agent-1.so",

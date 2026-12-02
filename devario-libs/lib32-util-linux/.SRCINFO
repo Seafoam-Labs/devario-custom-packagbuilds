@@ -1,7 +1,7 @@
 pkgbase = lib32-util-linux
 	pkgdesc = Miscellaneous system utilities for Linux (32-bit)
 	pkgver = 2.42.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/util-linux/util-linux
 	arch = x86_64
 	license = BSD-2-Clause
@@ -17,6 +17,7 @@ pkgbase = lib32-util-linux
 	makedepends = meson
 	makedepends = lib32-libxcrypt
 	makedepends = lib32-ncurses
+	depends = lib32-gcc-libs
 	depends = util-linux-libs
 	depends = lib32-glibc
 	provides = libuuid.so
@@ -24,6 +25,7 @@ pkgbase = lib32-util-linux
 	provides = libfdisk.so
 	provides = libmount.so
 	provides = libsmartcols.so
+	provides = libmount.so=1-32
 	options = !emptydirs
 	source = git+https://github.com/util-linux/util-linux?signed#tag=v2.42.4
 	validpgpkeys = B0C64D14301CC6EFAEDF60E4E4B71D5EEC39C284

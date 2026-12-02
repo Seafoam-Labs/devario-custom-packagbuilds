@@ -1,6 +1,6 @@
 # util-linux for Shelly isolated builds
 
-This recipe builds `util-linux` and `util-linux-libs` 2.42.4-3, based on
+This recipe builds `util-linux` and `util-linux-libs` 2.42.4-4, based on
 [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/util-linux/-/blob/main/PKGBUILD).
 It retains the signed release tag, original source checksums, build options,
 PAM files, services, udev rules, and package split.
@@ -39,6 +39,25 @@ Release 3 validation: Bash syntax, makepkg and Shelly metadata, and Shelly revie
 passed. The ABI helper accepts the matching host library and rejects an
 incorrect SONAME or an executable without a SONAME. This revision has not been
 compiled or published.
+
+Release 4 adds `libmount.so=1-64` to `util-linux-libs`, beside the bare provision, and
+verifies the staged library is ELF64 with SONAME `libmount.so.1`. Published `glib2`
+2.91.0-1 links libmount, and Shelly versions a declared bare `.so` depend against the
+staged ELF, so its archive requires `libmount.so=1-64` while this package published only
+the bare name; that one unpinned provision stopped the `lib32-glib2` isolated build with
+`IncompleteDependencyPlan`. Arch publishes the same string, so the pin is upstream's, not
+invented here. The same release pins `util-linux`'s own six `.so` depends to the versioned
+forms their providers already publish (`libmagic.so=1-64` from file 5.48-1, `libgcc_s.so=1-64`
+from libgcc, `libcrypt.so=2-64` from libxcrypt, `libncursesw.so=6-64` from ncurses 6.6-5,
+`libsystemd.so=0-64` and `libudev.so=1-64` from systemd-libs 262.2-1), which is what
+`tests/test-abi-soname-pins.py` now guards by carrying a `util-linux` row. `libblkid.so` and
+`libfdisk.so` stay unpinned in this release for their own change. Rebuild and publish both
+split outputs together, refresh the worker repository database, and only then retry
+`lib32-glib2`, `udisks2` and `libblockdev`, which name the pinned form today.
+
+Release 4 validation: Bash syntax, makepkg and Shelly metadata generation, and Shelly review
+with no findings passed. `--makesrcinfo` regenerates `.SRCINFO` unchanged. The revision has not
+been compiled, and the published archive keeps its old metadata until it is rebuilt.
 
 Validation of release 2, before the ABI metadata change:
 

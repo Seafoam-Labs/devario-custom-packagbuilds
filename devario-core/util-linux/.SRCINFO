@@ -1,7 +1,7 @@
 pkgbase = util-linux
 	pkgdesc = Miscellaneous system utilities for Linux
 	pkgver = 2.42.4
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/util-linux/util-linux
 	arch = x86_64
 	license = BSD-2-Clause
@@ -58,21 +58,21 @@ pkgname = util-linux
 	depends = util-linux-libs=2.42.4
 	depends = coreutils
 	depends = file
-	depends = libmagic.so
+	depends = libmagic.so=1-64
 	depends = glibc
 	depends = libcap-ng
 	depends = libgcc
-	depends = libgcc_s.so
+	depends = libgcc_s.so=1-64
 	depends = libxcrypt
-	depends = libcrypt.so
+	depends = libcrypt.so=2-64
 	depends = ncurses
-	depends = libncursesw.so
+	depends = libncursesw.so=6-64
 	depends = pam
 	depends = readline
 	depends = shadow
 	depends = systemd-libs
-	depends = libsystemd.so
-	depends = libudev.so
+	depends = libsystemd.so=0-64
+	depends = libudev.so=1-64
 	depends = zlib
 	optdepends = words: default dictionary for look
 	provides = rfkill
@@ -102,5 +102,6 @@ pkgname = util-linux-libs
 	provides = libsmartcols.so
 	provides = libuuid.so
 	provides = libuuid.so=1-64
+	provides = libmount.so=1-64
 	conflicts = libutil-linux
 	replaces = libutil-linux

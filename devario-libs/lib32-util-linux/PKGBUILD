@@ -4,13 +4,14 @@
 _pkgbasename=util-linux
 pkgname=lib32-${_pkgbasename}
 pkgver=2.42.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Miscellaneous system utilities for Linux (32-bit)'
 url='https://github.com/util-linux/util-linux'
 arch=('x86_64')
 makedepends=('git' 'meson' 'lib32-libxcrypt' 'lib32-ncurses')
 depends=('lib32-gcc-libs' 'util-linux-libs' 'lib32-glibc')
-provides=('libuuid.so' 'libblkid.so' 'libfdisk.so' 'libmount.so' 'libsmartcols.so')
+provides=('libuuid.so' 'libblkid.so' 'libfdisk.so' 'libmount.so' 'libsmartcols.so'
+          'libmount.so=1-32')
 license=(
   'BSD-2-Clause'
   'BSD-3-Clause'
@@ -88,5 +89,15 @@ check() {
 package() {
   DESTDIR="${pkgdir}" meson install -C build
 
+  # Shelly keeps a declared bare .so provision as written, so lib32-glib2's
+  # versioned libmount.so=1-32 depend needs this pin published here.
+  _verify_soname "$pkgdir/usr/lib32/libmount.so" libmount.so.1 || return 1
+
   rm -rf "${pkgdir}"/usr/{bin,include,share}
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
