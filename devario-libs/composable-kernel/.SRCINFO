@@ -1,6 +1,6 @@
 pkgbase = composable-kernel
 	pkgdesc = High Performance Composable Kernel for AMD GPUs
-	pkgver = 10.0
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://github.com/ROCm/rocm-libraries
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = composable-kernel
 	depends = hip-runtime-amd
 	options = !lto
 	options = !buildflags
-	source = composable-kernel-10.0.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.0/composablekernel.tar.gz
-	sha256sums = 2ae559e9e321f5fc290b7d46ffd64ce6a9491977f9d33e5fb11742bf50f8d931
+	source = composable-kernel-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/composablekernel.tar.gz
+	sha256sums = 8c41448b55b669823d56f2d15c6598b10868a1d42ac5c6711e4bc59c48a938ef
 
 pkgname = composable-kernel
