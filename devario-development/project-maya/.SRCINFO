@@ -1,6 +1,6 @@
 pkgbase = project-maya
 	pkgdesc = Local LLM inference with GPU-specific engine setup and a browser dashboard
-	pkgver = 1.1.90
+	pkgver = 1.1.91
 	pkgrel = 1
 	url = https://github.com/mw00/project-maya
 	arch = x86_64
@@ -25,11 +25,11 @@ pkgbase = project-maya
 	optdepends = hipblas: AMD BLAS backend
 	optdepends = hipblaslt: AMD BLAS tuning
 	optdepends = rocm-llvm: AMD GPU compiler
-	source = project-maya-v1.1.90.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.1.90.tar.gz
+	source = project-maya-v1.1.91.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.1.91.tar.gz
 	source = project-maya
 	source = README.md
-	sha256sums = 768f0a127881f76037e1b8efa5049d89d35c09192469c8a5d726407cd20d9ccf
+	sha256sums = f77c3b7e334bd7f9a6970cd58b2af48543f1aaa5eb160f46445b68d45d88953b
 	sha256sums = a0eb53fbcaacefef0d6c9f8f8ca30f0034ceb4211c03c2a34db649dbdc25b90a
-	sha256sums = 64b20cf091b9bf167bb51b5c21d69a23083fdec5d9ff36930d0305e78ef94eb9
+	sha256sums = 2f3d776ca71b181fdba54f5be4971c64592f6aee15f3bce124299aaf0f90fdf0
 
 pkgname = project-maya
