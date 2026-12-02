@@ -1,0 +1,5 @@
+[openkraken]
+source = "github"
+github = "davidboulay/OpenKraken"
+use_max_tag = true
+prefix = "v"

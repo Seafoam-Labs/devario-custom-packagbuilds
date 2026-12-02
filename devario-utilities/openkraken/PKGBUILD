@@ -1,0 +1,87 @@
+# Maintainer: OpenKraken contributors <noreply@github.com>
+#
+# Adapted for Devario from
+# https://github.com/davidboulay/OpenKraken/tree/main/packaging/arch
+#
+# Upstream's PKGBUILD packages a local git checkout into /usr/lib/openkraken;
+# this recipe builds from the release tarball and installs into site-packages
+# with python-build/python-installer (as with the liquidctl package), so it
+# must be rebuilt when the Python interpreter version is bumped.
+
+pkgname=openkraken
+pkgver=0.5.1
+pkgrel=1
+pkgdesc="NZXT Kraken control for Linux — loop monitoring, firmware fan curves, and the round LCD"
+arch=('any')
+url="https://github.com/davidboulay/OpenKraken"
+license=('MIT')
+depends=(
+  'python'
+  'python-pyqt6'
+  'python-pillow'
+  'liquidctl>=1.15'
+  # The LCD sensor screens draw text with Pillow, which needs a real TrueType
+  # face. Any provider of the virtual ttf-font (ttf-dejavu, ttf-liberation,
+  # noto-fonts, ...) satisfies the candidate chain in backend/lcd_render.py.
+  'ttf-font'
+)
+makedepends=(
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+)
+optdepends=(
+  'qt6-wayland: native Wayland output (without it Qt falls back to XWayland)'
+  'libnotify: desktop notification when an update is available'
+  'polkit: authentication dialog for the in-app updater'
+  'nvidia-utils: discrete NVIDIA GPU metrics via nvidia-smi'
+  'xdg-utils: "Release notes" button in the update notification'
+)
+# Pure Python: nothing to strip, and an empty -debug package is just noise.
+options=('!debug')
+install="$pkgname.install"
+source=(
+  "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+  "$pkgname.install"
+)
+sha256sums=('5df0ab982ce0a053ffbff84cf97f80c47fbc343fd563e1151c13c0ba7f59d3c8'
+            '96eda134fd337330df2c0a37376adee4d55d8f8021c47e0b743ea1733dbe1c73')
+
+build() {
+  cd "OpenKraken-$pkgver"
+
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "OpenKraken-$pkgver"
+
+  # Hardware-free unittest suite; the Qt tests skip themselves when no
+  # platform plugin is available, offscreen is enough for the rest.
+  QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
+}
+
+package() {
+  cd "OpenKraken-$pkgver"
+
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  # Non-root device access: uaccess ACLs on the cooler's hidraw and USB nodes
+  # for the active local seat, plus optional hwmon write access for the
+  # nzxt_kraken3 kernel-driver path. /usr/lib (not /etc) so Arch's
+  # 35-systemd-udev-reload.hook reloads udev on install/upgrade/remove.
+  install -Dm644 packaging/arch/70-openkraken.rules -t "$pkgdir/usr/lib/udev/rules.d"
+
+  # Desktop entry; the upstream template carries @EXEC@/@ICON@ placeholders
+  # that setup.sh normally resolves for a ~/.local install.
+  install -Dm644 openkraken.desktop "$pkgdir/usr/share/applications/$pkgname.desktop"
+  sed -i -e 's|@EXEC@|/usr/bin/openkraken|' -e 's|@ICON@|openkraken|' \
+    "$pkgdir/usr/share/applications/$pkgname.desktop"
+
+  install -Dm644 openkraken/resources/openkraken.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
+
+  install -Dm644 README.md PROTOCOL.md -t "$pkgdir/usr/share/doc/$pkgname"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}

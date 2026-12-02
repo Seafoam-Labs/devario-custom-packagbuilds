@@ -1,0 +1,29 @@
+pkgbase = openkraken
+	pkgdesc = NZXT Kraken control for Linux — loop monitoring, firmware fan curves, and the round LCD
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/davidboulay/OpenKraken
+	install = openkraken.install
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-pyqt6
+	depends = python-pillow
+	depends = liquidctl>=1.15
+	depends = ttf-font
+	optdepends = qt6-wayland: native Wayland output (without it Qt falls back to XWayland)
+	optdepends = libnotify: desktop notification when an update is available
+	optdepends = polkit: authentication dialog for the in-app updater
+	optdepends = nvidia-utils: discrete NVIDIA GPU metrics via nvidia-smi
+	optdepends = xdg-utils: "Release notes" button in the update notification
+	options = !debug
+	source = openkraken-0.5.1.tar.gz::https://github.com/davidboulay/OpenKraken/archive/refs/tags/v0.5.1.tar.gz
+	source = openkraken.install
+	sha256sums = 5df0ab982ce0a053ffbff84cf97f80c47fbc343fd563e1151c13c0ba7f59d3c8
+	sha256sums = 96eda134fd337330df2c0a37376adee4d55d8f8021c47e0b743ea1733dbe1c73
+
+pkgname = openkraken
