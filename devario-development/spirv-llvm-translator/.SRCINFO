@@ -1,6 +1,6 @@
 pkgbase = spirv-llvm-translator
 	pkgdesc = LLVM <-> SPIR-V converter for compilers targeting SPIR-V
-	pkgver = 23.1.3
+	pkgver = 23.1.4
 	pkgrel = 1
 	url = https://www.khronos.org/spirv/
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = spirv-llvm-translator
 	depends = libstdc++
 	depends = llvm-libs>=23.1.0
 	depends = spirv-tools
-	source = git+https://github.com/KhronosGroup/SPIRV-LLVM-Translator#tag=v23.1.3
-	source = git+https://github.com/KhronosGroup/SPIRV-Headers#commit=cb42dec3830d3ac67fa449ecdc0c0f73d5e74498
-	b2sums = 41f5c9570f89c00951a967ef00bb0401df3030fde81831989ad740a9bef4a8ce8e843436c969b2a9450906abccdc5279c9d2edc56259ce0f8508de07459b6108
-	b2sums = 29a48bbcbfd89107fed795b43ca6965c056a8a6f56a579143050e786b3785a38ca7ed3d840e9a26d04b340d2d657b4d36b2048b58e643abea2cfd27a92332a53
+	source = git+https://github.com/KhronosGroup/SPIRV-LLVM-Translator#tag=v23.1.4
+	source = git+https://github.com/KhronosGroup/SPIRV-Headers#commit=5c6004e758e0c80185ef2cee93ae5c10fa342a5b
+	b2sums = 68306da100bab098eeebc4377bd5641bc742de1e23f89f1d1649af8722d54b7c1c6dc70cc6dfe80501b3240ae544f856b477b1750619d55eef3eb799e2c558a6
+	b2sums = 5118feff32c587fcac42eb7005ee664b393a374984923cf07e473fef9940afc5d1eebbc72137593e2f9a17870cebf7ce3dd2a445f9274a1c4a65683c2c134b22
 
 pkgname = spirv-llvm-translator

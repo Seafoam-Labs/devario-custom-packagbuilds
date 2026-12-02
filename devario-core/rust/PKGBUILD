@@ -32,7 +32,7 @@ arch=(
 license=("Apache-2.0 OR MIT")
 # Version of the llvm-project source tree replacing the bundled submodule;
 # keep it at the published system LLVM version (rust 1.100.1 bundles 23.1.5).
-_llvmver=23.1.6
+_llvmver=23.1.7
 depends=(
   compiler-rt
   lld
@@ -130,7 +130,7 @@ source_riscv64=(bootstrap.riscv64.toml)
 source_x86_64=(bootstrap.x86_64.toml)
 b2sums=('3e0e6e84d1f7b0ff36b505811c598e34c42d25029ed6b488a41060cb4eea0cceb29271cf1146753270d13e7f27fcff0bc66ffd9083cc9fb68df3e1541be21876'
             'SKIP'
-            'bd725af1a1f705fb5f50e4bbe71a92f44a8614019813464cf1c255a5b654b0f6b77a988af0fde4b4b90ad1a0d53e84f66f784dd0e78185fccbed415f1df4659b'
+            'ff329786781e35a1aec4ecb25ad2a9b755280c39aa9677ece17bc85a36d25a8482a2e4e58597528b87eb0b50ce35792c4dbdad4a12c04e083879d636e9daf513'
             '3736aa3f6f891cb94dbe549d5b2c74bc56e9d484a1598c2a446fbfd4db10a90a34f2e371c65743cf01e1266470fd6fe2fc52cbc365564c62ba61e20ea11c8e22'
             'eb57683802be1114452d0864bdabd1f2a42f83c0c45532ff968c693cb98dd5cf61342880bd75e731e91fde318b0f61cc30183374348a56db883ba32c900a4949'
             'eeb9622d04c2aa746b959bd095639b038ffa29d7d0d8f5b8fccb7e62f1680cfcd88e7c0f13859fb48a4ca3cf97b98c0e33f06f9d728dab71918a0129c77fc8c6'

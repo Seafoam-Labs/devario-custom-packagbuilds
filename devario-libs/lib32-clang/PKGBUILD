@@ -2,7 +2,7 @@
 # Contributor: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
 pkgname=lib32-clang
-pkgver=23.1.6
+pkgver=23.1.7
 pkgrel=1
 pkgdesc="C language family frontend for LLVM (32-bit)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _source_base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkg
 source=($_source_base/llvm-project-$pkgver.src.tar.xz{,.sig}
         0001-Revert-clang-driver-When-fveclib-ArmPL-flag-is-in-us.patch
         enable-fstack-protector-strong-by-default.patch)
-sha256sums=('d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da'
+sha256sums=('dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c'
             'SKIP'
             '94baa1ca8b7f68c2c22b4d4c429d4560f81f882c00299f6b5398ffe6dc3a3913'
             '89e36fcc53383bbfa51da820c96d4ae136e060ac55ee53c914888a37e52be06c')
