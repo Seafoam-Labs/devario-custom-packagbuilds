@@ -2,7 +2,7 @@
 # Contributor: Anatol Pomozov <anatol.pomozov@gmail.com>
 
 pkgname=cmocka
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 pkgdesc='Elegant unit testing framework for C with support for mock objects'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('cmake')
 options=('!lto')
 source=("https://cmocka.org/files/${pkgver%.*}/cmocka-${pkgver}.tar.xz"{,.asc})
-sha512sums=('22c2cf398ab13679c810b8528de6efbac30e9cf724004e55f0c40c42f9e25b439e543b18a335bd4bda3a5a4085a45aaa8a9191babb8068f2e5d1b36ff0520d99'
+sha512sums=('41aa9be402886145488c0dcb5465d3c0210c60a231a63bd8123e67c0aea5cb8a1a55e0fcb54f6337e6ca588b694387cd0e76996d6d9d559294b380494c7188da'
             'SKIP')
 validpgpkeys=('8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D') # Andreas Schneider <asn@cryptomilk.org>
 
