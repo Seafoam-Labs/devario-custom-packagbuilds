@@ -42,7 +42,7 @@ pkgname=(
 )
 pkgver=16.2.1+r23+gd564253eb6c8
 _commit=d564253eb6c859e266d3cae18e82fb4db9a88316
-pkgrel=2
+pkgrel=3
 pkgdesc='The GNU Compiler Collection'
 arch=(x86_64)
 license=(
@@ -244,6 +244,11 @@ package_gcc() {
   cd gcc-build
   make DESTDIR="$pkgdir" install
   make -C gcc DESTDIR="$pkgdir" jit.install-common jit.install-info
+
+  # multilib "make install" leaves the 32-bit omp.h (12-byte omp_nest_lock_t,
+  # 4-byte aligned) in the x86_64 include directory; restore the 64-bit header.
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/gcc/-/work_items/48
+  make -C $CHOST/libgomp DESTDIR="$pkgdir" install-nodist_libsubincludeHEADERS
 
   (
     cd "$pkgdir"
@@ -650,16 +655,27 @@ package_lib32-gcc-libs() {
   )
   provides=(
     libasan.so
+    'libasan.so=8-32'
     libatomic.so
+    'libatomic.so=1-32'
     libgdruntime.so
+    'libgdruntime.so=7-32'
     libgfortran.so
+    'libgfortran.so=5-32'
     libgo.so
+    'libgo.so=25-32'
     libgomp.so
+    'libgomp.so=1-32'
     libgphobos.so
+    'libgphobos.so=7-32'
     libitm.so
+    'libitm.so=1-32'
     libobjc.so
+    'libobjc.so=4-32'
     libquadmath.so
+    'libquadmath.so=0-32'
     libubsan.so
+    'libubsan.so=1-32'
   )
   options=(
     !emptydirs
@@ -667,6 +683,7 @@ package_lib32-gcc-libs() {
 
   mv -v $pkgname/* "$pkgdir"
   rm -v "$pkgdir"/usr/lib32/libstdc++.so.6.*-gdb.py
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -679,9 +696,11 @@ package_libasan() {
   )
   provides=(
     libasan.so
+    'libasan.so=8-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -692,9 +711,11 @@ package_libatomic() {
   )
   provides=(
     libatomic.so
+    'libatomic.so=1-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -704,11 +725,12 @@ package_libgcc() {
     'glibc>=2.27'
   )
   provides=(
+    libgcc_s.so
     'libgcc_s.so=1-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
-  _verify_soname "$pkgdir/usr/lib/libgcc_s.so.1" libgcc_s.so.1
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -726,9 +748,11 @@ package_libgccjit() {
   )
   provides=(
     libgccjit.so
+    'libgccjit.so=0-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -742,9 +766,11 @@ package_libgcobol() {
   )
   provides=(
     libgcobol.so
+    'libgcobol.so=2-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -755,11 +781,12 @@ package_libgfortran() {
     libgcc
   )
   provides=(
+    libgfortran.so
     'libgfortran.so=5-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
-  _verify_soname "$pkgdir/usr/lib/libgfortran.so.5" libgfortran.so.5
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -770,13 +797,24 @@ package_libgm2() {
   )
   provides=(
     libm2cor.so
+    'libm2cor.so=21-64'
+    'libm2cor.so=21-32'
     libm2iso.so
+    'libm2iso.so=21-64'
+    'libm2iso.so=21-32'
     libm2log.so
+    'libm2log.so=21-64'
+    'libm2log.so=21-32'
     libm2min.so
+    'libm2min.so=21-64'
+    'libm2min.so=21-32'
     libm2pim.so
+    'libm2pim.so=21-64'
+    'libm2pim.so=21-32'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -788,9 +826,11 @@ package_libgo() {
   )
   provides=(
     libgo.so
+    'libgo.so=25-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -800,11 +840,12 @@ package_libgomp() {
     'glibc>=2.27'
   )
   provides=(
+    libgomp.so
     'libgomp.so=1-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
-  _verify_soname "$pkgdir/usr/lib/libgomp.so.1" libgomp.so.1
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -816,10 +857,13 @@ package_libgphobos() {
   )
   provides=(
     libgdruntime.so
+    'libgdruntime.so=7-64'
     libgphobos.so
+    'libgphobos.so=7-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -832,9 +876,11 @@ package_libhwasan() {
   )
   provides=(
     libhwasan.so
+    'libhwasan.so=0-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -846,9 +892,11 @@ package_libitm() {
   )
   provides=(
     libitm.so
+    'libitm.so=1-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -861,9 +909,11 @@ package_liblsan() {
   )
   provides=(
     liblsan.so
+    'liblsan.so=0-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -875,9 +925,11 @@ package_libobjc() {
   )
   provides=(
     libobjc.so
+    'libobjc.so=4-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -888,11 +940,12 @@ package_libquadmath() {
     libgcc
   )
   provides=(
+    libquadmath.so
     'libquadmath.so=0-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
-  _verify_soname "$pkgdir/usr/lib/libquadmath.so.0" libquadmath.so.0
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -903,11 +956,12 @@ package_libstdc++ () {
     libgcc
   )
   provides=(
+    libstdc++.so
     'libstdc++.so=6-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
-  _verify_soname "$pkgdir/usr/lib/libstdc++.so.6" libstdc++.so.6
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -920,9 +974,11 @@ package_libtsan() {
   )
   provides=(
     libtsan.so
+    'libtsan.so=2-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -935,9 +991,11 @@ package_libubsan() {
   )
   provides=(
     libubsan.so
+    'libubsan.so=1-64'
   )
 
   mv -v $pkgname/* "$pkgdir"
+  _verify_soname_provides || return 1
   _install_runtime_library_exception
 }
 
@@ -958,8 +1016,22 @@ package_lto-dump() {
   _install_runtime_library_exception
 }
 
-# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
-_verify_soname() {
-  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
-  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values:
+# probe every pinned "libfoo.so=N-BITS" provision against the packaged library.
+_verify_soname_provides() {
+  local p lib ver bits dir class
+  for p in "${provides[@]}"; do
+    [[ $p == *.so=*-* ]] || continue
+    lib=${p%%=*}
+    ver=${p#*=}
+    bits=${ver#*-}
+    ver=${ver%-*}
+    if [[ $bits == 32 ]]; then
+      dir=usr/lib32 class=ELF32
+    else
+      dir=usr/lib class=ELF64
+    fi
+    LC_ALL=C readelf -h "$pkgdir/$dir/$lib.$ver" | grep -Eq "Class:[[:space:]]+$class" || return 1
+    LC_ALL=C readelf -d "$pkgdir/$dir/$lib.$ver" | grep -Fq "Library soname: [$lib.$ver]" || return 1
+  done
 }

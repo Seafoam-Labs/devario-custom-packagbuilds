@@ -18,7 +18,7 @@ signing keys. Copy whole directories to the worker.
 
 | Recipe | Version | Outputs relevant to this build |
 | --- | --- | --- |
-| [gcc](devario-core/gcc/PKGBUILD) (existing) | `16.2.1+r23+gd564253eb6c8-2` | GCC compiler/runtime set, `libgccjit`, and `lib32-gcc-libs` |
+| [gcc](devario-core/gcc/PKGBUILD) (existing) | `16.2.1+r23+gd564253eb6c8-3` | GCC compiler/runtime set, `libgccjit`, and `lib32-gcc-libs` |
 | [rhash](devario-core/rhash/PKGBUILD) | `1.4.6-2` | `rhash`, providing `librhash.so=1-64` |
 | [jsoncpp](devario-core/jsoncpp/PKGBUILD) | `1.9.8-2` | `jsoncpp`, providing `libjsoncpp.so=27-64`; also `jsoncpp-doc` |
 | [libuv](devario-core/libuv/PKGBUILD) | `1.53.0-1` | `libuv` |

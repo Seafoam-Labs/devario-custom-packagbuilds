@@ -1,7 +1,7 @@
 pkgbase = gcc
 	pkgdesc = The GNU Compiler Collection
 	pkgver = 16.2.1+r23+gd564253eb6c8
-	pkgrel = 2
+	pkgrel = 3
 	url = https://gcc.gnu.org
 	arch = x86_64
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
@@ -38,13 +38,13 @@ pkgbase = gcc
 
 pkgname = gcc
 	pkgdesc = The GNU Compiler Collection - C and C++ frontends
-	depends = libasan=16.2.1+r23+gd564253eb6c8-2
-	depends = libgcc=16.2.1+r23+gd564253eb6c8-2
-	depends = libhwasan=16.2.1+r23+gd564253eb6c8-2
-	depends = liblsan=16.2.1+r23+gd564253eb6c8-2
-	depends = libstdc++=16.2.1+r23+gd564253eb6c8-2
-	depends = libtsan=16.2.1+r23+gd564253eb6c8-2
-	depends = libubsan=16.2.1+r23+gd564253eb6c8-2
+	depends = libasan=16.2.1+r23+gd564253eb6c8-3
+	depends = libgcc=16.2.1+r23+gd564253eb6c8-3
+	depends = libhwasan=16.2.1+r23+gd564253eb6c8-3
+	depends = liblsan=16.2.1+r23+gd564253eb6c8-3
+	depends = libstdc++=16.2.1+r23+gd564253eb6c8-3
+	depends = libtsan=16.2.1+r23+gd564253eb6c8-3
+	depends = libubsan=16.2.1+r23+gd564253eb6c8-3
 	depends = binutils>=2.28
 	depends = glibc>=2.27
 	depends = gmp
@@ -61,7 +61,7 @@ pkgname = gcc
 
 pkgname = gcc-ada
 	pkgdesc = Ada front-end for GCC (GNAT)
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libgcc
@@ -77,7 +77,7 @@ pkgname = gcc-ada
 
 pkgname = gcc-d
 	pkgdesc = D frontend for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libgphobos
@@ -93,7 +93,7 @@ pkgname = gcc-d
 
 pkgname = gcc-fortran
 	pkgdesc = Fortran front-end for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libgfortran
@@ -107,7 +107,7 @@ pkgname = gcc-fortran
 
 pkgname = gcc-gcobol
 	pkgdesc = Cobol frontend for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libgcobol
@@ -119,7 +119,7 @@ pkgname = gcc-gcobol
 
 pkgname = gcc-go
 	pkgdesc = Go front-end for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libgo
@@ -152,7 +152,7 @@ pkgname = gcc-libs
 
 pkgname = gcc-m2
 	pkgdesc = Modula-2 frontend for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libgm2
@@ -164,7 +164,7 @@ pkgname = gcc-m2
 
 pkgname = gcc-objc
 	pkgdesc = Objective-C front-end for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libisl.so
@@ -178,7 +178,7 @@ pkgname = gcc-objc
 
 pkgname = gcc-rust
 	pkgdesc = Rust frontend for GCC
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libisl.so
@@ -191,16 +191,27 @@ pkgname = lib32-gcc-libs
 	pkgdesc = 32-bit runtime libraries shipped by GCC
 	depends = lib32-glibc>=2.27
 	provides = libasan.so
+	provides = libasan.so=8-32
 	provides = libatomic.so
+	provides = libatomic.so=1-32
 	provides = libgdruntime.so
+	provides = libgdruntime.so=7-32
 	provides = libgfortran.so
+	provides = libgfortran.so=5-32
 	provides = libgo.so
+	provides = libgo.so=25-32
 	provides = libgomp.so
+	provides = libgomp.so=1-32
 	provides = libgphobos.so
+	provides = libgphobos.so=7-32
 	provides = libitm.so
+	provides = libitm.so=1-32
 	provides = libobjc.so
+	provides = libobjc.so=4-32
 	provides = libquadmath.so
+	provides = libquadmath.so=0-32
 	provides = libubsan.so
+	provides = libubsan.so=1-32
 	options = !emptydirs
 
 pkgname = libasan
@@ -209,20 +220,23 @@ pkgname = libasan
 	depends = libgcc
 	depends = libstdc++
 	provides = libasan.so
+	provides = libasan.so=8-64
 
 pkgname = libatomic
 	pkgdesc = GNU Atomic library shipped by GCC
 	depends = glibc>=2.27
 	provides = libatomic.so
+	provides = libatomic.so=1-64
 
 pkgname = libgcc
 	pkgdesc = Low-level runtime library shipped by GCC
 	depends = glibc>=2.27
+	provides = libgcc_s.so
 	provides = libgcc_s.so=1-64
 
 pkgname = libgccjit
 	pkgdesc = Just-In-Time Compilation with GCC backend
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libisl.so
@@ -231,6 +245,7 @@ pkgname = libgccjit
 	depends = zlib
 	depends = zstd
 	provides = libgccjit.so
+	provides = libgccjit.so=0-64
 
 pkgname = libgcobol
 	pkgdesc = Cobol runtime libraries shipped by GCC
@@ -239,31 +254,45 @@ pkgname = libgcobol
 	depends = libstdc++
 	depends = libxml2
 	provides = libgcobol.so
+	provides = libgcobol.so=2-64
 
 pkgname = libgfortran
 	pkgdesc = Runtime libraries shipped by GCC
 	depends = glibc>=2.27
 	depends = libgcc
+	provides = libgfortran.so
 	provides = libgfortran.so=5-64
 
 pkgname = libgm2
 	pkgdesc = Modula-2 runtime libraries shipped by GCC
 	depends = glibc>=2.27
 	provides = libm2cor.so
+	provides = libm2cor.so=21-64
+	provides = libm2cor.so=21-32
 	provides = libm2iso.so
+	provides = libm2iso.so=21-64
+	provides = libm2iso.so=21-32
 	provides = libm2log.so
+	provides = libm2log.so=21-64
+	provides = libm2log.so=21-32
 	provides = libm2min.so
+	provides = libm2min.so=21-64
+	provides = libm2min.so=21-32
 	provides = libm2pim.so
+	provides = libm2pim.so=21-64
+	provides = libm2pim.so=21-32
 
 pkgname = libgo
 	pkgdesc = Go runtime libraries shipped by GCC
 	depends = glibc>=2.27
 	depends = libgcc
 	provides = libgo.so
+	provides = libgo.so=25-64
 
 pkgname = libgomp
 	pkgdesc = OpenMP library shipped by GCC
 	depends = glibc>=2.27
+	provides = libgomp.so
 	provides = libgomp.so=1-64
 
 pkgname = libgphobos
@@ -271,7 +300,9 @@ pkgname = libgphobos
 	depends = glibc>=2.27
 	depends = libgcc
 	provides = libgdruntime.so
+	provides = libgdruntime.so=7-64
 	provides = libgphobos.so
+	provides = libgphobos.so=7-64
 
 pkgname = libhwasan
 	pkgdesc = Hardware-assisted Address Sanitizer runtime library shipped by GCC
@@ -279,12 +310,14 @@ pkgname = libhwasan
 	depends = libgcc
 	depends = libstdc++
 	provides = libhwasan.so
+	provides = libhwasan.so=0-64
 
 pkgname = libitm
 	pkgdesc = GNU Transactional Memory library shipped by GCC
 	depends = glibc>=2.27
 	depends = libgcc
 	provides = libitm.so
+	provides = libitm.so=1-64
 
 pkgname = liblsan
 	pkgdesc = Leak Sanitizer runtime library shipped by GCC
@@ -292,23 +325,27 @@ pkgname = liblsan
 	depends = libgcc
 	depends = libstdc++
 	provides = liblsan.so
+	provides = liblsan.so=0-64
 
 pkgname = libobjc
 	pkgdesc = Ojective-C runtime libraries shipped by GCC
 	depends = glibc>=2.27
 	depends = libgcc
 	provides = libobjc.so
+	provides = libobjc.so=4-64
 
 pkgname = libquadmath
 	pkgdesc = GCC __float128 library
 	depends = glibc>=2.27
 	depends = libgcc
+	provides = libquadmath.so
 	provides = libquadmath.so=0-64
 
 pkgname = libstdc++
 	pkgdesc = C++ runtime libraries shipped by GCC
 	depends = glibc>=2.27
 	depends = libgcc
+	provides = libstdc++.so
 	provides = libstdc++.so=6-64
 
 pkgname = libtsan
@@ -317,6 +354,7 @@ pkgname = libtsan
 	depends = libgcc
 	depends = libstdc++
 	provides = libtsan.so
+	provides = libtsan.so=2-64
 
 pkgname = libubsan
 	pkgdesc = Undefined Behavior Sanitizer runtime library shipped by GCC
@@ -324,10 +362,11 @@ pkgname = libubsan
 	depends = libgcc
 	depends = libstdc++
 	provides = libubsan.so
+	provides = libubsan.so=1-64
 
 pkgname = lto-dump
 	pkgdesc = Dump link time optimization object files
-	depends = gcc=16.2.1+r23+gd564253eb6c8-2
+	depends = gcc=16.2.1+r23+gd564253eb6c8-3
 	depends = glibc>=2.27
 	depends = gmp
 	depends = libisl.so
