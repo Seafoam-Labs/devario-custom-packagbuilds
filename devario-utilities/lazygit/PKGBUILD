@@ -4,17 +4,17 @@
 # Contributor: fuero <fuerob@gmail.com>
 
 pkgname=lazygit
-pkgver=0.66.3
+pkgver=0.67.0
 pkgrel=1
 pkgdesc='Simple terminal UI for git commands'
 url='https://github.com/jesseduffield/lazygit'
 arch=('x86_64')
 license=('MIT')
 depends=('git' 'glibc')
-makedepends=('go>=1.26.0')
-source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('49e80d28e03e53048105f6ebb5afefbe5caacffa8549347d8a59eab3a00dafe1')
-b2sums=('a13a6e58b85e08f72fd46637886bbf8589e07d18813418abcf21a49bc3812ecae91b943be3c35b96e1f253326f22a8236ae08152316255a314d2c689c0d20bd7')
+makedepends=('go>=1.26.7')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('759a1dc5163db5ce86dbeff9eb5b9bd9c38304ba65e9e6733af533f1671f07fd')
+b2sums=('20633862f0592fb21f606b70a0b6e07a778ce955a8ca32c08f21498c5d31e0efca2a310f54849ef78c249b41900f1a6b14b33256756eb8cd0fab2c1e2c0acbd4')
 
 build() {
   cd ${pkgname}-${pkgver}
