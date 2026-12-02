@@ -1,6 +1,6 @@
 pkgbase = strata-bin
 	pkgdesc = Strata Terminal for local LLM inference, with an easy NVIDIA setup helper
-	pkgver = 0.2.23
+	pkgver = 0.2.24
 	pkgrel = 1
 	url = https://github.com/Niko1221/Strata
 	arch = x86_64
@@ -17,19 +17,19 @@ pkgbase = strata-bin
 	depends = zlib
 	optdepends = nvidia-utils>=580: NVIDIA GPU access for setup-strata
 	optdepends = pciutils: GPU detection for strata launch
-	provides = strata=0.2.23
+	provides = strata=0.2.24
 	conflicts = strata
 	conflicts = strata-git
-	noextract = strata-control-0.1.70-linux-x86_64.tar.gz
+	noextract = strata-control-0.1.72-linux-x86_64.tar.gz
 	options = !strip
 	options = !debug
-	source = https://github.com/Niko1221/Strata/releases/download/v0.2.23/strata-control-0.1.70-linux-x86_64.tar.gz
-	source = strata-0.2.23-LICENSE::https://raw.githubusercontent.com/Niko1221/Strata/v0.2.23/LICENSE
+	source = https://github.com/Niko1221/Strata/releases/download/v0.2.24/strata-control-0.1.72-linux-x86_64.tar.gz
+	source = strata-0.2.24-LICENSE::https://raw.githubusercontent.com/Niko1221/Strata/v0.2.24/LICENSE
 	source = setup-strata
 	source = README.md
-	sha256sums = f38d85bd5bd19393808e2bd0c7867e34c4fed968065371d77f37c11c451eeb6a
+	sha256sums = b5aa9de025a8c9c7f4c0b77ef594b19be750e1ad13225b0847aedd3d39f9d709
 	sha256sums = 949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0
 	sha256sums = 0267df7a12e2f36a0b6b95b71e50b69fdecb4234e03604a1553abf0ebe8e1a39
-	sha256sums = bf581f571938f77b4f8dd1fefa25bbc123963fabf3d959b95293f9711f16c202
+	sha256sums = 28438543e4b78bf458c071f9a2afdf092ee5fb12157294a9a567e493b0295393
 
 pkgname = strata-bin
