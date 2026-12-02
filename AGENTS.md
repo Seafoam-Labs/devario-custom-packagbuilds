@@ -14,3 +14,17 @@ Run from the package directory (the one holding `PKGBUILD`).
 Both prompt for confirmation and default to No; `--no-confirm` answers No and
 cancels, so pipe `y`:
 `printf 'y\n' | shelly build --makesrcinfo PKGBUILD >.SRCINFO`
+
+## Source archives: never leave them in the repository
+
+Downloaded source archives (`.run`, `.tar.xz`, `.tar.gz`, …) and their extracted
+trees must **never** be left in the repository, even when covered by
+`.gitignore`. Upload/publish tooling does not respect `.gitignore` and large
+archives (e.g. the ~525 MB NVIDIA `.run`) exceed upload limits.
+
+- Download archives to a scratch location outside the repository, or delete
+  them (and any extracted trees) as soon as verification/checksum work is done.
+- Recipes fetch sources from their `source=()` URLs at build time; pinned
+  checksums in `PKGBUILD`/`.SRCINFO` are all that needs to persist.
+- Before finishing a task, check the package directory for leftover archives
+  and extracted source trees and remove them.

@@ -18,7 +18,6 @@ SPDX-License-Identifier = "0BSD"
 
 [[annotations]]
 path = [
-    "fix-runtime-D3-620.patch",
     "fix-supported-sensor-limits.patch",
 ]
 SPDX-FileCopyrightText = "2026 treshaun"
@@ -26,7 +25,6 @@ SPDX-License-Identifier = "0BSD"
 
 [[annotations]]
 path = [
-    "fix-semsurf-already-signalled-leak.patch",
     "fix-semsurf-fence-poll-safety-net.patch",
 ]
 SPDX-FileCopyrightText = "2026 Devario"

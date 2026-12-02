@@ -9,7 +9,7 @@ timer to a 16ms safety-net poll while fences are pending so process_completed()
 signals reached fences even if the RM callback is missed. It does NOT change
 callback ownership (UAF-safe) and does not reclaim orphaned waiters (the deeper
 upstream fix). UNVERIFIED on hardware; build and test before relying on it.
-See NVIDIA/open-gpu-kernel-modules issue #1331. Applies to 620.73.04.
+See NVIDIA/open-gpu-kernel-modules issue #1331. Applies to 620.85.02.
 
 --- a/kernel-open/nvidia-drm/nvidia-drm-fence.c
 +++ b/kernel-open/nvidia-drm/nvidia-drm-fence.c
