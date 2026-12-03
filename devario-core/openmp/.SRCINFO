@@ -5,18 +5,13 @@ pkgbase = openmp
 	url = https://openmp.llvm.org/
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
-	makedepends = clang
-	makedepends = llvm
+	makedepends = clang=23.1.7
 	makedepends = cmake>=3.20.0
 	makedepends = ninja
 	makedepends = python
-	depends = llvm-libs
-	depends = libelf
-	depends = libffi
 	depends = glibc
 	depends = libstdc++
 	depends = libgcc
-	optdepends = offload: offloading to GPUs
 	options = !lto
 	source = https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz
 	source = https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz.sig

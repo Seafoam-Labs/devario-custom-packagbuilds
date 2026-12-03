@@ -7,7 +7,9 @@ so it installs its headers into usr/include instead of clang's resource director
 and it puts the libraries in a per-target subdirectory. The recipe repairs both,
 and this test runs that repair over a recorded copy of the install output so a
 version bump (LLVM 24 moves the resource directory to lib/clang/24/include) shows
-up here rather than on a ROCm machine that cannot start libomp.
+up here rather than on a ROCm machine that cannot start libomp. The dependency
+metadata is held to what the published libraries actually link, which is not what
+Arch's split llvm pkgbase declares for every output.
 """
 
 import os
@@ -42,13 +44,27 @@ def pkgver():
     return re.search(r'^pkgver=(\S+)$', read_pkgbuild(), re.M).group(1)
 
 
-def fake_install(root):
+def recipe_array(name):
+    """Quoted elements of a top-level PKGBUILD array, [] when it is not declared."""
+    match = re.search(rf'^{name}=\((.*?)\)', read_pkgbuild(),
+                      re.MULTILINE | re.DOTALL)
+    if match is None:
+        return []
+    return re.findall(r"""['"]([^'"]*)['"]""", match.group(1))
+
+
+def fake_install(root, per_target=True):
     """Materialize what `DESTDIR=$pkgdir ninja -C build install` produces for an
     LLVM 23 standalone openmp runtimes build. libompd.so is included because it
-    installs outside the openmp CMake component."""
+    installs outside the openmp CMake component. per_target=False stands for an
+    install output whose libraries are not in the per-target directory, which
+    the recipe must refuse rather than package without the flat usr/lib links."""
     paths = [f'usr/include/{name}' for name in HEADERS]
-    paths += [f'usr/lib/{CHOST}/{name}' for name in LIBRARIES + ['libarcher_static.a']]
-    paths.append(f'usr/lib/{CHOST}/cmake/openmp/FindOpenMPTarget.cmake')
+    if not per_target:
+        paths += [f'usr/lib/{name}' for name in LIBRARIES]
+    else:
+        paths += [f'usr/lib/{CHOST}/{name}' for name in LIBRARIES + ['libarcher_static.a']]
+        paths.append(f'usr/lib/{CHOST}/cmake/openmp/FindOpenMPTarget.cmake')
     paths += [f'usr/share/gdb/python/ompd/{name}' for name in GDB_SCRIPTS]
     paths.append('usr/share/gdb/python/ompd/ompdModule.so')
     for path in paths:
@@ -60,13 +76,13 @@ def fake_install(root):
     (license_dir / 'LICENSE.TXT').write_text('Apache-2.0 WITH LLVM-exception\n')
 
 
-def run_package(scratch):
+def run_package(scratch, per_target=True):
     """Run the recipe's package() with `ninja` stubbed to move the recorded
     install output into $pkgdir, which is where DESTDIR would have written it."""
     srcdir, pkgdir = scratch / 'src', scratch / 'pkg'
     # The source tree only has to exist for package()'s cd and its license file;
     # fake_install also leaves the install output at srcdir/usr.
-    fake_install(srcdir)
+    fake_install(srcdir, per_target)
     result = subprocess.run(
         ['bash', '-e', '-c',
          'source "$1"; srcdir="$2"; pkgdir="$3"; CHOST=' + CHOST + '; '
@@ -131,6 +147,14 @@ class OpenmpPayloadLayout(unittest.TestCase):
         self.assertFalse([name for name in self.files if name.endswith('.a')],
                          'the published openmp ships no static archives')
 
+    def test_fails_without_per_target_directory(self):
+        # The mirror pass globs usr/lib/$CHOST, so a moved install output has to
+        # abort package() instead of yielding a tree with no /usr/lib/libomp.so.
+        with (tempfile.TemporaryDirectory() as tmp,
+              self.assertRaises(AssertionError) as caught):
+            run_package(Path(tmp), per_target=False)
+        self.assertIn('no per-target runtime directory', caught.exception.args[0])
+
     def test_runtimes_build_shape(self):
         # Removing these reintroduces the standalone-openmp failure and drops the
         # per-target directory the flat links point into.
@@ -141,6 +165,21 @@ class OpenmpPayloadLayout(unittest.TestCase):
                        '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
                        '-DLIBOMP_INSTALL_ALIASES=OFF'):
             self.assertIn(option, text)
+
+    def test_dependency_metadata(self):
+        # readelf -d on the published 23.1.2 libraries: libomp.so needs libc only,
+        # libompd.so and libarcher.so add libstdc++/libm/libgcc_s. llvm-libs, libelf
+        # and libffi come from Arch's shared pkgbase depends and are linked by
+        # nothing here; every consumer reaches them through its own dependencies.
+        self.assertEqual(recipe_array('depends'), ['glibc', 'libstdc++', 'libgcc'])
+        # The headers install into clang's resource directory, and the runtimes
+        # build never invokes the lit/FileCheck that the llvm package supplies.
+        self.assertIn('clang=$pkgver', recipe_array('makedepends'))
+        self.assertNotIn('llvm', recipe_array('makedepends'))
+        # offload is an orphan whose device bitcode is coupled to clang's version,
+        # so recommending it here advertises a combination that cannot work.
+        self.assertFalse([entry for entry in recipe_array('optdepends')
+                          if entry.split(':')[0] == 'offload'])
 
 
 if __name__ == '__main__':

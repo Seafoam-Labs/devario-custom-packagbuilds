@@ -8,9 +8,15 @@ pkgdesc="LLVM OpenMP Runtime Library"
 arch=('x86_64')
 url="https://openmp.llvm.org/"
 license=('Apache-2.0 WITH LLVM-exception')
-depends=('llvm-libs' 'libelf' 'libffi' 'glibc' 'libstdc++' 'libgcc')
-makedepends=('clang' 'llvm' 'cmake>=3.20.0' 'ninja' 'python')
-optdepends=('offload: offloading to GPUs')
+# Arch's split llvm pkgbase hands every output the same depends, so its openmp
+# carries llvm-libs/libelf/libffi for offload's sake. Nothing here links them:
+# libomp.so needs only libc, libompd.so and libarcher.so add libstdc++/libm/
+# libgcc_s, and the optional dlopens (libittnotify, libmemkind) are in no repo.
+depends=('glibc' 'libstdc++' 'libgcc')
+# The runtimes build invokes clang and Python only; llvm supplies lit/FileCheck,
+# which this build never calls. Pin clang because the headers install into its
+# resource directory, lib/clang/${pkgver%%.*}.
+makedepends=("clang=$pkgver" 'cmake>=3.20.0' 'ninja' 'python')
 options=('!lto') # https://bugzilla.redhat.com/show_bug.cgi?id=1988155
 _source_base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver
 source=($_source_base/llvm-project-$pkgver.src.tar.xz{,.sig})
@@ -27,6 +33,11 @@ build() {
 
   # Standalone `cmake -S openmp` was removed upstream in LLVM 23; the supported
   # shape is a runtimes build over the same tarball the rest of the family uses.
+  #
+  # There is no check(): the check-openmp target only runs lit when the
+  # FileCheck CMake target exists, which an out-of-tree runtimes build does not
+  # have, so here it would only print "check-openmp does nothing, dependencies
+  # not found".
   local cmake_options=(
     -S runtimes
     -B build
@@ -69,7 +80,14 @@ package() {
   done
 
   # Consumers link -lomp out of usr/lib, so mirror the per-target directory's
-  # entries as links in the flat path (also covers usr/lib/cmake/openmp).
+  # entries as links in the flat path (also covers usr/lib/cmake/openmp). The
+  # glob below would step over a missing directory without a trace, leaving a
+  # package whose usr/lib/libomp.so does not exist, so insist on it.
+  if [ ! -d "$pkgdir/usr/lib/$CHOST" ]; then
+    echo "error: no per-target runtime directory in the install output" >&2
+    return 1
+  fi
+
   local entry name sub
   for entry in "$pkgdir"/usr/lib/$CHOST/*; do
     [ -e "$entry" ] || continue
