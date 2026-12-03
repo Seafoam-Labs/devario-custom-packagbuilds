@@ -3,7 +3,7 @@
 # Contributor: Ionut Biru <ibiru@archlinux.org>
 
 pkgname=gjs
-pkgver=1.90.0
+pkgver=1.90.2
 pkgrel=1
 epoch=2
 pkgdesc="Javascript Bindings for GNOME"
@@ -41,7 +41,7 @@ source=(
   "git+https://gitlab.gnome.org/GNOME/gjs.git#tag=$pkgver"
   "git+https://gitlab.gnome.org/GNOME/gobject-introspection-tests.git"
 )
-b2sums=('b4bb927d222eea006ab9c5c92e0617083e58d171fb73c226ef18b29871e8a87b092d08fbfb52ca14ecc7717667cd99fac885b0731c865765c1b9b2b43d5449d6'
+b2sums=('3519068b13d0b8db7fa4b6ed8b4a56aeb61a7380ade5ef5d9e542ad1b5e0d00c21846953b6d338f2aaed1dd557c3cb1de78da808ee6522d46ab46bbfafb5a8c8'
         'SKIP')
 validpgpkeys=(
   53C0524AD3AE115F69C47D2D0E9D857756977391 # Philip Chimento (Signing Key for GNOME Releases) <philip.chimento@gmail.com>
@@ -59,6 +59,16 @@ build() {
   local meson_options=(
     -D installed_tests=false
   )
+
+  # gjs aborts configure when it finds neither GTK 3 nor 4, because that means
+  # its GTK tests cannot run. Both are checkdepends, so a --no-check build has
+  # no GTK at all: say the skip is intentional there instead of promoting a
+  # test-only dependency into makedepends.
+  if ! pkg-config --exists gtk4 && ! pkg-config --exists gtk+-3.0; then
+    meson_options+=(
+      -D skip_gtk_tests=true
+    )
+  fi
 
   arch-meson gjs build "${meson_options[@]}"
   meson compile -C build
