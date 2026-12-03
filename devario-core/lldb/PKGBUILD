@@ -1,0 +1,85 @@
+# Maintainer: Evangelos Foutras <foutrelis@archlinux.org>
+# Contributor: Jan "heftig" Steffens <jan.steffens@archlinux.org>
+
+pkgname=lldb
+pkgver=23.1.7
+pkgrel=1
+pkgdesc="Next generation, high-performance debugger"
+arch=('x86_64')
+url="https://lldb.llvm.org/"
+license=('Apache-2.0 WITH LLVM-exception')
+# liblldb links libclang-cpp and libLLVM directly, and the Debuginfod/SymStore
+# plugins statically link LLVMDebuginfod/LLVMHTTP, which carries libcurl.
+depends=("llvm-libs=$pkgver" "clang=$pkgver" 'zlib' 'zstd' 'xz' 'libedit'
+         'ncurses' 'libxml2' 'curl' 'python' 'libgcc' 'libstdc++' 'glibc')
+# ClangConfig.cmake requires the exact LLVM version it was built against, so
+# both configs must match $pkgver; the rest are what LLVMConfig.cmake and
+# lldb's own feature probes resolve against.
+makedepends=("llvm=$pkgver" "clang=$pkgver" 'cmake>=3.20.0' 'ninja' 'swig'
+             'python' 'python-sphinx' 'python-myst-parser'
+             'curl' 'zlib' 'zstd' 'libedit' 'libxml2' 'ncurses' 'xz')
+options=('!lto')
+_source_base=https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver
+source=($_source_base/llvm-project-$pkgver.src.tar.xz{,.sig})
+sha256sums=('dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c'
+            'SKIP')
+validpgpkeys=('474E22316ABF4785A88C6E8EA2C794A986419D8A'  # Tom Stellard
+              'D574BD5D1D0E98895E3BF90044F2485E45D59042'  # Tobias Hieta
+              'FFB3368980F3E6BB5737145A316C56D064CACBA5'  # Douglas Yung
+              '71046D1E9C6656BDD61171873E83BABF4A4F9E85'  # Cullen Rhodes
+)
+
+prepare() {
+  cd llvm-project-$pkgver.src/lldb
+  mkdir build
+}
+
+build() {
+  cd llvm-project-$pkgver.src/lldb/build
+
+  # Build only minimal debug info to reduce size
+  CFLAGS=${CFLAGS/-g /-g1 }
+  CXXFLAGS=${CXXFLAGS/-g /-g1 }
+
+  local cmake_args=(
+    -G Ninja
+    -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_SKIP_INSTALL_RPATH=ON
+    -DLLVM_ENABLE_SPHINX=ON
+    -DSPHINX_OUTPUT_HTML=OFF
+    -DSPHINX_OUTPUT_MAN=ON
+    -DLLVM_LINK_LLVM_DYLIB=ON
+    -DCLANG_LINK_CLANG_DYLIB=ON
+    -DLLVM_MAIN_SRC_DIR="$srcdir/llvm-project-$pkgver.src/llvm"
+    -DLLDB_INCLUDE_TESTS=OFF
+    -DLLDB_ENABLE_SWIG=ON
+    -DLLDB_ENABLE_PYTHON=ON
+    -DLLDB_ENABLE_PYTHON_LIMITED_API=ON
+    -DLLDB_ENABLE_LIBEDIT=ON
+    -DLLDB_ENABLE_CURSES=ON
+    -DLLDB_ENABLE_LZMA=ON
+    -DLLDB_ENABLE_LIBXML2=ON
+    -DLLDB_ENABLE_LUA=OFF
+    -DLLDB_ENABLE_TREESITTER=OFF
+    -DLLDB_NO_INSTALL_DEFAULT_RPATH=ON
+  )
+  cmake .. "${cmake_args[@]}"
+  ninja all docs-lldb-man
+}
+
+package() {
+  cd llvm-project-$pkgver.src/lldb/build
+
+  DESTDIR="$pkgdir" ninja install
+  install -Dm644 "$srcdir/llvm-project-$pkgver.src/lldb/LICENSE.TXT" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+  cp -a "$pkgdir/usr/include/lldb/API/." "$pkgdir/usr/include/lldb/"
+
+  python -m compileall -q -d /usr/lib "$pkgdir/usr/lib"
+  python -O -m compileall -q -d /usr/lib "$pkgdir/usr/lib"
+  python -OO -m compileall -q -d /usr/lib "$pkgdir/usr/lib"
+}
+
+# vim:set ts=2 sw=2 et:
