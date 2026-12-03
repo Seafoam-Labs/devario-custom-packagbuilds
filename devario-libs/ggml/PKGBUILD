@@ -3,7 +3,7 @@
 pkgbase=ggml
 pkgname=(ggml ggml-cuda ggml-vulkan ggml-zendnn ggml-openvino)
 pkgver=1.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Tensor library for machine learning'
 arch=(x86_64)
 url=https://github.com/ggml-org/ggml
