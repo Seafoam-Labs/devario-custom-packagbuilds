@@ -6,7 +6,7 @@
 
 pkgbase=ntfs-3g
 pkgname=(ntfs-3g ntfsprogs libntfs-3g)
-pkgver=2026.9.28
+pkgver=2026.11.30
 pkgrel=1
 pkgdesc='NTFS filesystem driver and utilities'
 url='https://www.tuxera.com/community/open-source-ntfs-3g/'
@@ -15,7 +15,7 @@ license=('GPL-2.0-or-later')
 depends=('glibc')
 makedepends=('fuse2' 'git')
 source=("git+https://github.com/tuxera/ntfs-3g.git#tag=${pkgver}")
-sha256sums=('20101fda5df9c3e9883dcaa42cc386ec656ba05ea74ec62f31281f471607a991')
+sha256sums=('a5c8424a2675086e13afafb49dc4fe96509c61ab44c4435dd02313f03b43c4e3')
 options=(!emptydirs)
 
 prepare() {
