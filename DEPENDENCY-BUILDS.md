@@ -287,6 +287,7 @@ git history.
 
 | Date | Gap | Closed by |
 | --- | --- | --- |
+| 2026-12-03 | `ldb 2:4.25.2-1` and `smbclient 2:4.25.2-1` pin `libtdb.so=1-64` and `libtevent.so=0-64` their providers publish bare | `tdb 1.4.15-3` and `tevent 1:0.17.4-2`; no consumer rebuild needed. Provision table and staging in [ABI-BUILDS.md](ABI-BUILDS.md) |
 | 2026-12-03 | `gegl 0.4.72-5` and `gimp 3.2.8-2.2` pin `libjasper.so=7-64` and `libpoppler-glib.so=8-64` their providers publish bare | `jasper 4.2.9-3` and `poppler 26.11.0-2` (the `poppler-glib` output); the gegl recipe spells the pins out at the same pkgrel. Provision table and staging in [ABI-BUILDS.md](ABI-BUILDS.md) |
 | 2026-12-03 | `qemu 11.1.4-1` pins eight `libfoo.so=N-64` provisions its providers publish bare | seven provider releases: `spice 0.16.0-5`, `xdp-tools 1.6.3-3`, `libcbor 0.14.0-2`, `gtk3 1:3.24.52-4`, `gdk-pixbuf2 2.44.8-4`, `vte3 0.84.2-4`, `brltty 6.9.1-4`; the `qemu` recipe now names those pins as published, and `gegl`/`gspell` follow. Provision table and staging in [ABI-BUILDS.md](ABI-BUILDS.md) |
 | 2026-10-30 | `emacs` and `emacs-wayland` depended on a `libotf` nothing published | `libotf 0.9.16-6` (devario-libs); the `libxaw` drop and the `autoreconf -fiv` requirement are recorded in the recipe |

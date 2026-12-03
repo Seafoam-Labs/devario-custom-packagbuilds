@@ -4,7 +4,7 @@
 
 pkgname=tdb
 pkgver=1.4.15
-pkgrel=2
+pkgrel=3
 pkgdesc='Trivial Database similar to GDBM but allows simultaneous commits'
 arch=(x86_64)
 license=('GPL-3.0-or-later')
@@ -12,7 +12,8 @@ url="https://tdb.samba.org/"
 depends=('glibc')
 makedepends=('python' 'libxslt' 'docbook-xsl')
 optdepends=('python: for python bindings')
-provides=(libtdb.so)
+# ldb 2:4.25.2-1 and smbclient record libtdb.so=1-64, which a bare provision cannot satisfy.
+provides=(libtdb.so 'libtdb.so=1-64')
 source=(https://samba.org/ftp/${pkgname}/${pkgname}-${pkgver}.tar{.gz,.asc})
 validpgpkeys=('9147A339719518EE9011BCB54793916113084025') # Samba Library Distribution Key <samba-bugs@samba.org>
 b2sums=('e867c8f4e9712c1a0ed10dd2d35e9cd51819ff722e4e710efde8b1ed8e20575e752d020fb0b6bc8658a720ea17491c07e30fa0b88c515bfb830f83bf128e6ee4'
@@ -30,6 +31,14 @@ build() {
 package() {
    cd ${pkgname}-${pkgver}
    make DESTDIR="$pkgdir" install
+
+   _verify_soname "${pkgdir}/usr/lib/libtdb.so" libtdb.so.1 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim: ts=2 sw=2 et:

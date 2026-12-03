@@ -6,7 +6,7 @@
 
 pkgname=tevent
 pkgver=0.17.4
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='Event system based on the talloc memory management library'
 url="https://tevent.samba.org/"
@@ -16,7 +16,8 @@ license=('GPL-3.0-or-later')
 depends=('talloc')
 makedepends=('python' 'cmocka')
 optdepends=('python: for python bindings')
-provides=(libtevent.so)
+# ldb 2:4.25.2-1 and smbclient record libtevent.so=0-64, which a bare provision cannot satisfy.
+provides=(libtevent.so 'libtevent.so=0-64')
 validpgpkeys=('9147A339719518EE9011BCB54793916113084025') # Samba Library Distribution Key <samba-bugs@samba.org>
 b2sums=('5adc6fe353c58952c7ea6936db2c0dec1e0c8f35339891fa3791b5cbe939c8241b02ff9d650de8015ee572806e35b87c1080b8f255a562feed760ad81582e272'
             'SKIP')
@@ -34,6 +35,14 @@ build() {
 package() {
   cd ${pkgname}-${pkgver}
   make DESTDIR="${pkgdir}" install
+
+  _verify_soname "${pkgdir}/usr/lib/libtevent.so" libtevent.so.0 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim: ts=2 sw=2 et:

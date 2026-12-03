@@ -820,10 +820,11 @@ bsdtar -xOf spice-0.16.0-5-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 `python3 tests/test-abi-soname-pins.py` guards the seven providers' paired provisions and
 probes, and their consumers' pins; brltty's deliberately bare depends are exempt from the
 consumer check. `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left the
-unpinned-provider register with this batch. Follow-ups of the same shape remain for eight
-published packages over seven provisions: `tdb` and `libtevent` for `samba`, `ldb` and
-`smbclient`, polkit for `udisks2` and its btrfs/lvm2 splits, `pkcs11-helper` for `openvpn`,
-and the `libheif` and `libgirepository-1.0` pins `gimp` carries. The `device-mapper`,
+unpinned-provider register with this batch. Follow-ups of the same shape remain for five
+published packages over five provisions: polkit for `udisks2` and its btrfs/lvm2 splits,
+`pkcs11-helper` for `openvpn`, and the `libheif` and `libgirepository-1.0` pins `gimp`
+carries. The `tdb`/`libtevent` pair for `samba`, `ldb` and `smbclient` closes in the
+`tdb`/`tevent` section below. The `device-mapper`,
 `dbus`/`libpcap` and `dav1d` gaps have since closed, and `jasper`/`poppler-glib` close with
 the next section. That `gimp` record also holds
 `libgegl-npd-0.4.so=libgegl-npd-0.4.so-64`, which no SONAME can ever provide: the scanner
@@ -892,3 +893,44 @@ resolvable and gimp 3.2.8-2.2 blocked only by its two remaining pins. The full s
 except `tests/test-electron-provider-layout.py`, which fails identically before this change.
 No provider was rebuilt or published here, so the gegl install failure stays live until the
 two releases land in the databases.
+
+## tdb and tevent publish the SONAMEs ldb and smbclient pin
+
+The published `ldb 2:4.25.2-1` and `smbclient 2:4.25.2-1` will not install: their archives
+ask for `libtdb.so=1-64` and `libtevent.so=0-64` while `tdb 1.4.15-2` and `tevent 1:0.17.4-1`
+advertise only the bare names. `samba 2:4.25.2-1` inherits the same pair through its own pins
+and its `smbclient` depend. This is the same failure shape as the qemu and gegl batches: a
+bare provision does not satisfy a versioned depend.
+
+| Recipe | Required release | Explicit provision | Gated consumers |
+| --- | --- | --- | --- |
+| [tdb](devario-libs/tdb/PKGBUILD) | `1.4.15-3` | `libtdb.so=1-64` | `samba`, `ldb`, `smbclient` |
+| [tevent](devario-libs/tevent/PKGBUILD) | `1:0.17.4-2` | `libtevent.so=0-64` | `samba`, `ldb`, `smbclient` |
+
+Both values are the SONAMEs the published archives carry, read with `readelf -d` on the
+downloaded packages (`libtdb.so.1`, `libtevent.so.0`). Each recipe declares the pinned form
+beside the retained bare one and probes the installed `usr/lib/libtdb.so` and
+`usr/lib/libtevent.so` for ELF64 and that SONAME.
+
+No consumer rebuild is needed: the published `samba`, `ldb` and `smbclient` archives already
+carry the pins, and their recipes keep the bare `.so` depends until their own rebuilds.
+`talloc` still resolves as a package-name depend.
+
+Build each provider from its directory, then verify the archive metadata before publishing:
+
+```sh
+(cd devario-libs/tdb && shelly build --isolated --check "$PWD/PKGBUILD")
+bsdtar -xOf tdb-1.4.15-3-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
+(cd devario-libs/tevent && shelly build --isolated --check "$PWD/PKGBUILD")
+bsdtar -xOf tevent-1:0.17.4-2-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
+```
+
+`python3 tests/test-abi-soname-pins.py` gains the two provider rows, and the still-open
+register above drops the `tdb`/`libtevent` pair.
+
+Validation: both recipes pass `bash -n` and regenerate `.SRCINFO` through
+`shelly build --makesrcinfo`, each file differing only by the pkgrel and provision lines.
+The probes accept the SONAMEs read off the published archives and reject a wrong one.
+Simulating the two new provisions against the signed databases leaves `samba`, `ldb` and
+`smbclient` fully resolvable. No provider was rebuilt or published here, so the install
+failure stays live until both releases land in the databases.

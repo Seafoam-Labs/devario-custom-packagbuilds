@@ -370,6 +370,11 @@ PINNED = {
     # bare because no published package names a versioned form of them.
     "jasper": {"libjasper.so": "libjasper.so=7-64"},
     "poppler": {"libpoppler-glib.so": "libpoppler-glib.so=8-64"},
+    # Samba libraries. ldb 2:4.25.2-1 and smbclient record libtdb.so=1-64 and
+    # libtevent.so=0-64, which their providers published bare. SONAMEs read with
+    # `readelf -d` on the published archives.
+    "tevent": {"libtevent.so": "libtevent.so=0-64"},
+    "tdb": {"libtdb.so": "libtdb.so=1-64"},
     # Small single-purpose libraries. nettle3 keeps nettle's 3.x SONAMEs, read off
     # the published archive: libnettle.so.8 and libhogweed.so.6, not the 9/7 pair
     # the owned nettle 4.0 declares beside it.
@@ -420,6 +425,8 @@ GROUP = {
     "libgexiv2": "devario-libs",
     "xapian-core": "devario-libs",
     "nettle3": "devario-libs",
+    "tevent": "devario-libs",
+    "tdb": "devario-libs",
     "libcbor": "devario-libs",
     "spice": "devario-libs",
     "vte3": "devario-libs",
