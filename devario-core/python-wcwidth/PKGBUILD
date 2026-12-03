@@ -3,7 +3,7 @@
 # Contributor: wenLiangcan <boxeed at gmail dot com>
 
 pkgname=python-wcwidth
-pkgver=0.9.4
+pkgver=0.9.6
 pkgrel=1
 pkgdesc='Python library that measures the width of unicode strings rendered to a terminal'
 arch=(x86_64)
@@ -17,8 +17,8 @@ makedepends=(
   python-setuptools
 )
 source=("$pkgname::git+$url#tag=$pkgver")
-sha512sums=('e9f166938c1d527ab8eb4bfe230dfe100418f0b6b5107da23e05c794958fb6e06634f15764b64703f79045799eac3bc07cc4e9077c33e230195db7b3469acdad')
-b2sums=('470b42897f35a703d16d8115d0501b0304775fb11dd388a6bee1cfc04249ca0bf9bbfc25bb242489a95a434ba7851d78d61d70d34ed07c5fbde93dbbe3f251db')
+sha512sums=('cb2b3098421ce9123b15e31e60dd8c4364d2abafeaa474460a16dbb10df8313567f75f763c6c7eed7268717b5addd01da975aa061c09effcfd70e8c186cedb14')
+b2sums=('d8dcd91f4a417fac30340016c1a4de20ea9c80ff2715b419b86bff4edb8cfc49a6125ece6ca76a44dd2276b9481f99f723b02e1a158b65894cec27a3ee47e785')
 
 build() {
   cd "$pkgname"
