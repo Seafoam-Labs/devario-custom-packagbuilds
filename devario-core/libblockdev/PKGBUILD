@@ -7,7 +7,7 @@ pkgname=(
   python-libblockdev
 )
 pkgver=3.5.0
-pkgrel=3
+pkgrel=4
 pkgdesc="A library for manipulating block devices"
 arch=('x86_64')
 url="https://github.com/storaged-project/libblockdev"
@@ -77,14 +77,15 @@ check() {
   make check
 }
 
-# Shelly keeps a bare .so provision without expanding it to the SONAME, so every
-# package below declares the SONAME its payload carries and probes it. kmod and
-# util-linux-libs declare no versioned provision, so those .so depends stay bare.
+# Every package below declares the SONAME its payload carries and probes it, and
+# .so depends name the versioned form their providers publish: a bare provision
+# does not satisfy a versioned depend. kmod pins libkmod.so=2-64; util-linux-libs
+# pins libmount/libuuid, while libblkid and libfdisk are still published bare.
 package_libblockdev() {
   depends=(
     glib2 'libglib-2.0.so=0-64' 'libgio-2.0.so=0-64' 'libgobject-2.0.so=0-64'
     glibc
-    kmod libkmod.so
+    kmod 'libkmod.so=2-64'
     systemd-libs 'libudev.so=1-64'
   )
   optdepends=(

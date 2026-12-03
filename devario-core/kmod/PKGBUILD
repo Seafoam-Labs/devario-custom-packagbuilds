@@ -5,7 +5,7 @@
 
 pkgname=kmod
 pkgver=34.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Linux kernel module management tools and library"
 arch=('x86_64')
 url='https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git'
@@ -14,7 +14,9 @@ depends=('glibc' 'zlib' 'openssl>=1.1.0' 'xz>=4.99' 'zstd>=1.4.4')
 makedepends=('git' 'meson>=0.61.0' 'scdoc')
 checkdepends=('linux-devario-headers' 'libelf')
 options=('strip')
-provides=('libkmod.so')
+# Name the SONAME beside the linker name: libblockdev pins libkmod.so=2-64, and a
+# bare provision does not satisfy a versioned depend.
+provides=('libkmod.so' 'libkmod.so=2-64')
 validpgpkeys=('EAB33C9690013C733916AC839BA2A5A630CBEA53')  # Lucas DeMarchi
 source=("git+https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git?signed#tag=v${pkgver}"
         'depmod-search.conf'
@@ -59,4 +61,12 @@ package() {
   # hook
   install -Dm0644 "${srcdir}/depmod.hook" "${pkgdir}/usr/share/rlpm/hooks/60-depmod.hook"
   install -Dm0755 "${srcdir}/depmod.script" "${pkgdir}/usr/share/rlpm/scripts/depmod"
+
+  _verify_soname "${pkgdir}/usr/lib/libkmod.so" libkmod.so.2 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

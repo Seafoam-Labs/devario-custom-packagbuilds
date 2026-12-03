@@ -89,9 +89,10 @@ check() {
   make check
 }
 
-# Shelly keeps a bare .so provision without expanding it to the SONAME, so the
-# provisions and the .so depends below name the versioned form. util-linux-libs
-# and polkit declare no versioned provision, so their .so depends stay bare.
+# The provisions and the .so depends below name the versioned form their payloads
+# and providers carry: a bare provision does not satisfy a versioned depend.
+# util-linux-libs pins libmount/libuuid (libblkid stays bare); polkit publishes
+# its libpolkit-* provisions bare.
 package_udisks2() {
   depends=(
     acl 'libacl.so=1-64'
