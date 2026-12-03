@@ -1,6 +1,6 @@
 pkgbase = python-pyopenssl
 	pkgdesc = Python wrapper around the OpenSSL library
-	pkgver = 26.4.0
+	pkgver = 26.5.1
 	pkgrel = 1
 	url = https://pyopenssl.org/
 	arch = any
@@ -15,8 +15,8 @@ pkgbase = python-pyopenssl
 	makedepends = python-wheel
 	depends = python
 	depends = python-cryptography
-	source = python-pyopenssl::git+https://github.com/pyca/pyopenssl#tag=26.4.0
-	sha512sums = 37a9b574ed48b94e2c9f3e08d538f6eee7412311e1b51271e57292f3e496b76ea9ed10b507f368dab13d141da4a41707995cf37a61d6bf221029412ab0776b8c
-	b2sums = b8a7fc891dd8d4c71774d83234a32a5d90d4ffe428623874ccadb4e75eeed70f9e4888e168ae02cf005182232b4f23b45d6d9870858ecc33568e71093f0ac6f7
+	source = python-pyopenssl::git+https://github.com/pyca/pyopenssl#tag=26.5.1
+	sha512sums = 95e66bb659d29e94eb389e4f42fba373d62a42f60aa5715ac55179f7bc6a5284f0487fa17bbc11d808410c53a42e5c07ea437deffb8329981a4b1994b522491b
+	b2sums = 1719247831351bd198a7781f2ee3661f3a53ccb9aeafe7d48c63db463384b3afeab1db66c3204c5f74ae8d0bf48c2ce1bc5bf034d0445502f727fc953542d019
 
 pkgname = python-pyopenssl
