@@ -1,6 +1,6 @@
 pkgbase = python-google-api-python-client
 	pkgdesc = Google API Client Library for Python
-	pkgver = 2.202.0
+	pkgver = 2.203.0
 	pkgrel = 1
 	url = https://github.com/google/google-api-python-client
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-google-api-python-client
 	depends = python-httplib2
 	depends = python-uritemplate
 	optdepends = python-oauth2client: optional backend
-	source = google-api-python-client-2.202.0.tar.gz::https://github.com/google/google-api-python-client/archive/refs/tags/v2.202.0.tar.gz
-	sha256sums = d03ab66be76f714087c73628a1168503889a86fe5bb823e9aa820a2f42a6f5b4
+	source = google-api-python-client-2.203.0.tar.gz::https://github.com/google/google-api-python-client/archive/refs/tags/v2.203.0.tar.gz
+	sha256sums = e049d7268996c3c55d9121f00c030da28b6fae090d513c4ecfda201026c871bc
 
 pkgname = python-google-api-python-client
