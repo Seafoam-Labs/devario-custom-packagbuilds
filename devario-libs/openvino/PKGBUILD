@@ -4,9 +4,8 @@ pkgbase=openvino
 pkgname=(
     'openvino'
     'openvino-intel-gpu-plugin')
-pkgver=2026.4.1
-pkgrel=2
-_commit=e213a14725769a6a2bf86fc86650aa78a9c05d3e
+pkgver=2026.5.0
+pkgrel=1
 pkgdesc='A toolkit for optimizing and deploying deep learning models'
 arch=('x86_64')
 url='https://docs.openvino.ai/'
@@ -24,7 +23,7 @@ makedepends=(
     'python'
     'snappy')
 options=('!emptydirs')
-source=("git+https://github.com/openvinotoolkit/openvino.git#commit=${_commit}?signed"
+source=("git+https://github.com/openvinotoolkit/openvino.git#tag=2026.5.0"
         'git+https://github.com/herumi/xbyak.git'
         'git+https://github.com/madler/zlib.git'
         'git+https://github.com/gflags/gflags.git'
@@ -49,7 +48,7 @@ source=("git+https://github.com/openvinotoolkit/openvino.git#commit=${_commit}?s
         '010-openvino-change-install-paths.patch'
         '020-openvino-disable-werror.patch'
         '030-openvino-ignore-system-onnx.patch')
-sha256sums=('af5cacf4e5921dc2b3844f8576dfd4df9d0abfa0375471762813a70233545871'
+sha256sums=('cebdfb5e1ba520028b0c9a8a80b293bad97ee975846b33e2f5faf13e6e6c058f'
             'SKIP'
             'SKIP'
             'SKIP'

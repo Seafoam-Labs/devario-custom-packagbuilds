@@ -1,7 +1,7 @@
 pkgbase = openvino
 	pkgdesc = A toolkit for optimizing and deploying deep learning models
-	pkgver = 2026.4.1
-	pkgrel = 2
+	pkgver = 2026.5.0
+	pkgrel = 1
 	url = https://docs.openvino.ai/
 	arch = x86_64
 	license = Apache-2.0
@@ -18,7 +18,7 @@ pkgbase = openvino
 	makedepends = python
 	makedepends = snappy
 	options = !emptydirs
-	source = git+https://github.com/openvinotoolkit/openvino.git#commit=e213a14725769a6a2bf86fc86650aa78a9c05d3e?signed
+	source = git+https://github.com/openvinotoolkit/openvino.git#tag=2026.5.0
 	source = git+https://github.com/herumi/xbyak.git
 	source = git+https://github.com/madler/zlib.git
 	source = git+https://github.com/gflags/gflags.git
@@ -43,7 +43,7 @@ pkgbase = openvino
 	source = 020-openvino-disable-werror.patch
 	source = 030-openvino-ignore-system-onnx.patch
 	validpgpkeys = 968479A1AFF927E37D1A566BB5690EEEBB952194
-	sha256sums = af5cacf4e5921dc2b3844f8576dfd4df9d0abfa0375471762813a70233545871
+	sha256sums = cebdfb5e1ba520028b0c9a8a80b293bad97ee975846b33e2f5faf13e6e6c058f
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
@@ -85,5 +85,5 @@ pkgname = openvino-intel-gpu-plugin
 	depends = libstdc++
 	depends = ocl-icd
 	depends = onetbb
-	depends = openvino=2026.4.1
+	depends = openvino=2026.5.0
 	depends = pugixml
