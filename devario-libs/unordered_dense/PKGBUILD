@@ -2,15 +2,15 @@
 # Contributor: Fabio 'Lolix' Loli <fabio.loli@disroot.org> -> https://github.com/FabioLolix
 
 pkgname=unordered_dense
-pkgver=5.3.2
+pkgver=5.4.0
 pkgrel=1
 pkgdesc="A fast and densely stored hashmap and hashset"
 arch=(any)
 url="https://github.com/martinus/unordered_dense"
 license=(MIT)
 makedepends=(cmake git)
-source=("git+https://github.com/martinus/unordered_dense.git#tag=v${pkgver}")
-sha256sums=('ab107b6a90cb699afac0abfe2cf275ba345534f9b8c83fd9bca40589ff6b82ba')
+source=("git+https://github.com/martinus/unordered_dense.git#tag=v5.4.0")
+sha256sums=('2d6fc29409292e555420afcadb127ba4101f7cc35d24725b4281554c58994203')
 
 build() {
 	cmake \

@@ -1,13 +1,13 @@
 pkgbase = unordered_dense
 	pkgdesc = A fast and densely stored hashmap and hashset
-	pkgver = 5.3.2
+	pkgver = 5.4.0
 	pkgrel = 1
 	url = https://github.com/martinus/unordered_dense
 	arch = any
 	license = MIT
 	makedepends = cmake
 	makedepends = git
-	source = git+https://github.com/martinus/unordered_dense.git#tag=v5.3.2
-	sha256sums = ab107b6a90cb699afac0abfe2cf275ba345534f9b8c83fd9bca40589ff6b82ba
+	source = git+https://github.com/martinus/unordered_dense.git#tag=v5.4.0
+	sha256sums = 2d6fc29409292e555420afcadb127ba4101f7cc35d24725b4281554c58994203
 
 pkgname = unordered_dense
