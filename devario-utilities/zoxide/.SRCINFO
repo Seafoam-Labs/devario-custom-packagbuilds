@@ -1,0 +1,18 @@
+pkgbase = zoxide
+	pkgdesc = A smarter cd command for your terminal
+	pkgver = 0.11.0
+	pkgrel = 1
+	url = https://github.com/ajeetdsouza/zoxide
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	optdepends = fzf: for interactive selection
+	source = zoxide::git+https://github.com/ajeetdsouza/zoxide.git#tag=v0.11.0
+	sha512sums = bd57715f880f510099336c71e47d31b546fb96b00fc5ff014008c8e4dc52d40547a928f61c23ffddc9ba16d3d774014dae0026dbf10a83784fe54af9c3299898
+	b2sums = 12c96ec168991d869c98e50e697e26776323b584ac0f65b8b523fdcc93ab77e135a8522b9e9067bdb178c287ecf732276ababc2392a419b7c3288972d0ec3b78
+
+pkgname = zoxide
+	depends = glibc
+	depends = libgcc
+	depends = libgcc_s.so
