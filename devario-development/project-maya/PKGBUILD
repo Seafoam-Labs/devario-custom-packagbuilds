@@ -1,8 +1,8 @@
 # Maya builds its GPU engines for the user's hardware during first-run setup.
 pkgname=project-maya
-pkgver=1.1.92
+pkgver=1.1.93
 pkgrel=1
-_tag=v1.1.92
+_tag=v1.1.93
 pkgdesc='Local LLM inference with GPU-specific engine setup and a browser dashboard'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
@@ -16,12 +16,12 @@ optdepends=('cuda: NVIDIA engine compilation and CUDA libraries'
             'hipblas: AMD BLAS backend'
             'hipblaslt: AMD BLAS tuning'
             'rocm-llvm: AMD GPU compiler')
-source=("$pkgname-$_tag.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.1.92.tar.gz"
+source=("$pkgname-$_tag.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.1.93.tar.gz"
         'project-maya'
         'README.md')
-sha256sums=('60a3a13d28e30a1b90477c402d8e3dfe656d0a96baaec3819f8897025ca59286'
+sha256sums=('137f7c7ff8aba754600589a54c50f18db4931b957486143db337503d23f5308f'
             'a0eb53fbcaacefef0d6c9f8f8ca30f0034ceb4211c03c2a34db649dbdc25b90a'
-            '0daa02a6ed6fc2b1b34049f205e831b8b5bcc45c26277d81f1feae7876ead4d4')
+            'a76eb8863defa801fa78c323921eee720c121aefa67ca98c03a24ee27d0e121b')
 
 package() {
   # Retain the complete upstream tree, including vendored wheels and notices.
