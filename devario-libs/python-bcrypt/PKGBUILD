@@ -5,8 +5,8 @@
 # Contributor: Alexander Diana <alexander@rouk.org>
 
 pkgname=python-bcrypt
-pkgver=5.0.0
-pkgrel=2
+pkgver=5.1.0
+pkgrel=1
 pkgdesc="Modern password hashing for your software and your servers"
 arch=(x86_64)
 url="https://github.com/pyca/bcrypt"
@@ -21,8 +21,8 @@ makedepends=(
 )
 checkdepends=(python-pytest)
 source=("$pkgname::git+$url#tag=$pkgver")
-sha512sums=('e836f971530aa4ac042fd2e52a4bc50fba72bb35e75368ee5645c7b564d4bb9c11f3f937c33f3d18b10593e30a71413bb0f1dd42c7483df90c950674c1f02c09')
-b2sums=('7dc2b6805bda6789ca0554b746abbdeb1eaf26d6613b77c082fc842f38b185a6d2c9eb9cd0d1b4ba1403faaa1c120c4dc5908f4d2a82938209f8b292799292e0')
+sha512sums=('75a72033f43293cb2eb88091e2ed9b9a9f6b6dd704ed4cda73609634048f68dd01c5b031846a6291b27050e95eabc66eb19750a850f3ef475caefc70aeba3955')
+b2sums=('9609a51dc5a50fdbe2e8c37146d2425218fc0302754981ce6808be85734b79bedae94d1fb3f3cf4bab373f07966e96d5f804471a62d18700e2b16dde01eefa48')
 
 build() {
   cd "$pkgname"
