@@ -1,6 +1,6 @@
 pkgbase = signal-desktop
 	pkgdesc = Signal Private Messenger for Linux
-	pkgver = 8.36.0
+	pkgver = 8.37.0
 	pkgrel = 1
 	url = https://signal.org
 	install = signal-desktop.install
@@ -13,7 +13,7 @@ pkgbase = signal-desktop
 	makedepends = node-gyp
 	makedepends = nodejs-lts-krypton
 	makedepends = npm
-	makedepends = pnpm
+	makedepends = pnpm>=11.24.0
 	makedepends = python
 	depends = alsa-lib
 	depends = libasound.so
@@ -54,13 +54,13 @@ pkgbase = signal-desktop
 	depends = systemd-libs
 	depends = libudev.so
 	optdepends = xdg-desktop-portal: Screensharing with Wayland
-	source = signal-desktop-8.36.0.tar.gz::https://github.com/signalapp/Signal-Desktop/archive/v8.36.0.tar.gz
+	source = signal-desktop-8.37.0.tar.gz::https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v8.37.0.tar.gz
 	source = signal.desktop
 	source = signal-desktop.sh
-	sha256sums = fbbf2866af48691eebe2be14e6c4e8549f01f79d42a721137961aac51f88771c
+	sha256sums = 5ecf1650ac68c7b24c85b452c174591ddb600522eea588996704864740c63366
 	sha256sums = bf388df4b5bbcab5559ebbf220ed4748ed21b057f24b5ff46684e3fe6e88ccce
 	sha256sums = 37701c610829ea3d0ae984b468ef83870fb75358396feb85b5f13f69cdbf1e68
-	b2sums = cf0def12064a2c2dde3aa873ac2e5fb2f675f1b176b13a50caf52127f51bb700e737cc4cb326e4c67be957e05c041fa08cf9905774bf396d3d058a21546b7fa3
+	b2sums = 923380602b52724b15a3196d14631bd9c2a2af44c6f73ee98abd593267056f1a05feffc56ad825f82fc32d333f5502e9f34f82ffbeaaa0c4862b81511097f118
 	b2sums = ffb8f7bab4fd84aacf13e7b6d2835daf449b6650b4b3fa723456792ba7fb6cae352928fea11cb030510d558ce30036ff5a1513444f067b94c7fff0158b4f2265
 	b2sums = 3b52b3e8530652472560fbc83f709cd1377210098c81b84cb9b14a985fbfcb349897843bb995cb772de31568517e038b497277b2fddca18b4a6dba5315d1a7c1
 
