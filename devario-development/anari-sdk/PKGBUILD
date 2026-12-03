@@ -1,7 +1,7 @@
 # Maintainer:
 
 pkgname=anari-sdk
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc='ANARI Software Development Kit (SDK)'
 arch=(x86_64)
@@ -13,7 +13,7 @@ depends=(glibc
          python)
 makedepends=(cmake
              git)
-source=(git+https://github.com/KhronosGroup/ANARI-SDK#tag=v0.17.0)
+source=(git+https://github.com/KhronosGroup/ANARI-SDK#tag=v0.17.1)
 sha256sums=('SKIP')
 
 build() {
