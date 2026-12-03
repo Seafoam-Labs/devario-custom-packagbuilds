@@ -5,7 +5,7 @@
 
 pkgname=pcsclite
 pkgver=2.5.3
-pkgrel=2
+pkgrel=3
 pkgdesc="PC/SC Architecture smartcard middleware library"
 arch=('x86_64')
 url='https://pcsclite.apdu.fr/'
@@ -20,7 +20,7 @@ depends=(
   # Pinned: systemd-libs 262-9 publishes both versioned provisions.
   'libsystemd.so=0-64'
   'libudev.so=1-64'
-  'libpolkit-gobject-1.so'  # polkit 128-1 publishes this bare only
+  'libpolkit-gobject-1.so=0-64'  # polkit 128-2 publishes the pin
 )
 makedepends=(
   'git'

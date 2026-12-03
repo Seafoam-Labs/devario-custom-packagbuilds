@@ -59,8 +59,8 @@ pkgname = udisks2
 	depends = libgudev
 	depends = libgudev-1.0.so=0-64
 	depends = polkit
-	depends = libpolkit-agent-1.so
-	depends = libpolkit-gobject-1.so
+	depends = libpolkit-agent-1.so=0-64
+	depends = libpolkit-gobject-1.so=0-64
 	depends = systemd-libs
 	depends = libsystemd.so=0-64
 	depends = util-linux-libs
@@ -103,7 +103,7 @@ pkgname = udisks2-btrfs
 	depends = libgudev
 	depends = libgudev-1.0.so=0-64
 	depends = polkit
-	depends = libpolkit-gobject-1.so
+	depends = libpolkit-gobject-1.so=0-64
 	depends = systemd-libs
 	depends = libsystemd.so=0-64
 	depends = udisks2
@@ -132,7 +132,7 @@ pkgname = udisks2-lvm2
 	depends = libgudev-1.0.so=0-64
 	depends = lvm2
 	depends = polkit
-	depends = libpolkit-gobject-1.so
+	depends = libpolkit-gobject-1.so=0-64
 	depends = systemd-libs
 	depends = libsystemd.so=0-64
 	depends = udisks2

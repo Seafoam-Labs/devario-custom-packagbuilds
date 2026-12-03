@@ -5,7 +5,7 @@
 
 pkgname=polkit
 pkgver=128
-pkgrel=1
+pkgrel=2
 pkgdesc="Application development toolkit for controlling system-wide privileges"
 url="https://github.com/polkit-org/polkit"
 arch=(x86_64)
@@ -28,7 +28,13 @@ makedepends=(
   meson
 )
 checkdepends=(python-dbusmock)
-provides=(libpolkit-{agent,gobject}-1.so)
+# udisks2 2.11.2-3 records libpolkit-agent-1.so=0-64 and libpolkit-gobject-1.so=0-64,
+# which a bare provision cannot satisfy.
+provides=(
+  libpolkit-{agent,gobject}-1.so
+  'libpolkit-agent-1.so=0-64'
+  'libpolkit-gobject-1.so=0-64'
+)
 install=polkit.install
 source=(
   "git+$url#tag=$pkgver"
@@ -81,6 +87,15 @@ package() {
   # Shelly stages as an unprivileged user and records root ownership in the
   # archive, so set the required mode explicitly before packaging.
   chmod 4755 "$pkgdir/usr/bin/pkexec"
+
+  _verify_soname "$pkgdir/usr/lib/libpolkit-agent-1.so" libpolkit-agent-1.so.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libpolkit-gobject-1.so" libpolkit-gobject-1.so.0 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim:set sw=2 sts=-1 et:

@@ -345,6 +345,12 @@ PINNED = {
         "libhidapi-libusb.so": "libhidapi-libusb.so=0-64",
     },
     "lm_sensors": {"libsensors.so": "libsensors.so=5-64"},
+    # polkit 128-2 pairs the pins udisks2 2.11.2-3 records; SONAMEs read off the
+    # published 128-1 archive with `readelf -d`.
+    "polkit": {
+        "libpolkit-agent-1.so": "libpolkit-agent-1.so=0-64",
+        "libpolkit-gobject-1.so": "libpolkit-gobject-1.so=0-64",
+    },
     "pcsclite": {
         "libpcsclite.so": "libpcsclite.so=1-64",
         "libpcsclite_real.so": "libpcsclite_real.so=1-64",
@@ -451,8 +457,8 @@ PROBE_PATH = {"sdl_image": {"libSDL_image-1.2.so": "libSDL_image.so"}}
 # Providers outside these recipes that publish only an unpinned provision, so a consumer here
 # cannot name a versioned form of them without making itself uninstallable. util-linux-libs
 # pinned libuuid.so in 2.42.4-3 and libmount.so in 2.42.4-4, which is what glib2 needs; its
-# libblkid.so and libfdisk.so pins, and polkit (libpolkit-*) still own recipe
-# folders with no versioned provision, so those are separate changes with their own pkgrel bump.
+# libblkid.so and libfdisk.so pins still own a recipe folder with no versioned provision,
+# a separate change with its own pkgrel bump.
 # nettle3's SONAMEs are libnettle.so.8 and libhogweed.so.6, and its import lands
 # the pair as 3.10.2-3. devario-utilities/sequoia-sqv names libnettle.so and
 # libhogweed.so bare today: its binary needs libnettle.so.8, so it switches to
@@ -473,8 +479,6 @@ UNPINNED_PROVIDERS = {
     "libgtk-4.so",
     "libblkid.so",
     "libfdisk.so",
-    "libpolkit-agent-1.so",
-    "libpolkit-gobject-1.so",
     "libexiv2.so",
 }
 

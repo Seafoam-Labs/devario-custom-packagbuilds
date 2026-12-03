@@ -1,7 +1,7 @@
 pkgbase = pcsclite
 	pkgdesc = PC/SC Architecture smartcard middleware library
 	pkgver = 2.5.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://pcsclite.apdu.fr/
 	arch = x86_64
 	license = BSD-3-Clause
@@ -14,7 +14,7 @@ pkgbase = pcsclite
 	makedepends = systemd
 	depends = libsystemd.so=0-64
 	depends = libudev.so=1-64
-	depends = libpolkit-gobject-1.so
+	depends = libpolkit-gobject-1.so=0-64
 	optdepends = python: API call trace logging with the pcsc-spy
 	optdepends = ccid: USB Chip/Smart Card Interface Devices driver
 	provides = libpcsclite.so

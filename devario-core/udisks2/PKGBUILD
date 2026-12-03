@@ -92,7 +92,7 @@ check() {
 # The provisions and the .so depends below name the versioned form their payloads
 # and providers carry: a bare provision does not satisfy a versioned depend.
 # util-linux-libs pins libmount/libuuid (libblkid stays bare); polkit publishes
-# its libpolkit-* provisions bare.
+# the libpolkit-* pins from 128-2.
 package_udisks2() {
   depends=(
     acl 'libacl.so=1-64'
@@ -110,7 +110,7 @@ package_udisks2() {
     libblockdev-swap  # dynamically loaded by libblockdev.so, required for default operation
     libgcc
     libgudev 'libgudev-1.0.so=0-64'
-    polkit libpolkit-agent-1.so libpolkit-gobject-1.so
+    polkit 'libpolkit-agent-1.so=0-64' 'libpolkit-gobject-1.so=0-64'
     systemd-libs 'libsystemd.so=0-64'
     util-linux-libs libblkid.so 'libmount.so=1-64' 'libuuid.so=1-64'
   )
@@ -161,7 +161,7 @@ package_udisks2-btrfs() {
     libblockdev-btrfs  # dynamically loaded by libblockdev.so
     libgcc
     libgudev 'libgudev-1.0.so=0-64'
-    polkit libpolkit-gobject-1.so
+    polkit 'libpolkit-gobject-1.so=0-64'
     systemd-libs 'libsystemd.so=0-64'
     udisks2 'libudisks2.so=0-64'
     util-linux-libs libblkid.so 'libmount.so=1-64' 'libuuid.so=1-64'
@@ -181,7 +181,7 @@ package_udisks2-lvm2() {
     libgcc
     libgudev 'libgudev-1.0.so=0-64'
     lvm2
-    polkit libpolkit-gobject-1.so
+    polkit 'libpolkit-gobject-1.so=0-64'
     systemd-libs 'libsystemd.so=0-64'
     udisks2 'libudisks2.so=0-64'
     util-linux-libs libblkid.so 'libmount.so=1-64' 'libuuid.so=1-64'

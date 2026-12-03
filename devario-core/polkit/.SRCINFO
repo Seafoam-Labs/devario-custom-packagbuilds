@@ -1,7 +1,7 @@
 pkgbase = polkit
 	pkgdesc = Application development toolkit for controlling system-wide privileges
 	pkgver = 128
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/polkit-org/polkit
 	install = polkit.install
 	arch = x86_64
@@ -22,6 +22,8 @@ pkgbase = polkit
 	depends = systemd-libs
 	provides = libpolkit-agent-1.so
 	provides = libpolkit-gobject-1.so
+	provides = libpolkit-agent-1.so=0-64
+	provides = libpolkit-gobject-1.so=0-64
 	source = git+https://github.com/polkit-org/polkit#tag=128
 	source = 0001-meson-Support-explicit-GID.patch
 	source = 0002-meson-Detect-Devario-and-set-the-UID-and-GID.patch

@@ -820,11 +820,11 @@ bsdtar -xOf spice-0.16.0-5-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 `python3 tests/test-abi-soname-pins.py` guards the seven providers' paired provisions and
 probes, and their consumers' pins; brltty's deliberately bare depends are exempt from the
 consumer check. `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left the
-unpinned-provider register with this batch. Follow-ups of the same shape remain for five
-published packages over five provisions: polkit for `udisks2` and its btrfs/lvm2 splits,
-`pkcs11-helper` for `openvpn`, and the `libheif` and `libgirepository-1.0` pins `gimp`
-carries. The `tdb`/`libtevent` pair for `samba`, `ldb` and `smbclient` closes in the
-`tdb`/`tevent` section below. The `device-mapper`,
+unpinned-provider register with this batch. Follow-ups of the same shape remain for two
+published packages over three provisions: `pkcs11-helper` for `openvpn`, and the
+`libheif` and `libgirepository-1.0` pins `gimp` carries. The `tdb`/`libtevent` pair for
+`samba`, `ldb` and `smbclient` closes in the `tdb`/`tevent` section below, and polkit for
+`udisks2` and its btrfs/lvm2 splits in the polkit section below. The `device-mapper`,
 `dbus`/`libpcap` and `dav1d` gaps have since closed, and `jasper`/`poppler-glib` close with
 the next section. That `gimp` record also holds
 `libgegl-npd-0.4.so=libgegl-npd-0.4.so-64`, which no SONAME can ever provide: the scanner
@@ -934,3 +934,46 @@ The probes accept the SONAMEs read off the published archives and reject a wrong
 Simulating the two new provisions against the signed databases leaves `samba`, `ldb` and
 `smbclient` fully resolvable. No provider was rebuilt or published here, so the install
 failure stays live until both releases land in the databases.
+
+## polkit publishes the SONAMEs udisks2 pins
+
+The published `udisks2 2.11.2-3` will not install: its archive asks for
+`libpolkit-agent-1.so=0-64` and `libpolkit-gobject-1.so=0-64` while `polkit 128-1`
+advertises only the bare names, and the btrfs and lvm2 splits inherit the gobject pin.
+This is the same failure shape as the kmod and tdb/tevent batches: a bare provision does
+not satisfy a versioned depend.
+
+| Recipe | Required release | Explicit provision | Gated consumers |
+| --- | --- | --- | --- |
+| [polkit](devario-core/polkit/PKGBUILD) | `128-2` | `libpolkit-agent-1.so=0-64`, `libpolkit-gobject-1.so=0-64` | `udisks2`, `udisks2-btrfs`, `udisks2-lvm2`, `pcsclite` |
+
+Both values are the SONAMEs the published archive carries, read with `readelf -d` on the
+downloaded package (`libpolkit-agent-1.so.0`, `libpolkit-gobject-1.so.0`). The recipe
+declares the pinned forms beside the retained bare ones and probes the installed
+`usr/lib/libpolkit-agent-1.so` and `usr/lib/libpolkit-gobject-1.so` for ELF64 and those
+SONAMEs.
+
+No udisks2 rebuild is needed: the published `udisks2`, `udisks2-btrfs` and `udisks2-lvm2`
+archives already carry the pins, and the recipe spells them out at the same pkgrel.
+`pcsclite 2.5.3-2` publishes the bare gobject depend, which the retained bare provision
+still satisfies; its recipe names the pin as `2.5.3-3` for its next rebuild.
+
+Build the provider from its directory, then verify the archive metadata before publishing:
+
+```sh
+(cd devario-core/polkit && shelly build --isolated --check "$PWD/PKGBUILD")
+bsdtar -xOf polkit-128-2-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
+```
+
+`python3 tests/test-abi-soname-pins.py` gains the polkit row, and the still-open register
+above drops the polkit pair.
+
+Validation: the three touched recipes pass `bash -n` and regenerate `.SRCINFO` through
+`shelly build --makesrcinfo`, each file differing only by the intended pkgrel, provision
+and depend lines. Run against the published archive, the recipe's probes accept both
+SONAMEs and reject a wrong one. Simulating the two new provisions against the published
+catalog leaves `udisks2`, its btrfs/lvm2 splits and `pcsclite` fully resolvable; without
+them the same check reproduces the two unsatisfied libpolkit pins. The full suite passes
+except `tests/test-electron-provider-layout.py`, which fails identically before this
+change. No provider was rebuilt or published here, so the install failure stays live
+until `polkit 128-2` lands in the databases.
