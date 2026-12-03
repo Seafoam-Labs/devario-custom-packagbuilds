@@ -1,13 +1,11 @@
 pkgbase = paseo
 	pkgdesc = Desktop workspace for coding agents with a bundled Paseo server and CLI
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://paseo.sh
 	arch = x86_64
 	license = Apache-2.0
 	checkdepends = desktop-file-utils
-	checkdepends = zig
-	checkdepends = zls
 	makedepends = nodejs>=22
 	makedepends = npm
 	makedepends = python
@@ -51,20 +49,14 @@ pkgbase = paseo
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray integration
 	optdepends = openssh: remote connections over SSH
-	optdepends = zig: Zig compiler for native editor language features
-	optdepends = zls: native Zig completion, diagnostics, hover and navigation
 	optdepends = xdg-desktop-portal: desktop integration on Wayland
-	provides = paseo-desktop=0.18.0
+	provides = paseo-desktop=0.19.0
 	conflicts = paseo-desktop
 	options = !strip
 	options = !debug
-	source = paseo-0.18.0.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.18.0.tar.gz
-	source = 0001-native-zig-editor-support.patch
-	source = 0002-native-zls-integration.patch
+	source = paseo-0.19.0.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.19.0.tar.gz
 	source = paseo.desktop
-	sha256sums = cf7f9990a61c8f698aa942216d6cc46d1e5784d1a6b0153af330de53f89a6f1a
-	sha256sums = 6be65be32ddf82abc22b3dac1c3451d2491dae282a759530758592f461dcf493
-	sha256sums = 5a91a6a87c4f3a0ba72ba7116968e11bc70591c3975c9d04688ef8c4162919d6
+	sha256sums = 4af1d86aaef1ff3ef69dd9f208bb47242636e533fe76148c383cb8c33ebbe749
 	sha256sums = 51b1379df3825ad02a50d4f96541bee5d3d3ec53b705fb7dcce85be1838a144b
 
 pkgname = paseo
