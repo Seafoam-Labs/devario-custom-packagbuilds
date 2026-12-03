@@ -249,6 +249,10 @@ class LldbPayloadLayout(unittest.TestCase):
                        '-DLLVM_ENABLE_SPHINX=ON',
                        '-DSPHINX_OUTPUT_HTML=OFF',
                        '-DSPHINX_OUTPUT_MAN=ON',
+                       # docs-lldb-man inherits -W by default, but the
+                       # website-only pages use directives the man build does
+                       # not register; with -W the man target fails.
+                       '-DSPHINX_WARNINGS_AS_ERRORS=OFF',
                        '-DLLVM_LINK_LLVM_DYLIB=ON',
                        '-DCLANG_LINK_CLANG_DYLIB=ON'):
             self.assertIn(option, text)

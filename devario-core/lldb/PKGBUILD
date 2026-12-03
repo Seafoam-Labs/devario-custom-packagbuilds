@@ -49,6 +49,10 @@ build() {
     -DLLVM_ENABLE_SPHINX=ON
     -DSPHINX_OUTPUT_HTML=OFF
     -DSPHINX_OUTPUT_MAN=ON
+    # The man target inherits -W from FindSphinx's default, but the website-only
+    # pages use automodapi/build-include directives that conf.py registers for
+    # the HTML build only, so warnings-as-errors makes docs-lldb-man fail.
+    -DSPHINX_WARNINGS_AS_ERRORS=OFF
     -DLLVM_LINK_LLVM_DYLIB=ON
     -DCLANG_LINK_CLANG_DYLIB=ON
     -DLLVM_MAIN_SRC_DIR="$srcdir/llvm-project-$pkgver.src/llvm"
