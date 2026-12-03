@@ -5,7 +5,7 @@
 
 pkgname=fontforge
 pkgver=20251009
-pkgrel=5
+pkgrel=6
 pkgdesc='Outline and bitmap font editor'
 url='https://fontforge.github.io/'
 _url="https://github.com/$pkgname/$pkgname"

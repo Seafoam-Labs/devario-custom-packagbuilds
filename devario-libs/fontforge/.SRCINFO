@@ -1,7 +1,7 @@
 pkgbase = fontforge
 	pkgdesc = Outline and bitmap font editor
 	pkgver = 20251009
-	pkgrel = 5
+	pkgrel = 6
 	url = https://fontforge.github.io/
 	arch = x86_64
 	license = GPL-3.0-or-later
