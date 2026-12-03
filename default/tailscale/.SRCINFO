@@ -1,16 +1,16 @@
 pkgbase = tailscale
 	pkgdesc = A mesh VPN that makes it easy to connect your devices, wherever they are.
-	pkgver = 1.104.7
+	pkgver = 1.106.3
 	pkgrel = 1
 	url = https://tailscale.com
 	arch = x86_64
 	license = MIT
 	makedepends = git
-	makedepends = go
+	makedepends = go>=1.27.4
 	depends = glibc
 	options = !lto
 	backup = etc/default/tailscaled
-	source = git+https://github.com/tailscale/tailscale.git#tag=v1.104.7
-	sha256sums = 8ca321b95fb00128f6cb7fda381e25a0e0a99903d45608552b51e3ed2bebb5cf
+	source = git+https://github.com/tailscale/tailscale.git#tag=v1.106.3
+	sha256sums = SKIP
 
 pkgname = tailscale
