@@ -817,9 +817,10 @@ Build each provider from its directory, then verify the archive metadata before 
 bsdtar -xOf spice-0.16.0-5-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 ```
 
-`python3 tests/test-abi-soname-pins.py` guards the seven recipes' paired provisions, their
-probes and their consumers' pins; `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left
-the unpinned-provider register with this batch. Follow-ups of the same shape remain for 22
+`python3 tests/test-abi-soname-pins.py` guards the seven providers' paired provisions and
+probes, and their consumers' pins; brltty's deliberately bare depends are exempt from the
+consumer check. `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left the
+unpinned-provider register with this batch. Follow-ups of the same shape remain for 22
 published packages over 12 provisions: `device-mapper` for `parted` and the `libblockdev-*`
 splits, `dbus` for `libpcap`, `dav1d` for `ffmpeg`, `tdb` and `libtevent` for `samba` and
 `ldb`, polkit for `udisks2`, `pkcs11-helper` for `openvpn`, and the `libheif`,

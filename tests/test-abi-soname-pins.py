@@ -373,10 +373,10 @@ PINNED = {
     # Virtualization and the GTK 3 stack. qemu 11.1.4 records the versioned form of eight
     # provisions whose providers published only the bare name, which left the whole split
     # uninstallable: libxdp alone gates twenty qemu-system-* outputs. Every value here is the
-    # SONAME the published archive carries, read with `readelf -d`. brltty 6.9.1-4 declares
-    # libbrlapi.so=0.8-64 for qemu-chardev-baum but takes no row: its ten bare .so depends
-    # are a separate change, and none of them may name libicuuc.so=78-64 while the tree's
-    # icu 79 provision still waits to publish.
+    # SONAME the published archive carries, read with `readelf -d`. brltty pairs
+    # libbrlapi.so=0.8-64 for qemu-chardev-baum but keeps its own ten bare .so depends,
+    # so the consumer-depends check skips it (see DEPENDS_EXEMPT).
+    "brltty": {"libbrlapi.so": "libbrlapi.so=0.8-64"},
     "gdk-pixbuf2": {"libgdk_pixbuf-2.0.so": "libgdk_pixbuf-2.0.so=0-64"},
     "gtk3": {
         "libgailutil-3.so": "libgailutil-3.so=0-64",
@@ -394,7 +394,8 @@ PINNED = {
 
 # rtaudio, sdl_image and the libsidplayfp trio live in devario-libs, and
 # graphicsmagick lives in devario-entertainment; the guard follows the recipe, not the group.
-# libcbor, spice and vte3 join the devario-libs set, and xdp-tools lives in devario-utilities.
+# libcbor, spice and vte3 join the devario-libs set, while xdp-tools and brltty live in
+# devario-utilities.
 GROUP = {
     "rtaudio": "devario-libs",
     "sdl_image": "devario-libs",
@@ -415,7 +416,14 @@ GROUP = {
     "spice": "devario-libs",
     "vte3": "devario-libs",
     "xdp-tools": "devario-utilities",
+    "brltty": "devario-utilities",
 }
+
+# brltty 6.9.1-4 pairs libbrlapi.so=0.8-64, but its ten bare .so depends stay bare because
+# the published archive records them; libicuuc.so in particular must not name 78-64 while
+# the tree's icu already declares the 79 provision. Its provision and probe are still
+# guarded; only the consumer-depends check skips it.
+DEPENDS_EXEMPT = {"brltty"}
 
 # The gexiv2 row is served by the folder named after its row, gexiv2-common, because that
 # split base's header output is what the repository database holds a row for.
@@ -439,7 +447,7 @@ PROBE_PATH = {"sdl_image": {"libSDL_image-1.2.so": "libSDL_image.so"}}
 # gtk4 1:4.24.1-2 publishes only bare libgtk-4.so, so libadwaita names it bare and pinning
 # gtk4 itself is a separate change on that recipe with its own pkgrel bump.
 # gtk3 publishes libgdk-3.so=0-64 and libgtk-3.so=0-64 from 1:3.24.52-4 and gdk-pixbuf2
-# publishes libgdk_pixbuf-2.0.so=0-64 from 2.44.8-3, so gspell and gegl name those pins from
+# publishes libgdk_pixbuf-2.0.so=0-64 from 2.44.8-4, so gspell and gegl name those pins from
 # this batch; devario-core/gparted keeps naming the gtk3 pair bare until its own bump.
 # exiv2 0.28.9-1 publishes only bare libexiv2.so, jasper 4.2.9-2 only bare libjasper.so and
 # poppler-glib 26.08.0-1 only bare libpoppler-glib.so, so gexiv2, libgexiv2 and gegl name
@@ -564,6 +572,8 @@ class AbiSonamePins(unittest.TestCase):
             bare: pinned for pins in PINNED.values() for bare, pinned in pins.items()
         }
         for name, recipe in self.recipes():
+            if name.split("/")[1] in DEPENDS_EXEMPT:
+                continue
             for dep in arrays(recipe, "depends"):
                 base = re.split(r"[=<>]", dep)[0]
                 if not base.endswith(".so"):
