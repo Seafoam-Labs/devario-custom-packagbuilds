@@ -2,7 +2,7 @@
 # Contributor: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
 pkgname=firefox-developer-edition
-pkgver=162.0b4
+pkgver=162.0b5
 pkgrel=1
 pkgdesc="Fast, Private & Safe Web Browser (Developer Edition)"
 url="https://www.mozilla.org/firefox/developer/"
@@ -76,13 +76,13 @@ validpgpkeys=(
   # https://blog.mozilla.org/security/2026-08-10/updated-gpg-key-for-signing-firefox-and-thunderbird-releases/
   14F26682D0916CDD81E37B6D61B7B526D98F0353
 )
-sha256sums=('390233d12d9748057c6b2956ea16a0d1609947cdd582a0332e3ffe9c5ec44e7a'
+sha256sums=('81f43717d3b9f66af5036de63c131193ac3250d91b0167faf7ef74e9f4e6a5e3'
             'SKIP'
             'a9b8b4a0a1f4a7b4af77d5fc70c2686d624038909263c795ecc81e0aec7711e9'
             '2eaa7e9df839d4c25259b8ad3f12f46a126e194114fae66e5bfd5731ca45c8f0'
             '48e33f75f3760387305997ee0a3fcea030a1e7310fc461e92d7b73e6cf600096'
             '66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172')
-b2sums=('a2d12a0256d15f61309121fa6d21d834f8d83a5a22b6e4127583d9f09ae8967bebed921ddf36f7a68b2b42682de6d2c4d3b13358186f040fcedf84ae728a4c07'
+b2sums=('be5a49401164584a8d23d6e6c79e82acb4d73fd271c5f9c37fc290ed8574d4b6cc16608d979298babf15610b2f401d261c6e60459d5b2224c39e42f0349dc2fa'
             'SKIP'
             '63a8dd9d8910f9efb353bed452d8b4b2a2da435857ccee083fc0c557f8c4c1339ca593b463db320f70387a1b63f1a79e709e9d12c69520993e26d85a3d742e34'
             '1c2d9d33210d6052c2684e1efda3057114fa55890db97829b037b397fc03ed647262053304305d702ef9c3dcb03bea439abd5bb24c8be097b48a700752c9ce11'
