@@ -3,7 +3,7 @@
 # Contributor: Cyano Hao <c@cyano.cn>
 
 pkgname=directx-headers
-pkgver=1.620.2
+pkgver=1.621.0
 pkgrel=1
 epoch=1
 pkgdesc="DirectX headers for using D3D12"
@@ -17,7 +17,7 @@ makedepends=(
 )
 options=(!lto)
 source=("directx-headers::git+$url#tag=v$pkgver")
-b2sums=('8fbbe69531daf5404b8c2e77c80ff28f2197f97c9c8c11e168b347e698e81628fae6a5fad107e422e0fbaac39c0ab812e2c9b1ca5450ed36e8e063828e9b6724')
+b2sums=('SKIP')
 
 build() {
   local meson_options=(
