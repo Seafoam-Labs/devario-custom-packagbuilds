@@ -1,8 +1,8 @@
 # Maintainer: Brett Cornwall <ainola@archlinux.org>
 
 pkgname=chrono-date
-pkgver=3.0.5
-pkgrel=2
+pkgver=3.0.6
+pkgrel=1
 pkgdesc="A date and time library based on the C++11/14/17 <chrono> header"
 arch=(x86_64)
 url="https://howardhinnant.github.io/date/date.html"
@@ -14,29 +14,13 @@ makedepends=(
 provides=(
     'libdate-tz.so'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/HowardHinnant/date/archive/v$pkgver.tar.gz"
-        "538-output-date-pc-for-pkg-config.patch"
-        "disable_buggy_libstdc++_tests.patch")
-sha256sums=('ef786edc203daec76475825640b3af247bd08e31fc52217e5ce8f76107b4bb05'
-            'c881ae3ae08b46a2137b987e593469d030669c37c9423921a1fac7de512676f3'
-            'bd770b44554790c8854dd433aa670ecb8071a69bbeb2855c97dc66570d442165')
-
-prepare() {
-    cd "date-$pkgver"
-
-    # https://github.com/HowardHinnant/date/issues/537
-    # Modified to link against date-tz as newer releases of date changed the library.
-    patch -p1 < ../538-output-date-pc-for-pkg-config.patch
-
-    # FIXME: one particular test suite will fail; according to the date author,
-    # GCC's std::time_get is buggy and bugs should be raised to that project.
-    # See:
-    # https://github.com/HowardHinnant/date/issues/334
-    # https://github.com/HowardHinnant/date/issues/455
-    # https://github.com/HowardHinnant/date/issues/496
-    patch -p1 < ../disable_buggy_libstdc++_tests.patch
-}
-
+# 3.0.6 obsoletes both patches 3.0.5 carried. The pkg-config support of
+# https://github.com/HowardHinnant/date/pull/538 is upstream now, and ours was broken
+# anyway: it filled libdir/includedir from CMake variables that do not exist, so both
+# came out empty. The libstdc++ std::time_get work-around is not needed either, every
+# date_test parse test passes unpatched on GCC 16.
+source=("$pkgname-$pkgver.tar.gz::https://github.com/HowardHinnant/date/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('19f393877190e346ecbded5df4bbbb9bbfcc5aa57008becafeaacf5ea32d210b')
 
 build() {
     cmake -B build -S "date-$pkgver" \
@@ -49,7 +33,10 @@ build() {
         -Wno-dev
 }
 
-# TODO test fails, temporarily disabling to rebuild ===> 105 - tz_test_pass_validate_test
+# Only tz_test_pass_validate_test still fails, and not over date's own code: tzdata
+# installs /usr/share/zoneinfo/SECURITY, and date's zone scan treats every file it does
+# not know by name as a zone, so it aborts on its TZif-magic assert in load_header().
+# The other 111 tests pass, and so does validate with that file hidden.
 # check() {
 #     make -C build testit
 # }

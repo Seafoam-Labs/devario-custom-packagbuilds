@@ -1,18 +1,14 @@
 pkgbase = chrono-date
 	pkgdesc = A date and time library based on the C++11/14/17 <chrono> header
-	pkgver = 3.0.5
-	pkgrel = 2
+	pkgver = 3.0.6
+	pkgrel = 1
 	url = https://howardhinnant.github.io/date/date.html
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	makedepends = git
 	provides = libdate-tz.so
-	source = chrono-date-3.0.5.tar.gz::https://github.com/HowardHinnant/date/archive/v3.0.5.tar.gz
-	source = 538-output-date-pc-for-pkg-config.patch
-	source = disable_buggy_libstdc++_tests.patch
-	sha256sums = ef786edc203daec76475825640b3af247bd08e31fc52217e5ce8f76107b4bb05
-	sha256sums = c881ae3ae08b46a2137b987e593469d030669c37c9423921a1fac7de512676f3
-	sha256sums = bd770b44554790c8854dd433aa670ecb8071a69bbeb2855c97dc66570d442165
+	source = chrono-date-3.0.6.tar.gz::https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.6.tar.gz
+	sha256sums = 19f393877190e346ecbded5df4bbbb9bbfcc5aa57008becafeaacf5ea32d210b
 
 pkgname = chrono-date
