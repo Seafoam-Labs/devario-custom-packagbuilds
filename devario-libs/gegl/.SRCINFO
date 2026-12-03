@@ -27,7 +27,7 @@ pkgbase = gegl
 	depends = libgobject-2.0.so=0-64
 	depends = glibc
 	depends = jasper
-	depends = libjasper.so
+	depends = libjasper.so=7-64
 	depends = json-glib
 	depends = libjson-glib-1.0.so=0-64
 	depends = lcms2
@@ -57,7 +57,7 @@ pkgbase = gegl
 	depends = libpango-1.0.so=0-64
 	depends = libpangocairo-1.0.so=0-64
 	depends = poppler-glib
-	depends = libpoppler-glib.so
+	depends = libpoppler-glib.so=8-64
 	depends = suitesparse
 	optdepends = graphviz: for gegl-introspect
 	optdepends = sdl3: SDL3 Display plugin

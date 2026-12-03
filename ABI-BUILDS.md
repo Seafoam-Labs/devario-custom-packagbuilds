@@ -820,11 +820,12 @@ bsdtar -xOf spice-0.16.0-5-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 `python3 tests/test-abi-soname-pins.py` guards the seven providers' paired provisions and
 probes, and their consumers' pins; brltty's deliberately bare depends are exempt from the
 consumer check. `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left the
-unpinned-provider register with this batch. Follow-ups of the same shape remain for 22
-published packages over 12 provisions: `device-mapper` for `parted` and the `libblockdev-*`
-splits, `dbus` for `libpcap`, `dav1d` for `ffmpeg`, `tdb` and `libtevent` for `samba` and
-`ldb`, polkit for `udisks2`, `pkcs11-helper` for `openvpn`, and the `libheif`,
-`libgirepository-1.0` and `libpoppler-glib` pins `gimp` carries. That `gimp` record also holds
+unpinned-provider register with this batch. Follow-ups of the same shape remain for eight
+published packages over seven provisions: `tdb` and `libtevent` for `samba`, `ldb` and
+`smbclient`, polkit for `udisks2` and its btrfs/lvm2 splits, `pkcs11-helper` for `openvpn`,
+and the `libheif` and `libgirepository-1.0` pins `gimp` carries. The `device-mapper`,
+`dbus`/`libpcap` and `dav1d` gaps have since closed, and `jasper`/`poppler-glib` close with
+the next section. That `gimp` record also holds
 `libgegl-npd-0.4.so=libgegl-npd-0.4.so-64`, which no SONAME can ever provide: the scanner
 pinned a library whose own SONAME carries no version. `lib32-gdk-pixbuf2` also still
 declares `libgdk_pixbuf-2.0.so` bare, with no `=0-32` form and no probe.
@@ -835,4 +836,59 @@ the intended pkgrel, provision and depend lines. Run against the published archi
 probes accept the matching ELF64 SONAMEs and reject a wrong one. The full suite passes except
 `tests/test-electron-provider-layout.py`, which fails identically before this change.
 No provider was rebuilt or published here, so the install failure stays live until the seven
-releases land in the databases.
+releases land in the databases. All seven published on 2026-12-03; a resolution check over
+the signed databases of all fourteen repositories then showed every one of the 84 published
+qemu outputs satisfiable, with no qemu rebuild.
+
+## gegl 0.4.72-5 and gimp pin jasper and poppler-glib their providers published bare
+
+The published `gegl 0.4.72-5` will not install: its archive asks for `libjasper.so=7-64` and
+`libpoppler-glib.so=8-64` while `jasper 4.2.9-2` and `poppler-glib 26.11.0-1` advertise only the
+bare names. `gimp 3.2.8-2.2` hits the same wall from the poppler side. The gegl recipe named
+both depends bare on the premise that a bare depend stays bare in the archive; Shelly's
+packaging pins it to the installed SONAME instead, so the published `.PKGINFO` disproves the
+premise. This is the same failure shape as the qemu split above, and the same fix: the
+providers declare the pinned form beside the bare one, behind an ELF64/SONAME probe.
+
+| Recipe | Required release | Explicit provision | Gated consumers |
+| --- | --- | --- | --- |
+| [jasper](devario-core/jasper/PKGBUILD) | `4.2.9-3` | `libjasper.so=7-64` | `gegl` |
+| [poppler](devario-libs/poppler/PKGBUILD) | `26.11.0-2` | `libpoppler-glib.so=8-64` (the `poppler-glib` output) | `gegl`, `gimp` |
+
+Both versions are the SONAMEs the published archives carry, read with `readelf -d` on the
+downloaded packages (`libjasper.so.7`, `libpoppler-glib.so.8`). Only the glib output gains a
+pin: no published package names a versioned `libpoppler.so`, `libpoppler-cpp.so`,
+`libpoppler-qt5.so` or `libpoppler-qt6.so`. Ship `jasper-doc` beside `jasper`, and `poppler`,
+`poppler-qt5` and `poppler-qt6` beside `poppler-glib`.
+
+No consumer rebuild is needed: the published gegl and gimp archives already carry the pins.
+The gegl recipe spells both out at the same pkgrel, as qemu did in the previous batch; gimp
+keeps its bare recipe text until its own rebuild, which also owes the `libheif` and
+`libgirepository-1.0` pins. `sane 1.4.0-4` predates the auto-pinning and keeps bare `.so`
+depends, which a versioned provide still satisfies.
+
+One metadata nuance from the previous batch's published archives: when a recipe declares both
+the bare and the pinned provision, Shelly pins the bare one too, so `.PKGINFO` and the signed
+database carry the pinned form twice and no bare form. Resolution is unaffected — a bare
+depend matches a versioned provide — but "the bare provision is retained" holds only in the
+recipe text.
+
+Build each provider from its directory, then verify the archive metadata before publishing:
+
+```sh
+(cd devario-core/jasper && shelly build --isolated --check "$PWD/PKGBUILD")
+bsdtar -xOf jasper-4.2.9-3-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
+```
+
+`python3 tests/test-abi-soname-pins.py` guards both new rows and gegl's pins; `libjasper.so`
+and `libpoppler-glib.so` left the unpinned-provider register with this batch.
+
+Validation: the three touched recipes pass `bash -n` and regenerate `.SRCINFO` through
+`shelly build --makesrcinfo`, each regenerated file differing from its committed one only by
+the intended pkgrel, provision and depend lines. Run against the published archives, both
+probes accept the matching ELF64 SONAMEs and reject a wrong one. Simulating the two new
+provisions against the signed databases leaves gegl 0.4.72-5 and sane 1.4.0-4 fully
+resolvable and gimp 3.2.8-2.2 blocked only by its two remaining pins. The full suite passes
+except `tests/test-electron-provider-layout.py`, which fails identically before this change.
+No provider was rebuilt or published here, so the gegl install failure stays live until the
+two releases land in the databases.

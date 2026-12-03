@@ -9,16 +9,16 @@ pkgdesc='Graph based image processing framework'
 arch=('x86_64')
 url='https://www.gegl.org/'
 license=('GPL-3.0-or-later OR LGPL-3.0-or-later')
-# Pinned against the provisions their published providers declare. babl belongs to this
-# batch and stages before gegl, so its pin resolves once the batch publishes. jasper and
-# poppler-glib publish bare only, so those two stay bare, and gdk-pixbuf2 stages here for
-# the same reason as babl: its libgdk_pixbuf-2.0.so=0-64 arrives with 2.44.8-4.
+# Pinned against the provisions their published providers declare. babl and gdk-pixbuf2
+# already publish their pins. jasper publishes libjasper.so=7-64 from 4.2.9-3 and
+# poppler-glib publishes libpoppler-glib.so=8-64 from 26.11.0-2; the published 0.4.72-5
+# archive already records both pins, so spelling them out needs no rebuild.
 depends=('babl' 'libbabl-0.1.so=0-64'
          'cairo' 'libcairo.so=2-64'
          'gdk-pixbuf2' 'libgdk_pixbuf-2.0.so=0-64'
          'glib2' 'libgio-2.0.so=0-64' 'libglib-2.0.so=0-64' 'libgmodule-2.0.so=0-64' 'libgobject-2.0.so=0-64'
          'glibc'
-         'jasper' 'libjasper.so'
+         'jasper' 'libjasper.so=7-64'
          'json-glib' 'libjson-glib-1.0.so=0-64'
          'lcms2' 'liblcms2.so=2-64'
          'lensfun' #'liblensfun.so'
@@ -35,7 +35,7 @@ depends=('babl' 'libbabl-0.1.so=0-64'
          'luajit' #'libluajit-5.1.so'
          'openexr' #'libOpenEXR-3_4.so'
          'pango' 'libpango-1.0.so=0-64' 'libpangocairo-1.0.so=0-64'
-         'poppler-glib' 'libpoppler-glib.so'
+         'poppler-glib' 'libpoppler-glib.so=8-64'
          'suitesparse' #'libumfpack.so'
 )
 makedepends=('git' 'gobject-introspection' 'libgexiv2' 'meson' 'python-gobject' 'sdl3'

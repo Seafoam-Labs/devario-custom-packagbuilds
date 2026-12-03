@@ -5,7 +5,7 @@
 pkgbase=poppler
 pkgname=('poppler' 'poppler-glib' 'poppler-qt5' 'poppler-qt6')
 pkgver=26.11.0
-pkgrel=1
+pkgrel=2
 arch=(x86_64)
 license=('GPL-2.0-only'
          'GPL-3.0-or-later'
@@ -65,7 +65,8 @@ package_poppler() {
 package_poppler-glib() {
   pkgdesc="Poppler glib bindings"
   depends=("poppler=${pkgver}" 'glib2' 'libgcc' 'libstdc++' 'freetype2' 'cairo' 'glibc')
-  provides=('libpoppler-glib.so')
+  # gegl 0.4.72-5 and gimp record libpoppler-glib.so=8-64, which a bare provision cannot satisfy.
+  provides=('libpoppler-glib.so' 'libpoppler-glib.so=8-64')
 
   cd build
 
@@ -74,6 +75,8 @@ package_poppler-glib() {
   install -m644 poppler-glib.pc "${pkgdir}/usr/lib/pkgconfig/"
   rm -vf "${pkgdir}"/usr/lib/libpoppler.*
   rm -vf "${pkgdir}/usr/bin/poppler-glib-demo"
+
+  _verify_soname "${pkgdir}/usr/lib/libpoppler-glib.so" libpoppler-glib.so.8 || return 1
 
   # license
   mkdir -p "${pkgdir}"/usr/share/licenses/${pkgname}
@@ -108,4 +111,10 @@ package_poppler-qt6() {
   # license
   mkdir -p "${pkgdir}"/usr/share/licenses/${pkgname}
   install -m644 "${srcdir}"/${pkgbase}/{COPYING,COPYING3,README-XPDF,README.contributors} "${pkgdir}"/usr/share/licenses/${pkgname}/
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

@@ -1,7 +1,7 @@
 pkgbase = jasper
 	pkgdesc = Software-based implementation of the codec specified in the emerging JPEG-2000 Part-1 standard
 	pkgver = 4.2.9
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.ece.uvic.ca/~frodo/jasper/
 	arch = x86_64
 	license = LicenseRef-JasPer2.0
@@ -24,6 +24,7 @@ pkgname = jasper
 	depends = libjpeg-turbo
 	optdepends = jasper-doc: documentation
 	provides = libjasper.so
+	provides = libjasper.so=7-64
 
 pkgname = jasper-doc
 	pkgdesc = Software-based implementation of the codec specified in the emerging JPEG-2000 Part-1 standard (documentation)

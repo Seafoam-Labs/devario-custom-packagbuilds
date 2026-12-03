@@ -363,6 +363,13 @@ PINNED = {
     "gspell": {"libgspell-1.so": "libgspell-1.so=3-64"},
     "libgexiv2": {"libgexiv2.so": "libgexiv2.so=2-64"},
     "xapian-core": {"libxapian.so": "libxapian.so=45-64"},
+    # gegl 0.4.72-5 and gimp 3.2.8-2.2 carry libjasper.so=7-64 and libpoppler-glib.so=8-64
+    # in their published archives: Shelly pinned the bare depends at build time, so the
+    # providers must declare those forms. SONAMEs read with `readelf -d` on the published
+    # archives. The poppler row is the poppler-glib output; its sibling .so provisions stay
+    # bare because no published package names a versioned form of them.
+    "jasper": {"libjasper.so": "libjasper.so=7-64"},
+    "poppler": {"libpoppler-glib.so": "libpoppler-glib.so=8-64"},
     # Small single-purpose libraries. nettle3 keeps nettle's 3.x SONAMEs, read off
     # the published archive: libnettle.so.8 and libhogweed.so.6, not the 9/7 pair
     # the owned nettle 4.0 declares beside it.
@@ -406,6 +413,7 @@ GROUP = {
     "libgee": "devario-libs",
     "babl": "devario-libs",
     "gegl": "devario-libs",
+    "poppler": "devario-libs",
     "gexiv2": "devario-libs",
     "gmime3": "devario-libs",
     "gspell": "devario-libs",
@@ -449,9 +457,9 @@ PROBE_PATH = {"sdl_image": {"libSDL_image-1.2.so": "libSDL_image.so"}}
 # gtk3 publishes libgdk-3.so=0-64 and libgtk-3.so=0-64 from 1:3.24.52-4 and gdk-pixbuf2
 # publishes libgdk_pixbuf-2.0.so=0-64 from 2.44.8-4, so gspell and gegl name those pins from
 # this batch; devario-core/gparted keeps naming the gtk3 pair bare until its own bump.
-# exiv2 0.28.9-1 publishes only bare libexiv2.so, jasper 4.2.9-2 only bare libjasper.so and
-# poppler-glib 26.08.0-1 only bare libpoppler-glib.so, so gexiv2, libgexiv2 and gegl name
-# those bare.
+# exiv2 0.28.9-1 publishes only bare libexiv2.so, so gexiv2, libgexiv2 and gegl name it
+# bare. jasper publishes libjasper.so=7-64 from 4.2.9-3 and poppler-glib publishes
+# libpoppler-glib.so=8-64 from 26.11.0-2, so gegl names both pins.
 UNPINNED_PROVIDERS = {
     "libkrb5.so",
     "libvulkan.so",
@@ -461,8 +469,6 @@ UNPINNED_PROVIDERS = {
     "libpolkit-agent-1.so",
     "libpolkit-gobject-1.so",
     "libexiv2.so",
-    "libjasper.so",
-    "libpoppler-glib.so",
 }
 
 ARRAY = re.compile(r"^(\s*)(\w+)(\+?)=\((.*?)\)", re.M | re.S)
