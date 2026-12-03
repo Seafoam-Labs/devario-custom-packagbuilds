@@ -91,6 +91,17 @@ prepare() {
 }
 
 build() {
+  # NTFS mount policy: in 2.42.x a blkid-detected NTFS is remapped to the in-kernel
+  # ntfs3 mounttype by the -Dntfs-mounttype meson option (built-in default "ntfs3"),
+  # which we deliberately leave unset. Do not point it at "ntfs": helper lookup
+  # follows the mounttype, so with our retained /usr/bin/mount.ntfs -> ntfs-3g
+  # symlink auto-detection would land on FUSE instead of on a kernel driver.
+  #
+  # 2.43 (PR #4583) drops the option in favour of config files, so the bump must ship
+  # /usr/lib/mount/fs.d/ntfs.conf with "mounttype = ntfs3" and "helper = none" to keep
+  # auto-mounts kernel-driven on every kernel (the 6.18 LTS has no ntfs.ko). Both keys
+  # apply to system-detected types only, so explicit -t ntfs and fstab records keep
+  # using the FUSE helper.
   local _meson_options=(
     -Dfs-search-path=/usr/bin:/usr/local/bin
 

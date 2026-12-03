@@ -9,7 +9,7 @@ pkgname=(
   udisks2-docs
 )
 pkgver=2.11.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Daemon, tools and libraries to access and manipulate disks, storage devices and technologies"
 arch=(x86_64)
 url="https://www.freedesktop.org/wiki/Software/udisks/"
@@ -124,6 +124,7 @@ package_udisks2() {
     'f2fs-tools: for F2FS support in libblockdev-fs'
     'less: for default pager of the udisksctl dump command'
     'nilfs-utils: for NILFS support in libblockdev-fs'
+    'ntfsprogs: for NTFS support in libblockdev-fs'
     'udftools: for UDF support in libblockdev-fs'
     'xfsprogs: for XFS support in libblockdev-fs'
   )

@@ -1,7 +1,7 @@
 pkgbase = udisks2
 	pkgdesc = Daemon, tools and libraries to access and manipulate disks, storage devices and technologies
 	pkgver = 2.11.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.freedesktop.org/wiki/Software/udisks/
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -77,6 +77,7 @@ pkgname = udisks2
 	optdepends = f2fs-tools: for F2FS support in libblockdev-fs
 	optdepends = less: for default pager of the udisksctl dump command
 	optdepends = nilfs-utils: for NILFS support in libblockdev-fs
+	optdepends = ntfsprogs: for NTFS support in libblockdev-fs
 	optdepends = udftools: for UDF support in libblockdev-fs
 	optdepends = xfsprogs: for XFS support in libblockdev-fs
 	provides = libudisks2.so
