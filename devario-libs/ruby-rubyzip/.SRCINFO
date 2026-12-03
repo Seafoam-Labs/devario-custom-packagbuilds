@@ -1,6 +1,6 @@
 pkgbase = ruby-rubyzip
 	pkgdesc = a ruby module for reading and writing zip files
-	pkgver = 3.4.1
+	pkgver = 3.7.1
 	pkgrel = 1
 	url = https://github.com/rubyzip/rubyzip
 	arch = any
@@ -14,8 +14,8 @@ pkgbase = ruby-rubyzip
 	makedepends = ruby-rdoc
 	depends = ruby
 	options = !emptydirs
-	source = https://github.com/rubyzip/rubyzip/archive/v3.4.1/ruby-rubyzip-3.4.1.tar.gz
-	sha512sums = 987a2ce2a94e4f967ada83795fdd155459d927b65c3b504df7859ac7dc79694d280e475cc0e2e7f5a24fbeab2967f9415149f8d765738993c424b868153ad4b9
-	b2sums = 886616167ea84aed39b9e9a195df9cbd82f480a8c4cfe674961614012a3d4111f62dce33d995793bd99b7295128ce1ab573cf57dfa159012ff38a14b672131cf
+	source = ruby-rubyzip-3.7.1.tar.gz::https://github.com/rubyzip/rubyzip/archive/refs/tags/v3.7.1.tar.gz
+	sha512sums = 3edda02a248ae876ee8e2e163b3fd071ca1d2be60d45801d08bebc158f790a4d823acbfd528520fe5d3c25ff1ad7f085f0ba41f4b654e8a832a57866028fa00d
+	b2sums = 0d2b835d36470a1215250ec68c68794e80fbfcd5f5bc00f605c94714b61b9693799ec10cab17d60aac53bbfa6d38be675cc17e4e22f5fd693a2056ff2665f4a1
 
 pkgname = ruby-rubyzip
