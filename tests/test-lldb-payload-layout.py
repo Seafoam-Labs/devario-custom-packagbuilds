@@ -8,7 +8,9 @@ This test re-runs package() over a recorded copy of the install output, holds th
 dependency metadata to what the published binaries actually link (readelf -d),
 and keeps the version in lockstep with the rest of the LLVM family. The stable
 payload set is asserted, not the full file list, so a version bump that adds or
-removes a tool fails on the payload diff, not here.
+removes a tool fails on the payload diff, not here. The build flags that make
+the synthesized install output real are asserted too: LLVM_BUILD_DOCS for the
+man pages and LLVM_BUILD_UTILS for lldb-tblgen.
 """
 
 import os
@@ -22,6 +24,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'devario-core' / 'lldb'
 
+# lldb-tblgen is a build tool, but it ships: llvm's CommandGuide documents it
+# and the 23.1.2 payload carried it.
 BINARIES = ['lldb', 'lldb-argdumper', 'lldb-dap', 'lldb-instr', 'lldb-mcp',
             'lldb-server', 'lldb-tblgen', 'yaml2macho-core']
 # The 11 non-API headers the install output puts directly under include/lldb.
@@ -246,6 +250,8 @@ class LldbPayloadLayout(unittest.TestCase):
                        '-DLLDB_ENABLE_TREESITTER=OFF',
                        '-DCMAKE_SKIP_INSTALL_RPATH=ON',
                        '-DLLDB_NO_INSTALL_DEFAULT_RPATH=ON',
+                       # Without this the man target has no install rule.
+                       '-DLLVM_BUILD_DOCS=ON',
                        '-DLLVM_ENABLE_SPHINX=ON',
                        '-DSPHINX_OUTPUT_HTML=OFF',
                        '-DSPHINX_OUTPUT_MAN=ON',
@@ -253,6 +259,8 @@ class LldbPayloadLayout(unittest.TestCase):
                        # website-only pages use directives the man build does
                        # not register; with -W the man target fails.
                        '-DSPHINX_WARNINGS_AS_ERRORS=OFF',
+                       # Without this lldb-tblgen is built but not installed.
+                       '-DLLVM_BUILD_UTILS=ON',
                        '-DLLVM_LINK_LLVM_DYLIB=ON',
                        '-DCLANG_LINK_CLANG_DYLIB=ON'):
             self.assertIn(option, text)

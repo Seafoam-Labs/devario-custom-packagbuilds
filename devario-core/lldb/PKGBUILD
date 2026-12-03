@@ -3,13 +3,14 @@
 
 pkgname=lldb
 pkgver=23.1.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Next generation, high-performance debugger"
 arch=('x86_64')
 url="https://lldb.llvm.org/"
 license=('Apache-2.0 WITH LLVM-exception')
-# liblldb links libclang-cpp and libLLVM directly, and the Debuginfod/SymStore
-# plugins statically link LLVMDebuginfod/LLVMHTTP, which carries libcurl.
+# liblldb links libclang-cpp and libLLVM directly, the Debuginfod/SymStore
+# plugins statically link LLVMDebuginfod/LLVMHTTP, which carries libcurl, and
+# the installed lldb-tblgen links libzstd directly.
 depends=("llvm-libs=$pkgver" "clang=$pkgver" 'zlib' 'zstd' 'xz' 'libedit'
          'ncurses' 'libxml2' 'curl' 'python' 'libgcc' 'libstdc++' 'glibc')
 # ClangConfig.cmake requires the exact LLVM version it was built against, so
@@ -46,6 +47,10 @@ build() {
     -DCMAKE_BUILD_TYPE=Release
     -DCMAKE_INSTALL_PREFIX=/usr
     -DCMAKE_SKIP_INSTALL_RPATH=ON
+    # AddSphinxTarget emits the man install rule only under LLVM_BUILD_DOCS.
+    # A standalone lldb build never reads llvm/CMakeLists.txt, where that
+    # option is declared, so it stays unset and `ninja install` ships no pages.
+    -DLLVM_BUILD_DOCS=ON
     -DLLVM_ENABLE_SPHINX=ON
     -DSPHINX_OUTPUT_HTML=OFF
     -DSPHINX_OUTPUT_MAN=ON
@@ -53,6 +58,10 @@ build() {
     # pages use automodapi/build-include directives that conf.py registers for
     # the HTML build only, so warnings-as-errors makes docs-lldb-man fail.
     -DSPHINX_WARNINGS_AS_ERRORS=OFF
+    # lldb-tblgen is built for the tablegen rules either way, but
+    # add_tablegen() installs it only under LLVM_BUILD_UTILS, which the
+    # standalone build also never initializes.
+    -DLLVM_BUILD_UTILS=ON
     -DLLVM_LINK_LLVM_DYLIB=ON
     -DCLANG_LINK_CLANG_DYLIB=ON
     -DLLVM_MAIN_SRC_DIR="$srcdir/llvm-project-$pkgver.src/llvm"
