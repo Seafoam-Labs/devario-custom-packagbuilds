@@ -3,7 +3,7 @@
 
 _name=pyproject-api
 pkgname=python-pyproject-api
-pkgver=1.12.5
+pkgver=1.12.6
 pkgrel=1
 pkgdesc="API to interact with the python pyproject.toml based projects"
 arch=(any)
@@ -22,10 +22,13 @@ makedepends=(
   'python-hatchling>=1.32.4'
   python-installer
   python-wheel
+  # pyproject-api 1.12.6+ enables the python-sbom hatch build hook; the
+  # [hatch] extra is satisfied by python-hatchling above
+  'python-sbom>=0.1.2'
 )
 source=($_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz)
-sha512sums=('f23531f33f692716576626411fc14086322c9f5955f866379932743447e74cc3383e52db467d4eceb1baa1dd185b6e67649c731fa5cd7eaaa18d5d3ad40b0693')
-b2sums=('5fc0ae913a7cb191e58d2a8d5045a8cef7ef89624196e48ef7f22b6c4eaa8120b3f4932131b471d797f7a08c3d8da6c6f0c372d78fa1cdf8c07f931ae2381968')
+sha512sums=('ec68557c64979df90a5878b2be963fc1387d75c7391882764717ab1a2fccaef71790851ab0290ffe6845cb92e36faa7f49c0d7263105a259aa703fab5d9f0921')
+b2sums=('26c12865d55797cd7003e3d4c8cfdb3593bc1a8ff6de8056ab42b4ca8c03500653fd032d9aa715b48e8ef29d7d38c0984dca260b0eb357c108a69bb577b73d71')
 
 build() {
   cd $_name-$pkgver
