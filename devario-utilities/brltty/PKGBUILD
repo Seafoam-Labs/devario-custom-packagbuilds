@@ -15,7 +15,7 @@ pkgname=(
   tcl-brltty
 )
 pkgver=6.9.1
-pkgrel=3
+pkgrel=4
 pkgdesc="Braille display driver for Linux/Unix"
 arch=(x86_64)
 url="https://brltty.app"
@@ -149,7 +149,8 @@ package_brltty() {
     'speech-dispatcher: speech-dispatcher driver'
     'tcl-brltty: for TCL bindings'
   )
-  provides=(libbrlapi.so)
+  # qemu 11.1.4 records libbrlapi.so=0.8-64, which a bare provision cannot satisfy.
+  provides=(libbrlapi.so 'libbrlapi.so=0.8-64')
   backup=(
     etc/brltty.conf
     etc/X11/xinit/xinitrc.d/90xbrlapi
@@ -164,6 +165,8 @@ package_brltty() {
   make -j1 INSTALL_ROOT="$pkgdir" install-dracut
   make -j1 INSTALL_ROOT="$pkgdir" install-polkit
   install -vDm 644 Documents/$pkgbase.conf -t "$pkgdir/etc/"
+
+  _verify_soname "$pkgdir/usr/lib/libbrlapi.so" libbrlapi.so.0.8 || return 1
 
   cd "$pkgdir"
 
@@ -238,4 +241,10 @@ package_tcl-brltty() {
   )
 
   mv -v $pkgname/* "$pkgdir"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

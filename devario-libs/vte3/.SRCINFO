@@ -1,7 +1,7 @@
 pkgbase = vte3
 	pkgdesc = Virtual Terminal Emulator widget
 	pkgver = 0.84.2
-	pkgrel = 3
+	pkgrel = 4
 	url = https://gitlab.gnome.org/GNOME/vte
 	arch = x86_64
 	license = LGPL-3.0-or-later
@@ -62,6 +62,7 @@ pkgname = vte3
 	depends = gtk3
 	depends = vte-common
 	provides = libvte-2.91.so
+	provides = libvte-2.91.so=0-64
 
 pkgname = vte3-utils
 	pkgdesc = VTE3 test utilities
@@ -97,6 +98,7 @@ pkgname = vte4
 	depends = gtk4
 	depends = vte-common
 	provides = libvte-2.91-gtk4.so
+	provides = libvte-2.91-gtk4.so=0-64
 
 pkgname = vte4-utils
 	pkgdesc = VTE4 test utilities

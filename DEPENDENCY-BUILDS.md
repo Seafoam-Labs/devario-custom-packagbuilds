@@ -287,6 +287,7 @@ git history.
 
 | Date | Gap | Closed by |
 | --- | --- | --- |
+| 2026-12-03 | `qemu 11.1.4-1` pins eight `libfoo.so=N-64` provisions its providers publish bare | seven provider releases: `spice 0.16.0-5`, `xdp-tools 1.6.3-3`, `libcbor 0.14.0-2`, `gtk3 1:3.24.52-4`, `gdk-pixbuf2 2.44.8-4`, `vte3 0.84.2-4`, `brltty 6.9.1-4`; the `qemu` recipe now names those pins as published, and `gegl`/`gspell` follow. Provision table and staging in [ABI-BUILDS.md](ABI-BUILDS.md) |
 | 2026-10-30 | `emacs` and `emacs-wayland` depended on a `libotf` nothing published | `libotf 0.9.16-6` (devario-libs); the `libxaw` drop and the `autoreconf -fiv` requirement are recorded in the recipe |
 | 2026-10-27 | PAM documentation needed DocBook 5 catalogs and an HTML-to-text renderer | `docbook5-xml 5.1-6`, `w3m 0.5.6-3`, then `pam 1.7.3-4` |
 | 2026-10-26 | `libsoup3` tests needed Quart and its HTTP/2 stack | nine Python recipes through `python-quart 0.23.1-1` |

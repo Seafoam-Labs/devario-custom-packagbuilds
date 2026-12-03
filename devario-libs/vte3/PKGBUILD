@@ -12,7 +12,7 @@ pkgname=(
   vte-docs
 )
 pkgver=0.84.2
-pkgrel=3
+pkgrel=4
 pkgdesc="Virtual Terminal Emulator widget"
 url="https://gitlab.gnome.org/GNOME/vte"
 arch=(x86_64)
@@ -128,9 +128,12 @@ package_vte3() {
     gtk3
     vte-common
   )
-  provides+=(libvte-2.91.so)
+  # qemu 11.1.4 records libvte-2.91.so=0-64, which a bare provision cannot satisfy.
+  provides+=(libvte-2.91.so 'libvte-2.91.so=0-64')
 
   mv vte3/* "$pkgdir"
+
+  _verify_soname "$pkgdir/usr/lib/libvte-2.91.so" libvte-2.91.so.0 || return 1
 }
 
 package_vte3-utils() {
@@ -159,9 +162,11 @@ package_vte4() {
     gtk4
     vte-common
   )
-  provides+=(libvte-2.91-gtk4.so)
+  provides+=(libvte-2.91-gtk4.so 'libvte-2.91-gtk4.so=0-64')
 
   mv vte4/* "$pkgdir"
+
+  _verify_soname "$pkgdir/usr/lib/libvte-2.91-gtk4.so" libvte-2.91-gtk4.so.0 || return 1
 }
 
 package_vte4-utils() {
@@ -187,6 +192,12 @@ package_vte-docs() {
   depends=()
 
   mv docs/* "$pkgdir"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim:set sw=2 sts=-1 et:

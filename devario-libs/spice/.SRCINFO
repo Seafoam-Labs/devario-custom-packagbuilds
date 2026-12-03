@@ -1,7 +1,7 @@
 pkgbase = spice
 	pkgdesc = SPICE server
 	pkgver = 0.16.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.spice-space.org
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -24,6 +24,7 @@ pkgbase = spice
 	depends = libgcc
 	depends = openssl
 	provides = libspice-server.so
+	provides = libspice-server.so=1-64
 	source = https://www.spice-space.org/download/releases/spice-server/spice-0.16.0.tar.bz2
 	source = https://www.spice-space.org/download/releases/spice-server/spice-0.16.0.tar.bz2.sig
 	source = https://src.fedoraproject.org/rpms/spice/raw/rawhide/f/0001-test-display-base-Fix-C-designated-initializer-for-a.patch

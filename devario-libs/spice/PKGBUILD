@@ -4,7 +4,7 @@
 
 pkgname=spice
 pkgver=0.16.0
-pkgrel=4
+pkgrel=5
 pkgdesc="SPICE server"
 arch=('x86_64')
 url="https://www.spice-space.org"
@@ -13,7 +13,8 @@ depends=('pixman' 'opus' 'libjpeg-turbo' 'glib2' 'libsasl' 'lz4' 'spice-protocol
          'glibc' 'libgcc' 'openssl')
 makedepends=('meson' 'python-pyparsing' 'glib2-devel')
 checkdepends=('gdk-pixbuf2' 'glib-networking')
-provides=('libspice-server.so')
+# qemu 11.1.4 records libspice-server.so=1-64, which a bare provision cannot satisfy.
+provides=('libspice-server.so' 'libspice-server.so=1-64')
 source=("https://www.spice-space.org/download/releases/spice-server/$pkgname-$pkgver.tar.bz2"{,.sig}
         "https://src.fedoraproject.org/rpms/spice/raw/rawhide/f/0001-test-display-base-Fix-C-designated-initializer-for-a.patch"
         "https://src.fedoraproject.org/rpms/spice/raw/rawhide/f/0001-inputs-Fix-keyboard-and-mouse-state-leaks-on-interfa.patch")
@@ -47,4 +48,12 @@ check() {
 
 package() {
   DESTDIR="$pkgdir" meson install -C build
+
+  _verify_soname "$pkgdir/usr/lib/libspice-server.so" libspice-server.so.1 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

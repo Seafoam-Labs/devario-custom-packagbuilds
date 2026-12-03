@@ -370,10 +370,31 @@ PINNED = {
         "libnettle.so": "libnettle.so=8-64",
         "libhogweed.so": "libhogweed.so=6-64",
     },
+    # Virtualization and the GTK 3 stack. qemu 11.1.4 records the versioned form of eight
+    # provisions whose providers published only the bare name, which left the whole split
+    # uninstallable: libxdp alone gates twenty qemu-system-* outputs. Every value here is the
+    # SONAME the published archive carries, read with `readelf -d`. brltty 6.9.1-4 declares
+    # libbrlapi.so=0.8-64 for qemu-chardev-baum but takes no row: its ten bare .so depends
+    # are a separate change, and none of them may name libicuuc.so=78-64 while the tree's
+    # icu 79 provision still waits to publish.
+    "gdk-pixbuf2": {"libgdk_pixbuf-2.0.so": "libgdk_pixbuf-2.0.so=0-64"},
+    "gtk3": {
+        "libgailutil-3.so": "libgailutil-3.so=0-64",
+        "libgdk-3.so": "libgdk-3.so=0-64",
+        "libgtk-3.so": "libgtk-3.so=0-64",
+    },
+    "libcbor": {"libcbor.so": "libcbor.so=0.14-64"},
+    "spice": {"libspice-server.so": "libspice-server.so=1-64"},
+    "vte3": {
+        "libvte-2.91.so": "libvte-2.91.so=0-64",
+        "libvte-2.91-gtk4.so": "libvte-2.91-gtk4.so=0-64",
+    },
+    "xdp-tools": {"libxdp.so": "libxdp.so=1-64"},
 }
 
 # rtaudio, sdl_image and the libsidplayfp trio live in devario-libs, and
 # graphicsmagick lives in devario-entertainment; the guard follows the recipe, not the group.
+# libcbor, spice and vte3 join the devario-libs set, and xdp-tools lives in devario-utilities.
 GROUP = {
     "rtaudio": "devario-libs",
     "sdl_image": "devario-libs",
@@ -390,6 +411,10 @@ GROUP = {
     "libgexiv2": "devario-libs",
     "xapian-core": "devario-libs",
     "nettle3": "devario-libs",
+    "libcbor": "devario-libs",
+    "spice": "devario-libs",
+    "vte3": "devario-libs",
+    "xdp-tools": "devario-utilities",
 }
 
 # The gexiv2 row is served by the folder named after its row, gexiv2-common, because that
@@ -413,23 +438,21 @@ PROBE_PATH = {"sdl_image": {"libSDL_image-1.2.so": "libSDL_image.so"}}
 # vulkan-icd-loader 1.4.364-1 publishes only bare libvulkan.so, so libplacebo names it bare.
 # gtk4 1:4.24.1-2 publishes only bare libgtk-4.so, so libadwaita names it bare and pinning
 # gtk4 itself is a separate change on that recipe with its own pkgrel bump.
-# gtk3 1:3.24.52-3 likewise publishes only bare libgdk-3.so and libgtk-3.so, so gparted
-# names both bare while its other eleven .so depends name the pinned forms their providers carry.
-# exiv2 0.28.9-1 publishes only bare libexiv2.so, gdk-pixbuf2 2.44.8-3 only bare
-# libgdk_pixbuf-2.0.so, jasper 4.2.9-2 only bare libjasper.so and poppler-glib 26.08.0-1
-# only bare libpoppler-glib.so, so gexiv2, libgexiv2 and gegl name those four bare.
+# gtk3 publishes libgdk-3.so=0-64 and libgtk-3.so=0-64 from 1:3.24.52-4 and gdk-pixbuf2
+# publishes libgdk_pixbuf-2.0.so=0-64 from 2.44.8-3, so gspell and gegl name those pins from
+# this batch; devario-core/gparted keeps naming the gtk3 pair bare until its own bump.
+# exiv2 0.28.9-1 publishes only bare libexiv2.so, jasper 4.2.9-2 only bare libjasper.so and
+# poppler-glib 26.08.0-1 only bare libpoppler-glib.so, so gexiv2, libgexiv2 and gegl name
+# those bare.
 UNPINNED_PROVIDERS = {
     "libkrb5.so",
     "libvulkan.so",
     "libgtk-4.so",
-    "libgdk-3.so",
-    "libgtk-3.so",
     "libblkid.so",
     "libfdisk.so",
     "libpolkit-agent-1.so",
     "libpolkit-gobject-1.so",
     "libexiv2.so",
-    "libgdk_pixbuf-2.0.so",
     "libjasper.so",
     "libpoppler-glib.so",
 }

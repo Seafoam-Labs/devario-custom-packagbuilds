@@ -4,7 +4,7 @@
 pkgbase=xdp-tools
 pkgname=(xdp-tools libxdp)
 pkgver=1.6.3
-pkgrel=2
+pkgrel=3
 pkgdesc='Utilities and example programs for use with XDP'
 url='https://github.com/xdp-project/xdp-tools'
 license=('GPL' 'LGPL' 'BSD2')
@@ -30,7 +30,7 @@ build() {
 package_xdp-tools() {
   cd "${pkgname}-${pkgver}"
   pkgdesc="Utilities and example programs for use with XDP"
-  depends=("libxdp" 'libpcap.so' 'libbpf')
+  depends=("libxdp" 'libpcap.so=1-64' 'libbpf')
   export DESTDIR="${pkgdir}"
   export SBINDIR="/usr/bin"
   export PREFIX="/usr"
@@ -49,12 +49,21 @@ package_xdp-tools() {
 package_libxdp() {
   cd "${pkgbase}-${pkgver}"
   pkgdesc="The libxdp package contains the libxdp library for managing XDP programs"
-  provides=('libxdp.so')
+  # qemu 11.1.4 records libxdp.so=1-64, which a bare provision cannot satisfy.
+  provides=('libxdp.so' 'libxdp.so=1-64')
   export DESTDIR="${pkgdir}"
   export SBINDIR="/usr/bin"
   export PREFIX="/usr"
   make libxdp_install V=1
 
+  _verify_soname "${pkgdir}/usr/lib/libxdp.so" libxdp.so.1 || return 1
+
   install -d "${pkgdir}/usr/share/licenses/${pkgname}"
   install -Dm644 LICENSE LICENSES/* -t "${pkgdir}/usr/share/licenses/${pkgname}"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

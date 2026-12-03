@@ -1,7 +1,7 @@
 pkgbase = gegl
 	pkgdesc = Graph based image processing framework
 	pkgver = 0.4.72
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.gegl.org/
 	arch = x86_64
 	license = GPL-3.0-or-later OR LGPL-3.0-or-later
@@ -19,7 +19,7 @@ pkgbase = gegl
 	depends = cairo
 	depends = libcairo.so=2-64
 	depends = gdk-pixbuf2
-	depends = libgdk_pixbuf-2.0.so
+	depends = libgdk_pixbuf-2.0.so=0-64
 	depends = glib2
 	depends = libgio-2.0.so=0-64
 	depends = libglib-2.0.so=0-64

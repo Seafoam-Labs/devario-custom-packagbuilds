@@ -11,7 +11,7 @@ pkgname=(
   gtk3-docs
 )
 pkgver=3.24.52
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc="GObject-based multi-platform GUI toolkit"
 url="https://www.gtk.org/"
@@ -116,16 +116,25 @@ package_gtk3() {
     'papers: default print previewer'
     'evince: legacy print previewer'
   )
+  # qemu 11.1.4 and the other GTK 3 consumers record the versioned form, which a bare
+  # provision cannot satisfy.
   provides=(
     gtk3-print-backends
     libgailutil-3.so
     libgdk-3.so
     libgtk-3.so
+    'libgailutil-3.so=0-64'
+    'libgdk-3.so=0-64'
+    'libgtk-3.so=0-64'
   )
   conflicts=(gtk3-print-backends)
   replaces=("gtk3-print-backends<=3.22.26-1")
 
   meson install -C build --destdir "$pkgdir"
+
+  _verify_soname "$pkgdir/usr/lib/libgailutil-3.so" libgailutil-3.so.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libgdk-3.so" libgdk-3.so.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libgtk-3.so" libgtk-3.so.0 || return 1
 
   install -Dm644 /dev/stdin "$pkgdir/usr/share/gtk-3.0/settings.ini" <<END
 [Settings]
@@ -173,6 +182,12 @@ package_gtk3-docs() {
   pkgdesc+=" (documentation)"
   depends=()
   mv docs/* "$pkgdir"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim:set sw=2 sts=-1 et:

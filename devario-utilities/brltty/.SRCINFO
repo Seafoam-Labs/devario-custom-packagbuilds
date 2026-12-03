@@ -1,7 +1,7 @@
 pkgbase = brltty
 	pkgdesc = Braille display driver for Linux/Unix
 	pkgver = 6.9.1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://brltty.app
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -96,6 +96,7 @@ pkgname = brltty
 	optdepends = speech-dispatcher: speech-dispatcher driver
 	optdepends = tcl-brltty: for TCL bindings
 	provides = libbrlapi.so
+	provides = libbrlapi.so=0.8-64
 	backup = etc/brltty.conf
 	backup = etc/X11/xinit/xinitrc.d/90xbrlapi
 

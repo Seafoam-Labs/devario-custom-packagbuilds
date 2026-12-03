@@ -1,7 +1,7 @@
 pkgbase = xdp-tools
 	pkgdesc = Utilities and example programs for use with XDP
 	pkgver = 1.6.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/xdp-project/xdp-tools
 	arch = x86_64
 	license = GPL
@@ -27,9 +27,10 @@ pkgbase = xdp-tools
 pkgname = xdp-tools
 	pkgdesc = Utilities and example programs for use with XDP
 	depends = libxdp
-	depends = libpcap.so
+	depends = libpcap.so=1-64
 	depends = libbpf
 
 pkgname = libxdp
 	pkgdesc = The libxdp package contains the libxdp library for managing XDP programs
 	provides = libxdp.so
+	provides = libxdp.so=1-64

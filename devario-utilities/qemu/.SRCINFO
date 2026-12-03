@@ -181,7 +181,7 @@ pkgname = qemu-audio-spice
 	depends = qemu-common=11.1.4-1
 	depends = qemu-ui-spice-core=11.1.4-1
 	depends = spice
-	depends = libspice-server.so
+	depends = libspice-server.so=1-64
 
 pkgname = qemu-block-curl
 	pkgdesc = QEMU curl block driver
@@ -223,7 +223,7 @@ pkgname = qemu-block-ssh
 pkgname = qemu-chardev-baum
 	pkgdesc = QEMU Baum chardev driver
 	depends = brltty
-	depends = libbrlapi.so
+	depends = libbrlapi.so=0.8-64
 	depends = glibc
 	depends = libgcc
 	depends = qemu-common=11.1.4-1
@@ -234,7 +234,7 @@ pkgname = qemu-chardev-spice
 	depends = qemu-common=11.1.4-1
 	depends = qemu-ui-spice-core=11.1.4-1
 	depends = spice
-	depends = libspice-server.so
+	depends = libspice-server.so=1-64
 
 pkgname = qemu-docs
 	pkgdesc = A generic and open source machine emulator and virtualizer - documentation
@@ -266,7 +266,7 @@ pkgname = qemu-hw-display-qxl
 	depends = qemu-common=11.1.4-1
 	depends = qemu-ui-spice-core=11.1.4-1
 	depends = spice
-	depends = libspice-server.so
+	depends = libspice-server.so=1-64
 
 pkgname = qemu-hw-display-virtio-gpu
 	pkgdesc = QEMU virtio-gpu display device
@@ -416,7 +416,7 @@ pkgname = qemu-system-aarch64
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -464,7 +464,7 @@ pkgname = qemu-system-alpha
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -511,7 +511,7 @@ pkgname = qemu-system-arm
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -559,7 +559,7 @@ pkgname = qemu-system-avr
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -603,7 +603,7 @@ pkgname = qemu-system-hexagon
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -648,7 +648,7 @@ pkgname = qemu-system-hppa
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -695,7 +695,7 @@ pkgname = qemu-system-loongarch64
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -741,7 +741,7 @@ pkgname = qemu-system-m68k
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -785,7 +785,7 @@ pkgname = qemu-system-microblaze
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -831,7 +831,7 @@ pkgname = qemu-system-mips
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -878,7 +878,7 @@ pkgname = qemu-system-or1k
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -924,7 +924,7 @@ pkgname = qemu-system-ppc
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -972,7 +972,7 @@ pkgname = qemu-system-riscv
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1021,7 +1021,7 @@ pkgname = qemu-system-rx
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1066,7 +1066,7 @@ pkgname = qemu-system-s390x
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1113,7 +1113,7 @@ pkgname = qemu-system-sh4
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1159,7 +1159,7 @@ pkgname = qemu-system-sparc
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1206,7 +1206,7 @@ pkgname = qemu-system-tricore
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1250,7 +1250,7 @@ pkgname = qemu-system-x86
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1269,7 +1269,7 @@ pkgname = qemu-system-x86
 	depends = dtc
 	depends = edk2-ovmf
 	depends = libcbor
-	depends = libcbor.so
+	depends = libcbor.so=0.14-64
 	depends = qemu-system-x86-firmware=11.1.4-1
 	depends = seabios
 	depends = systemd-libs
@@ -1302,7 +1302,7 @@ pkgname = qemu-system-xtensa
 	depends = liburing
 	depends = liburing.so
 	depends = libxdp
-	depends = libxdp.so
+	depends = libxdp.so=1-64
 	depends = lzo
 	depends = ndctl
 	depends = numactl
@@ -1413,14 +1413,14 @@ pkgname = qemu-ui-gtk
 	pkgdesc = QEMU GTK UI driver
 	depends = cairo
 	depends = gdk-pixbuf2
-	depends = libgdk_pixbuf-2.0.so
+	depends = libgdk_pixbuf-2.0.so=0-64
 	depends = glib2
 	depends = libgobject-2.0.so
 	depends = libglib-2.0.so
 	depends = glibc
 	depends = gtk3
-	depends = libgdk-3.so
-	depends = libgtk-3.so
+	depends = libgdk-3.so=0-64
+	depends = libgtk-3.so=0-64
 	depends = libepoxy
 	depends = libgcc
 	depends = libx11
@@ -1429,7 +1429,7 @@ pkgname = qemu-ui-gtk
 	depends = qemu-common=11.1.4-1
 	depends = qemu-ui-opengl
 	depends = vte3
-	depends = libvte-2.91.so
+	depends = libvte-2.91.so=0-64
 
 pkgname = qemu-ui-opengl
 	pkgdesc = QEMU OpenGL UI driver
@@ -1473,7 +1473,7 @@ pkgname = qemu-ui-spice-core
 	depends = qemu-common=11.1.4-1
 	depends = qemu-ui-opengl=11.1.4-1
 	depends = spice
-	depends = libspice-server.so
+	depends = libspice-server.so=1-64
 
 pkgname = qemu-user
 	pkgdesc = QEMU user mode emulation

@@ -4,17 +4,18 @@
 
 pkgname=gegl
 pkgver=0.4.72
-pkgrel=4
+pkgrel=5
 pkgdesc='Graph based image processing framework'
 arch=('x86_64')
 url='https://www.gegl.org/'
 license=('GPL-3.0-or-later OR LGPL-3.0-or-later')
 # Pinned against the provisions their published providers declare. babl belongs to this
-# batch and stages before gegl, so its pin resolves once the batch publishes. gdk-pixbuf2,
-# jasper and poppler-glib publish bare only, so those three stay bare.
+# batch and stages before gegl, so its pin resolves once the batch publishes. jasper and
+# poppler-glib publish bare only, so those two stay bare, and gdk-pixbuf2 stages here for
+# the same reason as babl: its libgdk_pixbuf-2.0.so=0-64 arrives with 2.44.8-4.
 depends=('babl' 'libbabl-0.1.so=0-64'
          'cairo' 'libcairo.so=2-64'
-         'gdk-pixbuf2' 'libgdk_pixbuf-2.0.so'
+         'gdk-pixbuf2' 'libgdk_pixbuf-2.0.so=0-64'
          'glib2' 'libgio-2.0.so=0-64' 'libglib-2.0.so=0-64' 'libgmodule-2.0.so=0-64' 'libgobject-2.0.so=0-64'
          'glibc'
          'jasper' 'libjasper.so'

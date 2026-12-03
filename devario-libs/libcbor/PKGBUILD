@@ -4,7 +4,7 @@
 
 pkgname=libcbor
 pkgver=0.14.0
-pkgrel=1
+pkgrel=2
 pkgdesc='C library for parsing and generating CBOR, the general-purpose schema-less binary data format'
 url='https://github.com/PJK/libcbor'
 arch=('x86_64')
@@ -14,7 +14,8 @@ makedepends=(
   'cmake'
   'cmocka'
 )
-provides=('libcbor.so')
+# qemu 11.1.4 records libcbor.so=0.14-64, which a bare provision cannot satisfy.
+provides=('libcbor.so' 'libcbor.so=0.14-64')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
 sha512sums=('e580543d9cb567d484e14c3057c5c1672f012879abe3f04ead64bf0f14b95b986fcc26602b0ffc2b247e9bfbd8a914d676c25d4f62230ac8fd5a6727f7d34595')
 b2sums=('c95ce44fd602f53efd6ef1d537f765e9addff0a61cfda0ae852c525692311b4e01725d085ca7700d3018d69ba3e25422168d903cb5e4e53a2c3c277fe63a3518')
@@ -35,7 +36,16 @@ check() {
 
 package() {
   DESTDIR="${pkgdir}" cmake --install build
+
+  _verify_soname "${pkgdir}/usr/lib/libcbor.so" libcbor.so.0.14 || return 1
+
   cd "${pkgname}-${pkgver}"
   install -vDm 644 -t "${pkgdir}/usr/share/doc/${pkgname}" README.md CHANGELOG.md
   install -vDm 644 -t "${pkgdir}/usr/share/licenses/${pkgname}" LICENSE.md
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

@@ -10,7 +10,7 @@ pkgname=(
   gdk-pixbuf2-docs
 )
 pkgver=2.44.8
-pkgrel=3
+pkgrel=4
 pkgdesc="An image loading library"
 url="https://gitlab.gnome.org/GNOME/gdk-pixbuf"
 arch=(x86_64)
@@ -79,9 +79,12 @@ package_gdk-pixbuf2() {
     "libopenraw: Load .arw, .cr2, .crw, .dng, .erf, .mrw, .nef, .orf, .pef and .raf"
     "libwmf: Load .apm and .wmf"
   )
-  provides=(libgdk_pixbuf-2.0.so)
+  # qemu 11.1.4 records libgdk_pixbuf-2.0.so=0-64, which a bare provision cannot satisfy.
+  provides=(libgdk_pixbuf-2.0.so 'libgdk_pixbuf-2.0.so=0-64')
 
   meson install -C build --destdir "$pkgdir"
+
+  _verify_soname "$pkgdir/usr/lib/libgdk_pixbuf-2.0.so" libgdk_pixbuf-2.0.so.0 || return 1
 
   mkdir -p doc/usr/share
   mv {"$pkgdir",doc}/usr/share/doc
@@ -94,6 +97,12 @@ package_gdk-pixbuf2-docs() {
   depends=()
 
   mv doc/* "$pkgdir"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim:set sw=2 sts=-1 et:

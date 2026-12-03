@@ -164,7 +164,7 @@ _qemu_system_deps=(
   libseccomp libseccomp.so
   libslirp libslirp.so
   liburing liburing.so
-  libxdp libxdp.so
+  libxdp libxdp.so=1-64
   lzo
   ndctl
   numactl libnuma.so
@@ -669,7 +669,7 @@ package_qemu-audio-sdl() {
 
 package_qemu-audio-spice() {
   pkgdesc="QEMU spice audio driver"
-  depends=(glibc qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so)
+  depends=(glibc qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so=1-64)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -711,14 +711,14 @@ package_qemu-block-ssh() {
 
 package_qemu-chardev-baum() {
   pkgdesc="QEMU Baum chardev driver"
-  depends=(brltty libbrlapi.so glibc libgcc qemu-common=$pkgver-$pkgrel)
+  depends=(brltty libbrlapi.so=0.8-64 glibc libgcc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-chardev-spice() {
   pkgdesc="QEMU spice chardev driver"
-  depends=(glibc qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so)
+  depends=(glibc qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so=1-64)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -748,7 +748,7 @@ package_qemu-guest-agent() {
 
 package_qemu-hw-display-qxl() {
   pkgdesc="QEMU QXL display device"
-  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so)
+  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so=1-64)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1010,7 +1010,7 @@ package_qemu-system-tricore() {
 
 package_qemu-system-x86() {
   pkgdesc="QEMU system emulator for x86"
-  depends=("${_qemu_system_deps[@]}" dtc edk2-ovmf libcbor libcbor.so qemu-system-x86-firmware=$pkgver-$pkgrel seabios systemd-libs libudev.so)
+  depends=("${_qemu_system_deps[@]}" dtc edk2-ovmf libcbor libcbor.so=0.14-64 qemu-system-x86-firmware=$pkgver-$pkgrel seabios systemd-libs libudev.so)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1116,17 +1116,17 @@ package_qemu-ui-gtk() {
   pkgdesc="QEMU GTK UI driver"
   depends=(
     cairo
-    gdk-pixbuf2 libgdk_pixbuf-2.0.so
+    gdk-pixbuf2 libgdk_pixbuf-2.0.so=0-64
     glib2 libgobject-2.0.so libglib-2.0.so
     glibc
-    gtk3 libgdk-3.so libgtk-3.so
+    gtk3 libgdk-3.so=0-64 libgtk-3.so=0-64
     libepoxy
     libgcc
     libx11
     pixman libpixman-1.so
     qemu-common=$pkgver-$pkgrel
     qemu-ui-opengl
-    vte3 libvte-2.91.so
+    vte3 libvte-2.91.so=0-64
   )
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
@@ -1155,7 +1155,7 @@ package_qemu-ui-spice-app() {
 
 package_qemu-ui-spice-core() {
   pkgdesc="QEMU spice core UI driver"
-  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-opengl=$pkgver-$pkgrel spice libspice-server.so)
+  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-opengl=$pkgver-$pkgrel spice libspice-server.so=1-64)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }

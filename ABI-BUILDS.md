@@ -765,3 +765,73 @@ rejection of wrong or missing ELF libraries, separate package identities and
 provisions, and the upgrade order. `mm-common` bootstraps from the legacy
 `libsigc++` and `libsigc++-docs` only, so it has no dependency on the new sigc++
 package.
+
+## The qemu 11.1.4 split pins eight provisions its providers published bare
+
+`qemu-desktop`, `qemu-base` and the rest of the published `qemu 11.1.4-1` split will not
+install: the solver reports `libspice-server.so=1-64`, `libxdp.so=1-64`,
+`libcbor.so=0.14-64`, `libgtk-3.so=0-64`, `libgdk-3.so=0-64`, `libgdk_pixbuf-2.0.so=0-64`,
+`libvte-2.91.so=0-64` and `libbrlapi.so=0.8-64` as unsatisfiable. Shelly turns a bare
+`libfoo.so` depend into the SONAME-pinned form while packaging, so the published archives
+ask for those eight strings while the seven providers named above still advertise only the
+unversioned name. The fan-in is wide: `libxdp.so=1-64` alone gates all twenty
+`qemu-system-*` outputs, `libspice-server.so=1-64` gates four, and `gimp` hits the same wall
+from the gtk3 and gdk-pixbuf2 side. Across the twelve databases read here, 33 published
+packages name one of these ten provisions; with the seven releases below they all resolve.
+
+The providers declare the pinned form beside the retained bare one, behind an ELF64/SONAME
+probe in their packaging function. Every version below is the SONAME the published archive
+carries, read with `readelf -d` on the downloaded package rather than derived from recipe text.
+
+| Recipe | Required release | Explicit provision | Gated qemu outputs |
+| --- | --- | --- | --- |
+| [spice](devario-libs/spice/PKGBUILD) | `0.16.0-5` | `libspice-server.so=1-64` | `qemu-audio-spice`, `qemu-chardev-spice`, `qemu-hw-display-qxl`, `qemu-ui-spice-core` |
+| [xdp-tools](devario-utilities/xdp-tools/PKGBUILD) | `1.6.3-3` | `libxdp.so=1-64` (the `libxdp` output) | every `qemu-system-*` |
+| [libcbor](devario-libs/libcbor/PKGBUILD) | `0.14.0-2` | `libcbor.so=0.14-64` | `qemu-system-x86` |
+| [gtk3](devario-core/gtk3/PKGBUILD) | `1:3.24.52-4` | `libgtk-3.so=0-64`, `libgdk-3.so=0-64`, `libgailutil-3.so=0-64` | `qemu-ui-gtk` |
+| [gdk-pixbuf2](devario-core/gdk-pixbuf2/PKGBUILD) | `2.44.8-4` | `libgdk_pixbuf-2.0.so=0-64` | `qemu-ui-gtk` |
+| [vte3](devario-libs/vte3/PKGBUILD) | `0.84.2-4` | `libvte-2.91.so=0-64`, `libvte-2.91-gtk4.so=0-64` | `qemu-ui-gtk` |
+| [brltty](devario-utilities/brltty/PKGBUILD) | `6.9.1-4` | `libbrlapi.so=0.8-64` | `qemu-chardev-baum` |
+
+`qemu` itself names all eight pinned forms now, which is what its published archives record,
+so nothing about the running `qemu 11.1.4-1` changes: no rebuild is needed, only the seven
+providers above. Publish them and refresh the worker's repository database, and the existing
+qemu packages install. Only `xdp-tools`, `gtk3`, `vte3`, `gdk-pixbuf2` and `brltty` split, so
+ship each bumped base's siblings with it: `libxdp` beside `xdp-tools`, `gtk3-demos` and
+`gtk3-docs` beside `gtk3`, `vte-common`, `vte3-utils`, `vte4`, `vte4-utils` and `vte-docs`
+beside `vte3`, `gdk-pixbuf2-docs`, and brltty's six udev, dracut and language-binding outputs.
+
+Two consumers already pinning from this tree follow the same staging as babl before gegl:
+[gegl](devario-libs/gegl/PKGBUILD) `0.4.72-5` names `libgdk_pixbuf-2.0.so=0-64` and
+[gspell](devario-libs/gspell/PKGBUILD) `1.14.6-2` names `libgtk-3.so=0-64`, and the `libxdp`
+output's own base pins `libpcap.so=1-64` in the same pass. Because every recipe keeps the bare
+provision too, the consumers that still name the unversioned form — `gimp`, `gparted`, `emacs`,
+`libfido2`, `spice-gtk` — stay installable and can be pinned as each of them is next rebuilt.
+`brltty` keeps its ten bare `.so` depends: `libicuuc.so` in particular must not name
+`78-64` while the tree's icu already declares the `79` provision.
+
+Build each provider from its directory, then verify the archive metadata before publishing:
+
+```sh
+(cd devario-libs/spice && shelly build --isolated --check "$PWD/PKGBUILD")
+bsdtar -xOf spice-0.16.0-5-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
+```
+
+`python3 tests/test-abi-soname-pins.py` guards the seven recipes' paired provisions, their
+probes and their consumers' pins; `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left
+the unpinned-provider register with this batch. Follow-ups of the same shape remain for 22
+published packages over 12 provisions: `device-mapper` for `parted` and the `libblockdev-*`
+splits, `dbus` for `libpcap`, `dav1d` for `ffmpeg`, `tdb` and `libtevent` for `samba` and
+`ldb`, polkit for `udisks2`, `pkcs11-helper` for `openvpn`, and the `libheif`,
+`libgirepository-1.0` and `libpoppler-glib` pins `gimp` carries. That `gimp` record also holds
+`libgegl-npd-0.4.so=libgegl-npd-0.4.so-64`, which no SONAME can ever provide: the scanner
+pinned a library whose own SONAME carries no version. `lib32-gdk-pixbuf2` also still
+declares `libgdk_pixbuf-2.0.so` bare, with no `=0-32` form and no probe.
+
+Validation: all ten touched recipes pass `bash -n` and regenerate `.SRCINFO` through
+`shelly build --makesrcinfo`, each regenerated file differing from its committed one only by
+the intended pkgrel, provision and depend lines. Run against the published archives, the ten
+probes accept the matching ELF64 SONAMEs and reject a wrong one. The full suite passes except
+`tests/test-electron-provider-layout.py`, which fails identically before this change.
+No provider was rebuilt or published here, so the install failure stays live until the seven
+releases land in the databases.
