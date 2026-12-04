@@ -271,8 +271,6 @@ class ContainerBaseRecipeTests(unittest.TestCase):
             path = pkgdir / directory
             self.assertTrue(path.is_dir(), directory)
             self.assertEqual(list(path.iterdir()), [], directory)
-        sysusers = pkgdir / 'usr/lib/sysusers.d/alpm.conf'
-        self.assertEqual(sysusers.read_text(), 'u alpm - "Shelly Package Management" -\n')
         wants = pkgdir / 'usr/lib/systemd/system/sockets.target.wants'
         self.assertEqual(sorted(os.listdir(wants)),
                          sorted(f'{unit}@etc-shelly.d-gnupg.socket' for unit in SOCKET_UNITS))
@@ -281,15 +279,16 @@ class ContainerBaseRecipeTests(unittest.TestCase):
                              f'../{unit}@.socket')
 
     def test_shared_state_matches_devario_base(self):
-        # package() duplicates devario-base's state directories, sysusers entry
-        # and socket activation links; keep the copies from drifting apart.
+        # package() duplicates devario-base's state directories and socket
+        # activation links; keep the copies from drifting apart. The alpm
+        # sysusers entry is not duplicated: RLPM resolves its download sandbox
+        # user from DownloadUser, which this configuration leaves unset.
         container = stage_package(self, RECIPE)
         base = stage_package(self, BASE_RECIPE)
         for directory in STATE_DIRECTORIES:
             self.assertTrue((base / directory).is_dir(), directory)
             self.assertTrue((container / directory).is_dir(), directory)
-        sysusers = 'usr/lib/sysusers.d/alpm.conf'
-        self.assertEqual((container / sysusers).read_bytes(), (base / sysusers).read_bytes())
+        self.assertFalse((container / 'usr/lib/sysusers.d/alpm.conf').exists())
         wants = 'usr/lib/systemd/system/sockets.target.wants'
         self.assertEqual(sorted(os.listdir(container / wants)), sorted(os.listdir(base / wants)))
         for name in os.listdir(base / wants):

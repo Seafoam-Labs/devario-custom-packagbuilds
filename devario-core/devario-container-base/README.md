@@ -19,10 +19,13 @@ consumes it and the reasoning below live in `devario-os/docs/CONTAINERS.md`.
   `DisableSandboxNetwork` added, because an unprivileged container cannot
   unshare a network namespace and the RLPM hook worker would abort, and
   `DownloadUser` removed, because nothing here creates that user.
-- The Shelly state directories, the `alpm` sysusers entry and the gpg-agent
-  socket activation links that `devario-base` ships on an installed system.
-  Inside an OCI container they are inert — this set has no systemd — and exist
-  for the nspawn bootstrap root, which `systemd-nspawn` does boot.
+- The Shelly state directories and the gpg-agent socket activation links that
+  `devario-base` ships on an installed system. Inside an OCI container they are
+  inert — this set has no systemd — and exist for the nspawn bootstrap root,
+  which `systemd-nspawn` does boot. The `alpm` sysusers entry is deliberately
+  not duplicated: it belongs to the libalpm backend, and RLPM resolves its
+  download sandbox user from `DownloadUser`, which this configuration leaves
+  unset.
 - `/usr/bin/devario-container-entrypoint`, which creates the package-signing
   keyring on first run. A container does not boot systemd, so
   `shelly-keyring-init.service` cannot run, and a baked keyring would
