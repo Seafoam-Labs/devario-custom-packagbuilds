@@ -1,7 +1,7 @@
 pkgbase = vulkan-tools
 	pkgdesc = Vulkan information and demonstration tools
-	pkgver = 1.4.363.0
-	pkgrel = 2
+	pkgver = 1.4.370
+	pkgrel = 1
 	url = https://github.com/KhronosGroup/Vulkan-Tools
 	arch = x86_64
 	groups = vulkan-devel
@@ -11,7 +11,7 @@ pkgbase = vulkan-tools
 	makedepends = libxrandr
 	makedepends = ninja
 	makedepends = python
-	makedepends = vulkan-headers>=1.4.363
+	makedepends = vulkan-headers>=1.4.370
 	makedepends = wayland-protocols
 	depends = glibc
 	depends = libgcc
@@ -20,7 +20,7 @@ pkgbase = vulkan-tools
 	depends = libxcb
 	depends = vulkan-icd-loader
 	depends = wayland
-	source = vulkan-tools-1.4.363.0.tar.gz::https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
-	sha256sums = 6cbeb83294434e636a0c78760f1a6dfe3e50c1bab0cffa154603ce73e70508f1
+	source = vulkan-tools-1.4.370.tar.gz::https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/v1.4.370.tar.gz
+	sha256sums = 4fe87d99a7fcdf576da8fd47f54bca220851f25e459cd1625db2fd6b59fc2221
 
 pkgname = vulkan-tools

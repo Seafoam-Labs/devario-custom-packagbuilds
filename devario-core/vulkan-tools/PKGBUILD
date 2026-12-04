@@ -1,6 +1,10 @@
 pkgname=vulkan-tools
-pkgver=1.4.363.0
-pkgrel=2
+# Vulkan-Headers 1.4.370 removed VK_KHR_portability_subset, and vulkaninfo keeps
+# referencing it up to and including 1.4.369 - a build below the stack's
+# vulkan-headers version then fails to compile. Upstream publishes no
+# vulkan-sdk-* tag past 1.4.363.0, so track the plain v$pkgver tags.
+pkgver=1.4.370
+pkgrel=1
 pkgdesc='Vulkan information and demonstration tools'
 arch=('x86_64')
 url='https://github.com/KhronosGroup/Vulkan-Tools'
@@ -12,15 +16,15 @@ makedepends=(
   'libxrandr'
   'ninja'
   'python'
-  'vulkan-headers>=1.4.363'
+  'vulkan-headers>=1.4.370'
   'wayland-protocols'
 )
 groups=('vulkan-devel')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/vulkan-sdk-${pkgver}.tar.gz")
-sha256sums=('6cbeb83294434e636a0c78760f1a6dfe3e50c1bab0cffa154603ce73e70508f1')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('4fe87d99a7fcdf576da8fd47f54bca220851f25e459cd1625db2fd6b59fc2221')
 
 build() {
-  cmake -S "$srcdir/Vulkan-Tools-vulkan-sdk-$pkgver" -B build -G Ninja \
+  cmake -S "$srcdir/Vulkan-Tools-$pkgver" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
@@ -36,6 +40,6 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
-  install -Dm644 "$srcdir/Vulkan-Tools-vulkan-sdk-$pkgver/LICENSE.txt" \
+  install -Dm644 "$srcdir/Vulkan-Tools-$pkgver/LICENSE.txt" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
 }
