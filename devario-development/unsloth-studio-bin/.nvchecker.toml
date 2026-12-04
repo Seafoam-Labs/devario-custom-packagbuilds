@@ -1,0 +1,7 @@
+[unsloth-studio-bin]
+source = "github"
+github = "unslothai/unsloth"
+use_max_tag = true
+include_regex = "^v\\d+\\.\\d+\\.\\d+-beta$"
+from_pattern = "^v(\\d+\\.\\d+\\.\\d+)-beta$"
+to_pattern = "\\1.beta"

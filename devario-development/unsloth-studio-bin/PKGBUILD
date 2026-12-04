@@ -1,0 +1,67 @@
+# Maintainer: Devario maintainers
+# Unsloth Studio desktop app (upstream release name "Unsloth Desktop"): the
+# Tauri 2 / WebKitGTK shell repackaged from the upstream Ubuntu .deb. On first
+# launch /usr/lib/Unsloth/install.sh bootstraps a per-user environment under
+# ~/.unsloth/studio (pinned uv, managed Python, PyTorch, inference engines), so
+# the ML stack is deliberately not a pacman dependency.
+pkgname=unsloth-studio-bin
+pkgver=0.1.929.beta
+pkgrel=1
+pkgdesc='Unsloth Studio - train and run open models locally (prebuilt desktop app)'
+arch=(x86_64)
+url='https://unsloth.ai'
+# The shipped shell embeds the AGPL Studio frontend, and install.sh is
+# SPDX AGPL-3.0-only. The Apache-2.0 Python library is fetched per-user at
+# setup time and is not part of this package.
+license=('AGPL-3.0-only')
+depends=(
+  'cairo'
+  # install.sh hard-requires curl (or wget) to download uv, Python and engines.
+  'curl'
+  'dbus'
+  'gcc-libs'
+  'gdk-pixbuf2'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
+  # Tauri's tray icon dlopens libayatana-appindicator3 during app setup and
+  # panics before any window when it is missing; nothing links against it, so
+  # a DT_NEEDED-only reading of the binary misses this requirement.
+  'libayatana-appindicator'
+  'libsoup3'
+  'webkit2gtk-4.1'
+)
+optdepends=(
+  'gst-plugins-good: media playback in the web UI'
+  'gst-plugins-bad: media playback in the web UI'
+  'gst-libav: media playback in the web UI'
+  'git: fetch the triton_kernels training speedup during setup'
+  'cmake: build llama.cpp from source instead of the prebuilt engine'
+  'gcc: build llama.cpp from source instead of the prebuilt engine'
+  'rocminfo: AMD GPU gfx arch detection during setup'
+  # 'amdsmi: AMD GPU gfx arch detection' (no recipe in Devario yet)
+  'xdg-utils: open the browser from the setup flow'
+)
+provides=('unsloth-studio')
+conflicts=('unsloth-studio')
+options=('!strip' '!debug')
+_tag="v${pkgver/.beta/-beta}"
+source=("$pkgname-$pkgver.deb::https://github.com/unslothai/unsloth/releases/download/$_tag/Unsloth-Desktop-Ubuntu.deb")
+noextract=("$pkgname-$pkgver.deb")
+sha256sums=('859c9f14e679b9172dd4f598ab1a5e7afbd444661472fd8ac7b36a2f64726233')
+
+package() {
+  bsdtar -xOf "$srcdir/$pkgname-$pkgver.deb" data.tar.gz | bsdtar -x -C "$pkgdir"
+
+  # The Wayland app_id is "unsloth-studio"; KWin resolves a window's icon via
+  # <app_id>.desktop, so match the entry name to it (upstream ships Unsloth.desktop).
+  mv "$pkgdir/usr/share/applications/Unsloth.desktop" \
+     "$pkgdir/usr/share/applications/unsloth-studio.desktop"
+  # Upstream ships an empty Categories key, which desktop-file-validate rejects
+  # and some menu implementations drop into "Other".
+  sed -i \
+    -e 's|^Categories=$|Categories=Development;Science;|' \
+    -e '/^Categories=/a Keywords=LLM;AI;ML;fine-tuning;training;inference;unsloth;' \
+    "$pkgdir/usr/share/applications/unsloth-studio.desktop"
+}
