@@ -3,7 +3,7 @@
 _name=ucx
 pkgname=openucx
 pkgver=1.22.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Communication framework for data-centric and high-performance applications"
 arch=(x86_64)
 url="https://openucx.org/"
@@ -27,12 +27,14 @@ optdepends=(
   'cuda: for CUDA support'
   'rocm-language-runtime: for ROCm support'
 )
+# Consumers record exact SONAME requirements, e.g. libucp.so=0-64, which a bare
+# provision does not satisfy; each library needs its versioned form too.
 provides=(
-  libucm.so
-  libucp.so
-  libucs.so
-  libucs_signal.so
-  libuct.so
+  libucm.so 'libucm.so=0-64'
+  libucp.so 'libucp.so=0-64'
+  libucs.so 'libucs.so=0-64'
+  libucs_signal.so 'libucs_signal.so=0-64'
+  libuct.so 'libuct.so=0-64'
 )
 source=(
   $pkgname-$pkgver.tar.gz::https://github.com/openucx/$_name/archive/refs/tags/v$pkgver.tar.gz

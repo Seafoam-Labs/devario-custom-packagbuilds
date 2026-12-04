@@ -10,7 +10,7 @@ pkgname=(
   openmpi-docs
 )
 pkgver=5.0.11
-pkgrel=2
+pkgrel=3
 pkgdesc='High performance message passing library (MPI)'
 arch=(x86_64)
 url='https://www.open-mpi.org'
@@ -117,13 +117,15 @@ package_openmpi() {
     'openssh: for execution on remote hosts via plm_ssh_agent'
     'openucc: for UCC accelerated collectives'
   )
+  # Consumers record exact SONAME requirements, e.g. libmpi.so=40-64, which a
+  # bare provision does not satisfy; each library needs its versioned form too.
   provides=(
-    libmpi.so
-    libmpi_mpifh.so
-    libmpi_usempi_ignore_tkr.so
-    libmpi_usempif08.so
-    libopen-pal.so
-    liboshmem.so
+    libmpi.so 'libmpi.so=40-64'
+    libmpi_mpifh.so 'libmpi_mpifh.so=40-64'
+    libmpi_usempi_ignore_tkr.so 'libmpi_usempi_ignore_tkr.so=40-64'
+    libmpi_usempif08.so 'libmpi_usempif08.so=40-64'
+    libopen-pal.so 'libopen-pal.so=80-64'
+    liboshmem.so 'liboshmem.so=40-64'
   )
   backup=(etc/$pkgname/$pkgname-mca-params.conf)
 

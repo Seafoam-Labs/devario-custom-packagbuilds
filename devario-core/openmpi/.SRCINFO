@@ -1,7 +1,7 @@
 pkgbase = openmpi
 	pkgdesc = High performance message passing library (MPI)
 	pkgver = 5.0.11
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.open-mpi.org
 	arch = x86_64
 	license = BSD-3-Clause AND LicenseRef-MPICH
@@ -41,11 +41,17 @@ pkgname = openmpi
 	optdepends = openssh: for execution on remote hosts via plm_ssh_agent
 	optdepends = openucc: for UCC accelerated collectives
 	provides = libmpi.so
+	provides = libmpi.so=40-64
 	provides = libmpi_mpifh.so
+	provides = libmpi_mpifh.so=40-64
 	provides = libmpi_usempi_ignore_tkr.so
+	provides = libmpi_usempi_ignore_tkr.so=40-64
 	provides = libmpi_usempif08.so
+	provides = libmpi_usempif08.so=40-64
 	provides = libopen-pal.so
+	provides = libopen-pal.so=80-64
 	provides = liboshmem.so
+	provides = liboshmem.so=40-64
 	backup = etc/openmpi/openmpi-mca-params.conf
 
 pkgname = openmpi-docs
