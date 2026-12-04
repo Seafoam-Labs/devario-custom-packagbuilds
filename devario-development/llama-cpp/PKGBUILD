@@ -2,7 +2,7 @@
 # Maintainer: Maxime Gauduin <alucryd@archlinux.org>
 
 pkgname=llama-cpp
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='LLM inference in C/C++'
 arch=(x86_64)
@@ -25,7 +25,7 @@ makedepends=(
 source=(git+https://github.com/ggml-org/llama.cpp.git#tag=v${pkgver}
         llama-server-system.service
         llama-server-user.service)
-b2sums=('c201d2ad5c160b07f10624e4e0931d8e95640d13f7ddbdf8f2d106f6ed7c60533141189d074904010ab5bc87e867d43abc9fac39834ab72d39d12a9cefce6c1b'
+b2sums=('83d25f1d01ca5c3c82a55f542473d9f73ee0af861e89923f504d87295a90b6a354d2d6aa75625fff344ccc9338159680ca4b240d5174609c4c757934de29b778'
             '1be8149b527a245ef35ef5ec0f93d50187608636905f78d7d28c090105db4a11ca2eed9871622bd78d44087acaef9d1d6012c6db58ba6c4451c0967c44d1a958'
             'a9414c96f069d0aaa287eb0f9c1f30c751612e53901014e38d4ef1b6c71eb98be1036b02413620ddcdbecb5d3830f4c0c83c6e1812b8a63b70e6fe9f3d2a137c')
 
