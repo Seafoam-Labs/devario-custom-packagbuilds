@@ -1,0 +1,24 @@
+pkgbase = python-sphinx-autodoc-typehints
+	pkgdesc = Type hints support for the Sphinx autodoc extension
+	pkgver = 3.17.8
+	pkgrel = 1
+	url = https://github.com/tox-dev/sphinx-autodoc-typehints
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-sphobjinv
+	checkdepends = python-typing_extensions
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-hatch-fancy-pypi-readme>=25.1
+	makedepends = python-hatch-vcs
+	makedepends = python-hatchling
+	makedepends = python-installer
+	makedepends = python-sbom>=0.1.2
+	depends = python
+	depends = python-sphinx
+	source = python-sphinx-autodoc-typehints::git+https://github.com/tox-dev/sphinx-autodoc-typehints.git#tag=3.17.8
+	sha512sums = f0c7d9e349d8c6c70a684fbed9a17264422502027dee2db70a63c631b24aa8d492afd91f16f40a2e850f7b80a4e6b0ed36614a66efe581ec6b20fc01627bfb28
+	b2sums = 573b1ca73506e4a61c5fb107e9e7b2149d1996d0f54908b641393b33a4a29b970a3fc8cabbeb81f918d733f6e987fc5a6706ac61b32e239a298aef592a6885ef
+
+pkgname = python-sphinx-autodoc-typehints
