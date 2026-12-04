@@ -1,6 +1,6 @@
 pkgbase = python-python-discovery
 	pkgdesc = Python interpreter discovery
-	pkgver = 1.9.9
+	pkgver = 1.9.10
 	pkgrel = 1
 	url = https://python-discovery.readthedocs.io
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-python-discovery
 	makedepends = python-sbom>=0.1.2
 	depends = python>=3.9
 	depends = python-filelock>=3.16.1
-	source = python-python-discovery::git+https://github.com/tox-dev/python-discovery#tag=1.9.9
+	source = python-python-discovery::git+https://github.com/tox-dev/python-discovery#tag=1.9.10
 	source = no-vermin.patch
 	sha512sums = SKIP
 	sha512sums = b9a0e4a9383ac775e5d53d9a5d643cee48f061eef6125f40ece87aa1994ad35efdce576446d322992c6f3b4c6117712eebca53733b5779cba7ab8309732988c0

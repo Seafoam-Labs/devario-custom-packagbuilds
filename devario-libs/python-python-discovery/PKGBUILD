@@ -1,7 +1,7 @@
 # Maintainer: George Rawlinson <grawlinson@archlinux.org>
 
 pkgname=python-python-discovery
-pkgver=1.9.9
+pkgver=1.9.10
 pkgrel=1
 pkgdesc='Python interpreter discovery'
 arch=(any)
@@ -24,7 +24,7 @@ makedepends=(
   'python-sbom>=0.1.2'
 )
 source=(
-  "$pkgname::git+https://github.com/tox-dev/python-discovery#tag=1.9.9"
+  "$pkgname::git+https://github.com/tox-dev/python-discovery#tag=1.9.10"
   no-vermin.patch
 )
 sha512sums=('SKIP'
