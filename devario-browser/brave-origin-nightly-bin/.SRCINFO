@@ -1,6 +1,6 @@
 pkgbase = brave-origin-nightly-bin
 	pkgdesc = The minimalist browser from the makers of Brave (nightly binary release).
-	pkgver = 1.103.4
+	pkgver = 1.103.6
 	pkgrel = 1
 	url = https://brave.com/origin/download-nightly
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = brave-origin-nightly-bin
 	options = !strip
 	source = brave-origin-nightly-bin.sh
 	sha512sums = a9366d90e0e23cb098cae6a86fdd2ef102677df96a6caff27af8f48e7ddb3175829c8dbf32ef55cf6a13383aad9d3d9302826062d7e5743a8ac83960ec175e69
-	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.103.4/brave-origin-nightly_1.103.4_amd64.deb
-	sha512sums_x86_64 = 5d2db1d02a3c18db266562eb09b773269fc7ec89671a43fde5d6eb1627169979146c292d6117e74aca29029681e4c10de47a567c934a302ba8447fbfd530bc30
+	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.103.6/brave-origin-nightly_1.103.6_amd64.deb
+	sha512sums_x86_64 = 6a4025fdb0c15d1bc6cc37554c824513701f446fc5b626b47c2a79fca6768edc18dcfe84b5a2a9b27d5cdb832c78950cc65fd6b1db0d99651738e9955004c0c7
 
 pkgname = brave-origin-nightly-bin
