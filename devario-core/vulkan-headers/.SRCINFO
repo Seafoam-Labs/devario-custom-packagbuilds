@@ -1,6 +1,6 @@
 pkgbase = vulkan-headers
 	pkgdesc = Vulkan header files and API registry
-	pkgver = 1.4.369
+	pkgver = 1.4.370
 	pkgrel = 1
 	url = https://github.com/KhronosGroup/Vulkan-Headers
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = vulkan-headers
 	license = MIT
 	makedepends = cmake
 	makedepends = ninja
-	source = vulkan-headers-1.4.369.tar.gz::https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.369.tar.gz
-	sha256sums = a63c6efc6f611e46aa83d65947398d548a718d3a32075e7b2238a930b3a42ced
+	source = vulkan-headers-1.4.370.tar.gz::https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.370.tar.gz
+	sha256sums = 7d26bdd22ada1173c8c537d6bea68e31a2bad9a019419d4572f24a1614d98e87
 
 pkgname = vulkan-headers

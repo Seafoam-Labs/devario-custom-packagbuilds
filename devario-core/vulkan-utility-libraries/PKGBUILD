@@ -4,7 +4,7 @@
 # Contributor: Bartosz Taudul <wolf@nereid.pl>
 
 pkgname=vulkan-utility-libraries
-pkgver=1.4.369
+pkgver=1.4.370
 pkgrel=1
 pkgdesc="Vulkan Utility Libraries"
 url="https://www.vulkan.org/"
@@ -19,15 +19,19 @@ makedepends=(
   git
   ninja
   python
-  vulkan-headers
+  # CMakeLists.txt runs find_package(VulkanHeaders ${PROJECT_VERSION} CONFIG)
+  # without REQUIRED: headers older than pkgver only warn here, then generation
+  # fails on the missing Vulkan::Headers target. Pin the version so the
+  # dependency plan reports it instead.
+  "vulkan-headers>=$pkgver"
 )
 options=(
   # We are producing static libraries
   !lto
 )
 groups=(vulkan-devel)
-source=("git+https://github.com/KhronosGroup/Vulkan-Utility-Libraries#tag=v1.4.369")
-b2sums=('6c68e6c6ed99cd7f11fdbdb72a6e6b5c330c30d5892df3bb0a4fe1ebc5cf92b05541aaa00424eeaca05e05d47ea214316d24ecaf70284df161163f848cd98e59')
+source=("git+https://github.com/KhronosGroup/Vulkan-Utility-Libraries#tag=v1.4.370")
+b2sums=('4bf7338a523be6cdfa59eb61f16f38f7d65b125614b19d2ebad05b928214dd766492b270ebd0c90d1edb0b25798f856073a828272b7c28819d2e5e16da3f0b53')
 
 build() {
   local cmake_options=(
