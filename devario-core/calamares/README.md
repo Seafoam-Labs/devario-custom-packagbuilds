@@ -8,7 +8,7 @@ Copy this entire package directory, including `verify-isa.py`, to the worker;
 no OS checkout is required to build the package. See
 [the worker build guide](../../DEPENDENCY-BUILDS.md).
 
-Devario builds Calamares 3.4.2 with its Wayland runtime patch and a focused Qt
+Devario builds Calamares 3.4.3 with its Wayland runtime patch and a focused Qt
 presentation patch. Installation jobs remain configured in
 `iso/airootfs/etc/calamares/settings.conf`. The presentation patch adds the
 application palette, native control style, page scrolling, a compact sidebar for narrow logical screens, layout spacing and
