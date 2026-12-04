@@ -1,7 +1,7 @@
 pkgbase = openucc
 	pkgdesc = Unified Collective Communication Library
 	pkgver = 1.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/openucx/ucc
 	arch = x86_64
 	license = BSD-3-Clause
@@ -21,6 +21,7 @@ pkgbase = openucc
 	optdepends = rccl: for RCCL transport layer
 	optdepends = rdma-core: for InfiniBand transport layer
 	provides = libucc.so
+	provides = libucc.so=1-64
 	source = openucc-1.9.0.tar.gz::https://github.com/openucx/ucc/archive/refs/tags/v1.9.0.tar.gz
 	b2sums = 5459f1e64ea27bea8e89932eb90509fe39719bd4adc82ecf3172971da6d2f9510dc8e2e5160130ac31163f9ae383168952183107ac04d0d954c0b5923ae233e1
 

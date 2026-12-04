@@ -1,7 +1,7 @@
 pkgbase = openpmix
 	pkgdesc = Extended version of the PMI standard
 	pkgver = 6.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/openpmix/openpmix
 	arch = x86_64
 	license = BSD-3-Clause
@@ -25,6 +25,7 @@ pkgname = openpmix
 	depends = zlib
 	optdepends = openpmix-docs: for documentation
 	provides = libpmix.so
+	provides = libpmix.so=2-64
 	provides = pmix
 	backup = etc/openpmix/pmix-mca-params.conf
 

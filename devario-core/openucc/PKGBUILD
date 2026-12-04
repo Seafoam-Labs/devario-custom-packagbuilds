@@ -3,7 +3,7 @@
 _name=ucc
 pkgname=openucc
 pkgver=1.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Unified Collective Communication Library"
 arch=(x86_64)
 url="https://github.com/openucx/ucc"
@@ -31,8 +31,10 @@ optdepends=(
   'rccl: for RCCL transport layer'
   'rdma-core: for InfiniBand transport layer'
 )
+# Consumers pin the exact SONAME (libucc.so.1), so keep both forms.
 provides=(
   libucc.so
+  'libucc.so=1-64'
 )
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"

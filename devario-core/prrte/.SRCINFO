@@ -1,7 +1,7 @@
 pkgbase = prrte
 	pkgdesc = PMIx Reference RunTime Environment
 	pkgver = 4.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/openpmix/prrte
 	arch = x86_64
 	license = BSD-3-Clause
@@ -32,6 +32,7 @@ pkgname = prrte
 	optdepends = openssh: for execution on remote hosts via plm_ssh_agent
 	optdepends = prrte-docs: for documentation
 	provides = libprrte.so
+	provides = libprrte.so=3-64
 	backup = etc/prrte/prte-default-hostfile
 	backup = etc/prrte/prte-mca-params.conf
 	backup = etc/prrte/prte.conf

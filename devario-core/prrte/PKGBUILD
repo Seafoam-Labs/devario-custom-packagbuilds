@@ -4,7 +4,7 @@
 pkgbase=prrte
 pkgname=(prrte{,-docs})
 pkgver=4.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="PMIx Reference RunTime Environment"
 arch=(x86_64)
 url="https://github.com/openpmix/prrte"
@@ -80,7 +80,8 @@ package_prrte() {
     'openssh: for execution on remote hosts via plm_ssh_agent'
     'prrte-docs: for documentation'
   )
-  provides=(libprrte.so)
+  # Consumers pin the exact SONAME (libprrte.so.3), so keep both forms.
+  provides=(libprrte.so 'libprrte.so=3-64')
   backup=(
     etc/$pkgname/prte-default-hostfile
     etc/$pkgname/prte-mca-params.conf

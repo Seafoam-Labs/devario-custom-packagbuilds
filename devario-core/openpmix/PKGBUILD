@@ -9,7 +9,7 @@ pkgname=(
 )
 # NOTE: keep in sync with openmpi major versions
 pkgver=6.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Extended version of the PMI standard"
 arch=(x86_64)
 url="https://github.com/openpmix/openpmix"
@@ -75,7 +75,9 @@ package_openpmix() {
   optdepends=(
     'openpmix-docs: for documentation'
   )
-  provides=(libpmix.so pmix)
+  # openmpi pins libpmix.so to the SONAME it linked, so the bare name alone is
+  # not enough; keep the versioned provision in sync with libpmix.so.2.
+  provides=(libpmix.so 'libpmix.so=2-64' pmix)
   backup=(etc/$pkgname/pmix-mca-params.conf)
 
   make DESTDIR="$pkgdir" install -C $_name-$pkgver
