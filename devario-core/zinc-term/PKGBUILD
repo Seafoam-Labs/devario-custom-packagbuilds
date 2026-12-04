@@ -3,11 +3,11 @@
 # Contributor: Dan Griffiths <me at evertiro dot com>
 #
 # Based on the upstream recipe (PKGBUILD/zinc-term in the zinc repository,
-# also published on the AUR as zinc-term).
+# also published on the AUR as zinc-term), switched to build the main branch.
 
 _pkgname=zinc
 pkgname=zinc-term
-pkgver=0.2.1
+pkgver=0.2.1.r69.g4aacc9a
 pkgrel=1
 pkgdesc='Wayland terminal emulator written in Zig'
 arch=('x86_64' 'aarch64')
@@ -24,11 +24,20 @@ depends=(
 # Requires Zig 0.17.x (see build.zig.zon minimum_zig_version).
 makedepends=(
   'zig>=0.17.0' 'zig<0.18'
+  'git'
   'pkgconf'
 )
 conflicts=('zinc-term-git')
-source=("https://github.com/Mvkweb/zinc/releases/download/v$pkgver/zinc-v$pkgver.tar.gz")
-sha256sums=('325bdd0bfb73ddf9cbf235ade80b46caa60eb7ab312989816c250ca8bdc4383c')
+source=("$_pkgname::git+$url.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/$_pkgname"
+  # Same scheme as upstream's nightly CI; --match keeps the rolling
+  # `nightly` tag (which sits on main HEAD) out of the version.
+  git describe --long --tags --abbrev=7 --match 'v*' |
+    sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
 
 prepare() {
   case "$(zig version)" in
@@ -38,7 +47,7 @@ prepare() {
 }
 
 build() {
-  cd "$srcdir/$_pkgname-v$pkgver"
+  cd "$srcdir/$_pkgname"
   export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache"
 
   # Baseline CPU so the package runs anywhere, not just the build host.
@@ -52,7 +61,7 @@ build() {
 }
 
 check() {
-  cd "$srcdir/$_pkgname-v$pkgver"
+  cd "$srcdir/$_pkgname"
   export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache"
 
   zig build test \
@@ -63,11 +72,12 @@ check() {
 }
 
 package() {
-  cd "$srcdir/$_pkgname-v$pkgver"
+  cd "$srcdir/$_pkgname"
 
-  # bin/zinc plus desktop entry, hicolor icons, pixmaps and AppStream metainfo.
+  # bin/zinc + bin/zinc-gpu plus desktop entry, hicolor icons, pixmaps and
+  # AppStream metainfo.
   cp -a "$srcdir/stage/." "$pkgdir/usr/"
-  # The release tarball ships LICENSE only; THIRD_PARTY.md exists upstream
-  # but is not part of the v0.2.1 archive.
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # main ships THIRD_PARTY.md (CC BY 4.0 Pixora editor icons).
+  install -Dm644 THIRD_PARTY.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY.md"
 }
