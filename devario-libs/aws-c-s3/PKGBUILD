@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=aws-c-s3
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc='C99 library implementation for communicating with the S3 service, designed for maximizing throughput on high bandwidth EC2 instances'
 arch=(x86_64)
@@ -18,8 +18,8 @@ depends=(
   glibc
 )
 makedepends=(cmake)
-source=("$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-b2sums=('f60d1d7851e20d4eec6f454fe6fa511fb23907e65831b832cfa828b2ef8cbcdee1bddb06576d34fc0e24e4269b5970ee10747892c9870dc313a1f504499f1428')
+source=("aws-c-s3-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('fb1abb18dc7d8c81f3e23b38fad15e279090429a8c23b52d12b3d1db5621442fcf882ce476378e9b90c5f35cd4137231b89f315a27f3b8de50761b3105c09a78')
 
 build() {
   cmake -S $pkgname-$pkgver -B build \
