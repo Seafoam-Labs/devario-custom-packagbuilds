@@ -1,6 +1,6 @@
 pkgbase = paseo
 	pkgdesc = Desktop workspace for coding agents with a bundled Paseo server and CLI
-	pkgver = 0.19.0
+	pkgver = 0.19.1
 	pkgrel = 1
 	url = https://paseo.sh
 	arch = x86_64
@@ -50,13 +50,13 @@ pkgbase = paseo
 	optdepends = libappindicator-gtk3: system tray integration
 	optdepends = openssh: remote connections over SSH
 	optdepends = xdg-desktop-portal: desktop integration on Wayland
-	provides = paseo-desktop=0.19.0
+	provides = paseo-desktop=0.19.1
 	conflicts = paseo-desktop
 	options = !strip
 	options = !debug
-	source = paseo-0.19.0.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.19.0.tar.gz
+	source = paseo-0.19.1.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.19.1.tar.gz
 	source = paseo.desktop
-	sha256sums = 4af1d86aaef1ff3ef69dd9f208bb47242636e533fe76148c383cb8c33ebbe749
+	sha256sums = 6ea32555d074f55100e3923897a6d3914339b97fb1af2b0ff55613bafd44799b
 	sha256sums = 51b1379df3825ad02a50d4f96541bee5d3d3ec53b705fb7dcce85be1838a144b
 
 pkgname = paseo
