@@ -1,10 +1,10 @@
 # OpenSSL 3.5 LTS compatibility package for Shelly
 
 Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/openssl-3/-/blob/main/PKGBUILD),
-this recipe builds `openssl-3 3.5.9-1`: the 3.5 LTS headers, import libraries,
+this recipe builds `openssl-3 3.5.10-1`: the 3.5 LTS headers, import libraries,
 pkg-config files and CMake package config, installed under
-`/usr/include/openssl-3` and `/usr/lib/openssl-3`. Arch's source pin, release
-signature verification, `Configure` options and header-path rewrites are retained
+`/usr/include/openssl-3` and `/usr/lib/openssl-3`. Arch's release-signature
+verification, `Configure` options and header-path rewrites are retained
 unchanged. The recipe has no test phase; `build()` runs `make build_libs` only.
 
 ## Deviation from upstream
@@ -52,9 +52,11 @@ module with `PKG_CONFIG_PATH=/usr/lib/openssl-3/pkgconfig`.
 
 Shelly 3.1.9 review completed with no findings, and `bash -n` passed.
 `.SRCINFO` was generated with `shelly build --makesrcinfo` and diffs against
-Arch's copy only by the two removed `provides` lines. The source checksum was
-recomputed from the release tarball and matches the pin; the detached signature is
-verified against it.
+Arch's copy only by the two removed `provides` lines. The source array points at
+the `openssl-3.5.10` GitHub release assets, which publish both
+`openssl-3.5.10.tar.gz` and its detached signature; Shelly regenerates the
+`sha256sums` entries from the downloaded bytes during validation, and the
+detached signature is verified against the tarball.
 
 A host probe build was performed: `Configure` with the recipe's exact options,
 `make depend build_libs`, then the recipe's own `package()` run with `pkgdir`
