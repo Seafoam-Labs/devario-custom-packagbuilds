@@ -2,8 +2,8 @@
 # Maintainer: Jakub Klinkovský <lahwaacz at archlinux dot org>
 
 pkgname=adios2
-pkgver=2.12.1
-pkgrel=8
+pkgver=2.13.0
+pkgrel=1
 pkgdesc="The Adaptable Input/Output System version 2"
 arch=(x86_64)
 url="https://adios2.readthedocs.io/en/latest/"
@@ -30,12 +30,12 @@ depends=(
   python
   sqlite libsqlite3.so
   yaml-cpp libyaml-cpp.so
-  zeromq libzmq.so
   zfp
   zlib libz.so
   zstd libzstd.so
 )
 makedepends=(
+  cli11
   cmake
   cuda
   gcc-fortran
@@ -54,17 +54,8 @@ optdepends=(
 )
 source=(
   https://github.com/ornladios/ADIOS2/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz
-  InlineWriter.patch
 )
-b2sums=('4b62124d733fdadcbbf6a6e4209b202ea3f71af620e62f7cc3ad06ecc7ff1d3732406cd789e9c6a7838ba5bf08ca38622a83438a1d79665016c6fd344bdb9a1d'
-        '184f413ac2921fb5eb5be7f8e0bd1c2fb6ba20106964facb84f6e88a702cd892ccdcc73b34f4948993cb89b9d09560841c58f885e8619ae9aff62d103ac9da81')
-
-prepare() {
-  cd ${pkgname^^}-${pkgver}
-  # Workaround for a bug in ParaViewFidesEngine plugin that was introduced in https://github.com/ornladios/ADIOS2/pull/4922
-  # See https://github.com/ornladios/ADIOS2/pull/5111
-  patch -p1 < ../InlineWriter.patch
-}
+b2sums=('6e5ea733d06f0999d7a33e8eaa86c72f15720800c3aff39d9a389f2261f65badfdeb7beaa91c6a59940752dffb28e79ecc1435aa05ccfe7ca1f59e9731f0af37')
 
 build() {
   # CUDA installs into /opt/cuda, which only /etc/profile.d/cuda.sh puts on PATH

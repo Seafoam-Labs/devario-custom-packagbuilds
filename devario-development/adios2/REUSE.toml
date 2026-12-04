@@ -24,9 +24,3 @@ path = [
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
 
-[[annotations]]
-path = [
-    "InlineWriter.patch",
-]
-SPDX-FileCopyrightText = "adios2 contributors"
-SPDX-License-Identifier = "Apache-2.0"
