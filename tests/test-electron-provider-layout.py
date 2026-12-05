@@ -8,9 +8,13 @@ unpacks the dist.zip upstream ships. Application recipes reach the runtime throu
 consumer flips `_electron` between the two providers only while both lay down the same files. This
 unpacks one payload fixture through each recipe's packaging functions and diffs the results. No
 Chromium build, download, or root is involved.
+
+Every version-shaped string comes off the recipes, so bumping either one moves the fixture with it
+instead of breaking it: `pkgver`, the runtime name, and the archive names `prepare()` unpacks are
+read by sourcing the PKGBUILD the way makepkg does. That leaves the comparisons below free to fail
+only on real layout drift.
 """
 
-from pathlib import Path
 import filecmp
 import hashlib
 import os
@@ -18,18 +22,43 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
+from typing import ClassVar, override
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_RECIPE = ROOT / "devario-libs/electron44/PKGBUILD"
 BIN_RECIPE = ROOT / "devario-libs/electron44-bin/PKGBUILD"
 BIN_SRCINFO = ROOT / "devario-libs/electron44-bin/.SRCINFO"
-RUNTIME = "electron44"
+CARCH = "x86_64"
+
+
+def _variable(recipe: Path, name: str) -> str:
+    """Read one PKGBUILD variable the way makepkg does: source the recipe, then expand it.
+
+    Needed because the -bin recipe composes `pkgver` from `_major` and `_subver`, so the literal
+    right-hand side of the assignment is not the version the recipe runs with.
+    """
+    result = subprocess.run(
+        ["bash", "-c", 'source "$1"; printf "%s" "${!2}"', "electron-layout", str(recipe), name],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0 or not result.stdout:
+        raise AssertionError(f"{recipe.name}: no ${name}: {result.stderr.strip()}")
+    return result.stdout
+
+
+# The runtime name both providers must agree on, and the versions each recipe carries.
+RUNTIME = _variable(BIN_RECIPE, "_runtime")
+BIN_PKGVER = _variable(BIN_RECIPE, "pkgver")
+SOURCE_PKGVER = _variable(SOURCE_RECIPE, "pkgver")
 
 # Payload members app recipes and Electron itself touch, plus extras that must survive the
 # wholesale copy. The setuid bit is set by each recipe, not carried in the archive.
-PAYLOAD = {
+PAYLOAD: dict[str, str] = {
     "electron": "ELF\n",
-    "version": "44.11.3\n",
+    "version": f"{BIN_PKGVER}\n",
     "chrome-sandbox": "sandbox\n",
     "chrome_crashpad_handler": "crashpad\n",
     "libffmpeg.so": "ffmpeg\n",
@@ -38,30 +67,48 @@ PAYLOAD = {
     "resources/default_app.asar": "asar\n",
     "locales/en-US.pak": "pak\n",
 }
-CHROMEDRIVER = {"chromedriver": "CD\n", "LICENSE": "CDLIC\n", "chromedriver.debug": "blob\n"}
+CHROMEDRIVER: dict[str, str] = {
+    "chromedriver": "CD\n",
+    "LICENSE": "CDLIC\n",
+    "chromedriver.debug": "blob\n",
+}
+
+# Archives named exactly as the -bin recipe's source array names them; prepare() opens these.
+DIST_ARCHIVE = f"{RUNTIME}-{BIN_PKGVER}-{CARCH}.zip"
+CHROMEDRIVER_ARCHIVE = f"{RUNTIME}-chromedriver-{BIN_PKGVER}-{CARCH}.zip"
+
+# Executables in the fixture, which need a mode the recipes can find and keep.
+_EXECUTABLES = ("electron", "chrome-sandbox", "chromedriver",
+                "chrome_crashpad_handler", "libffmpeg.so")
 
 
-def _archive(archive, files):
+def _archive(archive: Path, files: dict[str, str]) -> None:
+    """Pack files into archive, the way upstream packs dist.zip."""
     with tempfile.TemporaryDirectory(prefix="devario-electron-fixture-") as staging:
         root = Path(staging)
         for name, body in files.items():
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(body)
-            if name.rsplit("/", 1)[-1] in ("electron", "chrome-sandbox", "chromedriver",
-                                           "chrome_crashpad_handler", "libffmpeg.so"):
+            if name.rsplit("/", 1)[-1] in _EXECUTABLES:
                 path.chmod(0o755)
-        subprocess.run(["bsdtar", "-a", "-cf", str(archive), "-C", str(root), "."], check=True)
+        subprocess.run(
+            ["bsdtar", "-a", "-cf", str(archive), "-C", str(root), "."],
+            check=True,
+        )
 
 
-def _package(recipe, pkgname, srcdir, pkgdir, *functions):
+def _package(recipe: Path, pkgname: str, srcdir: Path, pkgdir: Path, *functions: str) -> None:
     """Run recipe functions the way makepkg does: sourced, with pkgname and pkgdir set."""
-    subprocess.run(
+    result = subprocess.run(
         [
             "bash",
             "-ec",
-            'set -euo pipefail\nsource "$1"\ncd "$3"\nexport srcdir="$3" pkgdir="$4"\n'
-            'pkgname="$2"\nfor fn in "${@:5}"; do "$fn"; done',
+            (
+                'set -euo pipefail\nsource "$1"\ncd "$3"\n'
+                'export srcdir="$3" pkgdir="$4"\npkgname="$2"\n'
+                'for fn in "${@:5}"; do "$fn"; done'
+            ),
             "bash",
             str(recipe),
             pkgname,
@@ -69,15 +116,21 @@ def _package(recipe, pkgname, srcdir, pkgdir, *functions):
             str(pkgdir),
             *functions,
         ],
-        check=True,
+        check=False,
         capture_output=True,
-        env={**os.environ, "CARCH": "x86_64"},
+        text=True,
+        env={**os.environ, "CARCH": CARCH},
     )
+    if result.returncode != 0:
+        raise AssertionError(
+            f"{recipe} {' '.join(functions)} as {pkgname} failed:\n{result.stderr}"
+        )
 
 
-def _tree(pkgdir, prefix):
+def _tree(pkgdir: Path, prefix: str) -> dict[str, tuple[str, str]]:
+    """Describe every file under pkgdir/prefix as a symlink target or a mode and digest."""
     root = pkgdir / prefix
-    entries = {}
+    entries: dict[str, tuple[str, str]] = {}
     for path in sorted(root.rglob("*")):
         if path.is_dir():
             continue
@@ -90,13 +143,36 @@ def _tree(pkgdir, prefix):
     return entries
 
 
-def _without_licenses(paths):
+def _without_licenses(paths: dict[str, tuple[str, str]]) -> dict[str, tuple[str, str]]:
+    """Drop the license symlinks, which differ by package name rather than by provider."""
     return {path: detail for path, detail in paths.items() if "licenses/" not in path}
 
 
+def _srcinfo_fields(path: Path) -> dict[str, list[str]]:
+    """Collect .SRCINFO values per key across every pkgname block it carries."""
+    fields: dict[str, list[str]] = {}
+    for line in path.read_text().splitlines():
+        key, separator, value = line.strip().partition(" = ")
+        if separator:
+            fields.setdefault(key, []).append(value)
+    return fields
+
+
+def _numbers(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
 class ElectronProviderLayout(unittest.TestCase):
+    # Shared fixtures: one srcdir with the payload archives, one pkgdir per recipe.
+    work: ClassVar[tempfile.TemporaryDirectory[str]]
+    srcdir: ClassVar[Path]
+    prebuilt: ClassVar[Path]
+    prebuilt_driver: ClassVar[Path]
+    source: ClassVar[Path]
+
     @classmethod
-    def setUpClass(cls):
+    @override
+    def setUpClass(cls) -> None:
         cls.work = tempfile.TemporaryDirectory(prefix="devario-electron-")
         cls.srcdir = Path(cls.work.name) / "src"
         (cls.srcdir / "src/out/Release").mkdir(parents=True)
@@ -104,8 +180,8 @@ class ElectronProviderLayout(unittest.TestCase):
         # The icon lives in the Electron checkout the source recipe builds in $srcdir/src.
         (cls.srcdir / "src/electron/default_app").mkdir(parents=True)
         (cls.srcdir / "src/electron/default_app/icon.png").write_text("PNG\n")
-        _archive(cls.srcdir / f"{RUNTIME}-44.11.3-x86_64.zip", PAYLOAD)
-        _archive(cls.srcdir / f"{RUNTIME}-chromedriver-44.11.3-x86_64.zip", CHROMEDRIVER)
+        _archive(cls.srcdir / DIST_ARCHIVE, PAYLOAD)
+        _archive(cls.srcdir / CHROMEDRIVER_ARCHIVE, CHROMEDRIVER)
         shutil.copy2(BIN_RECIPE.parent / "electron-launcher.sh", cls.srcdir)
         # The source recipe rewrites @ELECTRON@ in its prepare(), which builds Chromium.
         launcher = (cls.srcdir / "electron-launcher.sh").read_text()
@@ -125,8 +201,14 @@ class ElectronProviderLayout(unittest.TestCase):
         _package(SOURCE_RECIPE, RUNTIME, cls.srcdir, cls.source, "package")
 
     @classmethod
-    def tearDownClass(cls):
+    @override
+    def tearDownClass(cls) -> None:
         cls.work.cleanup()
+
+    def test_both_recipes_publish_the_same_runtime_name(self):
+        # Every path comparison below assumes one runtime name; a bump that moves only one
+        # recipe would otherwise silently compare electronNN against electronMM.
+        self.assertEqual(_variable(SOURCE_RECIPE, "pkgname"), RUNTIME)
 
     def test_payload_tree_matches_the_source_recipe_byte_for_byte(self):
         prebuilt = _tree(self.prebuilt, f"usr/lib/{RUNTIME}")
@@ -167,28 +249,23 @@ class ElectronProviderLayout(unittest.TestCase):
         drivers = _tree(self.prebuilt_driver, "usr")
         payload = _tree(self.prebuilt, "usr")
         self.assertIn(f"usr/lib/{RUNTIME}/chromedriver", drivers)
-        self.assertIn("usr/share/licenses/electron44-bin-chromedriver/LICENSE", drivers)
+        self.assertIn(f"usr/share/licenses/{RUNTIME}-bin-chromedriver/LICENSE", drivers)
         self.assertFalse(any(p.endswith(".debug") for p in drivers))
         self.assertFalse(any(p in payload for p in drivers), "split outputs share a file")
 
     def test_prebuilt_recipe_declares_the_electron44_provision(self):
-        fields = {}
-        for line in BIN_SRCINFO.read_text().splitlines():
-            line = line.strip()
-            if "=" in line:
-                key, _, value = line.partition(" = ")
-                fields.setdefault(key, []).append(value)
-        self.assertIn(f"{RUNTIME}=44.11.3", fields.get("provides", []))
+        fields = _srcinfo_fields(BIN_SRCINFO)
+        # The published metadata has to carry the version the recipe actually builds at, or
+        # the provides/conflicts entries below are a number nothing produces.
+        self.assertEqual(fields.get("pkgver"), [BIN_PKGVER])
+        self.assertIn(f"{RUNTIME}={BIN_PKGVER}", fields.get("provides", []))
         self.assertIn(RUNTIME, fields.get("conflicts", []))
-        self.assertIn(f"{RUNTIME}-chromedriver=44.11.3", fields.get("provides", []))
+        self.assertIn(f"{RUNTIME}-chromedriver={BIN_PKGVER}", fields.get("provides", []))
         self.assertIn(f"{RUNTIME}-chromedriver", fields.get("conflicts", []))
 
     def test_prebuilt_version_is_never_behind_the_source_recipe(self):
-        source = _assignment(SOURCE_RECIPE, "pkgver")
-        # The -bin recipe composes pkgver from _major and _subver.
-        prebuilt = (int(_assignment(BIN_RECIPE, "_major")),
-                    *_numbers(_assignment(BIN_RECIPE, "_subver")))
-        self.assertGreaterEqual(prebuilt, _numbers(source))
+        # Flipping an app to -bin must not downgrade it.
+        self.assertGreaterEqual(_numbers(BIN_PKGVER), _numbers(SOURCE_PKGVER))
 
     def test_both_recipes_ship_the_same_launcher_source(self):
         self.assertTrue(
@@ -199,18 +276,6 @@ class ElectronProviderLayout(unittest.TestCase):
             ),
             "the two providers must ship the same launcher",
         )
-
-
-def _assignment(recipe, name):
-    prefix = f"{name}="
-    for line in recipe.read_text().splitlines():
-        if line.startswith(prefix):
-            return line[len(prefix):].strip().strip("'\"")
-    raise AssertionError(f"no {name} assignment in {recipe}")
-
-
-def _numbers(text):
-    return tuple(int(part) for part in text.split("."))
 
 
 if __name__ == "__main__":
