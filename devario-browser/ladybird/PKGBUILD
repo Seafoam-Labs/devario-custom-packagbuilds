@@ -11,13 +11,16 @@ pkgdesc='Independent web browser with its own rendering engine'
 arch=(x86_64)
 url='https://github.com/LadybirdBrowser/ladybird'
 license=(BSD-2-Clause)
+# Services/CameraServer asks CMake for libpipewire-0.3 as REQUIRED on Linux and links it
+# into the installed camera helper, with no option to turn the backend off: libpipewire is
+# needed to configure and to run.
 depends=(
   ca-certificates fontconfig glib2 glibc hicolor-icon-theme libatomic libdrm libgcc
-  libglvnd libpulse libstdc++ libxcb ncurses 'qt6-base>=6.10' qt6-positioning
+  libglvnd libpipewire libpulse libstdc++ libxcb ncurses 'qt6-base>=6.10' qt6-positioning
   ttf-liberation vulkan-icd-loader wayland xcb-util-wm
 )
 makedepends=(
-  autoconf-archive cmake curl git glslang lld nasm ninja python rustup tar unzip vulkan-headers zip
+  autoconf-archive cmake curl git glslang libpipewire lld nasm ninja python rustup tar unzip vulkan-headers zip
 )
 optdepends=(
   'pipewire-pulse: audio playback through PipeWire'
