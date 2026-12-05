@@ -6,11 +6,11 @@
 # Contributor: Vasiliy Stelmachenok <ventureo@yandex.ru>
 # Contributor: Thomas Baechler <thomas@archlinux.org>
 
-pkgbase=nvidia-util-test
-pkgname=('nvidia-util-test' 'opencl-nvidia-test' 'lib32-opencl-nvidia-test' 'nvidia-open-dkms-test')
-pkgver=620.85.02
+pkgbase=nvidia-util-beta
+pkgname=('nvidia-util-beta' 'opencl-nvidia-beta' 'lib32-opencl-nvidia-beta' 'nvidia-open-dkms-beta')
+pkgver=621.73.03
 pkgrel=1
-pkgdesc='NVIDIA driver utilities (explicit-sync test fix)'
+pkgdesc='NVIDIA driver utilities (beta)'
 arch=('x86_64')
 url='https://www.nvidia.com/'
 license=('LicenseRef-NVIDIA-Driver-License-Agreement')
@@ -18,12 +18,12 @@ options=('!strip')
 makedepends=('binutils' 'patch')
 
 _pkg="NVIDIA-Linux-x86_64-${pkgver}"
-_pkg_open="NVIDIA-kernel-module-source-${pkgver}"
+_pkg_open="open-gpu-kernel-modules-${pkgver}"
 _ngx_dlssd=310.9.0
 noextract=("${_pkg}.run")
 
-source=("https://download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.run"
-        "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/${_pkg_open}.tar.xz"
+source=("https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/${_pkg}.run"
+        "${_pkg_open}.tar.gz::https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/${pkgver}.tar.gz"
         'nvidia-drm-outputclass.conf'
         'nvidia-utils.sysusers'
         'nvidia.rules'
@@ -32,8 +32,8 @@ source=("https://download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.run"
         'nvidia-utils.conf'
         'fix-supported-sensor-limits.patch'
         'fix-semsurf-fence-poll-safety-net.patch')
-sha512sums=('0148ef73ba6a8acb5da61270df610477fa529b875e096dcca291b2a98bb2faeb6bd6eb919ef12a3fb0cbf03af7aaf1de462086c1525bb7d0884900e5c1431072'
-            '1c0a449adc61acd6596cca4b0e743f9e4bdc2215ad5a36c007e62a9a5d43d1c3bb818fd62402ecaea15b3a4715a9eae7c89b122a076e77cab0ea7c0711f61cf8'
+sha512sums=('275142754404609168dfbc14ce37d494da3860de3bd4d0c2403cdf7dec84ece697e94add31b384ba70b5af8af41509a78e19f9574fc91047d0366ecb2c161003'
+            '23965a98c5bce2e8815aa72201a3a2455fc5fabd822cd490e319531999d746da2495ed084a9008b5424097e4d4ece5253af582a915320dd3cc5abfb647abb5da'
             'de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770'
             '1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891'
             '7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250'
@@ -62,7 +62,7 @@ prepare() {
 
     patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-supported-sensor-limits.patch"
     # Explicit-sync semaphore-surface safety net (NVIDIA issue #1331).
-    # The ALREADY_SIGNALLED callback leak fix landed upstream in 620.85.02;
+    # The ALREADY_SIGNALLED callback leak fix is present upstream in 621.73.03;
     # the runtime-D3 sysfs patch is obsolete (upstream removed that path).
     patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-semsurf-fence-poll-safety-net.patch"
 
@@ -85,25 +85,26 @@ prepare() {
     done
 }
 
-package_nvidia-util-test() {
-    pkgdesc='NVIDIA driver utilities (explicit-sync test fix)'
+package_nvidia-util-beta() {
+    pkgdesc='NVIDIA driver utilities (beta)'
     depends=('libglvnd' 'egl-wayland>=1.1.9' 'egl-wayland2' 'egl-gbm' 'egl-x11'
              'libx11' 'libxext' 'wayland' 'lib32-zlib' 'lib32-gcc-libs' 'lib32-libglvnd')
     optdepends=('nvidia-settings: configuration tool'
                 'xorg-server: Xorg support'
                 'xorg-server-devel: nvidia-xconfig'
-                'opencl-nvidia-test: OpenCL support'
-                'lib32-opencl-nvidia-test: 32-bit OpenCL support'
-                'nvidia-open-dkms-test: kernel modules for this driver')
-    conflicts=('nvidia-utils' 'nvidia-libgl' 'lib32-nvidia-utils' 'lib32-nvidia-libgl')
+                'opencl-nvidia-beta: OpenCL support'
+                'lib32-opencl-nvidia-beta: 32-bit OpenCL support'
+                'nvidia-open-dkms-beta: kernel modules for this driver')
+    conflicts=('nvidia-utils' 'nvidia-libgl' 'lib32-nvidia-utils' 'lib32-nvidia-libgl'
+               'nvidia-util-test')
     provides=("nvidia-utils=${pkgver}" 'vulkan-driver' 'opengl-driver' 'nvidia-libgl'
               "lib32-nvidia-utils=${pkgver}" 'lib32-vulkan-driver' 'lib32-opengl-driver' 'lib32-nvidia-libgl')
-    replaces=('nvidia-libgl' 'lib32-nvidia-utils' 'lib32-nvidia-libgl')
+    replaces=('nvidia-libgl' 'lib32-nvidia-utils' 'lib32-nvidia-libgl' 'nvidia-util-test')
     install="${pkgname}.install"
 
     cd "${srcdir}/${_pkg}"
 
-    # Check https://download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/README/installedcomponents.html
+    # Check html/installedcomponents.html in the extracted .run
     # for hints on what needs to be installed where.
 
     # X driver
@@ -245,12 +246,12 @@ package_nvidia-util-test() {
     install -Dm644 "nvidia-application-profiles-${pkgver}-rc" "${pkgdir}/usr/share/nvidia/nvidia-application-profiles-${pkgver}-rc"
     install -Dm644 "nvidia-application-profiles-${pkgver}-key-documentation" "${pkgdir}/usr/share/nvidia/nvidia-application-profiles-${pkgver}-key-documentation"
 
-    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/nvidia-util-test/LICENSE"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/nvidia-util-beta/LICENSE"
     install -Dm644 README.txt "${pkgdir}/usr/share/doc/nvidia/README"
     install -Dm644 supported-gpus/supported-gpus.json "${pkgdir}/usr/share/doc/nvidia/supported-gpus.json"
     install -Dm644 NVIDIA_Changelog "${pkgdir}/usr/share/doc/nvidia/NVIDIA_Changelog"
     cp -r html "${pkgdir}/usr/share/doc/nvidia/"
-    ln -s nvidia "${pkgdir}/usr/share/doc/nvidia-util-test"
+    ln -s nvidia "${pkgdir}/usr/share/doc/nvidia-util-beta"
 
     # new power management support
     install -Dm644 systemd/system/*.service -t "${pkgdir}/usr/lib/systemd/system"
@@ -297,12 +298,13 @@ package_nvidia-util-test() {
     create_links
 }
 
-package_lib32-opencl-nvidia-test() {
+package_lib32-opencl-nvidia-beta() {
     pkgdesc='NVIDIA OpenCL implementation (32-bit)'
     depends=('lib32-zlib' 'lib32-gcc-libs')
     optdepends=('opencl-headers: headers necessary for OpenCL development')
     provides=("lib32-opencl-nvidia=${pkgver}" 'lib32-opencl-driver')
-    conflicts=('lib32-opencl-nvidia')
+    conflicts=('lib32-opencl-nvidia' 'lib32-opencl-nvidia-test')
+    replaces=('lib32-opencl-nvidia-test')
 
     cd "${srcdir}/${_pkg}/32"
     install -Dm755 "libnvidia-opencl.so.${pkgver}" "${pkgdir}/usr/lib32/libnvidia-opencl.so.${pkgver}"
@@ -310,15 +312,16 @@ package_lib32-opencl-nvidia-test() {
     create_links
 
     install -dm755 "${pkgdir}/usr/share/licenses"
-    ln -s nvidia-util-test "${pkgdir}/usr/share/licenses/${pkgname}"
+    ln -s nvidia-util-beta "${pkgdir}/usr/share/licenses/${pkgname}"
 }
 
-package_opencl-nvidia-test() {
+package_opencl-nvidia-beta() {
     pkgdesc='NVIDIA OpenCL implementation'
     depends=('zlib')
     optdepends=('opencl-headers: headers necessary for OpenCL development')
     provides=("opencl-nvidia=${pkgver}" 'opencl-driver')
-    conflicts=('opencl-nvidia')
+    conflicts=('opencl-nvidia' 'opencl-nvidia-test')
+    replaces=('opencl-nvidia-test')
 
     cd "${srcdir}/${_pkg}"
 
@@ -328,17 +331,18 @@ package_opencl-nvidia-test() {
     create_links
 
     install -dm755 "${pkgdir}/usr/share/licenses"
-    ln -s nvidia-util-test "${pkgdir}/usr/share/licenses/${pkgname}"
+    ln -s nvidia-util-beta "${pkgdir}/usr/share/licenses/${pkgname}"
 }
 
-package_nvidia-open-dkms-test() {
-    pkgdesc='NVIDIA open kernel modules - module sources (explicit-sync test fix)'
-    depends=('dkms' "nvidia-util-test=${pkgver}")
+package_nvidia-open-dkms-beta() {
+    pkgdesc='NVIDIA open kernel modules - module sources (beta)'
+    depends=('dkms' "nvidia-util-beta=${pkgver}")
     optdepends=('linux-headers: headers for the target kernel (use its matching headers package)')
     license=('MIT AND GPL-2.0-only')
-    conflicts=('nvidia-open' 'nvidia-open-dkms' 'nvidia-dkms' 'NVIDIA-MODULE')
+    conflicts=('nvidia-open' 'nvidia-open-dkms' 'nvidia-dkms' 'NVIDIA-MODULE'
+               'nvidia-open-dkms-test')
     provides=("nvidia-open-dkms=${pkgver}" 'nvidia-open' 'NVIDIA-MODULE' 'nvidia-dkms')
-    replaces=('nvidia-dkms')
+    replaces=('nvidia-dkms' 'nvidia-open-dkms-test')
 
     install -dm755 "${pkgdir}/usr/src"
     cp -dr --no-preserve=ownership "${srcdir}/${_pkg_open}" "${pkgdir}/usr/src/nvidia-${pkgver}"

@@ -7,7 +7,7 @@ path = [
     "README.md",
     "nvidia-drm-outputclass.conf",
     "nvidia-utils.conf",
-    "nvidia-util-test.install",
+    "nvidia-util-beta.install",
     "nvidia-utils.sysusers",
     "nvidia.rules",
     "systemd-homed-override.conf",

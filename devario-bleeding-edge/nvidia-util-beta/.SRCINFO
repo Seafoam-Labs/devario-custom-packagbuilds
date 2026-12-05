@@ -1,16 +1,16 @@
-pkgbase = nvidia-util-test
-	pkgdesc = NVIDIA driver utilities (explicit-sync test fix)
-	pkgver = 620.85.02
+pkgbase = nvidia-util-beta
+	pkgdesc = NVIDIA driver utilities (beta)
+	pkgver = 621.73.03
 	pkgrel = 1
 	url = https://www.nvidia.com/
 	arch = x86_64
 	license = LicenseRef-NVIDIA-Driver-License-Agreement
 	makedepends = binutils
 	makedepends = patch
-	noextract = NVIDIA-Linux-x86_64-620.85.02.run
+	noextract = NVIDIA-Linux-x86_64-621.73.03.run
 	options = !strip
-	source = https://download.nvidia.com/XFree86/Linux-x86_64/620.85.02/NVIDIA-Linux-x86_64-620.85.02.run
-	source = https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz
+	source = https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-x86_64-621.73.03.run
+	source = open-gpu-kernel-modules-621.73.03.tar.gz::https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/621.73.03.tar.gz
 	source = nvidia-drm-outputclass.conf
 	source = nvidia-utils.sysusers
 	source = nvidia.rules
@@ -19,8 +19,8 @@ pkgbase = nvidia-util-test
 	source = nvidia-utils.conf
 	source = fix-supported-sensor-limits.patch
 	source = fix-semsurf-fence-poll-safety-net.patch
-	sha512sums = 0148ef73ba6a8acb5da61270df610477fa529b875e096dcca291b2a98bb2faeb6bd6eb919ef12a3fb0cbf03af7aaf1de462086c1525bb7d0884900e5c1431072
-	sha512sums = 1c0a449adc61acd6596cca4b0e743f9e4bdc2215ad5a36c007e62a9a5d43d1c3bb818fd62402ecaea15b3a4715a9eae7c89b122a076e77cab0ea7c0711f61cf8
+	sha512sums = 275142754404609168dfbc14ce37d494da3860de3bd4d0c2403cdf7dec84ece697e94add31b384ba70b5af8af41509a78e19f9574fc91047d0366ecb2c161003
+	sha512sums = 23965a98c5bce2e8815aa72201a3a2455fc5fabd822cd490e319531999d746da2495ed084a9008b5424097e4d4ece5253af582a915320dd3cc5abfb647abb5da
 	sha512sums = de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770
 	sha512sums = 1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891
 	sha512sums = 7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250
@@ -30,9 +30,9 @@ pkgbase = nvidia-util-test
 	sha512sums = a754da3da76cb368716f2045c6a9203c192fb581f2a5e6abc702c125336cf53636b123c987d0a8652394b1e495aa8738255550e24f8e088230e9211981fe0329
 	sha512sums = 92b801a9c74d294973c467797953b0dbbc02e76771b290a0c20d29b816cca7c2fa4d30e88f866e29127c6bfe6112384f7948f5b2fb960dbc860efc0c8a23d83a
 
-pkgname = nvidia-util-test
-	pkgdesc = NVIDIA driver utilities (explicit-sync test fix)
-	install = nvidia-util-test.install
+pkgname = nvidia-util-beta
+	pkgdesc = NVIDIA driver utilities (beta)
+	install = nvidia-util-beta.install
 	depends = libglvnd
 	depends = egl-wayland>=1.1.9
 	depends = egl-wayland2
@@ -47,14 +47,14 @@ pkgname = nvidia-util-test
 	optdepends = nvidia-settings: configuration tool
 	optdepends = xorg-server: Xorg support
 	optdepends = xorg-server-devel: nvidia-xconfig
-	optdepends = opencl-nvidia-test: OpenCL support
-	optdepends = lib32-opencl-nvidia-test: 32-bit OpenCL support
-	optdepends = nvidia-open-dkms-test: kernel modules for this driver
-	provides = nvidia-utils=620.85.02
+	optdepends = opencl-nvidia-beta: OpenCL support
+	optdepends = lib32-opencl-nvidia-beta: 32-bit OpenCL support
+	optdepends = nvidia-open-dkms-beta: kernel modules for this driver
+	provides = nvidia-utils=621.73.03
 	provides = vulkan-driver
 	provides = opengl-driver
 	provides = nvidia-libgl
-	provides = lib32-nvidia-utils=620.85.02
+	provides = lib32-nvidia-utils=621.73.03
 	provides = lib32-vulkan-driver
 	provides = lib32-opengl-driver
 	provides = lib32-nvidia-libgl
@@ -62,34 +62,40 @@ pkgname = nvidia-util-test
 	conflicts = nvidia-libgl
 	conflicts = lib32-nvidia-utils
 	conflicts = lib32-nvidia-libgl
+	conflicts = nvidia-util-test
 	replaces = nvidia-libgl
 	replaces = lib32-nvidia-utils
 	replaces = lib32-nvidia-libgl
+	replaces = nvidia-util-test
 
-pkgname = opencl-nvidia-test
+pkgname = opencl-nvidia-beta
 	pkgdesc = NVIDIA OpenCL implementation
 	depends = zlib
 	optdepends = opencl-headers: headers necessary for OpenCL development
-	provides = opencl-nvidia=620.85.02
+	provides = opencl-nvidia=621.73.03
 	provides = opencl-driver
 	conflicts = opencl-nvidia
+	conflicts = opencl-nvidia-test
+	replaces = opencl-nvidia-test
 
-pkgname = lib32-opencl-nvidia-test
+pkgname = lib32-opencl-nvidia-beta
 	pkgdesc = NVIDIA OpenCL implementation (32-bit)
 	depends = lib32-zlib
 	depends = lib32-gcc-libs
 	optdepends = opencl-headers: headers necessary for OpenCL development
-	provides = lib32-opencl-nvidia=620.85.02
+	provides = lib32-opencl-nvidia=621.73.03
 	provides = lib32-opencl-driver
 	conflicts = lib32-opencl-nvidia
+	conflicts = lib32-opencl-nvidia-test
+	replaces = lib32-opencl-nvidia-test
 
-pkgname = nvidia-open-dkms-test
-	pkgdesc = NVIDIA open kernel modules - module sources (explicit-sync test fix)
+pkgname = nvidia-open-dkms-beta
+	pkgdesc = NVIDIA open kernel modules - module sources (beta)
 	license = MIT AND GPL-2.0-only
 	depends = dkms
-	depends = nvidia-util-test=620.85.02
+	depends = nvidia-util-beta=621.73.03
 	optdepends = linux-headers: headers for the target kernel (use its matching headers package)
-	provides = nvidia-open-dkms=620.85.02
+	provides = nvidia-open-dkms=621.73.03
 	provides = nvidia-open
 	provides = NVIDIA-MODULE
 	provides = nvidia-dkms
@@ -97,4 +103,6 @@ pkgname = nvidia-open-dkms-test
 	conflicts = nvidia-open-dkms
 	conflicts = nvidia-dkms
 	conflicts = NVIDIA-MODULE
+	conflicts = nvidia-open-dkms-test
 	replaces = nvidia-dkms
+	replaces = nvidia-open-dkms-test
