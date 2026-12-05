@@ -5,7 +5,7 @@ pkgname=(
   b3sum
   libblake3
 )
-pkgver=1.8.8
+pkgver=1.8.9
 pkgrel=1
 pkgdesc='Command line implementation of the BLAKE3 hash function'
 arch=(x86_64)
@@ -19,7 +19,7 @@ makedepends=(
   rust
 )
 source=("git+$url.git#tag=$pkgver")
-b2sums=('e180ae0346ca74627f5029eda719bbee58c2577ad29f508aa61c214cbc2fa903cd553022d5a6b7f234da98da7fbcc76c4e64ecf5432382fed0a0668a2da70761')
+b2sums=('b0e616536edfb08e0f744414ad97ed7c851502b34d5e018999895da235325e065dc15b79335f615187b9a31432ba2212e99f7be393f5b1378ea5cb183b26e7d8')
 
 prepare() {
   cd $_name/"${pkgname[0]}"
