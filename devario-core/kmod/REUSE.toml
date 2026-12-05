@@ -4,6 +4,7 @@ version = 1
 path = [
     ".SRCINFO",
     "PKGBUILD",
+    "README.md",
     "depmod-search.conf",
     "depmod.hook",
     "depmod.script",
