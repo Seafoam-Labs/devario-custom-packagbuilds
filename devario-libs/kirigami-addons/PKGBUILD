@@ -1,7 +1,7 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=kirigami-addons
-pkgver=1.16.1
+pkgver=1.16.2
 pkgrel=1
 pkgdesc='Add-ons for the Kirigami framework'
 url='https://invent.kde.org/libraries/kirigami-addons'
@@ -27,7 +27,7 @@ depends=(glibc
          sonnet)
 makedepends=(extra-cmake-modules)
 source=(https://download.kde.org/stable/$pkgname/$pkgname-$pkgver.tar.xz{,.sig})
-sha256sums=('124b01267acf603c3afd9fb9599a33fee7a28d65756890163e9593a3932084dd'
+sha256sums=('71e5c4dcadfb73547450bae0f8bfe3688832045aa7a84e5b9027fe9d810a9673'
             'SKIP')
 validpgpkeys=(0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D  # Bhushan Shah (mykolab address) <bshah@mykolab.com>
               39FFA93CAE9C6AFC212AD00202325448204E452A) # Carl Schwan <carl@carlschwan.eu>

@@ -1,6 +1,6 @@
 pkgbase = kirigami-addons
 	pkgdesc = Add-ons for the Kirigami framework
-	pkgver = 1.16.1
+	pkgver = 1.16.2
 	pkgrel = 1
 	url = https://invent.kde.org/libraries/kirigami-addons
 	arch = x86_64
@@ -24,11 +24,11 @@ pkgbase = kirigami-addons
 	depends = qt6-declarative
 	depends = qt6-multimedia
 	depends = sonnet
-	source = https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.1.tar.xz
-	source = https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.1.tar.xz.sig
+	source = https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.2.tar.xz
+	source = https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.2.tar.xz.sig
 	validpgpkeys = 0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D
 	validpgpkeys = 39FFA93CAE9C6AFC212AD00202325448204E452A
-	sha256sums = 124b01267acf603c3afd9fb9599a33fee7a28d65756890163e9593a3932084dd
+	sha256sums = 71e5c4dcadfb73547450bae0f8bfe3688832045aa7a84e5b9027fe9d810a9673
 	sha256sums = SKIP
 
 pkgname = kirigami-addons
