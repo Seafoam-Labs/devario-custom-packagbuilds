@@ -14,8 +14,8 @@
 # AUR's, unchanged.
 pkgbase=hermes-agent
 pkgname=(hermes-agent hermes-agent-desktop)
-_pkgver_tag=v0.23.1
-_commit=3b421578588243f920886e6fe79a6faa87ea026e
+_pkgver_tag=v0.23.6
+_commit=a6d60eda2aa6d0bf59189a79647ca8e35600a141
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches the app's stamp)
 _libname=hermes-agent-desktop      # fixed desktop resource dir, referenced by the launcher
@@ -29,7 +29,7 @@ _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() sto
 # Devario's Electron runtime: the major upstream locks, or a newer one;
 # prepare() points the launcher and its test at it and refuses an older one.
 _electron=electron44
-pkgver=0.23.1
+pkgver=0.23.6
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')                     # @pnpm/exe.linux-x64 is x86_64-only; add the arm64 pins with Electron's arm64 runtime before enabling aarch64
@@ -65,16 +65,16 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('52a8eb321f368576034f40595491abf9646b60c3861eee0cf45f610e5faa9bb6'
+sha256sums=('bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c'
             'db079e95aec3eb91febb896a59afd7f4d10fe2227a13c371e8771906f46e0362'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '67a67935038e0aa88842d110fb4a5bc8dd29fe12c62cb063450464a5d31062d2'
             'b079df6f6162180615ba92e67dae6062d7a22600462e76341d29b963aad25571'
-            'c8a782bbee797b064db590d7b6e01963e0c31db7eea7ce2be13fe33a11726b6a'
-            '8d5363f2cab8fca873dcf15ebc744624e4971d5f28024c4271e1b3b0ad850b3c'
+            '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8'
+            '2b3f879c1e0bb1320fd5f4349a706036c1c8ec0aa3ec1c7ffac0b71731043241'
             '412ad7b2b6bc5149a8d236ad2cb9be54d2ac0ab78dbd3c8e16deb4f4e683713f'
             'ac4077eb2846f90d36858c69d8fe99988606caa0059e85a9606273bb7bc29077'
-            '5531cf11774cf9fa219c55287ea2c49160d985ac46c5c2d6f41e82f6de5af7a7'
+            '8dd11e51f41cb2d6bc0912d859c5c169fcfd4da9a6ffea3e07fff531af53f9cf'
             '01700c07523710df165b72bbc0c2931415d118576e78868b1b02eec6bffda034')
 # pnpm as upstream pins it (pm/lock.json): the native executable and the
 # launcher package, whose dist/ holds the node-gyp the executable runs, the
@@ -350,20 +350,20 @@ build() {
     --python "/usr/bin/python${_pyver}" \
     --relocatable \
     venv
-  # Lazy installs are off for the root-owned venv, so the extras users commonly
-  # hit ship here: anthropic (Anthropic provider), edge-tts (default TTS), ddgs
-  # (free web search), doc-extract, keychain (`hermes vault key migrate --to
-  # keychain`) and the gateways beyond messaging. The documents extras stay
-  # out: skills build their own side environment (`hermes pm environment
-  # documents`). python-olm (matrix) builds a vendored libolm whose
-  # cmake_minimum_required CMake >= 4 rejects unless the policy minimum is
-  # raised.
+  # Lazy installs are off for the root-owned venv, so the extras users
+  # commonly hit ship here: anthropic (Anthropic provider), edge-tts (default
+  # TTS), ddgs (free web search), doc-extract, keychain (`hermes vault key
+  # migrate --to keychain`), matrix-e2ee (Matrix encryption) and the gateways
+  # beyond messaging. The documents extras stay out: skills build their own
+  # side environment (`hermes pm environment documents`). python-olm
+  # (matrix-e2ee) builds a vendored libolm whose cmake_minimum_required CMake
+  # >= 4 rejects unless the policy minimum is raised.
   CMAKE_POLICY_VERSION_MINIMUM=3.5 \
   UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT="$PWD/venv" \
     uv sync --locked --no-dev --no-install-project \
       --extra all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain \
-      --extra feishu,matrix,dingtalk,wecom,teams,google-chat
+      --extra feishu,matrix,matrix-e2ee,teams,google-chat
 }
 
 check() {
@@ -376,7 +376,7 @@ check() {
   test -s ui-tui/dist/entry.js
   test -s apps/desktop/dist-webapp/index.html
   PYTHONPATH="$PWD" venv/bin/python -c \
-    'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, dingtalk_stream, defusedxml'
+    'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, olm'
 
   # pm runs the system uv from the system-tools store. Plugins with Python
   # dependencies make it re-resolve uv.lock, which an older uv than pm's pin
@@ -629,6 +629,7 @@ PY
     echo ': "${XDG_DATA_HOME:=$HOME/.local/share}"'
     echo 'export HERMES_DISABLE_LAZY_INSTALLS=1'
     echo 'export HERMES_LAZY_INSTALL_TARGET="$XDG_DATA_HOME/hermes-agent/python"'
+    echo 'export BH_UPDATE_CHECK=0'
     echo "export HERMES_WEBAPP_DIST=/opt/${_optname}/apps/desktop/dist-webapp"
     # Installation launchers answer --print-runtime-command with the
     # interpreter command of their tree as JSON; the desktop app mints its
@@ -641,9 +642,20 @@ PY
     echo 'if [[ ${1-} == --print-runtime-command ]]; then'
     echo "  exec /opt/${_optname}/venv/bin/python -I -B -m hermes_cli._launchers" '"$@"'
     echo 'fi'
-    # No browser export: browser_exec reads only browser.executable_path
-    # (then pm's Chromium). The config migration to v52 would write an
-    # exported AGENT_BROWSER_EXECUTABLE_PATH into the user's config.yaml.
+    # Upstream's launchers run another module with --run-module <module>
+    # (the desktop app's default-plugins preflight). -P as there: no cwd on
+    # sys.path.
+    echo 'if [[ ${1-} == --run-module ]]; then'
+    echo '  [[ ${2-} =~ ^[A-Za-z_][A-Za-z0-9_.]*$ ]] || { echo "hermes: --run-module needs a module" >&2; exit 2; }'
+    echo '  module=$2'
+    echo '  shift 2'
+    echo "  exec /opt/${_optname}/venv/bin/python -P -m" '"$module" "$@"'
+    echo 'fi'
+    # No browser export: browser_exec takes browser.executable_path, then
+    # pm's Chromium, then a system Chrome, Chromium or Brave
+    # (system-browser-fallback.patch). The config migration to v52 would
+    # write an exported AGENT_BROWSER_EXECUTABLE_PATH into the user's
+    # config.yaml.
     echo "exec /opt/${_optname}/venv/bin/python -m hermes_cli.main" '"$@"'
   } > "$pkgdir/usr/bin/hermes"
 

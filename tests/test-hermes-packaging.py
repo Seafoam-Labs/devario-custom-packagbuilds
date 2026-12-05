@@ -100,7 +100,7 @@ def _run_package(srcdir, pkgdir, function="package_hermes-agent-desktop"):
 def _fixture(source):
     """The extract directory package_hermes-agent-desktop() expects, minus the build."""
     shutil.copy2(RECIPE / "hermes-desktop", source / "hermes-desktop")
-    tree = source / "hermes-agent-0.23.1"
+    tree = source / "hermes-agent-0.23.6"
     resources = tree / "apps/desktop/release/linux-unpacked/resources"
     (resources / "app.asar.unpacked/dist/assets").mkdir(parents=True)
     (resources / "app.asar").write_text("asar")
@@ -280,14 +280,14 @@ class DesktopPackaging(unittest.TestCase):
         self.assertFalse((lib / "electron").exists())
 
     def test_an_unexpected_builder_resource_stops_the_packaging(self):
-        (self.srcdir / "hermes-agent-0.23.1/apps/desktop/release/linux-unpacked"
+        (self.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
          "/resources/chrome_100_percent.pak").write_text("new resource")
         result = _run_package(self.srcdir, self.dest)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("unexpected electron-builder resource", result.stdout + result.stderr)
 
     def test_a_missing_asar_stops_the_packaging(self):
-        (self.srcdir / "hermes-agent-0.23.1/apps/desktop/release/linux-unpacked"
+        (self.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
          "/resources/app.asar").unlink()
         result = _run_package(self.srcdir, self.dest)
         self.assertNotEqual(result.returncode, 0)
@@ -340,7 +340,7 @@ class PublishedMetadata(unittest.TestCase):
 
     def test_sibling_provisions_survive_the_split(self):
         agent, desktop = self.sections()
-        self.assertIn("\tdepends = hermes-agent>=0.23.1", desktop)
+        self.assertIn("\tdepends = hermes-agent>=0.23.6", desktop)
         self.assertIn("\tdepends = electron44", desktop)
         self.assertIn("\tdepends = python>=3.14", agent)
         self.assertIn("\tdepends = python<3.15", agent)
