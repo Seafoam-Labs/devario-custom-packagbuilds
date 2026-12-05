@@ -1,7 +1,7 @@
 # gpgme for Shelly
 
 Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/gpgme/-/blob/main/PKGBUILD),
-this recipe builds `gpgme 2.2.0-2` with explicit `libgpgme.so=45-64` and
+this recipe builds `gpgme 2.3.1-1` with explicit `libgpgme.so=45-64` and
 bare `libgpgme.so` provisions. The packaging function checks the installed
 library's ELF64 class and SONAME before accepting the declared ABI.
 
