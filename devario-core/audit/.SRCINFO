@@ -1,7 +1,7 @@
 pkgbase = audit
 	pkgdesc = Userspace components of the audit framework
 	pkgver = 4.2.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/linux-audit/audit-userspace
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -35,7 +35,7 @@ pkgname = audit
 	depends = bash
 	depends = glibc
 	depends = krb5
-	depends = libkrb5.so
+	depends = libkrb5.so=3-64
 	depends = libgssapi_krb5.so=2-64
 	depends = libcap-ng
 	depends = libcap-ng.so=0-64
@@ -56,7 +56,7 @@ pkgname = audispd-plugins
 	depends = libauparse.so=0-64
 	depends = glibc
 	depends = krb5
-	depends = libkrb5.so
+	depends = libkrb5.so=3-64
 	depends = libgssapi_krb5.so=2-64
 	depends = libcap-ng
 	depends = libcap-ng.so=0-64

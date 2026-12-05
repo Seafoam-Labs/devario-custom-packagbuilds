@@ -23,6 +23,7 @@ PINNED = {
         "libgdbm.so": "libgdbm.so=6-64",
         "libgdbm_compat.so": "libgdbm_compat.so=4-64",
     },
+    "krb5": {"libkrb5.so": "libkrb5.so=3-64"},
     "libbpf": {"libbpf.so": "libbpf.so=1-64"},
     "libcap": {"libcap.so": "libcap.so=2-64", "libpsx.so": "libpsx.so=2-64"},
     "libcap-ng": {
@@ -474,7 +475,6 @@ PROBE_PATH = {"sdl_image": {"libSDL_image-1.2.so": "libSDL_image.so"}}
 # bare. jasper publishes libjasper.so=7-64 from 4.2.9-3 and poppler-glib publishes
 # libpoppler-glib.so=8-64 from 26.11.0-2, so gegl names both pins.
 UNPINNED_PROVIDERS = {
-    "libkrb5.so",
     "libvulkan.so",
     "libgtk-4.so",
     "libblkid.so",

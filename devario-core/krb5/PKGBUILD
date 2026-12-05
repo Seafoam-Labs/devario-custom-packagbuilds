@@ -4,7 +4,7 @@ pkgname=krb5
 pkgver=1.22.3
 _pkgvermajor=${pkgver%.*}
 [[ $_pkgvermajor == *.* ]] || _pkgvermajor=$pkgver
-pkgrel=1
+pkgrel=2
 pkgdesc='The Kerberos network authentication system'
 url='https://web.mit.edu/kerberos/'
 arch=('x86_64')
@@ -18,14 +18,16 @@ depends=(
   libverto-module-base
   openssl
   lmdb
-  libcom_err.so
-  libkeyutils.so
-  libss.so
-  libverto.so
+  'libcom_err.so=2-64'
+  'libkeyutils.so=1-64'
+  'libss.so=2-64'
+  'libverto.so=1-64'
 )
 makedepends=(
   perl
 )
+# audit records libkrb5.so=3-64 in its published depends, which a bare
+# provision cannot satisfy.
 provides=(
   libgssapi_krb5.so
   'libgssapi_krb5.so=2-64'
@@ -37,6 +39,7 @@ provides=(
   libkdb_ldap.so
   libkrad.so
   libkrb5.so
+  'libkrb5.so=3-64'
   libkrb5support.so
 )
 backup=(
@@ -96,6 +99,7 @@ package() {
    cd ${pkgname}-${pkgver}/src
    make DESTDIR="${pkgdir}" EXAMPLEDIR=/usr/share/doc/${pkgname}/examples install
   _verify_soname "$pkgdir/usr/lib/libgssapi_krb5.so" libgssapi_krb5.so.2 || return 1
+  _verify_soname "$pkgdir/usr/lib/libkrb5.so" libkrb5.so.3 || return 1
 
    # Fix FS#29889
    install -m 644 plugins/kdb/ldap/libkdb_ldap/kerberos.{ldif,schema} \

@@ -17,7 +17,7 @@ pkgname=(
   python-audit
 )
 pkgver=4.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Userspace components of the audit framework'
 url="https://github.com/linux-audit/audit-userspace"
 arch=(x86_64)
@@ -103,7 +103,7 @@ package_audit() {
   depends=(
     bash
     glibc
-    krb5 libkrb5.so 'libgssapi_krb5.so=2-64'
+    krb5 'libkrb5.so=3-64' 'libgssapi_krb5.so=2-64'
     libcap-ng 'libcap-ng.so=0-64'
   )
   optdepends=(
@@ -161,7 +161,7 @@ package_audispd-plugins() {
   depends=(
     audit 'libaudit.so=1-64' 'libauparse.so=0-64'
     glibc
-    krb5 libkrb5.so 'libgssapi_krb5.so=2-64'
+    krb5 'libkrb5.so=3-64' 'libgssapi_krb5.so=2-64'
     libcap-ng 'libcap-ng.so=0-64'
   )
   backup=(
