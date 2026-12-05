@@ -8,7 +8,7 @@ _mode=release-dist
 
 pkgname=scx-scheds-git
 _gitname=scx
-pkgver=1.1.5.devario.9.r4.g46541c2c0
+pkgver=1.1.5.devario.9.r12.g4df025e63
 pkgrel=1
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
@@ -35,17 +35,18 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-a480dad0d05b3e2c3ac921c4ec33976e2931b798 # scx_utils: Drop three more dependencies that nothing uses
-6376a254efacdd9eb84de342935abf5a09ddb5e8 # scheds: Drop dependencies that no scheduler source refers to
-8b66ec26a27e4ad1b1732f7801163b0aba30b9c8 # scx_utils: Drop build-dependencies the build script does not use
-ee509965e4386e0a28bee23d99f0e369879fd6bd # scx_flow: bump to 5.3.5
-694abd3a75a8adf34df008f64e7e1e3103780a65 # scx_flow: bump to 5.3.9
-680dcaf80ca04f8dd7f50ce5fb10253e9444663b # scx_cake: docs: keep the nightly research and state records
-121a78bdb25f3c17ed8c01608c00124b07a275f4 # scx_cake: bench: check the call depth the older verifiers allow
-6d1e887bd12b4593ed3d94ded682c550f6bf142a # scx_cake: detect hybrid core tiers from kernel classes and cpu_capacity
-eebd99b1711c10928f6354a1c94a1ca920cc3256 # scx_cake: Calibrate adaptive handoff and exclude IRQ-hot cores from homes (v1.4.5)
-be9e58e7ba3b863bc4a1bf13c754010e4ca42e88 # scx_flow: bump to 5.3.10
-61555bcf0df14239868eeba3d0767ada97ca55cb # scx_flow: bump to 5.3.11
+2c57bfbb3726c91108729f6e2803e1eab567c8a8 # scx_utils: Drop three more dependencies that nothing uses
+f257de5d2955c7daa168997f0733d734e524b534 # scheds: Drop dependencies that no scheduler source refers to
+b91919d1b7fa66199f987f28f23bc13ffd2c2d54 # scx_utils: Drop build-dependencies the build script does not use
+5311730580b5422fcb881cf3588b39aafc2655cf # scx_flow: bump to 5.3.5
+6bd65abb8473b8ad20db63f8c236972c9fdfc34c # scx_flow: bump to 5.3.9
+4bff3b43e988b50725a8266c542bb40c05866159 # scx_cake: docs: keep the nightly research and state records
+8e8d9c313cc03bb3ac279a2b92258bb4dcf99b35 # scx_cake: bench: check the call depth the older verifiers allow
+f05cc1896959b181132d9697cc92f32d15b93581 # scx_cake: detect hybrid core tiers from kernel classes and cpu_capacity
+89c2d543e2a1f8ab81377a5fd146c9053c0b04d8 # scx_cake: Calibrate adaptive handoff and exclude IRQ-hot cores from homes (v1.4.5)
+927c92dc8d477323b955161fd4d7214f83ca8496 # scx_flow: bump to 5.3.10
+fe76c9c24fbc4320123159311d912ef0c4634299 # scx_flow: bump to 5.3.11
+af40fc50bfe1fe3aa6cf9770ebd3674eb806cbd1 # scx_flow: bump to 5.3.12
 )
 
 _reverts=(
