@@ -1,6 +1,6 @@
 pkgbase = lib32-pipewire
 	pkgdesc = Low-latency audio/video router and processor - 32-bit
-	pkgver = 1.6.9
+	pkgver = 1.6.12
 	pkgrel = 1
 	epoch = 1
 	url = https://pipewire.org
@@ -14,11 +14,11 @@ pkgbase = lib32-pipewire
 	makedepends = lib32-systemd
 	makedepends = meson
 	makedepends = systemd
-	source = git+https://gitlab.freedesktop.org/pipewire/pipewire.git#tag=1.6.9
-	b2sums = 85867001aac9e81a015eb042bc4766cbb6c1755a809d4fdbd838bf5433596648d222f5afb88c9a06786c76901f32a270c6cf5499fa7e2f29890357293fd5d6f7
+	source = git+https://gitlab.freedesktop.org/pipewire/pipewire.git#tag=1.6.12
+	b2sums = 2763249fa5180ea2deb65959586733abfd19b3f36c0d7e17f5f686dd9331c45f10cf9252c72dc1ed4d51d14f5476be61d2a598a6200a82f1c996f39ea417c081
 
 pkgname = lib32-pipewire
-	depends = lib32-libpipewire=1:1.6.9-1
+	depends = lib32-libpipewire=1:1.6.12-1
 	depends = libpipewire-0.3.so
 	depends = lib32-alsa-lib
 	depends = libasound.so
@@ -51,9 +51,9 @@ pkgname = lib32-pipewire-jack
 	license = MIT
 	license = GPL-2.0-only
 	license = LGPL-2.1-or-later
-	depends = lib32-libpipewire=1:1.6.9-1
+	depends = lib32-libpipewire=1:1.6.12-1
 	depends = libpipewire-0.3.so
-	depends = lib32-pipewire=1:1.6.9-1
+	depends = lib32-pipewire=1:1.6.12-1
 	depends = lib32-glibc
 	depends = pipewire-jack
 	provides = lib32-jack
@@ -65,18 +65,18 @@ pkgname = lib32-pipewire-jack
 
 pkgname = lib32-pipewire-netjack2
 	pkgdesc = Low-latency audio/video router and processor - 32-bit - netJACK2 support
-	depends = lib32-libpipewire=1:1.6.9-1
+	depends = lib32-libpipewire=1:1.6.12-1
 	depends = libpipewire-0.3.so
-	depends = lib32-pipewire=1:1.6.9-1
+	depends = lib32-pipewire=1:1.6.12-1
 	depends = lib32-glibc
 	depends = lib32-opus
 	depends = libopus.so
 
 pkgname = lib32-pipewire-v4l2
 	pkgdesc = Low-latency audio/video router and processor - 32-bit - V4L2 interceptor
-	depends = lib32-libpipewire=1:1.6.9-1
+	depends = lib32-libpipewire=1:1.6.12-1
 	depends = libpipewire-0.3.so
-	depends = lib32-pipewire=1:1.6.9-1
+	depends = lib32-pipewire=1:1.6.12-1
 	depends = libpipewire-0.3.so
 	depends = lib32-glibc
 	depends = pipewire-v4l2

@@ -10,7 +10,7 @@ pkgname=(
   lib32-pipewire-netjack2
   lib32-pipewire-v4l2
 )
-pkgver=1.6.9
+pkgver=1.6.12
 pkgrel=1
 epoch=1
 pkgdesc="Low-latency audio/video router and processor - 32-bit"
@@ -28,9 +28,9 @@ makedepends=(
   systemd
 )
 source=(
-  "git+https://gitlab.freedesktop.org/pipewire/pipewire.git#tag=$pkgver"
+  "git+https://gitlab.freedesktop.org/pipewire/pipewire.git#tag=1.6.12"
 )
-b2sums=('85867001aac9e81a015eb042bc4766cbb6c1755a809d4fdbd838bf5433596648d222f5afb88c9a06786c76901f32a270c6cf5499fa7e2f29890357293fd5d6f7')
+b2sums=('2763249fa5180ea2deb65959586733abfd19b3f36c0d7e17f5f686dd9331c45f10cf9252c72dc1ed4d51d14f5476be61d2a598a6200a82f1c996f39ea417c081')
 
 prepare() {
   cd pipewire
