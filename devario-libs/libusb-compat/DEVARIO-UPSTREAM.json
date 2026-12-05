@@ -1,0 +1,6 @@
+{
+  "name": "libusb-compat",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/libusb-compat/-/archive/main/libusb-compat-main.tar.gz",
+  "sha256": "85d340c620bc1eff205fcc424a4f1de9c11b32945ebe37f10fb77a9126bd5c31",
+  "bytes": 1630
+}

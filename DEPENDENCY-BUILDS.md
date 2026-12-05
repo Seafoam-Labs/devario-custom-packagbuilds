@@ -152,11 +152,41 @@ both copies of that `.asc` were refreshed to the full export
 ([liquidctl/README.md](devario-utilities/liquidctl/README.md)). Nothing is built or
 published yet.
 
+## Open: publish the pulseaudio LIRC and man-page build inputs
+
+The worker's `devario-core/pulseaudio` plan fails `IncompleteDependencyPlan` on the
+`makedepends` `lirc` and `xmltoman`, neither of which had a published package or a recipe.
+`xmltoman` also gates the published [avahi](devario-core/avahi/PKGBUILD), which names it as a
+`makedepends` too. Three Arch imports close it, forked verbatim on 2026-12-05 at the versions
+Arch publishes today. `libusb-compat` is not in the worker report: it is a `lirc` `depends`, so
+the plan would only have moved one level down without it.
+
+| Stage | Publish | Unblocks |
+| --- | --- | --- |
+| 1 | [libusb-compat](devario-libs/libusb-compat/PKGBUILD) `0.1.9-1`, [xmltoman](devario-development/xmltoman/PKGBUILD) `0.4-6` | stage 2 |
+| 2 | [lirc](devario-utilities/lirc/PKGBUILD) `1:0.10.2-6` | [pulseaudio](devario-core/pulseaudio/PKGBUILD) |
+
+`shelly build --review-only --json` is exit 0 for all three and `--makesrcinfo` regenerates
+each `.SRCINFO` unchanged. Of the 16 `depends` and `makedepends` entries the three declare, 15
+resolve against packages Devario already publishes and the other is `lirc`'s own
+`libusb-compat` edge; `sh` resolves through `bash`'s provision. All three PKGBUILDs and their
+`.SRCINFO` are byte-identical to Arch, and all three tarball checksums were re-verified against
+upstream downloads. The one deviation: Arch's `lirc` tree still carries
+`lirc-0.10-build-fix.patch` and `python-yaml-6.patch`, but its `PKGBUILD` references neither in
+`source=()` and defines no `prepare()`, so neither was imported and the `REUSE.toml` annotation
+block naming them was dropped. `lirc` builds clean from the plain tarball. Importing a recipe
+closes a `not_in_repositories` gap only where the worker resolves it; a local
+`--resolve-dependencies` run reports folder-owned names as unresolved because the developer
+configuration registers remote repositories alone.
+
+`lirc` also leaves the "No recipe anywhere" table below, so `pulseaudio-lirc`'s install-time
+gap closes with this batch. Nothing is built or published yet.
+
 ## Open: published packages whose depends nothing provides
 
-Read 2026-11-03 across all fourteen databases, with the batch-8 import folded in 2026-11-04 and
-the libpanel recipe on 2026-11-05. Every row is an install-time gap today, independent of any
-worker plan.
+Read 2026-11-03 across all fourteen databases, with the batch-8 import folded in 2026-11-04,
+the libpanel recipe on 2026-11-05 and the lirc recipe on 2026-12-05. Every row is an
+install-time gap today, independent of any worker plan.
 
 Recipe present, output unpublished (14):
 
@@ -170,7 +200,7 @@ Recipe present, output unpublished (14):
 | [vamp-plugin-sdk](devario-core/vamp-plugin-sdk/PKGBUILD) | `rubberband-vamp` |
 | [libpanel](devario-core/libpanel/PKGBUILD) | `sysprof` |
 
-No recipe anywhere (13):
+No recipe anywhere (12):
 
 | Reference | Consumer |
 | --- | --- |
@@ -180,7 +210,6 @@ No recipe anywhere (13):
 | `vamp-host` | `rubberband-vamp` |
 | `libpanel` | `sysprof` |
 | `liblphobos` | `btdu` |
-| `lirc` | `pulseaudio-lirc` |
 | `nautilus-python` | `ghostty-nautilus` |
 | `perl-dbd-mariadb` | `mariadb-mytop` |
 | `python-pyinotify` | `ds-inhibit` |
