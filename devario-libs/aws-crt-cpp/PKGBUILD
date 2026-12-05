@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=aws-crt-cpp
-pkgver=0.44.6
+pkgver=0.44.7
 pkgrel=1
 pkgdesc='C++ wrapper around the aws-c-* libraries. Provides Cross-Platform Transport Protocols and SSL/TLS implementations for C++.'
 arch=(x86_64)
@@ -25,7 +25,7 @@ depends=(
 )
 makedepends=(cmake)
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('ed0b375ad1c4c95c951efa4c5a08714d6a9ed4eab064a73dfd80229b2800c2e761edcd1684694465a68aa22bd3c4d6aad1b1395f184b039d0ee625b86d7bcc0b')
+b2sums=('b09c2c4a303e01146472fdbb9f66fe77500ae3b73b3adffbf3341f646d608aeb1856ce6274899a2b909fa3d6e925419bb594f5b46d5c7fb315ccf547f7318bc8')
 
 build() {
   cmake -S $pkgname-$pkgver -B build \
