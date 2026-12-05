@@ -1,6 +1,6 @@
 pkgbase = lib32-libgpg-error
 	pkgdesc = Support library for libgcrypt (32-bit)
-	pkgver = 1.61
+	pkgver = 1.62
 	pkgrel = 1
 	url = https://www.gnupg.org
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = lib32-libgpg-error
 	depends = lib32-gcc-libs
 	depends = lib32-glibc
 	depends = libgpg-error
-	source = https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2
-	source = https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2.sig
+	source = https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2
+	source = https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2.sig
 	validpgpkeys = D8692123C4065DEA5E0F3AB5249B39D24F25E3B6
 	validpgpkeys = AC8E115BF73E2D8D47FA9908E98E9B2D19C6C8BD
 	validpgpkeys = 6DAA6E64A76D2840571B4902528897B826403ADA
-	sha256sums = 7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93
+	sha256sums = d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
 	sha256sums = SKIP
 
 pkgname = lib32-libgpg-error
