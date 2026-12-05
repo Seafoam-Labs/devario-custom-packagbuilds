@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Exercise GGML split-package ownership without a GPU or installed SDKs."""
 
-from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / "devario-libs/ggml/PKGBUILD"
-PACKAGES = ("ggml", "ggml-cuda", "ggml-vulkan", "ggml-zendnn", "ggml-openvino")
+PACKAGES: tuple[str, ...] = (
+    "ggml",
+    "ggml-cuda",
+    "ggml-vulkan",
+    "ggml-zendnn",
+    "ggml-openvino",
+)
 
 
 class GgmlPackaging(unittest.TestCase):
-    def test_split_packages_cover_install_without_overlapping_files(self):
+    def test_split_packages_cover_install_without_overlapping_files(self) -> None:
         with tempfile.TemporaryDirectory(prefix="devario-ggml-") as directory:
             work = Path(directory)
             # Model the CMake install tree, including the CPU dispatch fallback.
@@ -33,7 +39,7 @@ class GgmlPackaging(unittest.TestCase):
             (work / "ggml").mkdir()
             (work / "ggml/LICENSE").write_text("fixture license")
 
-            owners = {}
+            owners: dict[str, str] = {}
             for name in PACKAGES:
                 dest = work / "packages" / name
                 dest.mkdir(parents=True)
@@ -41,8 +47,10 @@ class GgmlPackaging(unittest.TestCase):
                     [
                         "bash",
                         "-ec",
-                        'source "$1"; cd "$2"; pkgname=$3; '
-                        'pkgdir=$4; "package_$pkgname"',
+                        (
+                            'source "$1"; cd "$2"; pkgname=$3; '
+                            'pkgdir=$4; "package_$pkgname"'
+                        ),
                         "bash",
                         str(RECIPE),
                         str(work),
@@ -66,14 +74,17 @@ class GgmlPackaging(unittest.TestCase):
             for name in PACKAGES:
                 self.assertEqual(owners[f"usr/share/licenses/{name}/LICENSE"], name)
 
-    def recipe_metadata(self):
+    def recipe_metadata(self) -> dict[str, list[str]]:
         # No makepkg on this host: source the PKGBUILD and run each package_<name>
         # with only the file-install commands stubbed, then dump the resulting depends.
-        output = subprocess.check_output(
-            [
-                "bash",
-                "-c",
-                """
+        # Each package function mkdirs $PWD/pkg-<name>, so run them in a scratch root
+        # rather than leaving those trees in the caller's working directory.
+        with tempfile.TemporaryDirectory(prefix="devario-ggml-meta-") as directory:
+            output = subprocess.check_output(
+                [
+                    "bash",
+                    "-c",
+                    """
 set -e
 source "$1"
 for name in "${pkgname[@]}"; do
@@ -90,22 +101,23 @@ for name in "${pkgname[@]}"; do
   )
 done
 """,
-                "bash",
-                str(RECIPE),
-            ],
-            text=True,
-        )
-        sections = {}
-        for block in output.split("==>")[1:]:
-            lines = block.splitlines()
-            sections[lines[0]] = [
-                line.split(" = ", 1)[1]
-                for line in lines[1:]
-                if line.startswith("depends = ")
-            ]
-        return sections
+                    "bash",
+                    str(RECIPE),
+                ],
+                cwd=directory,
+                text=True,
+            )
+            sections: dict[str, list[str]] = {}
+            for block in output.split("==>")[1:]:
+                lines = block.splitlines()
+                sections[lines[0]] = [
+                    line.split(" = ", 1)[1]
+                    for line in lines[1:]
+                    if line.startswith("depends = ")
+                ]
+            return sections
 
-    def test_cpu_install_does_not_require_accelerator_runtimes(self):
+    def test_cpu_install_does_not_require_accelerator_runtimes(self) -> None:
         sections = self.recipe_metadata()
         base = sections["ggml"]
         self.assertTrue(base)
