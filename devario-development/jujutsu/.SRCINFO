@@ -1,6 +1,6 @@
 pkgbase = jujutsu
 	pkgdesc = Git-compatible VCS that is both simple and powerful
-	pkgver = 0.47.1
+	pkgver = 0.48.0
 	pkgrel = 1
 	url = https://github.com/jj-vcs/jj
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = jujutsu
 	depends = libgcc
 	depends = libgcc_s.so
 	optdepends = git: for push/clone/fetch actions when using git.subprocess = true
-	source = https://github.com/jj-vcs/jj/archive/refs/tags/v0.47.1/jj-0.47.1.tar.gz
-	sha256sums = 838fb5ddbf474ccee6639ce68835cedf88c8285b5c812599c56688286fb0b7a6
+	source = https://github.com/jj-vcs/jj/archive/refs/tags/v0.48.0.tar.gz
+	sha256sums = 2d93a81fdec6ea90e40dc50f781bbdab0b91cfbf47724b37ffdfec23f8b71a52
 
 pkgname = jujutsu
