@@ -1,6 +1,6 @@
 pkgname=graphify
 _pypiname=graphifyy
-pkgver=0.9.126
+pkgver=0.9.127
 pkgrel=1
 pkgdesc='Turn code, documents, and media into a queryable knowledge graph'
 arch=('any')
@@ -55,9 +55,11 @@ optdepends=(
   'python-openpyxl: Office spreadsheet (.xlsx) support'
 )
 # Upstream stopped attaching the sdist to GitHub releases after v0.9.114; the
-# PyPI sdist is the same archive the release asset used to be.
+# PyPI sdist is the same archive the release asset used to be. The only asset
+# published for v0.9.127 is graphify-self-graph.tar.gz, a generated example
+# graph (not buildable source), so the PyPI sdist remains the source.
 source=("https://pypi.org/packages/source/${_pypiname:0:1}/$_pypiname/$_pypiname-$pkgver.tar.gz")
-sha256sums=('45139c447430cf20c3d912c4f5ebc63bad601f3cb7bea52804191deba7a04b37')
+sha256sums=('743a0c2c95b7b4585dfb26501e8109b3585b7a609b6e51ed05a714c73563fe23')
 
 build() {
   cd "$_pypiname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = graphify
 	pkgdesc = Turn code, documents, and media into a queryable knowledge graph
-	pkgver = 0.9.126
+	pkgver = 0.9.127
 	pkgrel = 1
 	url = https://github.com/Graphify-Labs/graphify
 	arch = any
@@ -73,7 +73,7 @@ pkgbase = graphify
 	optdepends = python-matplotlib: SVG output support
 	optdepends = python-pillow>=13.0.0: SVG output support
 	optdepends = python-openpyxl: Office spreadsheet (.xlsx) support
-	source = https://pypi.org/packages/source/g/graphifyy/graphifyy-0.9.126.tar.gz
-	sha256sums = 45139c447430cf20c3d912c4f5ebc63bad601f3cb7bea52804191deba7a04b37
+	source = https://pypi.org/packages/source/g/graphifyy/graphifyy-0.9.127.tar.gz
+	sha256sums = 743a0c2c95b7b4585dfb26501e8109b3585b7a609b6e51ed05a714c73563fe23
 
 pkgname = graphify
