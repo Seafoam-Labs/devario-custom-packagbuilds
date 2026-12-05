@@ -4,8 +4,8 @@
 # Contributor: Brian <brain@derelict.garden>
 
 pkgname=ladybird
-pkgver=2026.48.0
-pkgrel=2
+pkgver=2026.49.1
+pkgrel=1
 epoch=1
 pkgdesc='Independent web browser with its own rendering engine'
 arch=(x86_64)
@@ -17,7 +17,7 @@ depends=(
   ttf-liberation vulkan-icd-loader wayland xcb-util-wm
 )
 makedepends=(
-  autoconf-archive cmake curl git lld nasm ninja python rustup tar unzip vulkan-headers zip
+  autoconf-archive cmake curl git glslang lld nasm ninja python rustup tar unzip vulkan-headers zip
 )
 optdepends=(
   'pipewire-pulse: audio playback through PipeWire'
@@ -25,9 +25,12 @@ optdepends=(
 )
 options=('!lto' '!debug' '!staticlibs' '!emptydirs')
 
-_commit='5eb636e3ecfac0bdfdc6d56558cba8ac9b71d514' # commit of the signed release tag
+_commit='621938ed4f505f31384db75d246e44a4b3b0a117' # commit of the signed release tag
 _vcpkg_url='https://github.com/microsoft/vcpkg.git'
-_vcpkg_commit='8f363bdc11359ede4bc51e5eb32a2617538049c8' # vcpkg.json:builtin-baseline
+# Pinned to the release's vcpkg.json:builtin-baseline, and prepare() checks that
+# it still is. A stale pin leaves the ports tree and the version database
+# disagreeing, so vcpkg cannot resolve the ports this release asks for.
+_vcpkg_commit='944dee83774536dd280cf459f41989584b9ef86a' # vcpkg.json:builtin-baseline
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
   "git+${_vcpkg_url}#commit=${_vcpkg_commit}"
@@ -35,7 +38,7 @@ source=(
   "gcc-build.patch"
   "respect-packager-flags.patch"
 )
-sha256sums=('f80b35408607ff0882c3a0af2fa213f100be66f4209675225215d36980f7bb18'
+sha256sums=('201dcf8b196f151b4bcc02fe2c2b87a08d51113735da4c558ff1b825b101e08d'
             'e9a7061ee857551c420dfb6304be27705fb0cdc60bb512c07e1823172a91c1f0'
             'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
             '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
@@ -43,6 +46,20 @@ sha256sums=('f80b35408607ff0882c3a0af2fa213f100be66f4209675225215d36980f7bb18'
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
+
+  # Checked before anything expensive runs. Nothing else notices the pin and the
+  # manifest drifting apart: vcpkg resolves ports against the tree it was handed,
+  # so a stale pin surfaces as "no version database entry for <port> at <version>"
+  # long after configuration, without naming the baseline as the cause.
+  local _baseline
+  _baseline=$(sed -n 's/.*"builtin-baseline"[[:space:]]*:[[:space:]]*"\([0-9a-f]*\)".*/\1/p' vcpkg.json)
+
+  if [[ $_baseline != "$_vcpkg_commit" ]]; then
+    echo "PKGBUILD: _vcpkg_commit is $_vcpkg_commit but vcpkg.json's" >&2
+    echo "builtin-baseline is $_baseline. Update _vcpkg_commit to match." >&2
+    return 1
+  fi
+
   patch --batch -Np1 -i "$srcdir/hb-fc-whole-archive.patch"
   patch --batch -Np1 -i "$srcdir/gcc-build.patch"
   patch --batch -Np1 -i "$srcdir/respect-packager-flags.patch"
@@ -73,6 +90,10 @@ build() {
   "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 
   # Keep upstream's Release profile for Rust and vcpkg, but use the packager's flags.
+  # The prefix must match upstream's hardcoded LADYBIRD_PACKAGE_INSTALL_PREFIX, which
+  # supplies the /usr/bin/ladybird symlink target and the .desktop Exec=, so drifting
+  # apart breaks desktop integration without any build error. Updates belong to the
+  # package manager, so the built-in checker is off; that also drops Sparkle.
   cmake \
     -S . -B "$srcdir/build" -G Ninja \
     -DBUILD_SHARED_LIBS=OFF \
@@ -85,6 +106,7 @@ build() {
     -DLADYBIRD_ENABLE_LTO=OFF \
     -DLADYBIRD_VERSION="$pkgver" \
     -DLADYBIRD_VCPKG_TYPE=distribution \
+    -DLADYBIRD_ENABLE_UPDATE_CHECK=OFF \
     -DENABLE_INSTALL_HEADERS=OFF
   cmake --build "$srcdir/build"
 }
