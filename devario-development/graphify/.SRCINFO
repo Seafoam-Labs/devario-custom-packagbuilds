@@ -1,6 +1,6 @@
 pkgbase = graphify
 	pkgdesc = Turn code, documents, and media into a queryable knowledge graph
-	pkgver = 0.9.112
+	pkgver = 0.9.126
 	pkgrel = 1
 	url = https://github.com/Graphify-Labs/graphify
 	arch = any
@@ -10,12 +10,12 @@ pkgbase = graphify
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools>=83.0.0
-	depends = python>=3.10
+	depends = python>=3.11.5
+	depends = python<3.15
 	depends = python-networkx>=3.4
 	depends = python-numpy>=1.21
 	depends = python-rapidfuzz>=3.0
 	depends = python-yaml>=6.0
-	depends = python-tomli>=2.0.1
 	depends = python-tree-sitter>=0.25
 	depends = python-tree-sitter<0.26
 	depends = python-tree-sitter-python>=0.23
@@ -45,7 +45,7 @@ pkgbase = graphify
 	depends = python-tree-sitter-scala>=0.23
 	depends = python-tree-sitter-scala<0.27
 	depends = python-tree-sitter-php>=0.23
-	depends = python-tree-sitter-php<0.25
+	depends = python-tree-sitter-php<0.26
 	depends = python-tree-sitter-swift>=0.7
 	depends = python-tree-sitter-swift<0.9
 	depends = python-tree-sitter-lua>=0.2
@@ -69,18 +69,11 @@ pkgbase = graphify
 	depends = python-tree-sitter-json>=0.23
 	depends = python-tree-sitter-json<0.26
 	optdepends = git: repository integration
-	optdepends = python-pypdf>=6.19.0: PDF extraction (with python-markdownify)
-	optdepends = python-markdownify: PDF extraction (with python-pypdf)
-	optdepends = python-docx: Word document extraction
-	optdepends = python-openpyxl: Excel and Google Sheets support
-	optdepends = python-watchdog: rebuild graphs when files change
-	optdepends = python-matplotlib: SVG graph export
-	optdepends = python-pillow>=13.0.0: SVG graph export
-	optdepends = python-openai: OpenAI-compatible, Gemini, and Ollama backends
-	optdepends = python-tiktoken: token counting for OpenAI-compatible backends
-	optdepends = python-anthropic: Claude API backend
-	optdepends = python-boto3: AWS Bedrock backend
-	source = https://github.com/Graphify-Labs/graphify/releases/download/v0.9.112/graphifyy-0.9.112.tar.gz
-	sha256sums = 77b27841f4baeb1723d895184457962681765f02acfd2590949e9aa850e29707
+	optdepends = python-pypdf>=6.21.4: PDF extraction support
+	optdepends = python-matplotlib: SVG output support
+	optdepends = python-pillow>=13.0.0: SVG output support
+	optdepends = python-openpyxl: Office spreadsheet (.xlsx) support
+	source = https://pypi.org/packages/source/g/graphifyy/graphifyy-0.9.126.tar.gz
+	sha256sums = 45139c447430cf20c3d912c4f5ebc63bad601f3cb7bea52804191deba7a04b37
 
 pkgname = graphify

@@ -1,19 +1,17 @@
 pkgname=graphify
 _pypiname=graphifyy
-pkgver=0.9.112
+pkgver=0.9.126
 pkgrel=1
 pkgdesc='Turn code, documents, and media into a queryable knowledge graph'
 arch=('any')
 url='https://github.com/Graphify-Labs/graphify'
 license=('Apache-2.0' 'MIT')
 depends=(
-  'python>=3.10'
+  'python>=3.11.5' 'python<3.15'
   'python-networkx>=3.4'
   'python-numpy>=1.21'
   'python-rapidfuzz>=3.0'
   'python-yaml>=6.0'
-  # Only used on Python 3.10; harmless on newer interpreters.
-  'python-tomli>=2.0.1'
   # Preserve upstream ABI bounds: these are Python grammar bindings,
   # not the similarly named tree-sitter shared grammar packages.
   'python-tree-sitter>=0.25' 'python-tree-sitter<0.26'
@@ -30,7 +28,7 @@ depends=(
   'python-tree-sitter-c-sharp>=0.23' 'python-tree-sitter-c-sharp<0.25'
   'python-tree-sitter-kotlin>=1.0' 'python-tree-sitter-kotlin<2.0'
   'python-tree-sitter-scala>=0.23' 'python-tree-sitter-scala<0.27'
-  'python-tree-sitter-php>=0.23' 'python-tree-sitter-php<0.25'
+  'python-tree-sitter-php>=0.23' 'python-tree-sitter-php<0.26'
   'python-tree-sitter-swift>=0.7' 'python-tree-sitter-swift<0.9'
   'python-tree-sitter-lua>=0.2' 'python-tree-sitter-lua<0.6'
   'python-tree-sitter-zig>=1.0' 'python-tree-sitter-zig<2.0'
@@ -45,22 +43,21 @@ depends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools>=83.0.0')
 checkdepends=('python-pytest')
+# Upstream advertises further optional backends (MCP server, Neo4j/FalkorDB
+# export, Whisper transcription, the LLM providers, PostgreSQL introspection,
+# and the SQL/HCL/Pascal/DM grammars). They are left out because Devario does
+# not package them; note python-psycopg2 is not a substitute for python-psycopg.
 optdepends=(
   'git: repository integration'
-  'python-pypdf>=6.19.0: PDF extraction (with python-markdownify)'
-  'python-markdownify: PDF extraction (with python-pypdf)'
-  'python-docx: Word document extraction'
-  'python-openpyxl: Excel and Google Sheets support'
-  'python-watchdog: rebuild graphs when files change'
-  'python-matplotlib: SVG graph export'
-  'python-pillow>=13.0.0: SVG graph export'
-  'python-openai: OpenAI-compatible, Gemini, and Ollama backends'
-  'python-tiktoken: token counting for OpenAI-compatible backends'
-  'python-anthropic: Claude API backend'
-  'python-boto3: AWS Bedrock backend'
+  'python-pypdf>=6.21.4: PDF extraction support'
+  'python-matplotlib: SVG output support'
+  'python-pillow>=13.0.0: SVG output support'
+  'python-openpyxl: Office spreadsheet (.xlsx) support'
 )
-source=("$url/releases/download/v$pkgver/$_pypiname-$pkgver.tar.gz")
-sha256sums=('77b27841f4baeb1723d895184457962681765f02acfd2590949e9aa850e29707')
+# Upstream stopped attaching the sdist to GitHub releases after v0.9.114; the
+# PyPI sdist is the same archive the release asset used to be.
+source=("https://pypi.org/packages/source/${_pypiname:0:1}/$_pypiname/$_pypiname-$pkgver.tar.gz")
+sha256sums=('45139c447430cf20c3d912c4f5ebc63bad601f3cb7bea52804191deba7a04b37')
 
 build() {
   cd "$_pypiname-$pkgver"
