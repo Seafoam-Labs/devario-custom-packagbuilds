@@ -1,7 +1,7 @@
 pkgbase = gmime3
 	pkgdesc = A C/C++ MIME creation and parser library with support for S/MIME, PGP, and Unix mbox spools
-	pkgver = 3.2.15
-	pkgrel = 3
+	pkgver = 3.2.16
+	pkgrel = 1
 	url = https://github.com/jstedfast/gmime
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -18,7 +18,7 @@ pkgbase = gmime3
 	depends = zlib
 	provides = libgmime-3.0.so
 	provides = libgmime-3.0.so=0-64
-	source = git+https://github.com/jstedfast/gmime#tag=3.2.15
-	b2sums = e14eea1fde01aef5d26ee3c4e775996555793ed1141ad3f40c83eee91192330f00ccf522f1523102a224494178ca9878f64a97592dd0a144b12446820fad6eb9
+	source = git+https://github.com/jstedfast/gmime#tag=3.2.16
+	b2sums = 3603c2133c2cfbb1b7a8f1c00b8a4e9586a3dbc49a5a595e69ecae7e6156df9901cb2f5e7c2d185f1a1ae69e47ebf674d0d422a0facdaa960a87b73ab1a71a29
 
 pkgname = gmime3
