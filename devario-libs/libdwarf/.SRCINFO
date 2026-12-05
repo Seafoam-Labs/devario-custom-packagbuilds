@@ -1,0 +1,26 @@
+pkgbase = libdwarf
+	pkgdesc = A library for handling DWARF Debugging Information Format
+	pkgver = 2.3.4
+	pkgrel = 1
+	epoch = 1
+	url = https://www.prevanders.net/dwarf.html
+	arch = x86_64
+	license = LGPL-2.1-only
+	license = GPL-2.0-only
+	license = BSD-2-Clause
+	license = BSD-3-Clause
+	license = LicenseRef-libdwarf-public-domain
+	checkdepends = python
+	makedepends = git
+	makedepends = meson
+	depends = glibc
+	depends = elfutils
+	depends = zlib
+	depends = zstd
+	provides = libdwarf.so
+	options = staticlibs
+	source = libdwarf::git+https://github.com/davea42/libdwarf-code#tag=v2.3.4
+	sha512sums = d2c0c3e277b49693d8739432eb21b257819db155f338f0d3b17f459037c92e6b0c1335ba163d4df3dadf8ac8bf81095f1a43e85690c5bb1b82e4f3d4ab1865e7
+	b2sums = bb66d92c7935b06a0ff5b391b67a51a474f0023d7fc9300c8ed35b0c463af0e62982fe3810e6711b85adbe15640ea51951b124c5211991e3d920ae1f260d4c7b
+
+pkgname = libdwarf
