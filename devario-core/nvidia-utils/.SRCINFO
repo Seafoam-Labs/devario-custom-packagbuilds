@@ -1,33 +1,31 @@
 pkgbase = nvidia-utils
 	pkgdesc = NVIDIA driver utilities
-	pkgver = 620.73.04
+	pkgver = 620.85.02
 	pkgrel = 1
 	url = https://www.nvidia.com/
 	arch = x86_64
 	license = LicenseRef-NVIDIA-Driver-License-Agreement
 	makedepends = binutils
 	makedepends = patch
-	noextract = NVIDIA-Linux-x86_64-620.73.04.run
+	noextract = NVIDIA-Linux-x86_64-620.85.02.run
 	options = !strip
-	source = https://download.nvidia.com/XFree86/Linux-x86_64/620.73.04/NVIDIA-Linux-x86_64-620.73.04.run
-	source = https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.73.04.tar.xz
+	source = https://download.nvidia.com/XFree86/Linux-x86_64/620.85.02/NVIDIA-Linux-x86_64-620.85.02.run
+	source = https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz
 	source = nvidia-drm-outputclass.conf
 	source = nvidia-utils.sysusers
 	source = nvidia.rules
 	source = systemd-homed-override.conf
 	source = systemd-suspend-override.conf
 	source = nvidia-utils.conf
-	source = fix-runtime-D3-620.patch
 	source = fix-supported-sensor-limits.patch
-	sha512sums = 9c960eea40ec043874852fd81002fbed8f64c467842387c99f0a40a0de7cf9d9ce891ae03d34c0f9983031e268a764ed01e8370457d2067c4d7d228e15ae2569
-	sha512sums = 522401015644182271547bf4017ee9a078bb637afb4fb43e359fd9b679fead0a0d57c166a3d4ff7a8c37efaa050e378a962f3d219229e9959394d44692f91c1b
+	sha512sums = 0148ef73ba6a8acb5da61270df610477fa529b875e096dcca291b2a98bb2faeb6bd6eb919ef12a3fb0cbf03af7aaf1de462086c1525bb7d0884900e5c1431072
+	sha512sums = 1c0a449adc61acd6596cca4b0e743f9e4bdc2215ad5a36c007e62a9a5d43d1c3bb818fd62402ecaea15b3a4715a9eae7c89b122a076e77cab0ea7c0711f61cf8
 	sha512sums = de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770
 	sha512sums = 1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891
 	sha512sums = 7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250
 	sha512sums = a0183adce78e40853edf7e6b73867e7a8ea5dabac8e8164e42781f64d5232fbe869f850ab0697c3718ebced5cde760d0e807c05da50a982071dfe1157c31d6b8
 	sha512sums = 55def6319f6abb1a4ccd28a89cd60f1933d155c10ba775b8dfa60a2dc5696b4b472c14b252dc0891f956e70264be87c3d5d4271e929a4fc4b1a68a6902814cee
 	sha512sums = a380e5faeb19293c90f613cd92bcd1cef7597ee52f79f03ffdffe5d37d2badc05b6bdb4c26a9d610868ae4c16eafd56e7d16f769e849dc0335d0d248c6235fe9
-	sha512sums = c084c215ac2866928c0d9657ea5d018ff57e5cd464d1cdf17b7ac603501ad751bc481cc3574ff3c5d3d586fea48ceb1bdab3423167a24e6f3e0d8d363e16fe37
 	sha512sums = a754da3da76cb368716f2045c6a9203c192fb581f2a5e6abc702c125336cf53636b123c987d0a8652394b1e495aa8738255550e24f8e088230e9211981fe0329
 
 pkgname = nvidia-utils
@@ -52,7 +50,7 @@ pkgname = nvidia-utils
 	provides = vulkan-driver
 	provides = opengl-driver
 	provides = nvidia-libgl
-	provides = lib32-nvidia-utils=620.73.04
+	provides = lib32-nvidia-utils=620.85.02
 	provides = lib32-vulkan-driver
 	provides = lib32-opengl-driver
 	provides = lib32-nvidia-libgl
@@ -80,7 +78,7 @@ pkgname = nvidia-open-dkms
 	pkgdesc = NVIDIA open kernel modules - module sources
 	license = MIT AND GPL-2.0-only
 	depends = dkms
-	depends = nvidia-utils=620.73.04
+	depends = nvidia-utils=620.85.02
 	optdepends = linux-headers: headers for the target kernel (use its matching headers package)
 	provides = nvidia-open
 	provides = NVIDIA-MODULE

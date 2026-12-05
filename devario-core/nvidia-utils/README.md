@@ -1,6 +1,6 @@
 # NVIDIA driver stack for Devario
 
-Current-production NVIDIA stack for x86_64 (`620.73.04`), originally
+Current-production NVIDIA stack for x86_64 (`620.85.02`), originally
 promoted from the `devario-bleeding-edge` `nvidia-utils` beta
 (`620.70.06-2`). This recipe produces four packages at the same versions
 expected by Devario's installer and target configuration helper:
@@ -11,7 +11,7 @@ expected by Devario's installer and target configuration helper:
 - `lib32-opencl-nvidia` — 32-bit OpenCL implementation.
 - `nvidia-open-dkms` — open kernel-module sources for DKMS.
 
-`nvidia-utils` provides `lib32-nvidia-utils=620.73.04`,
+`nvidia-utils` provides `lib32-nvidia-utils=620.85.02`,
 `lib32-vulkan-driver`, `lib32-opengl-driver`, and `lib32-nvidia-libgl`. It
 conflicts with and replaces the old standalone `lib32-nvidia-utils` and
 `lib32-nvidia-libgl` packages, taking ownership of their driver libraries
@@ -25,13 +25,14 @@ with this promotion.
 Publish all four outputs together into `devario-core` and, in the same
 repository refresh:
 
-- remove the superseded `nvidia-utils` (615.78.08-1), `opencl-nvidia`
-  (615.71.09-1), `nvidia-open-dkms` (615.78.08-1), and `lib32-nvidia-utils`
-  (615.78.08-1) archives from the `devario-core` database, plus
-  `lib32-nvidia-utils` from `devario-libs`;
-- remove the `620.70.06-2` archives from `devario-bleeding-edge` so beta
-  users move onto the promoted release instead of staying on the beta
-  build.
+- remove the superseded `nvidia-utils` (620.73.04-2), `opencl-nvidia`
+  (620.73.04-2), `nvidia-open-dkms` (620.73.04-2), and `lib32-opencl-nvidia`
+  (620.73.04-2) archives from the `devario-core` database.
+
+Earlier promotions retired the 615 stack (`nvidia-utils` 615.78.08-1,
+`opencl-nvidia` 615.71.09-1, `nvidia-open-dkms` 615.78.08-1,
+`lib32-nvidia-utils` 615.78.08-1) and the standalone `lib32-nvidia-utils`
+recipe in `devario-libs`.
 
 These packages use the normal current-branch names rather than a versioned
 `620xx` namespace; the higher version supersedes the 615 stack wherever
@@ -40,10 +41,14 @@ These packages use the normal current-branch names rather than a versioned
 
 ## Upstream
 
-`620.73.04` is the driver branch Devario currently ships. Sources:
+`620.85.02` is the latest stable general-release driver on the XFree86
+mirror (published 2026-11-29) and the branch Devario currently ships.
+NVIDIA's `latest.txt` still lists `620.73.04` as the recommended
+production release, but `620.85.02` is the newer general release.
+Sources:
 
-- <https://download.nvidia.com/XFree86/Linux-x86_64/620.73.04/NVIDIA-Linux-x86_64-620.73.04.run>
-- <https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.73.04.tar.xz>
+- <https://download.nvidia.com/XFree86/Linux-x86_64/620.85.02/NVIDIA-Linux-x86_64-620.85.02.run>
+- <https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz>
 
 Both archives are pinned by SHA-512 in the PKGBUILD. The `.run` archive is
 extracted with `--extract-only`; `nvidia-installer` is never executed.
@@ -61,16 +66,15 @@ extracted with `--extract-only`; `nvidia-installer` is never executed.
   preservation, nouveau/nova blacklisting, and the existing suspend/hibernate
   service cleanup script.
 
-## Linux 7.3 patch
+## Linux 7.3 patch (dropped in 620.85.02)
 
-`fix-runtime-D3-620.patch` is a rebased version of the runtime-D3 sysfs fix
-the 615 DKMS recipe used. The 620.73.04 driver still calls `filp_open()`
-without entering the initial filesystem context on Linux 7.3, so the patch
-adds `scoped_with_init_fs()` for 7.3 and later. The patch applies cleanly to
-the 620 source tarball.
-
-All five modules were compiled against Devario `7.3.1-1.2-devario` headers
-during beta validation.
+`fix-runtime-D3-620.patch` wrapped the `filp_open()` in
+`nv_get_pci_sysfs_config()` with `scoped_with_init_fs()` for Linux 7.3.
+620.85.02 removed that sysfs config-file path entirely (PCI config space is
+now read through the kernel's `pci_read_config_*` APIs), and upstream added
+`current->fs == NULL` guards to the remaining `filp_open()` call sites, so
+the patch no longer has a target and was dropped. The
+`fix-supported-sensor-limits.patch` still applies cleanly and is retained.
 
 ## Build
 
@@ -101,10 +105,11 @@ repositories available so its dependency closure can resolve `libglvnd`,
 
 ## Validation
 
-- `620.73.04` is a version bump of the promoted 620 recipe (`pkgrel`
-  reset to 1). Both source archives match NVIDIA's published SHA-256
-  sums, both local patches apply cleanly to the 620.73.04 kernel-module
-  tarball, and every file the recipe installs is present in the extracted
+- `620.85.02` is a version bump to the latest stable general release
+  (`pkgrel` reset to 1). Both source archives were downloaded and match
+  NVIDIA's published SHA-256 sums, the remaining local patch applies
+  cleanly to the 620.85.02 kernel-module tarball (`patch -Np1 --dry-run`),
+  and every file the recipe installs is present in the extracted
   `.run` (64-bit and 32-bit); the NGX DLSSD payload is still `310.9.0`.
   A fresh build and DKMS compile against the Devario kernel headers are
   still required before publication.
@@ -113,5 +118,5 @@ repositories available so its dependency closure can resolve `libglvnd`,
   staged package.
 - `nvidia-open-dkms` carries the patched source tree and a complete
   `dkms.conf` declaring all five modules with `kernel-open` build locations.
-- Package versions match each other and the exact `nvidia-utils=620.73.04`
+- Package versions match each other and the exact `nvidia-utils=620.85.02`
   dependency used by DKMS; the bundled multilib payload shares its version.
