@@ -276,7 +276,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `python-autocommand` | [devario-core/python-autocommand](devario-core/python-autocommand/PKGBUILD) | — |
 | `python-jaraco.context` | [devario-core/python-jaraco.context](devario-core/python-jaraco.context/PKGBUILD) | — |
 | `python-more-itertools` | [devario-core/python-more-itertools](devario-core/python-more-itertools/PKGBUILD) | — |
-| `python-platformdirs` | [devario-core/python-platformdirs](devario-core/python-platformdirs/PKGBUILD) | — |
+| `python-platformdirs` | [devario-libs/python-platformdirs](devario-libs/python-platformdirs/PKGBUILD) | — |
 | `python-pyproject-hooks` | [devario-core/python-pyproject-hooks](devario-core/python-pyproject-hooks/PKGBUILD) | — |
 | `qhull` | [devario-libs/qhull](devario-libs/qhull/PKGBUILD) | — |
 | `qrencode` | [devario-libs/qrencode](devario-libs/qrencode/PKGBUILD) | — |

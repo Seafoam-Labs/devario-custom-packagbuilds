@@ -1321,7 +1321,7 @@ These outputs were not added or modified by this commit. Their stage numbers sho
 | 01 | `python-autocommand` | [devario-core/python-autocommand](devario-core/python-autocommand/PKGBUILD) |
 | 01 | `python-jaraco.context` | [devario-core/python-jaraco.context](devario-core/python-jaraco.context/PKGBUILD) |
 | 01 | `python-more-itertools` | [devario-core/python-more-itertools](devario-core/python-more-itertools/PKGBUILD) |
-| 01 | `python-platformdirs` | [devario-core/python-platformdirs](devario-core/python-platformdirs/PKGBUILD) |
+| 01 | `python-platformdirs` | [devario-libs/python-platformdirs](devario-libs/python-platformdirs/PKGBUILD) |
 | 01 | `python-pyproject-hooks` | [devario-core/python-pyproject-hooks](devario-core/python-pyproject-hooks/PKGBUILD) |
 | 02 | `python-hatch-fancy-pypi-readme` | [devario-core/python-hatch-fancy-pypi-readme](devario-core/python-hatch-fancy-pypi-readme/PKGBUILD) |
 | 02 | `python-jaraco.functools` | [devario-core/python-jaraco.functools](devario-core/python-jaraco.functools/PKGBUILD) |
