@@ -1,10 +1,13 @@
 # Local Devario adaptation; Arch recipe commit 79b6acd6059b0928a150b02c176386962654d194.
 # Retain the Spotify client runtime chain and signed launcher sources.
+# Source filenames are pinned because Shelly pairs a detached signature with its
+# payload by cached filename: it looks for <payload>.asc next to the tarball, so a
+# URL whose basename is not spotify-launcher-$pkgver.tar.gz fails with MissingSignedSource.
 # Maintainer: kpcyrd <kpcyrd[at]archlinux[dot]org>
 
 pkgname=spotify-launcher
-pkgver=0.6.6
-pkgrel=2.1
+pkgver=0.6.7
+pkgrel=1
 pkgdesc="Launcher that installs and updates Spotify from its official repository"
 url='https://github.com/kpcyrd/spotify-launcher'
 arch=('x86_64')
@@ -30,12 +33,12 @@ depends=(
 )
 makedepends=('cargo' 'cmake' 'pkgconf')
 backup=('etc/spotify-launcher.conf')
-source=(https://github.com/kpcyrd/${pkgname}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz
-        https://github.com/kpcyrd/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc)
-sha256sums=('aa24c78bfe851699c5d19a98f6a8b7dfe94d9d55c7572bb8577cc651b0f80f61'
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kpcyrd/${pkgname}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
+        "${pkgname}-${pkgver}.tar.gz.asc::https://github.com/kpcyrd/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc")
+sha256sums=('f88042129a9fe07fcd8199e5f5fcc64263de8ede10959ed5ce02a8f3d991164a'
             'SKIP')
-b2sums=('01a14d490a0ece0d06866a2a367f97a5e3914497258f8cfd9f22f9e160d06846283bba8d56489299f9379506d006e55f0485d44eba9b62ea94eae0438bf9aa5c'
-        'SKIP')
+b2sums=('b5f19ba8e6575bcb71348b79bff0399d314454b9c344c440e4d52442eba86b37894bfdcfb371c43ac87977bcf1151e73769c7317c5a15fed891859abe85bd3cc'
+            'SKIP')
 options=('!lto')
 
 validpgpkeys=("64B13F7117D6E07D661BBCE0FE763A64F5E54FD6")
