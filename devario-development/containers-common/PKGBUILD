@@ -103,7 +103,7 @@ check() {
     project_common_version="$(sed --regexp-extended --quiet 's|.*go.podman.io/common v(.*)|\1|p' "$name-$project_version/go.mod")"
     printf '%s %s uses containers-common %s\n' "$name" "$project_version" "$project_common_version"
 
-    if (( $(vercmp "${project_common_version%.*}" "${pkgver%.*}") != 0 )); then
+    if [ "${project_common_version%.*}" != "${pkgver%.*}" ]; then
       printf 'The %s package in version %s requires container-libs/common in version %s but we are trying to build version %s\n' "$name" "$project_version" "${project_common_version%.*}" "${pkgver%.*}"
       exit 1
     fi

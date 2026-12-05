@@ -384,7 +384,10 @@ check() {
   # depends=() asks for at least the pin; stop when upstream moves it.
   local uv_pin
   uv_pin="$(venv/bin/python -c 'import json, sys; print(json.load(open(sys.argv[1]))["packages"]["uv"]["version"])' pm/lock.json)"
-  if (( $(vercmp "${uv_pin}" "${_uvmin}") > 0 )); then
+  # sort -V replaces vercmp, which Shelly does not ship: trip only when the
+  # pin is strictly newer than _uvmin.
+  if [ "${uv_pin}" != "${_uvmin}" ] &&
+    [ "$(printf '%s\n%s\n' "${uv_pin}" "${_uvmin}" | sort -V | tail -n1)" = "${uv_pin}" ]; then
     printf 'ERROR: pm pins uv %s, depends=() asks for uv>=%s: raise _uvmin\n' "${uv_pin}" "${_uvmin}"
     return 1
   fi
