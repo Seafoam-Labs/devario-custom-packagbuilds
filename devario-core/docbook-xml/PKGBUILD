@@ -4,8 +4,9 @@
 _vers=(4.{2..5})
 
 pkgname=docbook-xml
-pkgver=${_vers[-1]}
-pkgrel=11
+# Shelly cannot evaluate negative array indices; index 3 is the last _vers entry.
+pkgver=${_vers[3]}
+pkgrel=12
 pkgdesc="A widely used XML scheme for writing documentation and help"
 url="https://www.oasis-open.org/docbook/"
 arch=(any)

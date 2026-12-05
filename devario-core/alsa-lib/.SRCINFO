@@ -1,9 +1,8 @@
 pkgbase = alsa-lib
 	pkgdesc = An alternative implementation of Linux sound support
 	pkgver = 1.2.16.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.alsa-project.org
-	install = alsa-lib.install
 	arch = x86_64
 	license = LGPL-2.1-or-later
 	depends = alsa-topology-conf

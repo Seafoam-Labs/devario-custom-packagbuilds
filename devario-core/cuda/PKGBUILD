@@ -9,7 +9,7 @@ pkgbase=cuda
 # See the release notes for requirements:
 # https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver
 pkgver=13.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="NVIDIA's GPU programming toolkit"
 arch=(x86_64 aarch64)
 url="https://developer.nvidia.com/cuda-zone"

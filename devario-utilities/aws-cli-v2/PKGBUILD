@@ -5,7 +5,7 @@
 
 pkgname=aws-cli-v2
 pkgver=2.37.9
-pkgrel=1
+pkgrel=2
 pkgdesc='Universal Command Line Interface for Amazon Web Services (version 2)'
 arch=('any')
 url="https://docs.aws.amazon.com/cli"
@@ -37,7 +37,6 @@ checkdepends=(
 )
 provides=(aws-cli)
 conflicts=(aws-cli)
-install=$pkgname.install
 source=(
   "git+$_url#tag=$pkgver"
   "$pkgname-python-prompt-toolkit-3.0.52-compat.patch"

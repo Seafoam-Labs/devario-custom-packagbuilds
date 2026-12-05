@@ -1,9 +1,8 @@
 pkgbase = tar
 	pkgdesc = Utility used to store, backup, and transport files
 	pkgver = 1.35
-	pkgrel = 6
+	pkgrel = 7
 	url = https://www.gnu.org/software/tar/
-	install = tar.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	checkdepends = attr

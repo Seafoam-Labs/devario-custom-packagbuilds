@@ -1,9 +1,8 @@
 pkgbase = btrfs-progs
 	pkgdesc = Btrfs filesystem utilities
 	pkgver = 7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://btrfs.readthedocs.io
-	install = btrfs-progs.install
 	arch = x86_64
 	license = GPL-2.0-only
 	checkdepends = libaio

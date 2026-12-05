@@ -1,7 +1,7 @@
 pkgbase = pulseaudio
 	pkgdesc = A featureful, general-purpose sound server
 	pkgver = 17.0+r98+gb096704c0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.freedesktop.org/wiki/Software/PulseAudio/
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -58,7 +58,7 @@ pkgbase = pulseaudio
 
 pkgname = pulseaudio
 	install = pulseaudio.install
-	depends = libpulse=17.0+r98+gb096704c0-2
+	depends = libpulse=17.0+r98+gb096704c0-3
 	depends = alsa-lib
 	depends = bash
 	depends = dbus
@@ -118,29 +118,29 @@ pkgname = libpulse
 
 pkgname = pulseaudio-zeroconf
 	pkgdesc = Zeroconf support for PulseAudio
-	depends = libpulse=17.0+r98+gb096704c0-2
-	depends = pulseaudio=17.0+r98+gb096704c0-2
+	depends = libpulse=17.0+r98+gb096704c0-3
+	depends = pulseaudio=17.0+r98+gb096704c0-3
 	depends = avahi
 	depends = dbus
 	depends = glibc
 
 pkgname = pulseaudio-lirc
 	pkgdesc = IR (lirc) support for PulseAudio
-	depends = pulseaudio=17.0+r98+gb096704c0-2
+	depends = pulseaudio=17.0+r98+gb096704c0-3
 	depends = glibc
 	depends = lirc
 
 pkgname = pulseaudio-jack
 	pkgdesc = Jack support for PulseAudio
-	depends = pulseaudio=17.0+r98+gb096704c0-2
+	depends = pulseaudio=17.0+r98+gb096704c0-3
 	depends = dbus
 	depends = glibc
 	depends = jack
 
 pkgname = pulseaudio-bluetooth
 	pkgdesc = Bluetooth support for PulseAudio
-	depends = libpulse=17.0+r98+gb096704c0-2
-	depends = pulseaudio=17.0+r98+gb096704c0-2
+	depends = libpulse=17.0+r98+gb096704c0-3
+	depends = pulseaudio=17.0+r98+gb096704c0-3
 	depends = bluez
 	depends = bluez-libs
 	depends = dbus
@@ -153,7 +153,7 @@ pkgname = pulseaudio-bluetooth
 
 pkgname = pulseaudio-equalizer
 	pkgdesc = Graphical equalizer for PulseAudio
-	depends = pulseaudio=17.0+r98+gb096704c0-2
+	depends = pulseaudio=17.0+r98+gb096704c0-3
 	depends = dbus
 	depends = fftw
 	depends = glibc
@@ -163,8 +163,8 @@ pkgname = pulseaudio-equalizer
 
 pkgname = pulseaudio-rtp
 	pkgdesc = RTP and RAOP support for PulseAudio
-	depends = libpulse=17.0+r98+gb096704c0-2
-	depends = pulseaudio=17.0+r98+gb096704c0-2
+	depends = libpulse=17.0+r98+gb096704c0-3
+	depends = pulseaudio=17.0+r98+gb096704c0-3
 	depends = glib2
 	depends = glibc
 	depends = gst-plugins-base

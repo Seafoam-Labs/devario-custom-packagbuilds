@@ -1,7 +1,7 @@
 pkgbase = syncthing
 	pkgdesc = Open Source Continuous Replication / Cluster Synchronization Thing
 	pkgver = 2.1.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://syncthing.net/
 	arch = x86_64
 	license = MPL-2.0
@@ -30,7 +30,6 @@ pkgbase = syncthing
 	sha256sums = 6a58227c09a18fc7049ec38351a0fd98195688d15821d67d5af4facda401cbba
 
 pkgname = syncthing
-	install = syncthing.install
 	depends = glibc
 	depends = sqlite
 	depends = libsqlite3.so

@@ -7,7 +7,7 @@
 pkgbase=ntfs-3g
 pkgname=(ntfs-3g ntfsprogs libntfs-3g)
 pkgver=2026.11.30
-pkgrel=1
+pkgrel=2
 pkgdesc='NTFS filesystem driver and utilities'
 url='https://www.tuxera.com/community/open-source-ntfs-3g/'
 arch=('x86_64')
@@ -56,7 +56,6 @@ package_ntfs-3g() {
 	pkgdesc='NTFS FUSE driver'
 	depends+=('fuse2' 'libntfs-3g')
 	optdepends+=('ntfsprogs: userspace utilities')
-	install=ntfs-3g.install
 
 	cd "$pkgbase"
 

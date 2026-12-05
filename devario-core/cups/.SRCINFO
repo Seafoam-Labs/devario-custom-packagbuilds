@@ -1,6 +1,6 @@
 pkgbase = cups
 	pkgver = 2.4.20
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 2
 	url = https://openprinting.github.io/cups/
 	arch = x86_64

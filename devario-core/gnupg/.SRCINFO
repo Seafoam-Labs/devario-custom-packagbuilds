@@ -1,9 +1,8 @@
 pkgbase = gnupg
 	pkgdesc = Complete and free implementation of the OpenPGP standard
 	pkgver = 2.4.9
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.gnupg.org/
-	install = gnupg.install
 	arch = x86_64
 	license = BSD-2-Clause
 	license = BSD-3-Clause

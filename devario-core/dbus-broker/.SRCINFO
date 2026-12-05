@@ -1,7 +1,7 @@
 pkgbase = dbus-broker
 	pkgdesc = Linux D-Bus Message Broker
 	pkgver = 37
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/bus1/dbus-broker/wiki
 	arch = x86_64
 	license = Apache-2.0
@@ -29,7 +29,6 @@ pkgbase = dbus-broker
 	b2sums = 05b53d4c0aac956a0c5fc8f95b0b8c2caeb9b2e8bb7b28ecdc54fb733c41a88f7c46ede9201ae656ae101a37e7a7f587364e14e288852243c7b4c9b25a9ee783
 
 pkgname = dbus-broker
-	install = dbus-broker.install
 	depends = audit
 	depends = expat
 	depends = glibc

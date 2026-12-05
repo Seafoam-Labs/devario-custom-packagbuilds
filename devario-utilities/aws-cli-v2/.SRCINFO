@@ -1,9 +1,8 @@
 pkgbase = aws-cli-v2
 	pkgdesc = Universal Command Line Interface for Amazon Web Services (version 2)
 	pkgver = 2.37.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://docs.aws.amazon.com/cli
-	install = aws-cli-v2.install
 	arch = any
 	license = Apache-2.0
 	checkdepends = python-jsonschema

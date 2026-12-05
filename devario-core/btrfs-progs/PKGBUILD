@@ -4,7 +4,7 @@
 
 pkgname=btrfs-progs
 pkgver=7.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Btrfs filesystem utilities'
 arch=('x86_64')
 makedepends=(
@@ -49,7 +49,6 @@ source=(
   btrfs-scrub@.service
   btrfs-scrub@.timer
 )
-install=btrfs-progs.install
 b2sums=('81dedabe8333c428abf51d6209315b7f35819076679b586aa5766d97d997d5b0b7bb76a13325afa04b9971c95c0d6c33ccaa215ca7560e953f22f95ec2c87ee5'
         '75659665a24f92bba1175a2fcae942d9851495c9cff88570b88a98dced4eb98fcc9879de044bfc7d560dbe1c71a20d7ae51ca4b7c2649f90d646b414e0864b6e'
         '0d3c25d0cb6fdb8e8777723b5e199835fac25573bc8f7fcb248ccfeea7268752b7100dd2c8284529812f0b1d3943eceb5785f119959f89bffedcf30472a915db'

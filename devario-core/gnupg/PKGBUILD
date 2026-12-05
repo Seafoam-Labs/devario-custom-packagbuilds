@@ -8,7 +8,7 @@
 
 pkgname=gnupg
 pkgver=2.4.9
-pkgrel=4
+pkgrel=5
 pkgdesc='Complete and free implementation of the OpenPGP standard'
 arch=(x86_64)
 url='https://www.gnupg.org/'
@@ -53,7 +53,6 @@ checkdepends=(openssh)
 optdepends=(
   'pcsclite: for using scdaemon not with the gnupg internal card driver'
 )
-install=$pkgname.install
 source=(
   git+https://github.com/gpg/gnupg.git?signed#tag=${pkgname}-${pkgver}
   dirmngr{,@}.{service,socket}

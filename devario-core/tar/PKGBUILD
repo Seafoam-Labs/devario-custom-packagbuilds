@@ -6,7 +6,7 @@
 pkgbase=tar
 pkgname=(tar tar-scripts)
 pkgver=1.35
-pkgrel=6
+pkgrel=7
 pkgdesc='Utility used to store, backup, and transport files'
 arch=('x86_64')
 url='https://www.gnu.org/software/tar/'
@@ -14,7 +14,6 @@ license=('GPL-3.0-or-later')
 makedepends=('git')
 checkdepends=('attr')
 options=('!emptydirs')
-install=tar.install
 validpgpkeys=('325F650C4C2B6AD58807327A3602B07F55D0C732') # Sergey Poznyakoff <gray@gnu.org>
 source=("git+https://git.savannah.gnu.org/git/tar.git#tag=v${pkgver}?signed"
         # Savannah 500s while packing gnulib; the GitHub repo is the upstream mirror.

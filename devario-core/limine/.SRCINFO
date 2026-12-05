@@ -1,9 +1,8 @@
 pkgbase = limine
 	pkgdesc = An advanced, portable, multiprotocol bootloader
 	pkgver = 12.9.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Limine-Bootloader/Limine
-	install = limine.install
 	arch = x86_64
 	license = BSD-2-Clause
 	makedepends = git

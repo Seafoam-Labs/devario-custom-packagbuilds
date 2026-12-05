@@ -7,7 +7,7 @@ pkgname=(
   gcr-docs
 )
 pkgver=3.41.2
-pkgrel=3
+pkgrel=4
 pkgdesc="A library for bits of crypto UI and parsing"
 url="https://gitlab.gnome.org/GNOME/gcr"
 arch=(x86_64)
@@ -71,7 +71,6 @@ package_gcr() {
     libgcr-ui-3.so
     libgcr-ui-3.so=1-64
   )
-  install=gcr.install
 
   meson install -C build --destdir "$pkgdir"
   _verify_soname "$pkgdir/usr/lib/libgck-1.so" libgck-1.so.0 || return 1

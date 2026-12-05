@@ -1,7 +1,7 @@
 pkgbase = gcr
 	pkgdesc = A library for bits of crypto UI and parsing
 	pkgver = 3.41.2
-	pkgrel = 3
+	pkgrel = 4
 	url = https://gitlab.gnome.org/GNOME/gcr
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -30,7 +30,6 @@ pkgbase = gcr
 	b2sums = 8fee923174d0b350a924994d6fada63c2deac46859f62b09cd7adca971ab47ae4c5f82b69a03e203254da695f46f05457c9a081923010e1437dec035d28f07ed
 
 pkgname = gcr
-	install = gcr.install
 	provides = libgck-1.so
 	provides = libgck-1.so=0-64
 	provides = libgcr-base-3.so

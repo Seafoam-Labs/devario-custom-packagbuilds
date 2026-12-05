@@ -1,6 +1,6 @@
 pkgbase = xorg-server
 	pkgver = 21.1.25
-	pkgrel = 2
+	pkgrel = 3
 	url = https://xorg.freedesktop.org
 	arch = x86_64
 	groups = xorg

@@ -8,7 +8,7 @@ pkgname=(
   dbus-units
 )
 pkgver=37
-pkgrel=4
+pkgrel=5
 pkgdesc="Linux D-Bus Message Broker"
 url="https://github.com/bus1/dbus-broker/wiki"
 arch=(x86_64)
@@ -86,7 +86,6 @@ package_dbus-broker() {
     'libexpat.so=1-64'
     'libsystemd.so=0-64'
   )
-  install=dbus-broker.install
 
   meson install -C build --destdir "$pkgdir"
 
