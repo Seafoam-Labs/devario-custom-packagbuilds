@@ -16,10 +16,10 @@ pkgname=(
 _majorver=21
 _minorver=0
 _securityver=14
-_updatever=4
+_updatever=5
 pkgver=${_majorver}.${_minorver}.${_securityver}.u${_updatever}
 pkgrel=1
-_git_tag=jdk-21.0.14+4
+_git_tag=jdk-21.0.14+5
 arch=('x86_64')
 url='https://openjdk.java.net/'
 license=('LicenseRef-Java')
@@ -57,12 +57,12 @@ options=(
   !lto
 )
 source=(
-  https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.14%2B4.tar.gz
+  https://github.com/openjdk/jdk21u/archive/refs/tags/jdk-21.0.14%2B5.tar.gz
   freedesktop-java.desktop
   freedesktop-jconsole.desktop
   freedesktop-jshell.desktop
 )
-sha256sums=('806538dbfbad617121237b4616ff27156af6747fa3020fbfa957c5466d041086'
+sha256sums=('98e660cd1fa227a7b604642d986f9471659337438b8aabc829d582c858b45de9'
             '72111743ab6ab36854b0c85a504172983715d0798fce10bc4e35689b7d15fd93'
             '8ecdf5c1605bafa58b3f7da615e6d8d3d943e3a2d3831930d6efa7815aacce07'
             '50fc0d677489b73d549df2f08d759d5f057f200adbbab83ea5e87456152ee03e')
@@ -109,7 +109,7 @@ build() {
   local MAKEFLAG_J=$(echo ${MAKEFLAGS} | sed -En 's/.*-j([0-9]+).*/\1/p')
   export MAKEFLAGS=${MAKEFLAGS/-j${MAKEFLAG_J}/}
 
-  # Avoid optimization of HotSpot to be lowered from O3 to O2
+  # Avoid optimization of HotSpot to be lowered from O2 to O3
   local _CFLAGS="${CFLAGS//-O2/-O3} ${CPPFLAGS} -fcommon"
   local _CXXFLAGS="${CXXFLAGS//-O2/-O3} ${CPPFLAGS} -fcommon"
   local _LDFLAGS=${LDFLAGS}
