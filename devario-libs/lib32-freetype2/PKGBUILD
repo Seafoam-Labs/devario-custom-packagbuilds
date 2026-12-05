@@ -7,7 +7,7 @@ pkgname=(
   lib32-freetype2
 )
 pkgver=2.15.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Font rasterization library (32-bit)"
 url="https://www.freetype.org/"
@@ -69,9 +69,11 @@ package_lib32-freetype2() {
   )
   provides=(
     libfreetype.so
+    'libfreetype.so=6-32'
   )
 
   meson install -C build --destdir="$pkgdir"
+  _verify_soname "$pkgdir/usr/lib32/libfreetype.so" libfreetype.so.6 || return 1
 
   rm -r "$pkgdir"/usr/{include,share}
 
@@ -80,3 +82,9 @@ package_lib32-freetype2() {
 }
 
 # vim:set sw=2 sts=-1 et:
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
+}

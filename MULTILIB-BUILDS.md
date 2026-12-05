@@ -49,6 +49,56 @@ finding concerns its existing `$(nproc)` test parallelism, which was inspected
 before generating metadata with `--reviewed`. Full source builds, remote source
 verification, publication, and isolated provisioning remain unverified.
 
+## Fontconfig and PipeWire pin freetype, dbus, and systemd SONAMEs their providers published bare
+
+The published `lib32-fontconfig 2:2.18.4-1` and `lib32-pipewire 1:1.6.12-1` splits
+will not install: their archives ask for `libfreetype.so=6-32`, `libdbus-1.so=3-32`,
+`libsystemd.so=0-32`, and `libudev.so=1-32` while `lib32-freetype2 2.15.0-1`,
+`lib32-dbus 1.16.2-1`, and `lib32-systemd 262.2-1` advertise only the bare names.
+The `lib32-libpipewire=1:1.6.12-1` and `libpipewire-0.3.so=0-32` errors are downstream
+of the same gap: `lib32-libpipewire` already publishes the versioned provision, but
+the solver rejects it while its own dbus and systemd pins are unsatisfiable, which
+then fails every exact-version depend on it. This is the same failure shape as the
+audio/Brotli/ICU batch above.
+
+| Recipe | Rebuild release | Explicit provision | Gated consumers |
+| --- | --- | --- | --- |
+| [lib32-freetype2](devario-libs/lib32-freetype2/PKGBUILD) | `2.15.0-2` | `libfreetype.so=6-32` | `lib32-fontconfig` |
+| [lib32-dbus](devario-libs/lib32-dbus/PKGBUILD) | `1.16.2-2` | `libdbus-1.so=3-32` | `lib32-libpipewire`, `lib32-pipewire` splits |
+| [lib32-systemd](devario-libs/lib32-systemd/PKGBUILD) | `262.2-2` | `libsystemd.so=0-32`, `libudev.so=1-32` | `lib32-libpipewire`, `lib32-pipewire` splits |
+
+All three values are the SONAMEs the published archives carry, read with
+`readelf -d` on the downloaded packages (`libfreetype.so.6`, `libdbus-1.so.3`,
+`libsystemd.so.0`, `libudev.so.1`). Each recipe declares the pinned form beside
+the retained bare one and probes the staged `usr/lib32` library for ELF32 and
+that SONAME before packaging can succeed.
+
+Build and publish `lib32-systemd` before rebuilding `lib32-dbus`: the dbus
+recipe's bare `libsystemd.so` depend is pinned to `libsystemd.so=0-32` at
+packaging time, so its rebuild needs the rebuilt systemd already in the worker
+repository. `lib32-freetype2` is independent. No consumer rebuild is needed: the
+published fontconfig and pipewire archives already carry the pins, and their
+recipes keep the bare `.so` depends until their own rebuilds.
+
+Build each provider from its directory, then verify the archive metadata before
+publishing:
+
+```sh
+(cd devario-libs/lib32-systemd && shelly build --isolated --check "$PWD/PKGBUILD")
+bsdtar -xOf lib32-systemd-262.2-2-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
+```
+
+Validation: all three recipes pass `bash -n` and regenerate `.SRCINFO` through
+`shelly build --makesrcinfo`, each file differing only by the intended pkgrel and
+provision lines. Run against the published archives, the probes accept the
+matching ELF32 SONAMEs and reject a wrong SONAME and the native ELF64 library.
+Simulating the three new provisions against the published catalog leaves all six
+fontconfig/pipewire outputs fully resolvable; without them the same check
+reproduces the reported unsatisfied pins. The full suite passes except
+`tests/test-electron-provider-layout.py`, which fails identically before this
+change. No provider was rebuilt or published here, so the install failure stays
+live until the three releases land in the databases.
+
 ## Multilib toolchain for compiler-rt21
 
 `compiler-rt21` intentionally builds i386 runtimes, including RTSanitizerCommon.

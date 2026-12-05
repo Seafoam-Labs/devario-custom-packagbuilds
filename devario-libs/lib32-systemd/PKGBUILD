@@ -6,7 +6,7 @@ _pkgbasename=systemd
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
 pkgver=262.2
-pkgrel=1
+pkgrel=2
 pkgdesc='system and service manager (32-bit)'
 arch=('x86_64')
 url='https://www.github.com/systemd/systemd'
@@ -18,7 +18,7 @@ makedepends=('git' 'gperf' 'intltool' 'lib32-acl' 'lib32-bzip2'
              'lib32-gnutls>=3.1.4' 'lib32-libelf>=0.177' 'lib32-libidn2' 'lib32-pcre2'
              'libxslt' 'meson>=0.62.0' 'python-jinja')
 checkdepends=('systemd')
-provides=('libsystemd.so' 'libudev.so')
+provides=('libsystemd.so' 'libudev.so' 'libsystemd.so=0-32' 'libudev.so=1-32')
 validpgpkeys=('63CDA1E5D3FC22B998D20DD6327F26951A015CC4'  # Lennart Poettering <lennart@poettering.net>
               'A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E'  # Luca Boccassi <luca.boccassi@gmail.com>
               '9A774DB5DB996C154EBBFBFDA0099A18E29326E1'  # Yu Watanabe <watanabe.yu+github@gmail.com>
@@ -163,6 +163,15 @@ build() {
 package() {
   meson install -C build --no-rebuild --destdir "$pkgdir"
 
+  _verify_soname "$pkgdir/usr/lib32/libsystemd.so" libsystemd.so.0 || return 1
+  _verify_soname "$pkgdir/usr/lib32/libudev.so" libudev.so.1 || return 1
+
   rm -rf "${pkgdir}"/{etc,var}
   rm -rf "${pkgdir}"/usr/{bin,include,lib,lib32/systemd,share}
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

@@ -1,7 +1,7 @@
 pkgbase = lib32-systemd
 	pkgdesc = system and service manager (32-bit)
 	pkgver = 262.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.github.com/systemd/systemd
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -29,6 +29,8 @@ pkgbase = lib32-systemd
 	depends = lib32-zstd>=1.4.0
 	provides = libsystemd.so
 	provides = libudev.so
+	provides = libsystemd.so=0-32
+	provides = libudev.so=1-32
 	source = git+https://github.com/systemd/systemd#tag=v262.2?signed
 	validpgpkeys = 63CDA1E5D3FC22B998D20DD6327F26951A015CC4
 	validpgpkeys = A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E

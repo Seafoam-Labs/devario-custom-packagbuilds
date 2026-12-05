@@ -6,7 +6,7 @@ pkgname=(
   lib32-dbus
 )
 pkgver=1.16.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Freedesktop.org message bus system - 32-bit"
 url="https://www.freedesktop.org/wiki/Software/dbus/"
 arch=(x86_64)
@@ -72,11 +72,13 @@ package_lib32-dbus() {
   provides=(
     lib32-libdbus
     libdbus-1.so
+    'libdbus-1.so=3-32'
   )
   conflicts=(lib32-libdbus)
   replaces=(lib32-libdbus)
 
   meson install -C build --destdir "$pkgdir"
+  _verify_soname "$pkgdir/usr/lib32/libdbus-1.so" libdbus-1.so.3 || return 1
 
   rm -r "$pkgdir/usr/include"
 
@@ -85,3 +87,9 @@ package_lib32-dbus() {
 }
 
 # vim:set sw=2 sts=-1 et:
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
+}

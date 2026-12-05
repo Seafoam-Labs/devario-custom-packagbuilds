@@ -1,7 +1,7 @@
 pkgbase = lib32-dbus
 	pkgdesc = Freedesktop.org message bus system - 32-bit
 	pkgver = 1.16.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.freedesktop.org/wiki/Software/dbus/
 	arch = x86_64
 	license = AFL-2.1 OR GPL-2.0-or-later
@@ -26,5 +26,6 @@ pkgname = lib32-dbus
 	depends = libsystemd.so
 	provides = lib32-libdbus
 	provides = libdbus-1.so
+	provides = libdbus-1.so=3-32
 	conflicts = lib32-libdbus
 	replaces = lib32-libdbus
