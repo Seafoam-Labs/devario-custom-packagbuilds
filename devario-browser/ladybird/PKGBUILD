@@ -38,8 +38,12 @@ source=(
   "gcc-build.patch"
   "respect-packager-flags.patch"
 )
+# The vcpkg entry is what shelly verifies a pinned git source against: the sha256 of
+# `git archive --format=tar <commit>` with no prefix. It has to move whenever
+# _vcpkg_commit does; the baseline check in prepare() cannot see this one, and a stale
+# value stops the build as SourceChecksumMismatch without naming the source.
 sha256sums=('201dcf8b196f151b4bcc02fe2c2b87a08d51113735da4c558ff1b825b101e08d'
-            'e9a7061ee857551c420dfb6304be27705fb0cdc60bb512c07e1823172a91c1f0'
+            '2a238fa46d9ce4fd7cd4b1088ed63dcdd030b3ccb21c4ed97c61c84564423f03'
             'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
             '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
             '4cb511d3b92b2f8d30f1c27b2dd76d8d52bcc3bc70927e5ebd36eb95c09e47e9')
