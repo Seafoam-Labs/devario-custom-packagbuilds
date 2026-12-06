@@ -2,7 +2,7 @@
 # Maintainer: Daniel M. Capella <polyzen@archlinux.org>
 
 pkgname=python-typeguard
-pkgver=4.6.1
+pkgver=4.7.0
 pkgrel=1
 pkgdesc="Run-time type checker for Python"
 url="https://github.com/agronholm/typeguard"
@@ -12,7 +12,7 @@ depends=('python-typing_extensions')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools-scm' 'python-wheel')
 checkdepends=('python-pytest')
 source=("git+$url.git#tag=$pkgver")
-b2sums=('dad0168a761c4e4989d4cbfdebe7fb8f04812063c69db3b07a4efb672806e6f9e68ed03dbbe3948e55f60ad56c78bbae3cbe6511356ef9c5fde149f587bd126f')
+b2sums=('6f97f7537c0b62f99b511e430dc0623288dc61436c09b76f5397c49de7b2f3485846664a806dfa5bc93ad1c60c4265bc6be8d1ab5f4de03a22ea15cbfe290b34')
 
 # Utilize venv for mypy
 # disabled, because mypy tests are still failing
