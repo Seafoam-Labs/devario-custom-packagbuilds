@@ -1,7 +1,7 @@
 # Maintainer: Anton Ždanov <anton@azdanov.dev>
 
 pkgname=texturecraft
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Paint PBR textures directly on 3D meshes"
 arch=('x86_64' 'aarch64')
@@ -35,12 +35,10 @@ source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=(
-    'b710a8b46d2f885ed20b2fe6a8154789dbba914a05f982cc7be28e3d1c33db34'
-    'fd0a918e08537816453dc5e37962c14a1b2068d89b2c966b34f877901fd08f84'
-)
+sha256sums=('e7f93398ec45b7c49fade9c3210bf2fd9d67768e9083af40914a1b5648e8b5ff'
+            'fd0a918e08537816453dc5e37962c14a1b2068d89b2c966b34f877901fd08f84')
 
-_commit=34a196190fe2daa2f43017a0f32b254cca4836f2
+_commit=692cb7dd9070e8923f500a5f9fa18a1a94ff85d6
 _releasedate=2026-11-12
 _appid=ai.storyteller.texturecraft
 
