@@ -1,0 +1,10 @@
+{
+  "name": "moonshine",
+  "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=moonshine&id=2d742f400baa6f8fa7e201cb207e729001b5da33",
+  "sha256": "994f62c73d6d8433e2430b8e49ccc38e0355d2f5b7a8cc138cb9772fe3e5a3eb",
+  "bytes": 2437,
+  "retrieved_on": "2026-12-06",
+  "local_adaptation": true,
+  "note": "Reference only; final source inputs use upstream project URLs, not AUR. Added cargo fetches in prepare and a Cargo.lock/_ferriscope_ver guard; pkgconf made explicit, jq dropped (unused when FERRISCOPE_SRC is set).",
+  "commit": "2d742f400baa6f8fa7e201cb207e729001b5da33"
+}

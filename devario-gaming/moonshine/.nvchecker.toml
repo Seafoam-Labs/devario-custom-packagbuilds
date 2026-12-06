@@ -1,0 +1,5 @@
+[moonshine]
+source = "github"
+github = "hgaiser/moonshine"
+use_max_tag = true
+prefix = "v"
