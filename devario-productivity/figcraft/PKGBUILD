@@ -1,7 +1,7 @@
 # Maintainer: Anton Ždanov <anton@azdanov.dev>
 
 pkgname=figcraft
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Design and prototype user interfaces"
 arch=('x86_64' 'aarch64')
@@ -36,10 +36,10 @@ source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=('c1e8f78dfdff6b1f695a89073b0d11fb85a690f896d38f9bb558e1514a457f3e'
+sha256sums=('2bb36bcc17080dc6a7bf6f1a252cdbcdb8a992960bd022157566f10d62d35585'
             '64c213260ee643c99edb1300ff047a2a00b270d7efef4aa943fec78641fdfef0')
 
-_commit=929ccc1e7596bedc6f93b7b1496ec045648ecfc7
+_commit=7caa0f2a188a0ce83e7d50562dfff50d81705d20
 _releasedate=2026-11-12
 _appid=ai.storyteller.figcraft
 
