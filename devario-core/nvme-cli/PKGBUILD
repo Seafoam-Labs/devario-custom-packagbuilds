@@ -1,5 +1,5 @@
 pkgname=nvme-cli
-pkgver=3.2
+pkgver=3.3
 pkgrel=1
 pkgdesc='NVMe storage management utilities and library'
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('GPL-2.0-only' 'GPL-2.0-or-later' 'LGPL-2.1-or-later')
 depends=('glibc' 'json-c' 'keyutils' 'kmod' 'libgcc' 'openssl' 'util-linux')
 makedepends=('meson>=1.0.0' 'systemd')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8ad36c9fe68a01e73e0dd542afdc38cc51309ed185fa9b80e4b0a8c61831a235')
+sha256sums=('41cb53ccc6aa2c7678fefef5a047f7920f0c31dee34e3cc96ea4389d236d6fe5')
 
 build() {
   meson setup build "$srcdir/$pkgname-$pkgver" \
