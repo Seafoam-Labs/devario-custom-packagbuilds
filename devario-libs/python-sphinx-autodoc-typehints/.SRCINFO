@@ -1,6 +1,6 @@
 pkgbase = python-sphinx-autodoc-typehints
 	pkgdesc = Type hints support for the Sphinx autodoc extension
-	pkgver = 3.17.8
+	pkgver = 3.17.9
 	pkgrel = 1
 	url = https://github.com/tox-dev/sphinx-autodoc-typehints
 	arch = any
@@ -17,8 +17,8 @@ pkgbase = python-sphinx-autodoc-typehints
 	makedepends = python-sbom>=0.1.2
 	depends = python
 	depends = python-sphinx
-	source = python-sphinx-autodoc-typehints::git+https://github.com/tox-dev/sphinx-autodoc-typehints.git#tag=3.17.8
-	sha512sums = f0c7d9e349d8c6c70a684fbed9a17264422502027dee2db70a63c631b24aa8d492afd91f16f40a2e850f7b80a4e6b0ed36614a66efe581ec6b20fc01627bfb28
-	b2sums = 573b1ca73506e4a61c5fb107e9e7b2149d1996d0f54908b641393b33a4a29b970a3fc8cabbeb81f918d733f6e987fc5a6706ac61b32e239a298aef592a6885ef
+	source = python-sphinx-autodoc-typehints::git+https://github.com/tox-dev/sphinx-autodoc-typehints.git#tag=3.17.9
+	sha512sums = ce04b25a96623cb3bd374e6a8d4d218e7152efd9e3e557bea5dbebb7a8cb30e0f3f5a9524de55dc9c994709b9008d292e904b90b5d136c71e7dfe75a6325fa25
+	b2sums = 4382a21bfe5408c507550bbba7a1dd1aefd3616859f4792ba7b4ed46b0e47a8b57235a27698a820c4acd114ce646289e09d83acdba2685ed8709cdd0f63a0ed8
 
 pkgname = python-sphinx-autodoc-typehints
