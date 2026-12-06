@@ -2,7 +2,7 @@
 # Maintainer: aur.chaotic.cx
 
 pkgname=peazip
-pkgver=11.4.0
+pkgver=11.5.0
 pkgrel=1
 pkgdesc='Cross-platform file and archive manager (Qt6)'
 arch=(x86_64)
@@ -21,9 +21,9 @@ optdepends=(
   'qt6ct: Qt6 theming on GTK-based desktop environments'
 )
 options=(!debug)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('a35861156df46c0852574d7905bf28b69ea5eff965a88ca17f08f2eb9296e996')
-b2sums=('09240ea3378c73919c9ea7152ace03be0622bb306364cc3679cebbeed4b54730b870c923f63616c7057bce60c1551b6f9464f47657f98d1a8de01985e567c1e1')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('4d841963ec8b19815012c05c37fd191ea4b91bde318476d51c5cc20e9685753e')
+b2sums=('4ac9a643aabc6921af4b828e5da02be4e8126ea94b72beaf9683ee4516cdc5bd065fd2ba7b1fe3398e3e293e971a527827a16baf61ad8c94487d8b29a0f853a8')
 
 _pkgsrc="PeaZip-$pkgver"
 
