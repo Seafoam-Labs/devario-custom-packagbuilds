@@ -1,7 +1,7 @@
 pkgbase = project-maya
 	pkgdesc = Local LLM inference with GPU-specific engine setup and a browser dashboard
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mw00/project-maya
 	arch = x86_64
 	license = MIT
@@ -28,8 +28,10 @@ pkgbase = project-maya
 	source = project-maya-v1.2.0.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.2.0.tar.gz
 	source = project-maya
 	source = README.md
+	source = maya-qwen4moe-gpu-flags-and-arena.patch
 	sha256sums = a19442b2e8a17499f94f3778683af269b37efff52a4a6768d361885e2128824b
 	sha256sums = a0eb53fbcaacefef0d6c9f8f8ca30f0034ceb4211c03c2a34db649dbdc25b90a
-	sha256sums = d8f2e95fdc840d75e4db53127349a38d8bbd10df723378c229d79077b33f34e3
+	sha256sums = aaff37e918206e2f7a9ba75d3d5b1284b8f03b467d144dd6798950d07f2b3097
+	sha256sums = d414a9b3e395fd8562defc36356b30033def3131d17b052d701ffaf71550f9d7
 
 pkgname = project-maya

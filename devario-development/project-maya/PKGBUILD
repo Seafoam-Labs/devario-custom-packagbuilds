@@ -1,7 +1,7 @@
 # Maya builds its GPU engines for the user's hardware during first-run setup.
 pkgname=project-maya
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 _tag=v1.2.0
 pkgdesc='Local LLM inference with GPU-specific engine setup and a browser dashboard'
 arch=('x86_64')
@@ -18,17 +18,29 @@ optdepends=('cuda: NVIDIA engine compilation and CUDA libraries'
             'rocm-llvm: AMD GPU compiler')
 source=("$pkgname-$_tag.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.2.0.tar.gz"
         'project-maya'
-        'README.md')
+        'README.md'
+        'maya-qwen4moe-gpu-flags-and-arena.patch')
 sha256sums=('a19442b2e8a17499f94f3778683af269b37efff52a4a6768d361885e2128824b'
             'a0eb53fbcaacefef0d6c9f8f8ca30f0034ceb4211c03c2a34db649dbdc25b90a'
-            'd8f2e95fdc840d75e4db53127349a38d8bbd10df723378c229d79077b33f34e3')
+            'aaff37e918206e2f7a9ba75d3d5b1284b8f03b467d144dd6798950d07f2b3097'
+            'd414a9b3e395fd8562defc36356b30033def3131d17b052d701ffaf71550f9d7')
+
+prepare() {
+  # The launcher unpacks source.tar.gz into writable user storage and compiles the engines there, so the local
+  # engine fixes must ride inside the tarball: patch the upstream tree and repack it under the same name.
+  [[ -d $pkgname-$pkgver ]] || tar -xzf "$pkgname-$_tag.tar.gz"
+  patch -d "$pkgname-$pkgver" -p1 < "$srcdir/maya-qwen4moe-gpu-flags-and-arena.patch"
+  tar -czf "$pkgname-$_tag.tar.gz" "$pkgname-$pkgver"
+}
 
 package() {
   # Retain the complete upstream tree, including vendored wheels and notices.
   # The launcher unpacks it into writable user storage before running maya.sh.
   install -Dm644 "$srcdir/$pkgname-$_tag.tar.gz" \
     "$pkgdir/usr/share/$pkgname/source.tar.gz"
-  printf '%s\n' "$_tag" > "$pkgdir/usr/share/$pkgname/tag"
+  # Stamp pkgrel too: the launcher re-extracts only when this tag changes, so a package-only upgrade must
+  # refresh the patched tree in existing workspaces (setup then rebuilds on the changed source hash).
+  printf '%s\n' "$_tag-$pkgrel" > "$pkgdir/usr/share/$pkgname/tag"
   install -Dm755 "$srcdir/project-maya" "$pkgdir/usr/bin/project-maya"
   ln -s project-maya "$pkgdir/usr/bin/setup-maya"
 

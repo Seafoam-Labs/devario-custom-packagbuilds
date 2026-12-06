@@ -48,5 +48,23 @@ launcher refreshes upstream files in the writable tree while retaining generated
 configuration, models and builds. Edits to upstream source files are overwritten.
 Stop Maya before upgrading. Removing the package leaves user data intact.
 
+## Local engine patch
+
+This package carries `maya-qwen4moe-gpu-flags-and-arena.patch` against upstream v1.2.0, applied to the source
+tarball in `prepare()` (the launcher unpacks it into the writable tree and compiles there):
+
+- `--gpus`, `--reserve-gb` and `--layer-split` now reach the GPU backend. Upstream parses them but never
+  applies them, so Maya's `--vram-reserve-mib` had no effect on Qwen4-35B-A3B; the "unused, the CPU backend"
+  notice now prints only on the CPU backend.
+- The weight upload sub-allocates expert slots from 64 MiB chunks instead of one device allocation per slot.
+  The runtime rounds every allocation to its granularity (2 MiB on CUDA), so a ~1 MB expert slot cost nearly
+  twice its planned bytes and over-committed the GPU (`q4g_ctx: out of memory` before READY).
+- The memory plan's runtime margin grows from 64 MiB to 2 GiB, covering driver overhead measured beside the
+  plan's allocations (~1.4 GiB on CUDA 13.5 / driver 621 / RTX 5090 at a 256K context).
+
+The tag file stamps `pkgrel`, so an upgrade re-extracts the patched tree into the writable workspace; setup
+rebuilds the engine when the source hash changes. `MAYA_Q4_GPU_VRAM_MIB` still caps the backend's VRAM budget
+if you want one, but the out-of-the-box start no longer needs it.
+
 Upstream source and instructions:
 <https://github.com/mw00/project-maya/tree/v1.2.0>.

@@ -1,0 +1,104 @@
+diff -ruN a/src/qwen4moe/q4_dev_backend.cpp b/src/qwen4moe/q4_dev_backend.cpp
+--- a/src/qwen4moe/q4_dev_backend.cpp	2026-12-05 17:27:15.728590943 -0500
++++ b/src/qwen4moe/q4_dev_backend.cpp	2026-12-05 17:31:46.148736814 -0500
+@@ -877,7 +877,11 @@
+             n.fixed += 4 * x + 256;
+         }
+         n.fixed += kraw_need_;     // the raw indexer keys' rows (the most the QSA layers can take)
+-        n.fixed += (64ull << 20);  // the taps, the alignment of every allocation, the runtime's own
++        n.fixed += (2048ull << 20);  // the taps, the alignment of every allocation, the runtime's own: measured ~1.4 GiB
++                                     // beside what the plan counts (CUDA 13.5 / driver 621 / RTX 5090, 256K context) -
++                                     // the fixed takes' allocation granularity, the upload chunks' partly used tail and
++                                     // the driver's own growth beside its allocations; 64 MiB left the last big buffers
++                                     // past the device's free memory (q4g_ctx: out of memory before READY)
+         return n;
+     }
+ 
+diff -ruN a/src/qwen4moe/q4_dev_weights.cpp b/src/qwen4moe/q4_dev_weights.cpp
+--- a/src/qwen4moe/q4_dev_weights.cpp	2026-12-05 17:23:18.974673886 -0500
++++ b/src/qwen4moe/q4_dev_weights.cpp	2026-12-05 17:24:19.016733083 -0500
+@@ -667,10 +667,33 @@
+         throw error("q4w_upload: the plan has " + std::to_string(p.n_dev) + " devices, the backend " +
+                     std::to_string(ops.n_devices()));
+     }
+-    auto take = [&](int dev, uint64_t n) {
+-        void * ptr = ops.alloc(dev, (size_t) (n == 0 ? 1 : n), q4_mem::device);
+-        p.allocs.emplace_back(dev, ptr);
+-        return static_cast<uint8_t *>(ptr);
++    // Sub-allocate the device memory from a few large chunks per device instead of one runtime allocation per
++    // tensor/expert slot: the runtime rounds every allocation up to its own granularity (2 MiB on CUDA), so a
++    // ~1 MB expert slot cost nearly twice the k_align bytes the plan accounts for, and a budget that placed many
++    // slots in VRAM over-committed the device (q4g_ctx: out of memory on the next slot). 64 MiB chunks are a
++    // multiple of that granularity, and the one partly used chunk per device stays within the plan's runtime
++    // margin. Only chunk bases go into p.allocs, so q4w_release frees them unchanged; addresses are stable for
++    // captured graphs, and the runtime's owner() lookup resolves sub-pointers to their chunk.
++    constexpr uint64_t k_chunk = 64ull << 20;
++    struct chunk_pool {
++        uint8_t * base = nullptr;
++        uint64_t  size = 0, used = 0;
++    };
++    std::vector<chunk_pool> pools((size_t) p.n_dev);
++    auto take = [&](int dev, uint64_t n) -> uint8_t * {
++        const uint64_t want = n == 0 ? 1 : n;
++        chunk_pool &   c    = pools[(size_t) dev];
++        uint64_t       at   = round_up(c.used, k_align);
++        if (c.base == nullptr || at + want > c.size) {
++            const uint64_t size = want + k_align > k_chunk ? want + k_align : k_chunk;
++            void *         ptr  = ops.alloc(dev, (size_t) size, q4_mem::device);
++            p.allocs.emplace_back(dev, ptr);
++            c.base = static_cast<uint8_t *>(ptr);
++            c.size = size;
++            at     = 0;
++        }
++        c.used = at + want;
++        return c.base + at;
+     };
+     std::unordered_map<const float *, const float *> vec_dev;
+     for (int d = 0; d < p.n_dev; ++d) {
+diff -ruN a/src/qwen4moe/q4_main.cpp b/src/qwen4moe/q4_main.cpp
+--- a/src/qwen4moe/q4_main.cpp	2026-12-05 17:23:18.974641066 -0500
++++ b/src/qwen4moe/q4_main.cpp	2026-12-05 17:24:27.752537564 -0500
+@@ -1143,6 +1143,34 @@
+             g.kv_type   = a.kv;  // (the backend refuses a KV type it does not build yet)
+             g.mtp        = mtp;
+             g.repeatable = a.repeatable;  // the canonical paths only
++            // the GPU placement flags (--gpus, --reserve-gb, --layer-split), collected into a.gpu_only by the
++            // parser: applied here. They were parsed but never read, so the reserve stayed at its 512 MiB default
++            // and the device list and the split were ignored (Maya's --vram-reserve-mib writes --reserve-gb).
++            const auto csv = [](const std::string & v, auto out) {
++                size_t pos = 0;
++                while (pos <= v.size()) {
++                    const size_t      comma = v.find(',', pos);
++                    const std::string tok = v.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
++                    if (!tok.empty()) {
++                        out(tok);
++                    }
++                    if (comma == std::string::npos) {
++                        break;
++                    }
++                    pos = comma + 1;
++                }
++            };
++            for (const std::string & s : a.gpu_only) {
++                const size_t      sp = s.find(' ');
++                const std::string f = s.substr(0, sp), v = sp == std::string::npos ? "" : s.substr(sp + 1);
++                if (f == "--reserve-gb") {
++                    g.vram_reserve = (uint64_t) (std::strtod(v.c_str(), nullptr) * (double) (1ull << 30));
++                } else if (f == "--gpus") {
++                    csv(v, [&](const std::string & t) { g.devices.push_back(std::atoi(t.c_str())); });
++                } else if (f == "--layer-split") {
++                    csv(v, [&](const std::string & t) { g.split.push_back((float) std::strtod(t.c_str(), nullptr)); });
++                }
++            }
+             return q4::make_gpu_backend(mm, g);
+         }
+ #endif
+@@ -1331,7 +1359,7 @@
+     const int64_t watchdog  = env_i64("MAYA_Q4_WATCHDOG_S", 0, 7 * 86400, 1800);
+     bool          mib_given = false;
+     const int64_t mib_env   = env_i64("MAYA_Q4_SNAPSHOT_MIB", 0, INT64_C(1) << 40, 0, &mib_given, "the default");
+-    if (!a.gpu_only.empty()) {
++    if (a.backend == "cpu" && !a.gpu_only.empty()) {  // (the GPU backend applies them in make_backend)
+         std::string s;
+         for (const std::string & g : a.gpu_only) {
+             s += (s.empty() ? "" : ", ") + g;

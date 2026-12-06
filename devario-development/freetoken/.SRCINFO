@@ -1,0 +1,20 @@
+pkgbase = freetoken
+	pkgdesc = Edge-native MoE serving engine: run frontier open-weight LLMs locally on consumer GPUs
+	pkgver = 0.2.4
+	pkgrel = 1
+	url = https://github.com/FlashML-org/FreeToken
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = unzip
+	depends = python
+	depends = uv
+	optdepends = nvidia-utils: NVIDIA driver (libcuda) for GPU inference
+	optdepends = cuda: nvcc for JIT kernel variants the prebuilt cubin/jit-cache wheels do not cover
+	source = https://github.com/FlashML-org/FreeToken/releases/download/v0.2.4/freetoken-0.2.4-cp312-cp312-manylinux_2_27_x86_64.whl
+	source = freetoken_kernel_cache-0.2.4+cu130-py3-none-linux_x86_64.whl::https://github.com/FlashML-org/FreeToken/releases/download/v0.2.4/freetoken_kernel_cache-0.2.4%2Bcu130-py3-none-linux_x86_64.whl
+	source = freetoken.sh
+	sha256sums = 794877bbcdb478a3b77c725784bdd20adb59c1e3472e05aac613bb18a2369607
+	sha256sums = bb3862bbee44434ccab7f2ac157a20b3b5a3fe208d3dd1f3c9ebef863923e9d3
+	sha256sums = 4fda7cc2d57c556181a07eb6bb08704dde79738b7f8f0758c5e5268b89f72717
+
+pkgname = freetoken

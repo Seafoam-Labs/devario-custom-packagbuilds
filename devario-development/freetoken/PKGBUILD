@@ -1,0 +1,54 @@
+# Maintainer: Devario maintainers
+# FreeToken's runtime stack (torch 2.14 cu130, triton, transformers 5,
+# flashinfer, sglang-kernel) is not packaged for system Python, and upstream
+# installs it into a managed per-user venv with uv (install.sh). Like the
+# polystrata recipe, this package ships the engine under /opt plus a launcher
+# that sets up the venv on the first run and after package upgrades. Here the
+# engine is upstream's prebuilt release wheels (runtime cp312 + CUDA 13
+# kernel cache), so nothing is compiled at package time or first run.
+
+pkgname=freetoken
+pkgver=0.2.4
+pkgrel=1
+pkgdesc='Edge-native MoE serving engine: run frontier open-weight LLMs locally on consumer GPUs'
+arch=('x86_64')
+url='https://github.com/FlashML-org/FreeToken'
+license=('Apache-2.0')
+# uv builds the private venv (and fetches a managed CPython 3.12 when the
+# system Python is newer); the venv, not system site-packages, holds torch & co.
+depends=('python' 'uv')
+optdepends=(
+	'nvidia-utils: NVIDIA driver (libcuda) for GPU inference'
+	'cuda: nvcc for JIT kernel variants the prebuilt cubin/jit-cache wheels do not cover'
+)
+makedepends=('unzip')
+# flashinfer-python/-cubin/-jit-cache must share one version (upstream install.sh).
+_flashinfer=0.6.18.post1
+source=(
+	"https://github.com/FlashML-org/FreeToken/releases/download/v$pkgver/freetoken-$pkgver-cp312-cp312-manylinux_2_27_x86_64.whl"
+	"freetoken_kernel_cache-$pkgver+cu130-py3-none-linux_x86_64.whl::https://github.com/FlashML-org/FreeToken/releases/download/v$pkgver/freetoken_kernel_cache-$pkgver%2Bcu130-py3-none-linux_x86_64.whl"
+	'freetoken.sh'
+)
+sha256sums=('794877bbcdb478a3b77c725784bdd20adb59c1e3472e05aac613bb18a2369607'
+            'bb3862bbee44434ccab7f2ac157a20b3b5a3fe208d3dd1f3c9ebef863923e9d3'
+            '4fda7cc2d57c556181a07eb6bb08704dde79738b7f8f0758c5e5268b89f72717')
+
+prepare() {
+	sed -e "s/@@PKGVER@@/$pkgver/g" -e "s/@@PKGREL@@/$pkgrel/g" \
+		-e "s/@@FLASHINFER@@/$_flashinfer/g" \
+		"$srcdir/freetoken.sh" > "$srcdir/freetoken-launcher.sh"
+}
+
+package() {
+	install -Dm755 "$srcdir/freetoken-launcher.sh" "$pkgdir/usr/bin/ft"
+	ln -s ft "$pkgdir/usr/bin/freetoken"
+
+	install -Dm644 -t "$pkgdir/opt/freetoken/dist" \
+		"$srcdir/freetoken-$pkgver-cp312-cp312-manylinux_2_27_x86_64.whl" \
+		"$srcdir/freetoken_kernel_cache-$pkgver+cu130-py3-none-linux_x86_64.whl"
+
+	# The Apache-2.0 text ships inside the wheel (PEP 639 license-files).
+	unzip -p "$srcdir/freetoken-$pkgver-cp312-cp312-manylinux_2_27_x86_64.whl" \
+		"freetoken-$pkgver.dist-info/licenses/LICENSE" > "$srcdir/LICENSE"
+	install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

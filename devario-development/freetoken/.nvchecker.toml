@@ -1,0 +1,7 @@
+[freetoken]
+source = 'github'
+github = 'FlashML-org/FreeToken'
+use_max_tag = true
+prefix = 'v'
+# The rolling 'nightly' tag is not a release.
+exclude_regex = ['^nightly$']
