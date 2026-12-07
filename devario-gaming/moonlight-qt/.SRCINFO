@@ -1,7 +1,7 @@
 pkgbase = moonlight-qt
 	pkgdesc = GameStream client for PCs
 	pkgver = 6.2.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://moonlight-stream.org
 	arch = x86_64
 	license = GPL-3.0-or-later

@@ -4,7 +4,7 @@
 # Contributor: Michael Herzberg <{firstname}@{firstinitial}{lastname}.de>
 pkgname=moonlight-qt
 pkgver=6.2.0
-pkgrel=3
+pkgrel=4
 pkgdesc='GameStream client for PCs'
 arch=('x86_64')
 license=('GPL-3.0-or-later')
@@ -17,11 +17,15 @@ source=("https://github.com/moonlight-stream/${pkgname}/releases/download/v${pkg
 sha512sums=('fcc3a3cc1d85e66029c44b380070414b7efee21156e00addd02caa7380e590b75afef5f2ce37628ce59c10a05d9f1fc27338474fd669fd69b023481b68063380')
 
 prepare() {
+  # PREFIX stays a plain /usr: $pkgdir only names the archived tree inside
+  # package(), and an isolated build runs prepare() with a $pkgdir under the
+  # recipe directory. Baking it into the generated Makefiles would install into
+  # a directory that ends up in no package.
   qmake6 \
     QMAKE_CFLAGS="$CFLAGS" \
     QMAKE_CXXFLAGS="$CXXFLAGS" \
     QMAKE_LFLAGS="$LDFLAGS" \
-    PREFIX="$pkgdir/usr" moonlight-qt.pro
+    PREFIX=/usr moonlight-qt.pro
 }
 
 build() {
@@ -29,5 +33,5 @@ build() {
 }
 
 package() {
-  make install
+  make install INSTALL_ROOT="$pkgdir"
 }
