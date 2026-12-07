@@ -3,7 +3,7 @@
 # Contributor: Andrey Mikhaylenko <neithere@gmail.com>
 
 pkgname=python-slugify
-pkgver=9.2.0
+pkgver=9.2.1
 pkgrel=1
 pkgdesc='A Python slugify application that handles unicode'
 arch=(any)
@@ -21,7 +21,7 @@ makedepends=(
   python-wheel
 )
 optdepends=('python-unidecode: Unidecode support')
-source=(git+https://github.com/un33k/python-slugify.git#tag=v9.2.0)
+source=(git+https://github.com/un33k/python-slugify.git#tag=v9.2.1)
 b2sums=('SKIP')
 
 build() {
