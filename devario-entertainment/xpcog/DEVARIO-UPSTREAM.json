@@ -5,6 +5,6 @@
   "bytes": 7924,
   "retrieved_on": "2026-11-04",
   "local_adaptation": false,
-  "note": "Upstream distribution recipe, packaged unchanged; the identical recipe is published in the AUR as xpcog.",
+  "note": "Upstream distribution recipe, packaged unchanged apart from pkgver and the source tag advanced to the v4.5.1 release; the identical recipe is published in the AUR as xpcog. The recorded sha256 and bytes describe the retrieved upstream recipe file, not this PKGBUILD.",
   "aur": "https://aur.archlinux.org/packages/xpcog"
 }
