@@ -9,7 +9,7 @@ _mode=release-dist
 pkgname=scx-scheds-git
 _gitname=scx
 pkgver=1.1.5.devario.9.r16.g05afd89e0
-pkgrel=3
+pkgrel=4
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
 arch=('x86_64')
@@ -35,24 +35,24 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-6ade9833e2ac7d73803df69e75542bdcdb8ae6d1 # scx_utils, scx_cargo: update ruzstd to 0.9
-c4ae577df10fd5806c7c751d851850598791fe96 # treewide: update nix to 0.32
-48515c2158b0827d88cb2774f020439b75377b96 # scx_lavd, scx_mavd: update itertools to 0.15
-7eaaf1b49516c69b564616bf90a5636bc6223835 # treewide: update nvml-wrapper to 0.13 and nvml-wrapper-sys to 0.10
-3e0c8274009764e2e2e017d2b93876664212ca5c # scx_stats: update syn to 3
-b59e1fc468e10e32b8d9233c0d268ba0b2629fee # scx_utils: Drop three more dependencies that nothing uses
-92982dab539258519ae745dbc33c288caa685f6c # scheds: Drop dependencies that no scheduler source refers to
-a19fd0b52f60f694bc4bcaf1ad6d4e6bbb2faf32 # scx_utils: Drop build-dependencies the build script does not use
-2d4aef4d1e268fad3f78d2a3599e0e10987c5129 # scx_flow: bump to 5.3.5
-e0340fce2e9b5cf821aea45c07ffe8c083b09b04 # scx_flow: bump to 5.3.9
-f7d81a0b6d4f8b6821e327e5936c5fd6f59e23e4 # scx_cake: docs: keep the nightly research and state records
-c150ead67fcf3398301b117812936528299aac00 # scx_cake: bench: check the call depth the older verifiers allow
-32cc544bf20a73acabc6e03acb14cdefb97b0ced # scx_cake: detect hybrid core tiers from kernel classes and cpu_capacity
-90a1d7cbff46ca2adcec5e992ebd5b8d9f8f98e2 # scx_cake: Calibrate adaptive handoff and exclude IRQ-hot cores from homes (v1.4.5)
-047668173e53398e4ae3205916355989a1b19d9c # scx_flow: bump to 5.3.10
-f9657c3c6b7351d8d9c9c109859579617f788270 # scx_flow: bump to 5.3.11
-e70f4ebb18b5e15d74c5d46171b47f415bae2e3e # scx_flow: bump to 5.3.12
-3c1b7765b652a9fcb9aea43652a06c0e22ecb82c # scx_cake: Replace IRQ sink polling with event-driven BPF detection (v1.4.6)
+e8cc977038e881a79e926e504056975df3f75976 # scx_utils, scx_cargo: update ruzstd to 0.9
+8f655c859c83d4a4dd0521bc10724d10bb4a4fd0 # treewide: update nix to 0.32
+488a926a22929a7cc7c15a83209f0322a17fe3c7 # scx_lavd, scx_mavd: update itertools to 0.15
+0ff39670e1d54985b1423e0c780d34d64393147d # treewide: update nvml-wrapper to 0.13 and nvml-wrapper-sys to 0.10
+725171ffe50eb9020545b1b9b04b8e998d379a88 # scx_stats, scx_stats_derive: move to syn 3 and release as 2.0.0
+aae20b26a956bca1c9038b07103a7e852c8a9af1 # scx_utils: Drop three more dependencies that nothing uses
+9ec6c98faad62ac7af47bfd983ac5db8b3e4ae25 # scheds: Drop dependencies that no scheduler source refers to
+a42a15028dd8e9016f508a09e4a62a9e41961f8e # scx_utils: Drop build-dependencies the build script does not use
+f5c0dbdb3d1fa5480d3e0e8814ebf497205acaa0 # scx_flow: bump to 5.3.5
+478bdfca6cb91253ec685a9c62210c5e6132e5f8 # scx_flow: bump to 5.3.9
+8bb0feb94873e46c95310c02e7a020ac6d9a6f5d # scx_cake: docs: keep the nightly research and state records
+6fe63cf14008aad2cc543bfeecc20774ac213288 # scx_cake: bench: check the call depth the older verifiers allow
+e4cd304d7e87fbf791424a05f168891c9676c7dd # scx_cake: detect hybrid core tiers from kernel classes and cpu_capacity
+7a3e88cee691fb5026522edb796de0615f6746b0 # scx_cake: Calibrate adaptive handoff and exclude IRQ-hot cores from homes (v1.4.5)
+e2202a7a795da32f441bb4d30311233f986ab6bd # scx_flow: bump to 5.3.10
+800cfc211d805998094fa542205de946fb6d7529 # scx_flow: bump to 5.3.11
+f1cbc4903cb99f8f751321ec33605e69700e0930 # scx_flow: bump to 5.3.12
+2f2c3f0befb2d69c2529242cfe1f283ee8ce1c7b # scx_cake: Replace IRQ sink polling with event-driven BPF detection (v1.4.6)
 )
 
 _reverts=(
