@@ -9,7 +9,7 @@ _mode=release-dist
 pkgname=scx-scheds-git
 _gitname=scx
 pkgver=1.1.5.devario.9.r16.g05afd89e0
-pkgrel=1
+pkgrel=2
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
 arch=('x86_64')
@@ -35,9 +35,14 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-f1a712f1831c5dbe2aaafce586939aa6378efc91 # scx_utils: Drop three more dependencies that nothing uses
-8fd7b176bfc6c08a881e4134afd3b533b98a2484 # scheds: Drop dependencies that no scheduler source refers to
-2ad878e05f04f72b9e8785b6584fc7aa629231a5 # scx_utils: Drop build-dependencies the build script does not use
+6ade9833e2ac7d73803df69e75542bdcdb8ae6d1 # scx_utils, scx_cargo: update ruzstd to 0.9
+c4ae577df10fd5806c7c751d851850598791fe96 # treewide: update nix to 0.32
+48515c2158b0827d88cb2774f020439b75377b96 # scx_lavd, scx_mavd: update itertools to 0.15
+7eaaf1b49516c69b564616bf90a5636bc6223835 # treewide: update nvml-wrapper to 0.13 and nvml-wrapper-sys to 0.10
+3e0c8274009764e2e2e017d2b93876664212ca5c # scx_stats: update syn to 3
+b59e1fc468e10e32b8d9233c0d268ba0b2629fee # scx_utils: Drop three more dependencies that nothing uses
+92982dab539258519ae745dbc33c288caa685f6c # scheds: Drop dependencies that no scheduler source refers to
+a19fd0b52f60f694bc4bcaf1ad6d4e6bbb2faf32 # scx_utils: Drop build-dependencies the build script does not use
 )
 
 _reverts=(
