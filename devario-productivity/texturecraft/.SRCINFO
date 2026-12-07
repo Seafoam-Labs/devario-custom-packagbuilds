@@ -1,6 +1,6 @@
 pkgbase = texturecraft
 	pkgdesc = Paint PBR textures directly on 3D meshes
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/storytold/texturecraft
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = texturecraft
 	optdepends = libxrandr: multi-monitor and DPI change handling
 	optdepends = mesa: Vulkan drivers for GPU rendering
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
-	source = https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.0.tar.gz
+	source = https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.1.tar.gz
 	source = craft-fonts-aced4137c022f1f587624d48e81ec77e1914a9cc.tar.gz::https://github.com/storytold/craft-fonts/archive/aced4137c022f1f587624d48e81ec77e1914a9cc.tar.gz
-	sha256sums = e7f93398ec45b7c49fade9c3210bf2fd9d67768e9083af40914a1b5648e8b5ff
+	sha256sums = f28cfc25274fea8294536fb7b1a87e2c2ff840f8aa0ca4add7960a030e129760
 	sha256sums = fd0a918e08537816453dc5e37962c14a1b2068d89b2c966b34f877901fd08f84
 
 pkgname = texturecraft
