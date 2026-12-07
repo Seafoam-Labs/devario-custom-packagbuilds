@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=photocraft
-pkgver=0.24.2
+pkgver=0.24.3
 pkgrel=1
 pkgdesc="Layer-based photo editor with PSD support, written from scratch in pure Rust"
 arch=('x86_64' 'aarch64')
@@ -39,11 +39,11 @@ source=(
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
     "craft-i18n-$_i18nrev.tar.gz::https://github.com/storytold/craft-i18n/archive/$_i18nrev.tar.gz"
 )
-sha256sums=('80049bb557843d9bc0b14ffefec55c0e4438c3d0739e9c7857344d28f5ff4fc2'
+sha256sums=('e5b106d539f606484940c3450fffa1d0290c3a68298a2234b1aabc5d216d08cc'
             '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb'
             '0bd1481c0de61d0e31dd2dd9f955135e573f8ebdbb04a87f4567125674b350bd')
 
-_commit=f5957d6
+_commit=618d1b9
 _releasedate=2026-11-12
 _appid=ai.storyteller.photocraft
 
