@@ -1,6 +1,6 @@
 pkgbase = materialcraft
 	pkgdesc = Design procedural PBR materials with node graphs
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/storytold/materialcraft
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = materialcraft
 	optdepends = libxrandr: multi-monitor and DPI change handling
 	optdepends = mesa: Vulkan drivers for GPU rendering
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
-	source = https://github.com/storytold/materialcraft/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = 854f2e3b57a7d19ce62345a3d667b15d88308848cbd6f4e8912eff4e744b2e78
+	source = https://github.com/storytold/materialcraft/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 0b3f0c69b11eb904e3b611ece4f5ca1f6a7e0a143057b86646af98d2d0634a92
 
 pkgname = materialcraft
