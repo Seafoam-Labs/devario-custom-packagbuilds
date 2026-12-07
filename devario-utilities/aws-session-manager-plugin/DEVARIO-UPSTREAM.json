@@ -1,0 +1,10 @@
+{
+  "name": "aws-session-manager-plugin",
+  "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=aws-session-manager-plugin&id=90749b269373ff85d1b9030b2c0b9abe15ddbb59",
+  "sha256": "c86c78ba47ddfbe9a1238d9e5c0ac657b00011a7cbb413fb02061794148e117f",
+  "bytes": 1927,
+  "retrieved_on": "2026-12-07",
+  "local_adaptation": true,
+  "note": "Reference only; the AUR recipe unpacks the prebuilt ubuntu_64bit/arm64 .deb from the AWS S3 plugin bucket, while this one compiles the upstream source tarball. Local changes: build with go in GOPATH mode against the bundled vendor/src tree (the upstream makefile's `go build -i` no longer exists), stamp VERSION from pkgver because the tag ships the 1.3.0.0 local-build default, drop the upstart conf and the systemd unit that only re-runs the plugin, and install under /usr instead of /usr/local, with the seelog template and VERSION in /usr/share/sessionmanagerplugin, the attribution files under /usr/share/licenses, and the prose under /usr/share/doc.",
+  "commit": "90749b269373ff85d1b9030b2c0b9abe15ddbb59"
+}

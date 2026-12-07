@@ -1,0 +1,99 @@
+# Local adaptation for Seafoam Labs; based on the AUR aws-session-manager-plugin
+# recipe.
+# Reference: AUR recipe retrieved 2026-12-07; see DEVARIO-UPSTREAM.json.
+# Local changes: compile the upstream source tarball instead of repackaging the
+# S3 .deb, stamp VERSION from pkgver so the binary reports the package version,
+# and install under /usr rather than /usr/local.
+
+pkgname=aws-session-manager-plugin
+pkgver=1.2.896.0
+pkgrel=1
+pkgdesc='Session Manager plugin for the AWS CLI'
+arch=('x86_64')
+url='https://github.com/aws/session-manager-plugin'
+license=('Apache-2.0')
+depends=('aws-cli' 'glibc') # libc.so.6
+makedepends=('go')
+options=('!lto')
+
+# The project has no go.mod, so it builds in GOPATH mode: the tree is placed at
+# its import path and vendor/src supplies the dependencies.
+_srcdir="session-manager-plugin-$pkgver"
+_import='github.com/aws/session-manager-plugin'
+
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('c44bcbd15736a63d513cc1c1d967f67641bd43bd9bc59f22f4c0e4af222b2afa')
+
+prepare() {
+  cd "$_srcdir"
+
+  # Upstream ships VERSION as the 1.3.0.0 local-build default; stamp the release
+  # version so --version and the session handshake agree with pkgver. The
+  # generator rewrites src/version/version.go in place, so it has to run before
+  # the tree is copied out below.
+  printf '%s' "$pkgver" > VERSION
+  GO111MODULE=off go run src/version/versiongenerator/version-gen.go
+
+  install -d "$srcdir/gopath/src/$_import"
+  cp -a src "$srcdir/gopath/src/$_import/"
+}
+
+build() {
+  cd "$srcdir/gopath/src/$_import"
+
+  export GO111MODULE=off
+  export GOPATH="$srcdir/gopath:$srcdir/$_srcdir/vendor"
+  export CGO_CPPFLAGS="${CPPFLAGS}"
+  export CGO_CFLAGS="${CFLAGS}"
+  export CGO_CXXFLAGS="${CXXFLAGS}"
+  export CGO_LDFLAGS="${LDFLAGS}"
+  export GOFLAGS='-buildmode=pie -trimpath'
+
+  go build -o session-manager-plugin "$_import/src/sessionmanagerplugin-main"
+}
+
+check() {
+  cd "$srcdir/gopath/src/$_import"
+
+  export GO111MODULE=off
+  export GOPATH="$srcdir/gopath:$srcdir/$_srcdir/vendor"
+
+  # The port-forwarding tests exit the process from a goroutine; upstream's
+  # quick-test target passes the same flag. Test-binary flags have to follow the
+  # package pattern, or go builds the current directory instead of the packages.
+  go test "$_import/src/..." -test.paniconexit0=false
+}
+
+package() {
+  cd "$srcdir/gopath/src/$_import"
+
+  local _src="$srcdir/$_srcdir"
+
+  install -Dm755 session-manager-plugin "$pkgdir/usr/bin/session-manager-plugin"
+
+  # version.go feeds both --version and the handshake ClientVersion, and a stamp
+  # that never reached the copy would still build cleanly, so tie the artifact
+  # that ships to pkgver.
+  "$pkgdir/usr/bin/session-manager-plugin" --version | grep -Fxq "$pkgver" || {
+    printf '%s: the built plugin does not report pkgver %s\n' "$pkgname" "$pkgver" >&2
+    return 1
+  }
+
+  # The binary reads its seelog config and log directory from a hardcoded
+  # /usr/local/sessionmanagerplugin prefix, so the config ships as a template for
+  # users who opt into logging rather than as a live file. VERSION is the
+  # upstream release marker that prepare() stamped.
+  install -Dm644 "$_src/seelog_unix.xml" \
+    "$pkgdir/usr/share/sessionmanagerplugin/seelog.xml.template"
+  install -Dm644 "$_src/VERSION" \
+    "$pkgdir/usr/share/sessionmanagerplugin/VERSION"
+
+  # Apache-2.0 wants NOTICE and the dependency attribution list kept with the
+  # license text; the rest is documentation.
+  for _f in LICENSE NOTICE THIRD-PARTY; do
+    install -Dm644 "$_src/$_f" "$pkgdir/usr/share/licenses/$pkgname/$_f"
+  done
+  for _f in README.md RELEASENOTES.md; do
+    install -Dm644 "$_src/$_f" "$pkgdir/usr/share/doc/$pkgname/$_f"
+  done
+}

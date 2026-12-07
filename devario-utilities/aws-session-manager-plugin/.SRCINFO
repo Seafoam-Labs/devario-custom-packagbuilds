@@ -1,0 +1,15 @@
+pkgbase = aws-session-manager-plugin
+	pkgdesc = Session Manager plugin for the AWS CLI
+	pkgver = 1.2.896.0
+	pkgrel = 1
+	url = https://github.com/aws/session-manager-plugin
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = go
+	depends = aws-cli
+	depends = glibc
+	options = !lto
+	source = aws-session-manager-plugin-1.2.896.0.tar.gz::https://github.com/aws/session-manager-plugin/archive/refs/tags/1.2.896.0.tar.gz
+	sha256sums = c44bcbd15736a63d513cc1c1d967f67641bd43bd9bc59f22f4c0e4af222b2afa
+
+pkgname = aws-session-manager-plugin
