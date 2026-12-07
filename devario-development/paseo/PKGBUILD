@@ -1,5 +1,5 @@
 pkgname=paseo
-pkgver=0.19.3
+pkgver=0.20.0
 pkgrel=1
 pkgdesc='Desktop workspace for coding agents with a bundled Paseo server and CLI'
 arch=('x86_64')
@@ -41,7 +41,7 @@ depends=(
   'util-linux-libs'
   'xdg-utils'
 )
-makedepends=('nodejs>=22' 'npm' 'python' 'gcc' 'make' 'pkgconf' 'patch')
+makedepends=('nodejs>=22.16.0' 'npm' 'python' 'gcc' 'make' 'pkgconf' 'patch')
 checkdepends=('desktop-file-utils')
 optdepends=(
   'libappindicator-gtk3: system tray integration'
@@ -53,10 +53,10 @@ conflicts=('paseo-desktop')
 # Preserve the bundled Electron runtime and native Node modules.
 options=('!strip' '!debug')
 source=(
-  "paseo-$pkgver.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.19.3.tar.gz"
+  "paseo-$pkgver.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.20.0.tar.gz"
   'paseo.desktop'
 )
-sha256sums=('6846f74b56e8586933a409dd6a2a236dc6463d3e7e408b352dfc93b9786ab630'
+sha256sums=('d62fd7fa1daf7206636ee275bd42ffb52b18d33da6e9ee930568dbc754a91b72'
             '51b1379df3825ad02a50d4f96541bee5d3d3ec53b705fb7dcce85be1838a144b')
 
 _build_environment() {
