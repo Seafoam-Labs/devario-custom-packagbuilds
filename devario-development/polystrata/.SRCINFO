@@ -1,6 +1,6 @@
 pkgbase = polystrata
 	pkgdesc = Run large AI models on your own PC: Qwen3.8-Flash-Next, GLM 5.3 Flash, DeepSeek V4 Flash and more, on NVIDIA or AMD GPUs
-	pkgver = 0.2.20.poly.11
+	pkgver = 0.2.20.poly.12
 	pkgrel = 1
 	url = https://github.com/simplexai-labs/PolyStrata
 	arch = any
@@ -10,9 +10,9 @@ pkgbase = polystrata
 	depends = git
 	optdepends = cuda: NVIDIA GPU engine (upstream builds with CUDA 13.0; nvcc is found on PATH or in /opt/cuda*)
 	optdepends = rocm-hip-sdk: AMD GPU engine through a system ROCm 7 in /opt/rocm (otherwise ROCm is downloaded into the venv on first start)
-	source = https://github.com/simplexai-labs/PolyStrata/archive/refs/tags/v0.2.20-poly.11.tar.gz
+	source = https://github.com/simplexai-labs/PolyStrata/archive/refs/tags/v0.2.20-poly.12.tar.gz
 	source = polystrata.sh
-	sha256sums = 6bf332037c36f3b133f6ca54defe0f10f5a4066e161406daed787bc70779f2bf
+	sha256sums = 9e018a0d02233dd7e6a1674b0d76f9ab19e075d14f09a250a5f364b5efa17d7f
 	sha256sums = 50ab9f4b54f83a3526521e05fc44875b690a337923f8a040d763db5dde291ed1
 
 pkgname = polystrata
