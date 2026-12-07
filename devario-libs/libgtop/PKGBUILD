@@ -2,7 +2,7 @@
 # Contributor: Jan de Groot <jgc@archlinux.org>
 
 pkgname=libgtop
-pkgver=2.41.4
+pkgver=2.41.5
 pkgrel=1
 pkgdesc='Library for collecting system monitoring data'
 arch=(x86_64)
@@ -19,7 +19,7 @@ makedepends=(
   gtk-doc
 )
 source=("git+https://gitlab.gnome.org/GNOME/$pkgname.git#tag=$pkgver")
-b2sums=('472daacddf59a36aacf0f02da15289073772ed80e1279032ac038095af976e7a7fddb2f07cff3051d42c8af7b362bfc4d604146505389f49ad78dbfe9a42ca2b')
+b2sums=('c9999cf065cd84aade697d70a69c1375068f4b9f7767628d43748c07b624a26bab7c467cab7a3aadc9baaa48f0352427f491e29ab50d009c56b904486bf2aad4')
 
 prepare() {
   cd $pkgname
