@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=filmcraft
-pkgver=0.21.0
+pkgver=0.21.1
 pkgrel=1
 pkgdesc="Non-linear video editor for picture, color and sound, in pure Rust"
 arch=('x86_64' 'aarch64')
@@ -39,13 +39,13 @@ source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=('50a3fc695259b3e2d301a239dcdee72d010826ef8f9b650a69fa0c3fade97faa'
+sha256sums=('508a630e70b96e7d187146eab0dce41887bd81262193b9bf2aba070f1e504101'
             '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb')
 
-# FILMCRAFT_BUILD_SHA: commit of the upstream v0.21.0 tag.
+# FILMCRAFT_BUILD_SHA: commit of the upstream v0.21.1 tag.
 # FILMCRAFT_BUILD_DATE: still the 0.20.1 release date; refresh once the
-# upstream v0.21.0 publication date is confirmed (not in the release facts).
-_commit=1d72183
+# upstream v0.21.1 publication date is confirmed (not in the release facts).
+_commit=b2853f1
 _releasedate=2026-11-11
 _appid=ai.storyteller.filmcraft
 
