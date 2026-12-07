@@ -4,7 +4,7 @@
 # Contributor: Alexander Baldeck <alexander@archlinux.org>
 
 pkgname=xterm
-pkgver=413
+pkgver=414
 pkgrel=1
 pkgdesc="X Terminal Emulator"
 arch=('x86_64')
@@ -30,8 +30,8 @@ optdepends=(
   'luit: locale converter for -lc option'
   'xorg-mkfontscale: font scaling'
 )
-source=("$pkgname::git+https://github.com/ThomasDickey/xterm-snapshots.git?signed#tag=xterm-413")
-b2sums=('389409e6b5052096ec5dabb72a093f33cca866b560195de62c0b05c4c9ea1f95ea84a7e5bb4f30adaecf0e78e539a5e16137375b885f1abbd5547121ef3cdeef')
+source=("$pkgname::git+https://github.com/ThomasDickey/xterm-snapshots.git?signed#tag=xterm-414")
+b2sums=('658ce886745b21292ed1d4ecb9a5663c8611e039e38170610ac89a6830f84e01cede4ea0db7b9214f59b8e45969c68f7de3cfdfb35caf0fdb9660e3ba331bfff')
 validpgpkeys=('19882D92DDA4C400C22C0D56CC2AF4472167BE03') # "Thomas E. Dickey (self-signed w/o SHA1) <dickey@invisible-island.net>"
 
 build() {
