@@ -1,6 +1,6 @@
 pkgbase = python-texttable
 	pkgdesc = Generate a formatted text table using ASCII characters
-	pkgver = 1.7.4
+	pkgver = 1.7.5
 	pkgrel = 1
 	url = https://pypi.python.org/pypi/texttable/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-texttable
 	makedepends = python-wheel
 	depends = python
 	optdepends = python-cjkwrap: for better CJK support
-	source = git+https://github.com/foutaise/texttable.git#tag=v1.7.4
-	sha512sums = 12aaef43fcff17fdedb847867ffaafe94a6d8e9d12db392033e21f7509a49f03525c42468d7719e3ebee0d42c5fffc922dbae1e2512c67cdc9f459197a24f7cb
+	source = git+https://github.com/foutaise/texttable.git#tag=v1.7.5
+	sha512sums = ae82affd63d1632663df0191e64ef870d8818d7a52603cf5669d7286b42ec5e6578eed6a1955700cca2b670de31e941ad5bee618d173a084d3773890ebbc8109
 
 pkgname = python-texttable
