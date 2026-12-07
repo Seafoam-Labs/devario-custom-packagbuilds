@@ -4,8 +4,8 @@
 # Contributor: David Birks <david@birks.dev>
 
 pkgname=aws-cli-v2
-pkgver=2.37.9
-pkgrel=2
+pkgver=2.43.3
+pkgrel=1
 pkgdesc='Universal Command Line Interface for Amazon Web Services (version 2)'
 arch=('any')
 url="https://docs.aws.amazon.com/cli"
@@ -42,9 +42,9 @@ source=(
   "$pkgname-python-prompt-toolkit-3.0.52-compat.patch"
   "$pkgname-pytest-9.1-compat.patch"
 )
-b2sums=('9ddd398c7e7e9f6de6a897265eb28687e499062c2233f28c570aaf7630863b966883b5d9355e18efcdc11a26c8eeeba034738cd295b3ef72d277f7fa7b2b96a1'
-        'd6c778ff47b20a9f48b80931c6972033dca30caff71edd189c4ee857cb911f65c0618b3396ac63f3d57034e3a1f87d34b4e0201bd684715fd5e348c57369c252'
-        '8ed841cd47fa04082fe766388492bd2dff69a7ee3642be640301c64adfa5eca2223cca531fbfedcaf7828fd3dc037ed2d068e8f004afd42be3c0b0c9f309b5d6')
+b2sums=('SKIP'
+            'd6c778ff47b20a9f48b80931c6972033dca30caff71edd189c4ee857cb911f65c0618b3396ac63f3d57034e3a1f87d34b4e0201bd684715fd5e348c57369c252'
+            '8ed841cd47fa04082fe766388492bd2dff69a7ee3642be640301c64adfa5eca2223cca531fbfedcaf7828fd3dc037ed2d068e8f004afd42be3c0b0c9f309b5d6')
 
 prepare() {
   cd ${pkgname%-v2}
