@@ -9,7 +9,7 @@
 # must be rebuilt when the Python interpreter version is bumped.
 
 pkgname=openkraken
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="NZXT Kraken control for Linux — loop monitoring, firmware fan curves, and the round LCD"
 arch=('any')
@@ -45,7 +45,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   "$pkgname.install"
 )
-sha256sums=('276630da590a681b7ab31b2f4527f29e4f8476eaeb49facc1e49e701d28854bc'
+sha256sums=('db926417bef5668764551e5436d1b27169d792ce031883d7522a5608ac9309dd'
             '96eda134fd337330df2c0a37376adee4d55d8f8021c47e0b743ea1733dbe1c73')
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = openkraken
 	pkgdesc = NZXT Kraken control for Linux — loop monitoring, firmware fan curves, and the round LCD
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/davidboulay/OpenKraken
 	install = openkraken.install
@@ -21,9 +21,9 @@ pkgbase = openkraken
 	optdepends = nvidia-utils: discrete NVIDIA GPU metrics via nvidia-smi
 	optdepends = xdg-utils: "Release notes" button in the update notification
 	options = !debug
-	source = openkraken-0.5.2.tar.gz::https://github.com/davidboulay/OpenKraken/archive/refs/tags/v0.5.2.tar.gz
+	source = openkraken-0.5.3.tar.gz::https://github.com/davidboulay/OpenKraken/archive/refs/tags/v0.5.3.tar.gz
 	source = openkraken.install
-	sha256sums = 276630da590a681b7ab31b2f4527f29e4f8476eaeb49facc1e49e701d28854bc
+	sha256sums = db926417bef5668764551e5436d1b27169d792ce031883d7522a5608ac9309dd
 	sha256sums = 96eda134fd337330df2c0a37376adee4d55d8f8021c47e0b743ea1733dbe1c73
 
 pkgname = openkraken
