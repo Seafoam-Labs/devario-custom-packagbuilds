@@ -15,6 +15,24 @@ Both prompt for confirmation and default to No; `--no-confirm` answers No and
 cancels, so pipe `y`:
 `printf 'y\n' | shelly build --makesrcinfo PKGBUILD >.SRCINFO`
 
+## Local isolated builds
+
+`scripts/build_recipe.py <recipe>...` compiles recipes away from the host: a
+rootless podman container from `ghcr.io/seafoam-labs/devario:base`, which the
+script provisions once from the signed repositories (~1 GB) and reuses.
+Artifacts land outside the checkout (`/var/tmp/devario-recipe-out/<recipe>` by
+default), so no `src/`, `pkg/` or archives appear in the repository.
+`--review-only`, `--check`, `--sync-deps`, `--install`, `--fresh`, `--cleanup`
+and `--dry-run` cover the usual loops. `--backend nspawn` uses host
+`shelly build --isolated` instead and needs an interactive sudo, doas, run0 or
+pkexec elevator; `--install` is refused there, and the container lane cannot
+run `--isolated` or dependency plans at all.
+
+The script is a PEP 723 script, so `./scripts/build_recipe.py` uses `uv` and
+`python3 scripts/build_recipe.py` needs nothing. `ruff check .` and
+`ty check scripts/build_recipe.py tests/test_build_recipe.py` verify it; both
+read `pyproject.toml`.
+
 ## Source archives: never leave them in the repository
 
 Downloaded source archives (`.run`, `.tar.xz`, `.tar.gz`, …) and their extracted
