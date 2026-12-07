@@ -1,20 +1,33 @@
 #!/bin/bash -e
 
-while read -r line; do
-	if [[ "${line}" == */pkgbase ]]; then
-	    pkgbase="$(<"/${line}")"
+status=0
 
-# List of files to remove
-files_to_remove=(
-	"/boot/vmlinuz-${pkgbase}"
-	"/boot/initramfs-${pkgbase}.img"
-	"/boot/initramfs-${pkgbase}-fallback.img"
-	"/boot/EFI/Linux/${pkgbase}.efi"
-)
+# Shelly passes the removed pkgbase paths on stdin before it changes anything,
+# so the metadata is still readable. Accept a last target without a newline.
+while IFS= read -r line || [[ -n "${line}" ]]; do
+	[[ "${line}" == */pkgbase ]] || continue
 
-# Remove files
-	for file in "${files_to_remove[@]}"; do
-		rm -rf "${file}" 2> /dev/null
-	done
+	line="/${line#/}"
+	# Shelly maintains its own database. A tree whose metadata is already
+	# gone names no boot files, so there is nothing to clean up for it.
+	if [[ ! -s "${line}" ]]; then
+		echo ":: Skipping ${line%/pkgbase}: missing kernel pkgbase" >&2
+		continue
 	fi
+
+	pkgbase="$(<"${line}")"
+	if [[ ! "$pkgbase" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]; then
+		echo ":: Invalid kernel metadata in ${line%/pkgbase}" >&2
+		status=1
+		continue
+	fi
+
+	echo ":: Removing boot files for ${pkgbase}"
+	rm -f -- \
+		"/boot/vmlinuz-${pkgbase}" \
+		"/boot/initramfs-${pkgbase}.img" \
+		"/boot/initramfs-${pkgbase}-fallback.img" \
+		"/boot/EFI/Linux/${pkgbase}.efi"
 done
+
+exit "${status}"
