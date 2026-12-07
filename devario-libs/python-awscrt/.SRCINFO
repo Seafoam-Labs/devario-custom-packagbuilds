@@ -1,6 +1,6 @@
 pkgbase = python-awscrt
 	pkgdesc = A common runtime for AWS Python projects
-	pkgver = 0.37.0
+	pkgver = 0.38.3
 	pkgrel = 1
 	url = https://github.com/awslabs/aws-crt-python
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = python-awscrt
 	depends = aws-checksums
 	depends = glibc
 	depends = python
-	source = python-awscrt::git+https://github.com/awslabs/aws-crt-python.git#tag=v0.37.0
-	b2sums = 501ccdf9f36ccbccad91d10bde250d3be030f371be64ad9ee11329041eda05661159b9fa24de6fbfe0f31df342f76b715fad4ebd8296e98e994e956fa10bdd8e
+	source = python-awscrt::git+https://github.com/awslabs/aws-crt-python.git#tag=v0.38.3
+	b2sums = 02a6fa3a1d022fdedd627b5ae569db277cdda7acb9d490c62a3b837b965fce1ddd1a9d8684e515c2e464164fa3beacb47f949d55b6f05fe79548a09263c284f9
 
 pkgname = python-awscrt
