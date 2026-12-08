@@ -1,6 +1,6 @@
 pkgname=graphify
 _pypiname=graphifyy
-pkgver=0.9.127
+pkgver=0.9.128
 pkgrel=1
 pkgdesc='Turn code, documents, and media into a queryable knowledge graph'
 arch=('any')
@@ -56,10 +56,10 @@ optdepends=(
 )
 # Upstream stopped attaching the sdist to GitHub releases after v0.9.114; the
 # PyPI sdist is the same archive the release asset used to be. The only asset
-# published for v0.9.127 is graphify-self-graph.tar.gz, a generated example
+# published for v0.9.128 is graphify-self-graph.tar.gz, a generated example
 # graph (not buildable source), so the PyPI sdist remains the source.
 source=("https://pypi.org/packages/source/${_pypiname:0:1}/$_pypiname/$_pypiname-$pkgver.tar.gz")
-sha256sums=('743a0c2c95b7b4585dfb26501e8109b3585b7a609b6e51ed05a714c73563fe23')
+sha256sums=('ba0b6494f00f4e9e2f1573aa582642f024589ed59b68f1952cda295239061298')
 
 build() {
   cd "$_pypiname-$pkgver"
