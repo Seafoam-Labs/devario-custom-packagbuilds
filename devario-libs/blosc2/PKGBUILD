@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=blosc2
-pkgver=3.9.0
+pkgver=3.9.1
 pkgrel=1
 pkgdesc='A fast, compressed, persistent binary data store library for C'
 arch=(x86_64)
@@ -20,9 +20,9 @@ makedepends=(
   cmake
 )
 provides=(libblosc2.so)
-source=("$pkgname::git+https://github.com/Blosc/c-blosc2#tag=v3.9.0")
-sha512sums=('51a545eba6d8d4adb188f6ad3e67b3e77d825cfc9337a5c5c5fee335e2ac6cd5d7a9c296f46d7f237284624955cc8f34efeabdf11f39e8ba90150255b1c1b188')
-b2sums=('bd4a81c52e33ce36482650877f85d5e654cbeb3a3281ffc26d2e5cd37ba47c14acd79178b137e60cc44f97f0db3ba39268679157011ca9281be0021952b94168')
+source=("$pkgname::git+https://github.com/Blosc/c-blosc2#tag=v3.9.1")
+sha512sums=('3302f18a4701db9687f2a6546405a71e6f9d11fb41ada885277d2047536303a652155d026cdd77b1717a40ad7fcfa1787dbcb5d6203f3e5c1c10254a0fae6f3b')
+b2sums=('db1b792be0b4bef290b5a88daa916725171e65894ce94db6ab52292abcefbf5283f86f3d22ed6455c250226fedda660d65369c44dbf2bd94544d319019fea5d7')
 
 build() {
   local cmake_options=(
