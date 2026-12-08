@@ -28,7 +28,7 @@ pkgname=(
   aspnet-targeting-pack-10.0
   dotnet-source-built-artifacts-10.0
 )
-pkgver=10.0.15.sdk115
+pkgver=10.0.16.sdk116
 pkgrel=1
 arch=(x86_64)
 url=https://dotnet.microsoft.com
@@ -59,8 +59,8 @@ options=(
   !lto
   staticlibs
 )
-source=(git+https://github.com/dotnet/dotnet.git#tag=v10.0.115)
-b2sums=('b394120731ae5238b7b867ad1a7f471dde00ef492f04cf0ebca204bb53a7ebc80bdaed3fa2c6e9cd36bfde03c9992583cfc05b30a1bc4b60e59465157713eba6')
+source=(git+https://github.com/dotnet/dotnet.git#tag=v10.0.116)
+b2sums=('35f14ccee69f17b24bed5ea0e4b5038bd5769b8e4f7f11b395640561f0cf5228f9f87cb9b84c43557c2db9ed02ac620642dc26599bb377f4c4820a290b17c996')
 
 # Arcade's nested builds require en_US.UTF-8. Keep the compiled locale inside
 # the build tree; this does not require root, locale-gen, or host configuration.
