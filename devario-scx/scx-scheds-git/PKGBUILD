@@ -8,7 +8,7 @@ _mode=release-dist
 
 pkgname=scx-scheds-git
 _gitname=scx
-pkgver=1.1.5.devario.9.r26.g2ad26189d
+pkgver=1.1.5.devario.9.r28.g2507408cf
 pkgrel=1
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
@@ -35,10 +35,9 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-4d64664f0b236572de05ee966b3351b01d8f3b05 # scx_stats, scx_stats_derive: move to syn 3 and release as 2.0.0
-f9c462ce2c6458107f592433f4b7eeca64c63063 # scx_utils: Drop three more dependencies that nothing uses
-4dc3f469542587a69b48e5d713097eee5103e630 # scheds: Drop dependencies that no scheduler source refers to
-b63acd06cc31049046a858db9c5eb2e32aa7b0d8 # scx_utils: Drop build-dependencies the build script does not use
+57fbe77de2fb619a58fb669fd629ab9d490a48ed # scx_utils: Drop three more dependencies that nothing uses
+26cb8077fee94ae1eff1c1bad2c1f475f4c90d15 # scheds: Drop dependencies that no scheduler source refers to
+3c68a857c71d1255e6983780bedc96136f03c549 # scx_utils: Drop build-dependencies the build script does not use
 )
 
 _reverts=(
