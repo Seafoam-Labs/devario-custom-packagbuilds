@@ -1,6 +1,6 @@
 pkgbase = python-pydata-sphinx-theme
 	pkgdesc = Bootstrap-based Sphinx theme from the PyData community
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/pydata/pydata-sphinx-theme
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = python-pydata-sphinx-theme
 	depends = python-soupsieve
 	depends = python-sphinx>=8.2
 	depends = python-sphinx<10
-	source = https://files.pythonhosted.org/packages/source/p/pydata-sphinx-theme/pydata_sphinx_theme-0.24.0.tar.gz
-	sha256sums = bc9050daac696ab62c817e324ef29ee43720c2e6068fde809c76a52d4c788ac2
+	source = https://github.com/pydata/pydata-sphinx-theme/archive/refs/tags/v0.25.0.tar.gz
+	sha256sums = 4349c4f2467436a2a7626866f1b2ae454b8d671fca41e4ba6644ff80a21eba93
 
 pkgname = python-pydata-sphinx-theme
