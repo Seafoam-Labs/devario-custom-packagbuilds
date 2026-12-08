@@ -11,7 +11,7 @@
 # Contributor: Jacob Bang <julemand101@archlinux.dk>
 
 pkgname=dart
-pkgver=3.14.2
+pkgver=3.14.3
 pkgrel=1
 pkgdesc='The dart programming language SDK'
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=(
   "DEPS.patch"
 )
 
-sha256sums=('5a695e024a98d9e40e81e94418094ec1eaa97a6f8d97fdbd5de1893602df8e99'
+sha256sums=('72bebb5d8245d2c46b9a1b0213fa97bd34ef59dd649df80c556d9c4983784032'
             'e1aa792cf608fffcc74a7ca6ab29b9bc75fdb45f67205703b409aa422e6f420a'
             '85f9ada0ded9fc7435511455673398e1b20dacefdd9565d033a424671adc1b43')
 
