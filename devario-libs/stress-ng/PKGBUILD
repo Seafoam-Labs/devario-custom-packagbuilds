@@ -3,7 +3,7 @@
 # Contributor: Thomas Wucher <arch (at) thomaswucher (dot) de>
 
 pkgname=stress-ng
-pkgver=0.22.02
+pkgver=0.22.03
 pkgrel=1
 pkgdesc="Software to stress test a computer system in various selectable ways"
 url="https://github.com/ColinIanKing/stress-ng"
@@ -17,7 +17,7 @@ optdepends=('intel-ipsec-mb: support for IPsec tests'
 	    'linux-hardened-headers: include some headers from the HARDENED kernel')
 makedepends=('attr' 'eigen' 'keyutils' 'libaio' 'libcap' 'libgcrypt' 'libmd')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/V${pkgver}.tar.gz")
-b2sums=('a5f413a05cf0921ee08b9aa6d267f5fa3192f09247b5239bca7cca913da47a6006604385594fbeb073e18fe2f12cc0365d94d2595c90f3dd9252d6a395c9bf4a')
+b2sums=('bcbd6ac37f2d067fc66a5fc723b7722ff6032bf058a7cef0c5504a27a1b2a5218830791ebb353f989691e96c89da4048dd08804039ea823d9a71162c93869d3c')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
