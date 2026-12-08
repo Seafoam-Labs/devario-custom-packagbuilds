@@ -9,7 +9,7 @@ _mode=release-dist
 pkgname=scx-scheds-git
 _gitname=scx
 pkgver=1.1.5.devario.9.r30.g52fec0f82
-pkgrel=1
+pkgrel=2
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
 arch=('x86_64')
@@ -35,9 +35,12 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-f2086581d53d5db8b6f48e6f85ad2cbb5918fb38 # scx_utils: Drop three more dependencies that nothing uses
-c0ac1fec0f56b617704be9f977213d5726abbc88 # scheds: Drop dependencies that no scheduler source refers to
-cba0e7132124c2771e0e27ae5f017d6f86efc11e # scx_utils: Drop build-dependencies the build script does not use
+9570e850beee2883fbc9f20a8f98555864bd9963 # scx_utils: Drop three more dependencies that nothing uses
+e1a9edc04a5d5255f19fa5316261b13a57ad016d # scheds: Drop dependencies that no scheduler source refers to
+d66fb5143e5b027190a22ccfd7384fffe157b0a2 # scx_utils: Drop build-dependencies the build script does not use
+385d16fcd27db67b6021e305cb8cacd2897ebf8e # scx_utils: Drop tracing, which nothing uses
+7f816cfd80848a65b808f1440f9cc642b2294af7 # scx_stats: Drop proc-macro2, which nothing uses
+84761bcef55945ab07a496b412bb30527dcc8e10 # scx_raw_pmu: Drop the tempfile dev-dependency
 )
 
 _reverts=(
