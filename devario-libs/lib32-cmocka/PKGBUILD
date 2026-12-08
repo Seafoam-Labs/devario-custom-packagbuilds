@@ -2,7 +2,7 @@
 
 _name=cmocka
 pkgname=lib32-cmocka
-pkgver=2.0.4
+pkgver=2.0.5
 _tag=cmocka-${pkgver}
 pkgrel=1
 pkgdesc='Elegant unit testing framework for C with support for mock objects'
@@ -20,7 +20,7 @@ makedepends=(
 )
 provides=(libcmocka.so)
 options=(!lto)
-source=("git+https://gitlab.com/cmocka/cmocka.git#tag=cmocka-2.0.4")
+source=("git+https://gitlab.com/cmocka/cmocka.git#tag=cmocka-2.0.5")
 sha512sums=('SKIP')
 b2sums=('SKIP')
 validpgpkeys=('8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D') # Andreas Schneider <asn@cryptomilk.org>
