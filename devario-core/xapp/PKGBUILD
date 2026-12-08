@@ -4,7 +4,11 @@
 # Contributor: Nate Simon <aurpkg (at natesimon.net)>
 
 pkgname=xapp
-pkgver=3.2.3
+# Upstream is at 3.4.4, one release ahead of the Arch recipe mirrored here
+# (3.4.3). 3.4.x adds the Wayland backend and the gtk-layer-shell popup path, and
+# drops libxkbfile: the meson build only looks up gtk-layer-shell, wayland and
+# libgnomekbdui, and libxkbfile survives in debian/control alone.
+pkgver=3.4.4
 pkgrel=1
 pkgdesc="Common library for X-Apps project"
 arch=(x86_64)
@@ -14,20 +18,21 @@ depends=(
   bash
   cairo
   dconf
-  libgcc
   gdk-pixbuf2
   glib2
   glibc
+  gtk-layer-shell
   gtk3
   hicolor-icon-theme
   libdbusmenu-gtk3
+  libgcc
   libgnomekbd
   libx11
-  libxkbfile
   pango
   python
   python-gobject
   python-setproctitle
+  wayland
   xapp-symbolic-icons
 )
 makedepends=(
@@ -41,8 +46,8 @@ provides=(xapps)
 conflicts=(xapps)
 replaces=(xapps)
 source=("git+https://github.com/linuxmint/xapp.git#tag=$pkgver")
-sha256sums=('0d34cdd60428bb1b0d77e596df511ed7fd08118a87912e037bd12375f87edfda')
-b2sums=('d1716222f03c7cd91c85bd4fe756c48f8f909de13fdfb681823d8911774009b933d649bfad73e751f3680e455f4b7dff63aeacd0bb270cc6f05fd1129d60fc48')
+sha256sums=('98214ddc330f07030ab5b8b37aecdb9e76711cfe51652e01f640a44acc1f6d09')
+b2sums=('dd0ca89d44a516940f7d0a1ed1e36912ef8e8de0214690250b46833bf0e1f4bdff799628c4909aec4f754e0ea857f9d68873962b0d6b1221113197e44fb7deac')
 
 build() {
   arch-meson $pkgname build \

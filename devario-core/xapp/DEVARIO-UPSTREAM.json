@@ -1,0 +1,10 @@
+{
+  "name": "xapp",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/xapp/-/archive/main/xapp-main.tar.gz",
+  "sha256": "b3954fc0f75cae3fa1fc13ede64d490c4ff7f631cc6a17353dd67a06e1fc98ad",
+  "bytes": 2151,
+  "local_adaptations": [
+    "Track upstream tag 3.4.4; the mirrored Arch recipe is at 3.4.3.",
+    "Adopt Arch's 3.4.x dependency set: add gtk-layer-shell and wayland for the new Wayland backend, drop libxkbfile, which upstream 3.4 no longer consults in its meson build."
+  ]
+}

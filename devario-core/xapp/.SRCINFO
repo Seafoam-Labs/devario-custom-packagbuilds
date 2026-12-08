@@ -1,6 +1,6 @@
 pkgbase = xapp
 	pkgdesc = Common library for X-Apps project
-	pkgver = 3.2.3
+	pkgver = 3.4.4
 	pkgrel = 1
 	url = https://github.com/linuxmint/xapp
 	arch = x86_64
@@ -13,26 +13,27 @@ pkgbase = xapp
 	depends = bash
 	depends = cairo
 	depends = dconf
-	depends = libgcc
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
+	depends = gtk-layer-shell
 	depends = gtk3
 	depends = hicolor-icon-theme
 	depends = libdbusmenu-gtk3
+	depends = libgcc
 	depends = libgnomekbd
 	depends = libx11
-	depends = libxkbfile
 	depends = pango
 	depends = python
 	depends = python-gobject
 	depends = python-setproctitle
+	depends = wayland
 	depends = xapp-symbolic-icons
 	provides = xapps
 	conflicts = xapps
 	replaces = xapps
-	source = git+https://github.com/linuxmint/xapp.git#tag=3.2.3
-	sha256sums = 0d34cdd60428bb1b0d77e596df511ed7fd08118a87912e037bd12375f87edfda
-	b2sums = d1716222f03c7cd91c85bd4fe756c48f8f909de13fdfb681823d8911774009b933d649bfad73e751f3680e455f4b7dff63aeacd0bb270cc6f05fd1129d60fc48
+	source = git+https://github.com/linuxmint/xapp.git#tag=3.4.4
+	sha256sums = 98214ddc330f07030ab5b8b37aecdb9e76711cfe51652e01f640a44acc1f6d09
+	b2sums = dd0ca89d44a516940f7d0a1ed1e36912ef8e8de0214690250b46833bf0e1f4bdff799628c4909aec4f754e0ea857f9d68873962b0d6b1221113197e44fb7deac
 
 pkgname = xapp
