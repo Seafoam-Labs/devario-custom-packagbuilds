@@ -2,47 +2,64 @@
 
 ## Shelly: .SRCINFO and source checksums
 
-Run from the package directory (the one holding `PKGBUILD`).
+Run from the package directory (the one holding `PKGBUILD`). Both commands
+prompt for confirmation and default to No; `--no-confirm` answers No and cancels,
+so pipe `y` to accept.
 
-- `shelly build --updpkgsums PKGBUILD` — rewrites source checksums in `PKGBUILD`
+- `shelly build --updpkgsums PKGBUILD` rewrites source checksums in `PKGBUILD`
   **and** the adjacent `.SRCINFO` in place. Use after editing any `source=()` file.
-- `shelly build --makesrcinfo PKGBUILD` — prints SRCINFO to **stdout only**; it does
-  not write the adjacent `.SRCINFO`. To update the file, redirect:
-  `shelly build --makesrcinfo PKGBUILD >.SRCINFO`. Use after metadata-only edits
-  (depends/makedepends/pkgver/…) with no source change.
-
-Both prompt for confirmation and default to No; `--no-confirm` answers No and
-cancels, so pipe `y`:
-`printf 'y\n' | shelly build --makesrcinfo PKGBUILD >.SRCINFO`
+- `shelly build --makesrcinfo PKGBUILD` prints SRCINFO to **stdout only**; it does
+  not write the adjacent `.SRCINFO`. Use after metadata-only edits
+  (depends/makedepends/pkgver/…) with no source change, and redirect to update the
+  file: `printf 'y\n' | shelly build --makesrcinfo PKGBUILD >.SRCINFO`
 
 ## Local isolated builds
 
-`scripts/build_recipe.py <recipe>...` compiles recipes away from the host: a
-rootless podman container from `ghcr.io/seafoam-labs/devario:base`, which the
-script provisions once from the signed repositories (~1 GB) and reuses.
+`scripts/build_recipe.py <recipe>...` compiles recipes away from the host, in a
+rootless podman container from `ghcr.io/seafoam-labs/devario:base`. The script
+provisions that image once from the signed repositories (~1 GB) and reuses it.
 Artifacts land outside the checkout (`/var/tmp/devario-recipe-out/<recipe>` by
 default), so no `src/`, `pkg/` or archives appear in the repository.
-`--review-only`, `--check`, `--sync-deps`, `--install`, `--fresh`, `--cleanup`
-and `--dry-run` cover the usual loops. `--backend nspawn` uses host
-`shelly build --isolated` instead and needs an interactive sudo, doas, run0 or
-pkexec elevator; `--install` is refused there, and the container lane cannot
-run `--isolated` or dependency plans at all.
 
-The script is a PEP 723 script, so `./scripts/build_recipe.py` uses `uv` and
-`python3 scripts/build_recipe.py` needs nothing. `ruff check .` and
-`ty check scripts/build_recipe.py tests/test_build_recipe.py` verify it; both
-read `pyproject.toml`.
+- Usual loops: `--review-only`, `--check`, `--sync-deps`, `--install`, `--fresh`,
+  `--cleanup` and `--dry-run`.
+- `--backend nspawn` uses host `shelly build --isolated` instead and needs an
+  interactive sudo, doas, run0 or pkexec elevator. `--install` is refused there.
+- The container backend cannot run `--isolated` or dependency plans at all.
+
+`./scripts/build_recipe.py` uses `uv` through its PEP 723 header, and
+`python3 scripts/build_recipe.py` needs nothing. Verify the script with
+`ruff check .` and `ty check scripts/build_recipe.py tests/test_build_recipe.py`;
+both read `pyproject.toml`.
 
 ## Source archives: never leave them in the repository
 
 Downloaded source archives (`.run`, `.tar.xz`, `.tar.gz`, …) and their extracted
 trees must **never** be left in the repository, even when covered by
-`.gitignore`. Upload/publish tooling does not respect `.gitignore` and large
+`.gitignore`. Upload/publish tooling does not respect `.gitignore`, and large
 archives (e.g. the ~525 MB NVIDIA `.run`) exceed upload limits.
 
-- Download archives to a scratch location outside the repository, or delete
-  them (and any extracted trees) as soon as verification/checksum work is done.
-- Recipes fetch sources from their `source=()` URLs at build time; pinned
+- Download to a scratch location outside the repository, or delete archives and
+  extracted trees as soon as verification/checksum work is done.
+- Recipes fetch sources from their `source=()` URLs at build time, so pinned
   checksums in `PKGBUILD`/`.SRCINFO` are all that needs to persist.
-- Before finishing a task, check the package directory for leftover archives
-  and extracted source trees and remove them.
+- Before finishing a task, check the package directory for leftover archives and
+  extracted trees, and remove them.
+
+## Currently published packages
+
+For information about currently published packages, use the anonymous read-only
+JSON API described by <https://repo.seafoam-labs.org/openapi/v1.json> (OpenAPI
+3.1) instead of scraping the HTML pages.
+
+- `GET /api/v1/repositories` lists repository ids, architectures, signing key
+  fingerprint and `isDefault`. The default repository's id is `default`.
+- `GET /api/v1/packages` searches the catalog with `q`, `repository`, `arch`,
+  `name`, `group`, `signed` and `sort`. It is unbounded, so filter it.
+- `GET /api/v1/repositories/{repository}/packages/{arch}/{name}` returns the
+  full entry with dependencies and file list. `GET /api/v1/packages/{arch}/{name}`
+  only checks the default repository.
+- Requests are limited to 60 per minute per address; on `429`, wait for
+  `Retry-After`.
+- Build download links from each row's `downloadUrl`, not from `architecture`: an
+  `any` package's directory is its `repoArchitecture`.
