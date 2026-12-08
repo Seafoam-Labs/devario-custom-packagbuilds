@@ -5,7 +5,7 @@
 pkgname=cdrtools
 pkgver=3.02a09
 _pkgver=3.02
-pkgrel=7
+pkgrel=8
 pkgdesc="Highly portable CD/DVD/BluRay command line recording software"
 arch=(x86_64)
 url="https://sourceforge.net/projects/cdrtools/"
@@ -37,6 +37,13 @@ prepare() {
   sed -i 's|/opt/schily|/usr|g' DEFAULTS/Defaults.linux
   sed -i 's|DEFINSGRP=.*|DEFINSGRP=root|' DEFAULTS/Defaults.linux
   sed -i 's|INSDIR=\s*sbin|INSDIR=bin|' rscsi/Makefile
+
+  # conf/install-sh detects whether it runs as root by chowning a scratch file
+  # in /tmp. Shelly stages packages as an unprivileged user and virtualizes
+  # ownership, but its chown shim rejects any target outside $pkgdir and aborts
+  # the build. The probe can never succeed here, so make it a no-op to keep
+  # install-sh on its non-root path.
+  sed -i 's|^\${chownprog} root .*|:|' conf/install-sh
 }
 
 build() {

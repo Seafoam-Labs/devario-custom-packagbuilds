@@ -1,7 +1,7 @@
 pkgbase = cdrtools
 	pkgdesc = Highly portable CD/DVD/BluRay command line recording software
 	pkgver = 3.02a09
-	pkgrel = 7
+	pkgrel = 8
 	url = https://sourceforge.net/projects/cdrtools/
 	install = cdrtools.install
 	arch = x86_64
