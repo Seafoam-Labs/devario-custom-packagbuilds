@@ -37,6 +37,12 @@ Measured constraints encoded here (podman 6.2 / crun):
   build of such a recipe is therefore declined, not built. ``--accept-review``
   accepts explicitly: it runs the review pass first and pins the build to the
   reviewed digest, so the build only proceeds against the exact reviewed inputs.
+* Shelly also requires every ``validpgpkeys`` fingerprint in the build user's
+  source-signing keyring and cancels the build (exit 1) when an import prompt
+  is declined. Each build therefore imports the recipe's shipped
+  ``<fingerprint>.asc`` keys first and receives any missing fingerprint with
+  ``shelly keyring recv --user``, so a fresh container needs no manual keyring
+  setup.
 
 Usage examples::
 
@@ -53,6 +59,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -80,6 +87,8 @@ ELEVATORS = ("sudo", "doas", "run0", "pkexec")
 # Shelly exits 0 when --no-confirm declines its security prompt, so the build
 # output is the only place a cancellation can be told apart from a build.
 CANCEL_MARKER = "Operation cancelled"
+# A declined source-signing key import exits 1, unlike the security review.
+KEY_DECLINE_MARKER = "source-signing key import was declined"
 MISSING_TOOL_MARKER = "command not found"
 DIGEST_PLACEHOLDER = "<review-digest>"
 
@@ -190,6 +199,7 @@ class BuildRun:
     returncode: int
     cancelled: bool
     missing_tool: bool
+    key_declined: bool = False
 
 
 def execute_build(command: Sequence[str], *, cwd: Path | None = None) -> BuildRun:
@@ -198,7 +208,7 @@ def execute_build(command: Sequence[str], *, cwd: Path | None = None) -> BuildRu
     stderr is merged into stdout so the echo stays in order.
     """
     resolved = [require(command[0]), *command[1:]]
-    cancelled = missing_tool = False
+    cancelled = missing_tool = key_declined = False
     # The executable is an absolute path and no shell is involved.
     with subprocess.Popen(  # noqa: S603
         resolved,
@@ -210,10 +220,18 @@ def execute_build(command: Sequence[str], *, cwd: Path | None = None) -> BuildRu
         if process.stdout is not None:
             for line in process.stdout:
                 sys.stdout.write(line)
-                cancelled |= CANCEL_MARKER in line
+                key_declined |= KEY_DECLINE_MARKER in line
+                # The key-decline line also says "Operation cancelled"; it is
+                # not the security review.
+                cancelled |= CANCEL_MARKER in line and KEY_DECLINE_MARKER not in line
                 missing_tool |= MISSING_TOOL_MARKER in line
         code = process.wait()
-    return BuildRun(returncode=code, cancelled=cancelled, missing_tool=missing_tool)
+    return BuildRun(
+        returncode=code,
+        cancelled=cancelled,
+        missing_tool=missing_tool,
+        key_declined=key_declined,
+    )
 
 
 def review_digest(command: Sequence[str], *, cwd: Path | None = None) -> str:
@@ -238,6 +256,77 @@ def fail_review_declined(name: str) -> NoReturn:
         f"Shelly declined the security review for {name} and exited 0 without building; "
         "inspect findings with --review-only, then rerun with --accept-review",
     )
+
+
+def fail_key_import_declined(name: str, directory: Path, *, backend: str) -> NoReturn:
+    """Report a source-signing key cancellation, which exits 1 before any build."""
+    fingerprints = pgp_fingerprints(directory / "PKGBUILD")
+    listed = ", ".join(fingerprints) or "see validpgpkeys in the PKGBUILD"
+    if backend == "nspawn":
+        where = "into the invoking user's keyring on the host"
+        remedy = "shelly keyring recv --user --no-confirm <fingerprint>"
+    else:
+        where = f"into the {BUILD_USER} keyring in the build container"
+        remedy = (
+            f"podman exec --user {BUILD_USER} <container> "
+            "shelly keyring recv --user --no-confirm <fingerprint>"
+        )
+    fail(
+        f"Shelly declined the source-signing key import for {name}: "
+        f"{listed} must be present {where}; "
+        f"receive them with {remedy}, "
+        "or ship keys/pgp/<fingerprint>.asc in the recipe",
+    )
+
+
+def pgp_fingerprints(pkgbuild: Path) -> list[str]:
+    """Return the validpgpkeys fingerprints declared by a PKGBUILD."""
+    try:
+        text = pkgbuild.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    lines = [line for line in text.splitlines() if not line.lstrip().startswith("#")]
+    fingerprints: list[str] = []
+    for block in re.findall(r"validpgpkeys\+?=\s*\(([^)]*)\)", "\n".join(lines)):
+        for fingerprint in re.findall(r"[0-9A-Fa-f]{40}", block):
+            normalized = fingerprint.upper()
+            if normalized not in fingerprints:
+                fingerprints.append(normalized)
+    return fingerprints
+
+
+def key_import_commands(options: Options, recipe: Recipe) -> list[list[str]]:
+    """Commands that satisfy validpgpkeys before the build asks for an import.
+
+    Shipped keys are named <fingerprint>.asc, under keys/pgp/ or at the recipe
+    root; fingerprints without a shipped file are received from the keyserver.
+    """
+    fingerprints = pgp_fingerprints(recipe.directory / "PKGBUILD")
+    if not fingerprints:
+        return []
+    build_dir = f"/build/{recipe.name}"
+    shipped: dict[str, str] = {}
+    for pattern in ("keys/pgp/*.asc", "*.asc"):
+        for path in sorted(recipe.directory.glob(pattern)):
+            relative = path.relative_to(recipe.directory)
+            shipped.setdefault(path.stem.upper(), f"{build_dir}/{relative}")
+    prefix = [
+        "podman",
+        "exec",
+        "--user",
+        BUILD_USER,
+        "--workdir",
+        build_dir,
+        options.container,
+    ]
+    commands: list[list[str]] = []
+    local = [shipped[fingerprint] for fingerprint in fingerprints if fingerprint in shipped]
+    if local:
+        commands.append([*prefix, "gpg", "--batch", "--import", *local])
+    missing = [fingerprint for fingerprint in fingerprints if fingerprint not in shipped]
+    if missing:
+        commands.append([*prefix, "shelly", "keyring", "recv", "--user", "--no-confirm", *missing])
+    return commands
 
 
 def print_command(command: Sequence[str], *, cwd: Path | None = None) -> None:
@@ -647,6 +736,16 @@ def print_container_plan(
         print_command(["podman", "cp", source, f"{destination}/"])
 
 
+def import_source_keys(options: Options, recipe: Recipe) -> None:
+    """Import the recipe's source-signing keys before Shelly gates on them."""
+    for command in key_import_commands(options, recipe):
+        result = execute(command, capture=True)
+        if result.returncode != 0:
+            # The key may already sit in the keyring; a real gap surfaces as a
+            # declined import below.
+            log(f"key import failed ({result.stderr.strip()}); continuing")
+
+
 def log_container_failure(options: Options, build_dir: str, run: BuildRun) -> None:
     """Point at the kept build tree, and at -s when a tool was missing."""
     log(f"build failed; container {options.container} keeps {build_dir} for inspection")
@@ -679,6 +778,7 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
     prepare = [
         ["podman", "exec", options.container, "rm", "-rf", build_dir],
         ["podman", "cp", f"{recipe.directory}/.", f"{options.container}:{build_dir}"],
+        *key_import_commands(options, recipe),
     ]
     if options.dry_run:
         print_container_plan(options, destination, prepare, review_command, build_command)
@@ -696,10 +796,14 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
             log(f"review failed; container {options.container} keeps {build_dir} for inspection")
         return result.returncode
 
+    import_source_keys(options, recipe)
+
     clear_out = "find /out -mindepth 1 -maxdepth 1 -delete"
     execute(["podman", "exec", options.container, "sh", "-c", clear_out], capture=True)
     digest = review_digest(review_command) if options.accept_review else None
     run = execute_build(build_command(digest))
+    if run.key_declined:
+        fail_key_import_declined(recipe.name, recipe.directory, backend="podman")
     if run.returncode != 0:
         log_container_failure(options, build_dir, run)
         return run.returncode
@@ -707,6 +811,15 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
         fail_review_declined(recipe.name)
     collect_artifacts(options, destination)
     return 0
+
+
+def collect_nspawn_artifacts(destination: Path, before: set[Path]) -> None:
+    """Describe the packages a host build added to the destination."""
+    built = sorted(set(destination.glob("*.pkg.tar.*")) - before)
+    if not built:
+        fail(f"the build reported success but left no package in {destination}")
+    for path in built:
+        sys.stdout.write(f"package: {artifact_line(path)}\n")
 
 
 def build_with_nspawn(options: Options, recipe: Recipe) -> int:
@@ -743,17 +856,15 @@ def build_with_nspawn(options: Options, recipe: Recipe) -> int:
     before = set(destination.glob("*.pkg.tar.*"))
     digest = review_digest(review_command, cwd=recipe.directory) if options.accept_review else None
     run = execute_build(build_command(digest), cwd=recipe.directory)
+    if run.key_declined:
+        fail_key_import_declined(recipe.name, recipe.directory, backend="nspawn")
     if run.returncode != 0:
         log(f"build failed for {recipe.name}")
         return run.returncode
     if run.cancelled:
         fail_review_declined(recipe.name)
 
-    built = sorted(set(destination.glob("*.pkg.tar.*")) - before)
-    if not built:
-        fail(f"the build reported success but left no package in {destination}")
-    for path in built:
-        sys.stdout.write(f"package: {artifact_line(path)}\n")
+    collect_nspawn_artifacts(destination, before)
     return 0
 
 

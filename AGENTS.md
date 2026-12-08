@@ -6,6 +6,11 @@ Run from the package directory. `--updpkgsums` and `--makesrcinfo` prompt
 (default No); pipe `y` to accept. Builds never read stdin under `--no-confirm`:
 their security prompt is answered No with exit 0 — accept via
 `scripts/build_recipe.py --accept-review` or `shelly build --review-digest`.
+The source-signing key prompt is answered No with exit 1 instead;
+`build_recipe.py` avoids it by importing the recipe's shipped
+`<fingerprint>.asc` keys (under `keys/pgp/` or the recipe root) into the build
+user's keyring and receiving unshipped fingerprints with
+`shelly keyring recv --user` before every build.
 
 - `shelly build --updpkgsums PKGBUILD` rewrites source checksums in `PKGBUILD`
   **and** the adjacent `.SRCINFO` in place. Use after editing any `source=()` file.

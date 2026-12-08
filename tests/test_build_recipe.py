@@ -285,11 +285,18 @@ REVIEW_JSON = json.dumps({"schemaVersion": 1, "reviewDigest": DIGEST, "findings"
 
 
 def build_run(
-    returncode: int = 0, *, cancelled: bool = False, missing_tool: bool = False
+    returncode: int = 0,
+    *,
+    cancelled: bool = False,
+    missing_tool: bool = False,
+    key_declined: bool = False,
 ) -> build_recipe.BuildRun:
     """A stand-in result for a mocked execute_build()."""
     return build_recipe.BuildRun(
-        returncode=returncode, cancelled=cancelled, missing_tool=missing_tool
+        returncode=returncode,
+        cancelled=cancelled,
+        missing_tool=missing_tool,
+        key_declined=key_declined,
     )
 
 
@@ -332,6 +339,190 @@ class StreamedBuild(unittest.TestCase):
         self.assertTrue(run.missing_tool)
         self.assertIn("Operation cancelled", echo.getvalue())
         self.assertIn("command not found", echo.getvalue())
+
+    def test_key_decline_marker(self) -> None:
+        script = (
+            "printf 'error: Operation cancelled because the "
+            "source-signing key import was declined.\\n'; exit 1"
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            run = build_recipe.execute_build(["sh", "-c", script])
+        self.assertEqual(run.returncode, 1)
+        self.assertTrue(run.key_declined)
+        self.assertFalse(run.cancelled)
+
+
+FP = "6113D89CA825C5CEDD02C87273B35DA54ACB7D10"
+FP2 = "AC8E115BF73E2D8D47FA9908E98E9B2D19C6C8BD"
+
+
+class SourceSigningKeys(unittest.TestCase):
+    def options(self, directory: Path) -> build_recipe.Options:
+        return build_recipe.parse_args([str(directory)])
+
+    def test_fingerprints_parsed(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            pkgbuild = Path(raw) / "PKGBUILD"
+            pkgbuild.write_text(
+                "pkgname=probe\n"
+                "# validpgpkeys=(FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)\n"
+                f"validpgpkeys=('{FP.lower()}'  # comment\n"
+                f"  '{FP2}')\n"
+                f"validpgpkeys+=('{FP}')\n",
+            )
+            self.assertEqual(build_recipe.pgp_fingerprints(pkgbuild), [FP, FP2])
+
+    def test_no_validpgpkeys(self) -> None:
+        with recipe() as directory:
+            self.assertEqual(build_recipe.pgp_fingerprints(directory / "PKGBUILD"), [])
+            options = self.options(directory)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            self.assertEqual(build_recipe.key_import_commands(options, resolved[0]), [])
+
+    def test_shipped_keys_imported_from_both_locations(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(
+                f"pkgname=which\nvalidpgpkeys=('{FP}' '{FP2}')\n",
+            )
+            keys = directory / "keys" / "pgp"
+            keys.mkdir(parents=True)
+            (keys / f"{FP}.asc").write_text("")
+            (directory / f"{FP2}.asc").write_text("")
+            options = self.options(directory)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            commands = build_recipe.key_import_commands(options, resolved[0])
+        self.assertEqual(len(commands), 1)
+        command = commands[0]
+        self.assertEqual(
+            command[:7],
+            [
+                "podman",
+                "exec",
+                "--user",
+                "devario-build",
+                "--workdir",
+                "/build/which",
+                "devario-recipe-builder",
+            ],
+        )
+        self.assertEqual(command[7:10], ["gpg", "--batch", "--import"])
+        self.assertEqual(
+            command[10:],
+            [f"/build/which/keys/pgp/{FP}.asc", f"/build/which/{FP2}.asc"],
+        )
+
+    def test_unshipped_fingerprint_received(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+            options = self.options(directory)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            commands = build_recipe.key_import_commands(options, resolved[0])
+        self.assertEqual(len(commands), 1)
+        self.assertEqual(
+            commands[0][7:],
+            ["shelly", "keyring", "recv", "--user", "--no-confirm", FP],
+        )
+
+    def test_mixed_shipped_and_received(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(
+                f"pkgname=which\nvalidpgpkeys=('{FP}' '{FP2}')\n",
+            )
+            keys = directory / "keys" / "pgp"
+            keys.mkdir(parents=True)
+            (keys / f"{FP}.asc").write_text("")
+            options = self.options(directory)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            commands = build_recipe.key_import_commands(options, resolved[0])
+        self.assertEqual(len(commands), 2)
+        self.assertEqual(commands[0][7:10], ["gpg", "--batch", "--import"])
+        self.assertEqual(
+            commands[1][7:],
+            ["shelly", "keyring", "recv", "--user", "--no-confirm", FP2],
+        )
+
+    def test_plan_includes_key_import(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+            keys = directory / "keys" / "pgp"
+            keys.mkdir(parents=True)
+            (keys / f"{FP}.asc").write_text("")
+            code, stdout, _ = run_cli("--dry-run", str(directory))
+        self.assertEqual(code, 0)
+        self.assertIn(
+            "podman exec --user devario-build --workdir /build/which devario-recipe-builder "
+            f"gpg --batch --import /build/which/keys/pgp/{FP}.asc",
+            stdout,
+        )
+
+    def test_container_key_decline_reports_fingerprint(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+            options = self.options(directory)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            with (
+                mock.patch.object(build_recipe, "execute", return_value=completed()),
+                mock.patch.object(
+                    build_recipe,
+                    "execute_build",
+                    return_value=build_run(1, key_declined=True),
+                ),
+                mock.patch.object(build_recipe, "collect_artifacts") as collect,
+                self.assertRaises(build_recipe.BuildError) as caught,
+            ):
+                build_recipe.build_in_container(options, resolved[0])
+        message = str(caught.exception)
+        self.assertIn("source-signing key import", message)
+        self.assertIn(FP, message)
+        self.assertIn("shelly keyring recv --user", message)
+        self.assertNotIn("security review", message)
+        collect.assert_not_called()
+
+    def test_nspawn_key_decline_points_at_host_keyring(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+            options = build_recipe.parse_args(["--backend", "nspawn", str(directory)])
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            with (
+                mock.patch.object(
+                    build_recipe,
+                    "execute_build",
+                    return_value=build_run(1, key_declined=True),
+                ),
+                self.assertRaises(build_recipe.BuildError) as caught,
+            ):
+                build_recipe.build_with_nspawn(options, resolved[0])
+        message = str(caught.exception)
+        self.assertIn(FP, message)
+        self.assertIn("host", message)
+        self.assertNotIn("podman", message)
+
+    def test_key_import_failure_warns_but_builds(self) -> None:
+        with recipe() as directory:
+            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+            options = self.options(directory)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            stderr = io.StringIO()
+
+            def fake_execute(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+                if "keyring" in command:
+                    return completed(returncode=1, stderr="keyserver unreachable")
+                return completed()
+
+            with (
+                mock.patch.object(build_recipe, "execute", side_effect=fake_execute),
+                mock.patch.object(
+                    build_recipe, "execute_build", return_value=build_run()
+                ) as run_build,
+                mock.patch.object(build_recipe, "collect_artifacts") as collect,
+                contextlib.redirect_stderr(stderr),
+            ):
+                code = build_recipe.build_in_container(options, resolved[0])
+        self.assertEqual(code, 0)
+        self.assertIn("key import failed", stderr.getvalue())
+        self.assertIn("keyserver unreachable", stderr.getvalue())
+        run_build.assert_called_once()
+        collect.assert_called_once()
 
 
 class Execution(unittest.TestCase):
