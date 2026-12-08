@@ -1,9 +1,10 @@
 pkgbase = brave-origin-beta-bin
 	pkgdesc = The minimalist browser from the makers of Brave (beta binary release).
-	pkgver = 1.102.61
+	pkgver = 1.102.64
 	pkgrel = 1
 	url = https://brave.com/origin/download-beta
 	arch = x86_64
+	arch = aarch64
 	license = MPL2
 	depends = gtk3
 	depends = nss
@@ -19,7 +20,9 @@ pkgbase = brave-origin-beta-bin
 	options = !strip
 	source = brave-origin-beta-bin.sh
 	sha512sums = d29202fe9c1433cc70f2f8032c1d3c8d61d4eac88324c4ddd475f59ce9198e1ff6b6ec2c6005e932960dda83439aae5092251c7dd90321c91b9775b31c4f5d51
-	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.102.61/brave-origin-beta_1.102.61_amd64.deb
-	sha512sums_x86_64 = 183f0afabff1bc1ae2783a8813fa7bc9fff2fc614695cd57e6cc82d21d1a330fa467916db2c2c91c7c58db4dcd64944593cd3a27eeba0907cff2f4477386ea1b
+	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.102.64/brave-origin-beta_1.102.64_amd64.deb
+	sha512sums_x86_64 = 606bb4075b6a646e140b0eaaa769cbb1aabf268d7fc95111cf6543064389608dfe5ba05e4e4fdd7dba34b2303224cb4a2b374145027cf79a09fac59ac8f71be0
+	source_aarch64 = https://github.com/brave/brave-browser/releases/download/v1.102.64/brave-origin-beta_1.102.64_arm64.deb
+	sha512sums_aarch64 = 1dc4dbae14c76afc5afadd0a0ff5ac10c1032a3e262cd0f5f2ba748f2c0cf46f205318a132d0507e84157caf685435d962952813db3d6d0d3a3fe225833dbd0f
 
 pkgname = brave-origin-beta-bin
