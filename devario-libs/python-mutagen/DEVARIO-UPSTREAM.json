@@ -1,0 +1,10 @@
+{
+  "name": "python-mutagen",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/python-mutagen/-/archive/main/python-mutagen-main.tar.gz",
+  "sha256": "00d4a4ffc3bde0b3a5bedf6d5b4d8fb00fc969cf20d4cbe34f78bf5ba54b65e8",
+  "bytes": 6305,
+  "local_adaptations": [
+    "Drop python-pycodestyle and python-pyflakes from checkdepends: the release tarball ships no tests/quality, so check() never imports them, and no recipe or published package provides either."
+  ],
+  "note": "check() passes 4050 tests under --check --sync-deps. In a fresh build container the unattended build is cancelled at the signed tarball, because Shelly asks before importing a source-signing key it lacks and scripts/build_recipe.py runs podman exec without a TTY: run `shelly keyring recv --user 0EBF782C5D53F7E5FB02A66746BD761F7A49B0EC` as the build user once. The key has expired upstream, which Shelly reports as a warning only."
+}

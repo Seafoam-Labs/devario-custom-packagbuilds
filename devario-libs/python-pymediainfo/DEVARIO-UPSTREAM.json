@@ -1,0 +1,10 @@
+{
+  "name": "python-pymediainfo",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/python-pymediainfo/-/archive/main/python-pymediainfo-main.tar.gz",
+  "sha256": "81dc4f1c9bc071e1d4bd878bf630a3b2f17beb299f5ba85ef4d0176ff28166d8",
+  "bytes": 2027,
+  "local_adaptations": [
+    "Drop the mediainfo CLI from makedepends: the pdm-backend wheel build never invokes it, and no recipe or published package provides it."
+  ],
+  "note": "Builds with --no-check. Both --check --sync-deps and installing the output need libmediainfo published first; its recipe exists but the package is not in any Devario repository yet."
+}

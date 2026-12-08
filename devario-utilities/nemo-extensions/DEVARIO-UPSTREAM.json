@@ -1,0 +1,11 @@
+{
+  "name": "nemo-extensions",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/nemo-extensions/-/archive/main/nemo-extensions-main.tar.gz",
+  "sha256": "239b434df0cca6618dd42a85039143960cceb550e641e2023d8a8518ac4c7955",
+  "bytes": 3011,
+  "local_adaptations": [
+    "Track upstream tag 6.8.2; the mirrored Arch recipe is at 6.8.1, whose delta is version strings plus unpublished nemo-preview and nemo-seahorse changes.",
+    "Install nemo-audio-tab and nemo-emblems with the wheel helper instead of Arch's deprecated setup.py install, so all six Python extensions share one path and no .egg-info directory is shipped."
+  ],
+  "note": "All eleven outputs build with --no-check --sync-deps. Installing them needs python-mutagen, python-pymediainfo and python-stopit published, which in turn needs libmediainfo; meld, pastebinit and file-roller are also unpublished."
+}

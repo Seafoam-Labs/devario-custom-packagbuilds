@@ -1,0 +1,265 @@
+# Maintainer: Bruno Pagani <archange@archlinux.org>
+# Contributor: Eli Schwartz <eschwartz@archlinux.org>
+# Contributor: Alexandre Filgueira <alexfilgueira@antergos.com>
+# Adapted for Devario from Arch Linux packaging.
+
+pkgbase=nemo-extensions
+pkgname=(
+  nemo-audio-tab
+  nemo-compare
+  nemo-emblems
+  nemo-fileroller
+  nemo-image-converter
+  nemo-media-columns
+  nemo-pastebin
+  nemo-python
+  nemo-repairer
+  nemo-share
+  nemo-terminal
+)
+# Skipped extensions:
+# - nemo-dropbox - depends on proprietary dropbox
+# - nemo-preview - depends on deprecated clutter
+# - nemo-seahorse - depends on deprecated libcryptui
+# Upstream is at 6.8.2, one release ahead of the Arch recipe mirrored here
+# (6.8.1). That delta is a version string in each packaged meson.build/setup.py
+# plus debian changelog entries, and nemo-preview and nemo-seahorse source
+# changes - neither of those two extensions is packaged, for the reasons above.
+pkgver=6.8.2
+pkgrel=1
+pkgdesc='Various extensions for Nemo'
+arch=(x86_64)
+url='https://github.com/linuxmint/nemo-extensions'
+makedepends=(
+  git
+  meson
+  nemo
+  python-build
+  python-installer
+  python-setuptools
+)
+optdepends=('cinnamon-translations: i18n')
+source=("git+https://github.com/linuxmint/nemo-extensions.git#tag=$pkgver")
+b2sums=(2a56323d108b080d4b46d5f8c5ca585663c1976296b44328553bd0890dd8c2e6a02f2158232ce191a7a0ce15d09121ab51775fee98fbd2286f488eeb2999fc96)
+
+build() {
+  cd $pkgbase
+
+  for _dir in "${pkgname[@]}"; do
+    pushd $_dir
+    if [[ -f meson.build ]]; then
+      arch-meson . build \
+        --libexecdir=lib/$_dir
+      meson compile -C build
+    fi
+    if [[ -f setup.py ]]; then
+      python -m build --wheel --no-isolation
+    fi
+    popd
+  done
+}
+
+_install_wheel_with_data() {
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  local python_site="$(python -c 'import site; print(site.getsitepackages()[0].removeprefix("/usr/"))')"
+  local usrdatafiles="$pkgdir/usr/$python_site/usr"
+
+  if [[ -d "$usrdatafiles" ]]; then
+    cp -aT "$usrdatafiles" "$pkgdir/usr"
+    rm -rf "$usrdatafiles"
+  fi
+}
+
+
+package_nemo-audio-tab(){
+  pkgdesc='View audio tag information in Nemo properties tab'
+  license=(GPL-3.0-only)
+  depends=(
+    glib2
+    gtk3
+    nemo
+    nemo-python
+    python
+    python-gobject
+    python-mutagen
+  )
+
+  cd $pkgbase/$pkgname
+  _install_wheel_with_data
+}
+
+package_nemo-compare() {
+  pkgdesc='Context menu comparison extension for Nemo file manager'
+  license=(GPL-3.0-or-later)
+  depends=(
+    glib2
+    gtk3
+    meld
+    nemo
+    nemo-python
+    python
+    python-gobject
+  )
+
+  cd $pkgbase/$pkgname
+  _install_wheel_with_data
+}
+
+package_nemo-emblems(){
+  pkgdesc='Change a folder or file emblem in Nemo'
+  license=(GPL-3.0-only)
+  depends=(
+    glib2
+    gtk3
+    nemo
+    nemo-python
+    python
+    python-gobject
+  )
+
+  cd $pkgbase/$pkgname
+  _install_wheel_with_data
+}
+
+package_nemo-fileroller(){
+  pkgdesc='File archiver extension for Nemo'
+  license=(GPL-2.0-or-later)
+  depends=(
+    file-roller
+    glib2
+    glibc
+    nemo
+  )
+
+  cd $pkgbase/$pkgname
+  meson install -C build --destdir="$pkgdir"
+}
+
+package_nemo-image-converter(){
+  pkgdesc='Nemo extension to rotate/resize image files'
+  license=(GPL-2.0-or-later)
+  depends=(
+    glib2
+    glibc
+    gtk3
+    imagemagick
+    nemo
+  )
+
+  cd $pkgbase/$pkgname
+  meson install -C build --destdir="$pkgdir"
+}
+
+package_nemo-media-columns(){
+  pkgdesc='A Nemo extension to display music/EXIF and PDF metadata info in the Nemo List View'
+  license=(GPL-3.0-only)
+  depends=(
+    dconf
+    gdk-pixbuf2
+    glib2
+    gtk3
+    libgexiv2
+    nemo
+    nemo-python
+    python
+    python-gobject
+    python-mutagen
+    python-pillow
+    python-pymediainfo
+    python-pypdf
+    python-stopit
+    xapp
+  )
+
+  cd $pkgbase/$pkgname
+  _install_wheel_with_data
+}
+
+package_nemo-pastebin(){
+  pkgdesc='Nemo extension to send files to a pastebin'
+  license=(GPL-2.0-or-later)
+  depends=(
+    dconf
+    glib2
+    gtk3
+    hicolor-icon-theme
+    libnotify
+    nemo
+    nemo-python
+    pastebinit
+    python
+    python-gobject
+  )
+
+  cd $pkgbase/$pkgname
+  _install_wheel_with_data
+}
+
+package_nemo-python() {
+  pkgdesc='Python binding for Nemo components'
+  license=(GPL-2.0-or-later)
+  depends=(
+    glib2
+    glibc
+    gtk3
+    nemo
+    python
+  )
+
+  cd $pkgbase/$pkgname
+  meson install -C build --destdir="$pkgdir"
+}
+
+package_nemo-repairer(){
+  pkgdesc='Nemo extension for filename encoding repair'
+  license=(GPL-2.0-or-later)
+  depends=(
+    glib2
+    glibc
+    gtk3
+    nemo
+  )
+
+  cd $pkgbase/$pkgname
+  meson install -C build --destdir="$pkgdir"
+}
+
+package_nemo-share(){
+  pkgdesc='Samba extension for Nemo'
+  license=(GPL-2.0-or-later)
+  depends=(
+    glib2
+    glibc
+    gtk3
+    nemo
+    python
+    samba
+  )
+
+  cd $pkgbase/$pkgname
+  meson install -C build --destdir="$pkgdir"
+
+  # Remove script that depends on aptkit
+  rm "$pkgdir/usr/share/nemo-share/install-samba"
+  rm "$pkgdir/usr/share/polkit-1/actions/org.nemo.share.samba_install.policy"
+}
+
+package_nemo-terminal(){
+  pkgdesc='Embedded terminal window for Nemo'
+  license=(GPL-3.0-or-later)
+  depends=(
+    dconf
+    glib2
+    gtk3
+    nemo
+    nemo-python
+    python
+    python-gobject
+    vte3
+    xapp
+  )
+
+  cd $pkgbase/$pkgname
+  _install_wheel_with_data
+}
