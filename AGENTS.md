@@ -2,9 +2,10 @@
 
 ## Shelly: .SRCINFO and source checksums
 
-Run from the package directory (the one holding `PKGBUILD`). Both commands
-prompt for confirmation and default to No; `--no-confirm` answers No and cancels,
-so pipe `y` to accept.
+Run from the package directory. `--updpkgsums` and `--makesrcinfo` prompt
+(default No); pipe `y` to accept. Builds never read stdin under `--no-confirm`:
+their security prompt is answered No with exit 0 — accept via
+`scripts/build_recipe.py --accept-review` or `shelly build --review-digest`.
 
 - `shelly build --updpkgsums PKGBUILD` rewrites source checksums in `PKGBUILD`
   **and** the adjacent `.SRCINFO` in place. Use after editing any `source=()` file.
@@ -23,6 +24,10 @@ default), so no `src/`, `pkg/` or archives appear in the repository.
 
 - Usual loops: `--review-only`, `--check`, `--sync-deps`, `--install`, `--fresh`,
   `--cleanup` and `--dry-run`.
+- Recipes with security findings are declined unless `--accept-review` (reviews
+  first, pins the build to the reviewed digest); inspect with `--review-only`.
+- Build deps don't persist between runs: pass `-s` whenever tools beyond the
+  base are needed (meson, vala, …).
 - `--backend nspawn` uses host `shelly build --isolated` instead and needs an
   interactive sudo, doas, run0 or pkexec elevator. `--install` is refused there.
 - The container backend cannot run `--isolated` or dependency plans at all.

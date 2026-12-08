@@ -4,6 +4,7 @@
 import contextlib
 import importlib.util
 import io
+import json
 import os
 import subprocess
 import sys
@@ -85,7 +86,7 @@ class Arguments(unittest.TestCase):
         self.assertIn("docker", stderr)
 
     def test_review_only_rejects_build_flags(self) -> None:
-        for flags in (("--install",), ("--sync-deps",), ("--check",)):
+        for flags in (("--install",), ("--sync-deps",), ("--check",), ("--accept-review",)):
             code, _, stderr = run_cli("--review-only", *flags, "recipe")
             self.assertEqual(code, 2, flags)
             self.assertIn("--review-only", stderr)
@@ -153,6 +154,18 @@ class CommandAssembly(unittest.TestCase):
         arguments = build_recipe.shelly_arguments(options, destination=None, isolated=False)
         self.assertEqual(arguments, ["build", "--review-only", "--json"])
 
+    def test_review_digest(self) -> None:
+        with recipe() as directory:
+            options = build_recipe.parse_args(["--accept-review", str(directory)])
+        digest = "a" * 64
+        arguments = build_recipe.shelly_arguments(
+            options, destination="/out", isolated=False, review_digest=digest
+        )
+        self.assertEqual(
+            arguments,
+            ["build", "--no-confirm", "--review-digest", digest, "--package-destination", "/out"],
+        )
+
     def test_isolated(self) -> None:
         with recipe() as directory:
             options = build_recipe.parse_args(["--sync-deps", "--install", str(directory)])
@@ -203,6 +216,17 @@ class Plans(unittest.TestCase):
         self.assertIn("shelly build --review-only --json PKGBUILD", stdout)
         self.assertNotIn("--package-destination", stdout)
 
+    def test_container_plan_accept_review(self) -> None:
+        with recipe() as directory:
+            code, stdout, _ = run_cli("--dry-run", "--accept-review", str(directory))
+        self.assertEqual(code, 0)
+        self.assertIn("shelly build --review-only --json PKGBUILD", stdout)
+        self.assertIn(
+            "shelly build --no-confirm --review-digest '<review-digest>' "
+            "--package-destination /out PKGBUILD",
+            stdout,
+        )
+
     def test_container_override(self) -> None:
         with recipe() as directory:
             code, stdout, _ = run_cli("--dry-run", "--container", "alt", str(directory))
@@ -230,6 +254,14 @@ class Plans(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse((Path(out) / "which").exists())
 
+    def test_nspawn_plan_accept_review(self) -> None:
+        with recipe() as directory:
+            arguments = ("--dry-run", "--backend", "nspawn", "--accept-review", str(directory))
+            code, stdout, _ = run_cli(*arguments)
+        self.assertEqual(code, 0)
+        self.assertIn("shelly build --review-only --json", stdout)
+        self.assertIn("--isolated --no-confirm --review-digest '<review-digest>'", stdout)
+
     def test_nspawn_plan_review(self) -> None:
         with recipe() as directory:
             arguments = ("--dry-run", "--backend", "nspawn", "--review-only", str(directory))
@@ -239,9 +271,67 @@ class Plans(unittest.TestCase):
         self.assertNotIn("--isolated", stdout)
 
 
-def completed(returncode: int = 0, stderr: str = "") -> subprocess.CompletedProcess[str]:
+def completed(
+    returncode: int = 0, stderr: str = "", stdout: str = ""
+) -> subprocess.CompletedProcess[str]:
     """A stand-in result for a mocked execute()."""
-    return subprocess.CompletedProcess(args=[], returncode=returncode, stdout="", stderr=stderr)
+    return subprocess.CompletedProcess(
+        args=[], returncode=returncode, stdout=stdout, stderr=stderr
+    )
+
+
+DIGEST = "b" * 64
+REVIEW_JSON = json.dumps({"schemaVersion": 1, "reviewDigest": DIGEST, "findings": []})
+
+
+def build_run(
+    returncode: int = 0, *, cancelled: bool = False, missing_tool: bool = False
+) -> build_recipe.BuildRun:
+    """A stand-in result for a mocked execute_build()."""
+    return build_recipe.BuildRun(
+        returncode=returncode, cancelled=cancelled, missing_tool=missing_tool
+    )
+
+
+class ReviewPass(unittest.TestCase):
+    def test_digest_parsed_from_json_line(self) -> None:
+        result = completed(stdout=f":: progress\n{REVIEW_JSON}\n")
+        with mock.patch.object(build_recipe, "execute", return_value=result):
+            digest = build_recipe.review_digest(["shelly", "build", "--review-only", "--json"])
+        self.assertEqual(digest, DIGEST)
+
+    def test_review_failure_surfaces_stderr(self) -> None:
+        result = completed(returncode=1, stderr="bad PKGBUILD")
+        with (
+            mock.patch.object(build_recipe, "execute", return_value=result),
+            self.assertRaises(build_recipe.BuildError) as caught,
+        ):
+            build_recipe.review_digest(["shelly"])
+        self.assertIn("bad PKGBUILD", str(caught.exception))
+
+    def test_missing_digest(self) -> None:
+        with (
+            mock.patch.object(build_recipe, "execute", return_value=completed()),
+            self.assertRaises(build_recipe.BuildError) as caught,
+        ):
+            build_recipe.review_digest(["shelly"])
+        self.assertIn("no reviewDigest", str(caught.exception))
+
+
+class StreamedBuild(unittest.TestCase):
+    def test_markers_and_live_echo(self) -> None:
+        script = (
+            "printf 'Build packages from this PKGBUILD? (y/N) Operation cancelled.\\n';"
+            "printf 'arch-meson: command not found\\n' >&2; exit 0"
+        )
+        echo = io.StringIO()
+        with contextlib.redirect_stdout(echo):
+            run = build_recipe.execute_build(["sh", "-c", script])
+        self.assertEqual(run.returncode, 0)
+        self.assertTrue(run.cancelled)
+        self.assertTrue(run.missing_tool)
+        self.assertIn("Operation cancelled", echo.getvalue())
+        self.assertIn("command not found", echo.getvalue())
 
 
 class Execution(unittest.TestCase):
@@ -259,6 +349,85 @@ class Execution(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("--review-only", run.call_args.args[0])
             self.assertFalse((Path(out) / "which").exists())
+
+    def test_container_cancellation_is_reported(self) -> None:
+        with recipe() as directory:
+            options = build_recipe.parse_args([str(directory)])
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            with (
+                mock.patch.object(build_recipe, "execute", return_value=completed()),
+                mock.patch.object(
+                    build_recipe, "execute_build", return_value=build_run(cancelled=True)
+                ),
+                mock.patch.object(build_recipe, "collect_artifacts") as collect,
+                self.assertRaises(build_recipe.BuildError) as caught,
+            ):
+                build_recipe.build_in_container(options, resolved[0])
+        self.assertIn("declined the security review", str(caught.exception))
+        self.assertIn("--accept-review", str(caught.exception))
+        collect.assert_not_called()
+
+    def test_container_accept_review_threads_digest(self) -> None:
+        with recipe() as directory, tempfile.TemporaryDirectory() as out:
+            options = build_recipe.parse_args(["--accept-review", "--out", out, str(directory)])
+            resolved = build_recipe.resolve_recipes(options.recipes)
+
+            def fake_execute(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+                if "--review-only" in command:
+                    return completed(stdout=REVIEW_JSON)
+                return completed()
+
+            with (
+                mock.patch.object(build_recipe, "execute", side_effect=fake_execute),
+                mock.patch.object(
+                    build_recipe, "execute_build", return_value=build_run()
+                ) as run_build,
+                mock.patch.object(build_recipe, "collect_artifacts"),
+            ):
+                code = build_recipe.build_in_container(options, resolved[0])
+        self.assertEqual(code, 0)
+        arguments = run_build.call_args.args[0]
+        self.assertIn("--review-digest", arguments)
+        self.assertEqual(arguments[arguments.index("--review-digest") + 1], DIGEST)
+
+    def test_missing_tool_hints_sync_deps(self) -> None:
+        with recipe() as directory:
+            options = build_recipe.parse_args([str(directory)])
+            resolved = build_recipe.resolve_recipes(options.recipes)
+            stderr = io.StringIO()
+            with (
+                mock.patch.object(build_recipe, "execute", return_value=completed()),
+                mock.patch.object(
+                    build_recipe, "execute_build", return_value=build_run(127, missing_tool=True)
+                ),
+                contextlib.redirect_stderr(stderr),
+            ):
+                code = build_recipe.build_in_container(options, resolved[0])
+        self.assertEqual(code, 127)
+        self.assertIn("--sync-deps", stderr.getvalue())
+
+    def test_nspawn_accept_review_threads_digest(self) -> None:
+        with recipe() as directory, tempfile.TemporaryDirectory() as out:
+            flags = ["--backend", "nspawn", "--accept-review", "--out", out, str(directory)]
+            options = build_recipe.parse_args(flags)
+            resolved = build_recipe.resolve_recipes(options.recipes)
+
+            def fake_build(command: list[str], **_: object) -> build_recipe.BuildRun:
+                package = Path(out) / "which" / "which-2.25-1-x86_64.pkg.tar.zst"
+                package.write_bytes(b"x")
+                self.assertIn("--review-digest", command)
+                return build_run()
+
+            with (
+                mock.patch.object(
+                    build_recipe, "execute", return_value=completed(stdout=REVIEW_JSON)
+                ),
+                mock.patch.object(build_recipe, "execute_build", side_effect=fake_build),
+                mock.patch.object(build_recipe, "package_metadata", return_value=""),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                code = build_recipe.build_with_nspawn(options, resolved[0])
+        self.assertEqual(code, 0)
 
     def test_container_run_failure_surfaces_stderr(self) -> None:
         options = self.options()

@@ -32,12 +32,18 @@ Measured constraints encoded here (podman 6.2 / crun):
 * The container lane cannot run ``--isolated`` or dependency plans. Nspawn
   roots are always fresh and cannot run ``--install``, because Shelly would
   install the exported archives through the host transaction.
+* Shelly gates builds with security findings behind a confirmation prompt,
+  and ``--no-confirm`` answers it with No — while still exiting 0. A plain
+  build of such a recipe is therefore declined, not built. ``--accept-review``
+  accepts explicitly: it runs the review pass first and pins the build to the
+  reviewed digest, so the build only proceeds against the exact reviewed inputs.
 
 Usage examples::
 
     scripts/build_recipe.py devario-libs/argon2
     scripts/build_recipe.py -s -c devario-libs/argon2 devario-libs/zstd
     scripts/build_recipe.py --review-only devario-core/hyprland-cli
+    scripts/build_recipe.py -s -c --accept-review devario-core/xapp
     scripts/build_recipe.py --backend nspawn devario-libs/argon2
 """
 
@@ -45,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import json
 import os
 import shlex
 import subprocess
@@ -70,6 +77,11 @@ BUILD_GID = 1000
 PROVISION_MARKER = "/etc/sudoers.d/devario-builder"
 BACKENDS = ("podman", "nspawn")
 ELEVATORS = ("sudo", "doas", "run0", "pkexec")
+# Shelly exits 0 when --no-confirm declines its security prompt, so the build
+# output is the only place a cancellation can be told apart from a build.
+CANCEL_MARKER = "Operation cancelled"
+MISSING_TOOL_MARKER = "command not found"
+DIGEST_PLACEHOLDER = "<review-digest>"
 
 # Runs inside the container as root. The account, the sudoers drop-in and the
 # writable directories mirror what the nspawn build lane stages on the host.
@@ -171,6 +183,63 @@ def stdout(command: Sequence[str]) -> str:
     return execute(command, capture=True).stdout.strip()
 
 
+@dataclass(frozen=True, slots=True)
+class BuildRun:
+    """What a streamed build revealed besides its exit status."""
+
+    returncode: int
+    cancelled: bool
+    missing_tool: bool
+
+
+def execute_build(command: Sequence[str], *, cwd: Path | None = None) -> BuildRun:
+    """Run a build, echoing output live while watching for known markers.
+
+    stderr is merged into stdout so the echo stays in order.
+    """
+    resolved = [require(command[0]), *command[1:]]
+    cancelled = missing_tool = False
+    # The executable is an absolute path and no shell is involved.
+    with subprocess.Popen(  # noqa: S603
+        resolved,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        cwd=cwd,
+    ) as process:
+        if process.stdout is not None:
+            for line in process.stdout:
+                sys.stdout.write(line)
+                cancelled |= CANCEL_MARKER in line
+                missing_tool |= MISSING_TOOL_MARKER in line
+        code = process.wait()
+    return BuildRun(returncode=code, cancelled=cancelled, missing_tool=missing_tool)
+
+
+def review_digest(command: Sequence[str], *, cwd: Path | None = None) -> str:
+    """Run a --review-only pass and return the digest the build must match."""
+    result = execute(command, capture=True, cwd=cwd)
+    if result.returncode != 0:
+        fail(f"the review pass failed: {result.stderr.strip()}")
+    # The JSON occupies one stdout line; progress lines may surround it.
+    for line in reversed(result.stdout.splitlines()):
+        try:
+            payload = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(payload, dict) and isinstance(payload.get("reviewDigest"), str):
+            return payload["reviewDigest"]
+    fail("the review pass printed no reviewDigest")
+
+
+def fail_review_declined(name: str) -> NoReturn:
+    """Report a security-prompt cancellation, which Shelly masks as exit 0."""
+    fail(
+        f"Shelly declined the security review for {name} and exited 0 without building; "
+        "inspect findings with --review-only, then rerun with --accept-review",
+    )
+
+
 def print_command(command: Sequence[str], *, cwd: Path | None = None) -> None:
     """Print a command the way a shell would need it."""
     prefix = f"cd {shlex.quote(str(cwd))} && " if cwd is not None else ""
@@ -189,6 +258,7 @@ class Options:
     sync_deps: bool
     install: bool
     review_only: bool
+    accept_review: bool
     fresh: bool
     cleanup: bool
     dry_run: bool
@@ -278,6 +348,11 @@ def parse_args(argv: Sequence[str]) -> Options:
         help="review PKGBUILD inputs and print JSON; no build",
     )
     parser.add_argument(
+        "--accept-review",
+        action="store_true",
+        help="accept security findings: review first, then build pinned to the reviewed digest",
+    )
+    parser.add_argument(
         "--fresh",
         action="store_true",
         help="discard the container and its database volume first",
@@ -302,6 +377,8 @@ def parse_args(argv: Sequence[str]) -> Options:
         fail_usage("--review-only does not resolve dependencies")
     if args.review_only and args.check is True:
         fail_usage("--review-only does not run check()")
+    if args.review_only and args.accept_review:
+        fail_usage("--review-only does not build, so --accept-review cannot apply")
     if args.backend == "nspawn" and args.install:
         fail_usage(
             "--install is unavailable with --backend nspawn: Shelly installs the "
@@ -319,6 +396,7 @@ def parse_args(argv: Sequence[str]) -> Options:
         sync_deps=args.sync_deps,
         install=args.install,
         review_only=args.review_only,
+        accept_review=args.accept_review,
         fresh=args.fresh,
         cleanup=args.cleanup,
         dry_run=args.dry_run,
@@ -350,6 +428,7 @@ def shelly_arguments(
     *,
     destination: str | None,
     isolated: bool,
+    review_digest: str | None = None,
 ) -> list[str]:
     """Build the Shelly argument list for one recipe."""
     if options.review_only:
@@ -358,6 +437,8 @@ def shelly_arguments(
     if isolated:
         arguments.append("--isolated")
     arguments.append("--no-confirm")
+    if review_digest is not None:
+        arguments += ["--review-digest", review_digest]
     if destination is not None:
         arguments += ["--package-destination", destination]
     if options.check is not None:
@@ -548,11 +629,37 @@ def collect_artifacts(options: Options, destination: Path) -> None:
         sys.stdout.write(f"package: {artifact_line(target)}\n")
 
 
+def print_container_plan(
+    options: Options,
+    destination: Path,
+    prepare: Sequence[Sequence[str]],
+    review_command: Sequence[str],
+    build_command: Callable[[str | None], Sequence[str]],
+) -> None:
+    """Print the container lane's commands without running them."""
+    for command in prepare:
+        print_command(command)
+    if options.accept_review:
+        print_command(review_command)
+    print_command(build_command(DIGEST_PLACEHOLDER if options.accept_review else None))
+    if not options.review_only:
+        source = f"{options.container}:/out/PACKAGE"
+        print_command(["podman", "cp", source, f"{destination}/"])
+
+
+def log_container_failure(options: Options, build_dir: str, run: BuildRun) -> None:
+    """Point at the kept build tree, and at -s when a tool was missing."""
+    log(f"build failed; container {options.container} keeps {build_dir} for inspection")
+    log(f"enter it with: podman exec -it {options.container} su - {BUILD_USER}")
+    if run.missing_tool and not options.sync_deps:
+        log("a build tool was missing; rerun with --sync-deps (-s)")
+
+
 def build_in_container(options: Options, recipe: Recipe) -> int:
     """Build one recipe inside the container and collect its packages."""
     destination = options.out_root / recipe.name
     build_dir = f"/build/{recipe.name}"
-    arguments = [
+    prefix = [
         "podman",
         "exec",
         "--user",
@@ -560,22 +667,21 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
         "--workdir",
         build_dir,
         options.container,
-        "shelly",
-        *shelly_arguments(options, destination="/out", isolated=False),
-        "PKGBUILD",
     ]
+    review_command = [*prefix, "shelly", "build", "--review-only", "--json", "PKGBUILD"]
+
+    def build_command(digest: str | None) -> list[str]:
+        arguments = shelly_arguments(
+            options, destination="/out", isolated=False, review_digest=digest
+        )
+        return [*prefix, "shelly", *arguments, "PKGBUILD"]
 
     prepare = [
         ["podman", "exec", options.container, "rm", "-rf", build_dir],
         ["podman", "cp", f"{recipe.directory}/.", f"{options.container}:{build_dir}"],
     ]
     if options.dry_run:
-        for command in prepare:
-            print_command(command)
-        print_command(arguments)
-        if not options.review_only:
-            source = f"{options.container}:/out/PACKAGE"
-            print_command(["podman", "cp", source, f"{destination}/"])
+        print_container_plan(options, destination, prepare, review_command, build_command)
         return 0
 
     for command in prepare:
@@ -584,17 +690,21 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
         ["podman", "exec", options.container, "chown", "-R", f"{BUILD_UID}:{BUILD_GID}", build_dir],
         capture=True,
     )
-    if not options.review_only:
-        clear_out = "find /out -mindepth 1 -maxdepth 1 -delete"
-        execute(["podman", "exec", options.container, "sh", "-c", clear_out], capture=True)
-
-    result = execute(arguments)
-    if result.returncode != 0:
-        log(f"build failed; container {options.container} keeps {build_dir} for inspection")
-        log(f"enter it with: podman exec -it {options.container} su - {BUILD_USER}")
-        return result.returncode
     if options.review_only:
-        return 0
+        result = execute(review_command)
+        if result.returncode != 0:
+            log(f"review failed; container {options.container} keeps {build_dir} for inspection")
+        return result.returncode
+
+    clear_out = "find /out -mindepth 1 -maxdepth 1 -delete"
+    execute(["podman", "exec", options.container, "sh", "-c", clear_out], capture=True)
+    digest = review_digest(review_command) if options.accept_review else None
+    run = execute_build(build_command(digest))
+    if run.returncode != 0:
+        log_container_failure(options, build_dir, run)
+        return run.returncode
+    if run.cancelled:
+        fail_review_declined(recipe.name)
     collect_artifacts(options, destination)
     return 0
 
@@ -602,30 +712,42 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
 def build_with_nspawn(options: Options, recipe: Recipe) -> int:
     """Build one recipe in a fresh host systemd-nspawn root."""
     destination = options.out_root / recipe.name
-    arguments = [
-        "shelly",
-        *shelly_arguments(
+    pkgbuild = str(recipe.directory / "PKGBUILD")
+    review_command = ["shelly", "build", "--review-only", "--json", pkgbuild]
+
+    def build_command(digest: str | None) -> list[str]:
+        arguments = shelly_arguments(
             options,
             destination=None if options.review_only else str(destination),
             isolated=not options.review_only,
-        ),
-        str(recipe.directory / "PKGBUILD"),
-    ]
+            review_digest=digest,
+        )
+        return ["shelly", *arguments, pkgbuild]
 
     if options.dry_run:
-        print_command(arguments, cwd=recipe.directory)
+        if options.accept_review:
+            print_command(review_command, cwd=recipe.directory)
+        print_command(
+            build_command(DIGEST_PLACEHOLDER if options.accept_review else None),
+            cwd=recipe.directory,
+        )
         return 0
 
-    before: set[Path] = set()
-    if not options.review_only:
-        destination.mkdir(parents=True, exist_ok=True)
-        before = set(destination.glob("*.pkg.tar.*"))
-    result = execute(arguments, cwd=recipe.directory)
-    if result.returncode != 0:
-        log(f"build failed for {recipe.name}")
-        return result.returncode
     if options.review_only:
-        return 0
+        result = execute(review_command, cwd=recipe.directory)
+        if result.returncode != 0:
+            log(f"review failed for {recipe.name}")
+        return result.returncode
+
+    destination.mkdir(parents=True, exist_ok=True)
+    before = set(destination.glob("*.pkg.tar.*"))
+    digest = review_digest(review_command, cwd=recipe.directory) if options.accept_review else None
+    run = execute_build(build_command(digest), cwd=recipe.directory)
+    if run.returncode != 0:
+        log(f"build failed for {recipe.name}")
+        return run.returncode
+    if run.cancelled:
+        fail_review_declined(recipe.name)
 
     built = sorted(set(destination.glob("*.pkg.tar.*")) - before)
     if not built:
