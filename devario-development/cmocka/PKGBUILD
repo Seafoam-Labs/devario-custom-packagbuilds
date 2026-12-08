@@ -2,7 +2,7 @@
 # Contributor: Anatol Pomozov <anatol.pomozov@gmail.com>
 
 pkgname=cmocka
-pkgver=2.0.4
+pkgver=2.0.5
 pkgrel=1
 pkgdesc='Elegant unit testing framework for C with support for mock objects'
 arch=('x86_64')
@@ -11,13 +11,16 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('cmake')
 options=('!lto')
-source=("https://cmocka.org/files/${pkgver%.*}/cmocka-${pkgver}.tar.xz"{,.asc})
-sha512sums=('41aa9be402886145488c0dcb5465d3c0210c60a231a63bd8123e67c0aea5cb8a1a55e0fcb54f6337e6ca588b694387cd0e76996d6d9d559294b380494c7188da'
-            'SKIP')
+# Upstream publishes the release as the signed tag 'cmocka-2.0.5' on the
+# project GitLab repository; the archive below is that exact tag. The archive
+# itself is not detached-signed, so no .asc source is shipped.
+_source_ref="${pkgname}-${pkgver}"
+source=("https://gitlab.com/cmocka/cmocka/-/archive/${_source_ref}/${pkgname}-${_source_ref}.tar.gz")
+sha512sums=('b47614e963f738328763b89fb719ff1260ef98683be36047414c99afa8ac52c151a50cb65c49997510dc82d3501240b512d566945eb7c1991a20eb89fe157991')
 validpgpkeys=('8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D') # Andreas Schneider <asn@cryptomilk.org>
 
 build() {
-  cmake -S ${pkgname}-${pkgver} -B build \
+  cmake -S "${pkgname}-${_source_ref}" -B build \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -Wno-dev \

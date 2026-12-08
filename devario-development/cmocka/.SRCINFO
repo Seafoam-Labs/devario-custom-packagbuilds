@@ -1,6 +1,6 @@
 pkgbase = cmocka
 	pkgdesc = Elegant unit testing framework for C with support for mock objects
-	pkgver = 2.0.4
+	pkgver = 2.0.5
 	pkgrel = 1
 	url = https://cmocka.org/
 	arch = x86_64
@@ -8,10 +8,8 @@ pkgbase = cmocka
 	makedepends = cmake
 	depends = glibc
 	options = !lto
-	source = https://cmocka.org/files/2.0/cmocka-2.0.4.tar.xz
-	source = https://cmocka.org/files/2.0/cmocka-2.0.4.tar.xz.asc
+	source = https://gitlab.com/cmocka/cmocka/-/archive/cmocka-2.0.5/cmocka-cmocka-2.0.5.tar.gz
 	validpgpkeys = 8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D
-	sha512sums = 41aa9be402886145488c0dcb5465d3c0210c60a231a63bd8123e67c0aea5cb8a1a55e0fcb54f6337e6ca588b694387cd0e76996d6d9d559294b380494c7188da
-	sha512sums = SKIP
+	sha512sums = b47614e963f738328763b89fb719ff1260ef98683be36047414c99afa8ac52c151a50cb65c49997510dc82d3501240b512d566945eb7c1991a20eb89fe157991
 
 pkgname = cmocka
