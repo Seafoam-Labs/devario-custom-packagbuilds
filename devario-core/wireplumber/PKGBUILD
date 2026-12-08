@@ -11,7 +11,7 @@ pkgname=(
   wireplumber-docs
   wireplumber-system-services
 )
-pkgver=0.5.19
+pkgver=0.5.20
 pkgrel=1
 pkgdesc="Session / policy manager implementation for PipeWire"
 url="https://pipewire.pages.freedesktop.org/wireplumber/"
@@ -41,7 +41,7 @@ checkdepends=(pipewire-audio)
 source=(
   "git+https://gitlab.freedesktop.org/pipewire/$pkgbase.git#tag=$pkgver"
 )
-b2sums=('3cfd6d99d563c08c13948e1c7d48bf25a7255f85ddba576fd3e15acb7d76da20bdaaf4b68dfca88b2a5d6c67d190df377ed358ac236db1168ffd61afaaa4302c')
+b2sums=('61ca5ad71716897126ef2040bde4cf9bbaff2a193500acbf312208a66f4664b0f9b7c218cea391db667b77f3360e9c8a91a63dcf1dfab12466eb9d694f40a629')
 
 prepare() {
   cd $pkgbase
