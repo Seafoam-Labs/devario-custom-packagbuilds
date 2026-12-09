@@ -45,40 +45,12 @@ default), so no `src/`, `pkg/` or archives appear in the repository.
 
 ## Script standards (scripts/ and tests/)
 
-- Scope: `ruff` and `ty` use explicit `include`/`src.include` for `scripts/` and
-  `tests/` only, so `devario-*` package directories are invisible on purpose.
-  Verify with `ruff check . --show-files`. Package scripts, `.install` hooks and
-  extensionless executables are a separate, explicitly approved migration;
-  `.shellcheckrc` and the shell section of `.editorconfig` record its policy but
-  no gate enforces it yet.
-- Python floor is **3.14** everywhere: ruff `target-version`, ty `python-version`,
-  `build_recipe.py`'s PEP 723 `requires-python`, and the pytest command in the
-  `justfile`. Tools come from the host environment (no `.mise.toml`); the pytest
-  pin lives once in the `justfile`, the prek pin in `.pre-commit-config.yaml`.
-- `scripts/build_recipe.py` is the reference for new standalone tooling: uv
-  shebang (`#!/usr/bin/env -S uv run --script`), PEP 723 block (even with
-  `dependencies = []` — the block is uv's execution contract), SPDX, module
-  docstring, typed functions, `main()`/`SystemExit`. A zero-dependency helper
-  meant for plain `python3` (e.g. `scripts/import_arch_binary.py`, which must run
-  on the Remora host without uv) uses `#!/usr/bin/env python3` instead. Prefer
-  `pathlib` and `subprocess.run(..., check=True)`; avoid `shell=True`.
-- Tests are plain pytest: `test_*.py` names, `assert`/`pytest.raises`, fixtures
-  and `tmp_path`, `@pytest.mark.parametrize` instead of subtests. No `unittest`,
-  no shebangs or executable bits on test files. Keep environment-gated skips and
-  their messages; the suite's expected shape is 272 passed, 7 skipped (six
-  reflector-archive skips, one PackageKit-source skip). No coverage threshold.
-- `ty` resolves `import pytest` from `.venv`, not from the uvx environment;
-  `just venv` (a `just check` dependency) provisions it with the same pytest pin.
-- Repository-authored files carry an SPDX identifier near the top; never add a
-  Devario SPDX header to upstream-derived code. No `# noqa` or
-  `# shellcheck disable` without a recorded reason.
-- Shell policy for the future package-script work: 2-space indentation
-  (`shfmt -i 2 -ci -sr`, carried by `.editorconfig`), strict mode in standalone
-  scripts only (never in sourced fragments), `shellcheck --severity=warning`,
-  `.zsh` excluded from shellcheck/shfmt and validated with `zsh -n`.
-- Git hooks: `prek install` enables `.pre-commit-config.yaml` (file hygiene plus
-  host ruff/ruff-format/ty). No CI, shellcheck/shfmt hooks or package-file
-  coverage yet.
+- New standalone tooling follows `scripts/build_recipe.py` (uv shebang, PEP 723
+  block, SPDX header, typed functions). Helpers meant for plain `python3` use
+  `#!/usr/bin/env python3` instead.
+- Tests are plain pytest (`test_*.py`, `assert`, `tmp_path`, `parametrize`); no `unittest`.
+- Repository-authored files carry an SPDX identifier; never add a Devario SPDX
+  header to upstream-derived code.
 
 ## Source archives: never leave them in the repository
 
