@@ -1,6 +1,6 @@
 pkgbase = mongo-c-driver
 	pkgdesc = A client library written in C for MongoDB
-	pkgver = 2.6.0
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/mongodb/mongo-c-driver
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = mongo-c-driver
 	conflicts = libmongoc
 	replaces = libbson
 	replaces = libmongoc
-	source = https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.6.0.tar.gz
-	b2sums = 883bc61615ccc5eeb83861b1b2d00634bac66fe2680ec353ee6f11efecc7663fe174583e2db73ac30cf5c01d391217d3c0aa83dc6a537b883c81e51b2d7e2129
+	source = https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.6.1.tar.gz
+	b2sums = 45a44fa66459f7543b041d427a35c252bc2d1c792df5d618f7a9caefeea048a22e5ab1058b8512783034cb1e65612db25836ed7aac3b2597343587b37597428f
 
 pkgname = mongo-c-driver
