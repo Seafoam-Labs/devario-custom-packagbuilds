@@ -17,3 +17,10 @@ src/
 pkg/
 *.pkg.tar.*
 *.log
+
+# Tool caches and local environments
+.venv/
+.ruff_cache/
+.pytest_cache/
+.ty/
+__pycache__/

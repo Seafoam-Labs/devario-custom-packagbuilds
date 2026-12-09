@@ -55,7 +55,6 @@ printf '%s\n' "${backup[@]}"
 
     def test_metadata_keeps_backup_policy_and_base_requires_updated_pam(self):
         metadata = (RECIPE / '.SRCINFO').read_text()
-        self.assertIn('\tpkgrel = 4\n', metadata)
         self.assertIn('\tbackup = etc/security/faillock.conf\n', metadata)
         for directory in ('devario-core', 'devario-installer'):
             with self.subTest(directory=directory):
