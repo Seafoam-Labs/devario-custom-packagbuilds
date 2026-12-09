@@ -1,0 +1,15 @@
+pkgbase = gdu
+	pkgdesc = Fast disk usage analyzer
+	pkgver = 6.0.0
+	pkgrel = 1
+	url = https://github.com/dundee/gdu
+	arch = x86_64
+	license = MIT
+	makedepends = go>=1.26.0
+	makedepends = git
+	depends = glibc
+	source = git+https://github.com/dundee/gdu.git#tag=v6.0.0?signed
+	validpgpkeys = 360B658707A1A44CA57FB67EEF0BA1C4F3990103
+	sha256sums = b2b389eaeed8df389943d47174957863dfec6cf858f0911b3d5817b33b7eb7ad
+
+pkgname = gdu
