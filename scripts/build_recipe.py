@@ -24,6 +24,10 @@ Measured constraints encoded here (podman 6.2 / crun):
   container.
 * Shelly refuses to build as root (``BuilderMustNotRunAsRoot``), so
   provisioning creates the unprivileged ``devario-build`` account.
+* The container is created with an explicit ``--pids-limit``. Podman's default
+  of 2048 is a hard cap that suites fanning out per CPU exhaust — Go's std
+  suite then aborts on ``fork/exec …: resource temporarily unavailable``
+  rather than on a failing test. Recreate with ``--fresh`` when changing it.
 * The published image carries ``/tmp`` as 0755, which breaks ``config.guess``;
   provisioning restores 1777 as a normal install has it.
 * Recipes are copied in rather than bind-mounted: a bind mount would hand the
@@ -82,6 +86,10 @@ BUILD_USER = "devario-build"
 BUILD_UID = 1000
 BUILD_GID = 1000
 PROVISION_MARKER = "/etc/sudoers.d/devario-builder"
+# Podman's own default is 2048 pids, which large per-CPU test suites exhaust:
+# Go's std suite dies on fork/exec EAGAIN well before any test fails. Give the
+# builder a generous but still bounded process budget instead.
+PIDS_LIMIT = 16384
 BACKENDS = ("podman", "nspawn")
 ELEVATORS = ("sudo", "doas", "run0", "pkexec")
 # Shelly exits 0 when --no-confirm declines its security prompt, so the build
@@ -640,6 +648,8 @@ def ensure_container(options: Options) -> None:
                 f"{cache}:/var/cache/shelly",
                 "--label",
                 "devario.build-recipe=1",
+                "--pids-limit",
+                str(PIDS_LIMIT),
                 options.image,
                 "sleep",
                 "infinity",
