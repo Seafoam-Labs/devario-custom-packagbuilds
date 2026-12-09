@@ -1,6 +1,6 @@
 pkgbase = python-pyproject-api
 	pkgdesc = API to interact with the python pyproject.toml based projects
-	pkgver = 1.12.7
+	pkgver = 1.13.0
 	pkgrel = 1
 	url = https://github.com/tox-dev/pyproject-api
 	arch = any
@@ -14,8 +14,8 @@ pkgbase = python-pyproject-api
 	makedepends = python-sbom>=0.1.2
 	depends = python
 	depends = python-packaging
-	source = pyproject-api-1.12.7.tar.gz::https://github.com/tox-dev/pyproject-api/archive/refs/tags/1.12.7.tar.gz
-	sha512sums = 7fee4bd0e6ff6da9cf98c7dbcccfd8642c8d6dd3e1fd262e8933f49d112631132e83f2d8abc21a33893b959eba43cba3f2d7435f59d6db4540a6c5bd72f315dc
-	b2sums = 9921362093c0624737da6c2d905cf7403cfc00c848b5e31f6480883542bd24ed0004751eba68765154a8dd57c305a09ba39e9e49721b3cc9aba8049eb606b2f1
+	source = pyproject-api-1.13.0.tar.gz::https://github.com/tox-dev/pyproject-api/archive/refs/tags/1.13.0.tar.gz
+	sha512sums = e900516c07e7bae22311b887793817b97abc14ac4194d38811a1a7cd8840eddf929488079c921616bf7390b448433911d51c20a6bff8b641e9eaaa2444887b11
+	b2sums = f198502d57dd03142d320a5671c7ea09c2acfd9540461a1e2312166c42922af2af1d66f008c05d2b151c42cc4d77d49080b1c09ffede265d32b3d3ff3aabaa9d
 
 pkgname = python-pyproject-api
