@@ -1,7 +1,7 @@
 pkgbase = ggml
 	pkgdesc = Tensor library for machine learning
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ggml-org/ggml
 	arch = x86_64
 	license = MIT
@@ -44,7 +44,7 @@ pkgname = ggml-cuda
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	depends = ggml=1.2.0-1
+	depends = ggml=1.2.0-2
 	depends = cuda
 	depends = nccl
 	optdepends = nvidia-utils: NVIDIA userspace driver; requires a matching kernel module
@@ -54,7 +54,7 @@ pkgname = ggml-vulkan
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	depends = ggml=1.2.0-1
+	depends = ggml=1.2.0-2
 	depends = vulkan-icd-loader
 	optdepends = vulkan-driver: Vulkan driver for your GPU
 
@@ -63,7 +63,7 @@ pkgname = ggml-zendnn
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	depends = ggml=1.2.0-1
+	depends = ggml=1.2.0-2
 	depends = libgomp
 	depends = zendnn=6.0.1.git1f399a7
 
@@ -72,7 +72,7 @@ pkgname = ggml-openvino
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	depends = ggml=1.2.0-1
+	depends = ggml=1.2.0-2
 	depends = ocl-icd
 	depends = onetbb
 	depends = openvino
