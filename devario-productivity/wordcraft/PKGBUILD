@@ -1,7 +1,7 @@
 # Maintainer: Caroline Snyder <carolinemariesnyder@gmail.com>
 
 pkgname=wordcraft
-pkgver=0.20.2
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Clean-room reimplementation of Microsoft Word for documents and .docx"
 arch=('x86_64' 'aarch64')
@@ -39,11 +39,11 @@ source=(
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
     "craft-i18n-$_i18nrev.tar.gz::https://github.com/storytold/craft-i18n/archive/$_i18nrev.tar.gz"
 )
-sha256sums=('c4fd52e7851ebf6f3bd892033ea7fcfda9a2d6b0b10f2061e33110eed93e423c'
+sha256sums=('6d7a035b9cee94366cb95ff28b22de73c1cd53304bbfa6a3d65da93f8d378ec8'
             '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb'
             'f80b9e41011f55963cb3cdb06f0e613996b0593a8f6236cd7d09a52f8b10a2e6')
 
-_commit=683cf4f
+_commit=261c619
 _releasedate=2026-11-11
 _appid=ai.storyteller.wordcraft
 
