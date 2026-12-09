@@ -655,6 +655,36 @@ class Execution(unittest.TestCase):
         ]
         self.assertNotIn(both, commands)
 
+    def test_create_caps_pids(self) -> None:
+        options = self.options()
+        with (
+            mock.patch.object(build_recipe, "container_exists", return_value=False),
+            mock.patch.object(build_recipe, "volume_exists", return_value=True),
+            mock.patch.object(build_recipe, "status", return_value=0),
+            mock.patch.object(build_recipe, "execute", return_value=completed()) as run,
+        ):
+            build_recipe.ensure_container(options)
+        commands = [call.args[0] for call in run.call_args_list]
+        create = next(command for command in commands if command[:2] == ["podman", "run"])
+        limit = create.index("--pids-limit")
+        self.assertEqual(create[limit + 1], str(build_recipe.PIDS_LIMIT))
+
+    def test_existing_container_requires_current_pids_limit(self) -> None:
+        options = self.options()
+        with (
+            mock.patch.object(build_recipe, "container_exists", return_value=True),
+            mock.patch.object(
+                build_recipe,
+                "mounted_destinations",
+                return_value={"/var/lib/shelly", "/var/cache/shelly"},
+            ),
+            mock.patch.object(build_recipe, "container_pids_limit", return_value="2048"),
+            self.assertRaises(build_recipe.BuildError) as caught,
+        ):
+            build_recipe.ensure_container(options)
+        self.assertIn("caps pids at 2048", str(caught.exception))
+        self.assertIn("--fresh", str(caught.exception))
+
     def test_existing_container_requires_volumes(self) -> None:
         options = self.options()
         with (

@@ -27,7 +27,8 @@ Measured constraints encoded here (podman 6.2 / crun):
 * The container is created with an explicit ``--pids-limit``. Podman's default
   of 2048 is a hard cap that suites fanning out per CPU exhaust — Go's std
   suite then aborts on ``fork/exec …: resource temporarily unavailable``
-  rather than on a failing test. Recreate with ``--fresh`` when changing it.
+  rather than on a failing test. A container created with a different limit
+  is refused with a ``--fresh`` hint, since the cap is fixed at creation.
 * The published image carries ``/tmp`` as 0755, which breaks ``config.guess``;
   provisioning restores 1777 as a normal install has it.
 * Recipes are copied in rather than bind-mounted: a bind mount would hand the
@@ -577,6 +578,13 @@ def mounted_destinations(options: Options) -> set[str]:
     return set(output.split())
 
 
+def container_pids_limit(options: Options) -> str:
+    """Return the pids limit the build container was created with."""
+    return stdout(
+        ["podman", "inspect", "--format", "{{.HostConfig.PidsLimit}}", options.container],
+    )
+
+
 def remove_container(options: Options) -> None:
     """Drop the build container and its volumes, ignoring absent ones."""
     database, cache = volume_names(options)
@@ -624,6 +632,12 @@ def ensure_container(options: Options) -> None:
             fail(
                 f"container {options.container} does not mount /var/lib/shelly and "
                 "/var/cache/shelly; rerun with --fresh or --container NAME",
+            )
+        limit = container_pids_limit(options)
+        if limit != str(PIDS_LIMIT):
+            fail(
+                f"container {options.container} caps pids at {limit}, not {PIDS_LIMIT}; "
+                "rerun with --fresh or --container NAME",
             )
         if not container_running(options):
             log(f"starting existing container {options.container}")
