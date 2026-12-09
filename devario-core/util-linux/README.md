@@ -50,7 +50,7 @@ invented here. The same release pins `util-linux`'s own six `.so` depends to the
 forms their providers already publish (`libmagic.so=1-64` from file 5.48-1, `libgcc_s.so=1-64`
 from libgcc, `libcrypt.so=2-64` from libxcrypt, `libncursesw.so=6-64` from ncurses 6.6-5,
 `libsystemd.so=0-64` and `libudev.so=1-64` from systemd-libs 262.2-1), which is what
-`tests/test-abi-soname-pins.py` now guards by carrying a `util-linux` row. `libblkid.so` and
+`tests/test_abi_soname_pins.py` now guards by carrying a `util-linux` row. `libblkid.so` and
 `libfdisk.so` stay unpinned in this release for their own change. Rebuild and publish both
 split outputs together, refresh the worker repository database, and only then retry
 `lib32-glib2`, `udisks2` and `libblockdev`, which name the pinned form today.

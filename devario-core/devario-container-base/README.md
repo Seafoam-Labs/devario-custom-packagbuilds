@@ -45,7 +45,7 @@ this package.
 
 ## Validation
 
-`python3 tests/test-container-base-recipe.py` from the repository root. Run the
+`python3 tests/test_container_base_recipe.py` from the repository root. Run the
 file by itself: `unittest discover` cannot import these dashed test names and
 silently reports no tests. It checks the metadata field set, the `depends` list
 and its ordering, that `.SRCINFO` agrees with `PKGBUILD` in both directions and — when

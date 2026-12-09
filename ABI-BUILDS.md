@@ -760,7 +760,7 @@ old archives keep owning the modern paths. Do not add `conflicts` or `replaces`
 against the correctly named legacy packages to work around that transitional
 state.
 
-`python3 tests/test-gtk3-binding-abi.py` checks both generations' ABI guards, the
+`python3 tests/test_gtk3_binding_abi.py` checks both generations' ABI guards, the
 rejection of wrong or missing ELF libraries, separate package identities and
 provisions, and the upgrade order. `mm-common` bootstraps from the legacy
 `libsigc++` and `libsigc++-docs` only, so it has no dependency on the new sigc++
@@ -817,7 +817,7 @@ Build each provider from its directory, then verify the archive metadata before 
 bsdtar -xOf spice-0.16.0-5-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 ```
 
-`python3 tests/test-abi-soname-pins.py` guards the seven providers' paired provisions and
+`python3 tests/test_abi_soname_pins.py` guards the seven providers' paired provisions and
 probes, and their consumers' pins; brltty's deliberately bare depends are exempt from the
 consumer check. `libgdk-3.so`, `libgtk-3.so` and `libgdk_pixbuf-2.0.so` left the
 unpinned-provider register with this batch. Follow-ups of the same shape remain for two
@@ -835,7 +835,7 @@ Validation: all ten touched recipes pass `bash -n` and regenerate `.SRCINFO` thr
 `shelly build --makesrcinfo`, each regenerated file differing from its committed one only by
 the intended pkgrel, provision and depend lines. Run against the published archives, the ten
 probes accept the matching ELF64 SONAMEs and reject a wrong one. The full suite passes except
-`tests/test-electron-provider-layout.py`, which fails identically before this change.
+`tests/test_electron_provider_layout.py`, which fails identically before this change.
 No provider was rebuilt or published here, so the install failure stays live until the seven
 releases land in the databases. All seven published on 2026-12-03; a resolution check over
 the signed databases of all fourteen repositories then showed every one of the 84 published
@@ -881,7 +881,7 @@ Build each provider from its directory, then verify the archive metadata before 
 bsdtar -xOf jasper-4.2.9-3-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 ```
 
-`python3 tests/test-abi-soname-pins.py` guards both new rows and gegl's pins; `libjasper.so`
+`python3 tests/test_abi_soname_pins.py` guards both new rows and gegl's pins; `libjasper.so`
 and `libpoppler-glib.so` left the unpinned-provider register with this batch.
 
 Validation: the three touched recipes pass `bash -n` and regenerate `.SRCINFO` through
@@ -890,7 +890,7 @@ the intended pkgrel, provision and depend lines. Run against the published archi
 probes accept the matching ELF64 SONAMEs and reject a wrong one. Simulating the two new
 provisions against the signed databases leaves gegl 0.4.72-5 and sane 1.4.0-4 fully
 resolvable and gimp 3.2.8-2.2 blocked only by its two remaining pins. The full suite passes
-except `tests/test-electron-provider-layout.py`, which fails identically before this change.
+except `tests/test_electron_provider_layout.py`, which fails identically before this change.
 No provider was rebuilt or published here, so the gegl install failure stays live until the
 two releases land in the databases.
 
@@ -925,7 +925,7 @@ bsdtar -xOf tdb-1.4.15-3-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 bsdtar -xOf tevent-1:0.17.4-2-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 ```
 
-`python3 tests/test-abi-soname-pins.py` gains the two provider rows, and the still-open
+`python3 tests/test_abi_soname_pins.py` gains the two provider rows, and the still-open
 register above drops the `tdb`/`libtevent` pair.
 
 Validation: both recipes pass `bash -n` and regenerate `.SRCINFO` through
@@ -965,7 +965,7 @@ Build the provider from its directory, then verify the archive metadata before p
 bsdtar -xOf polkit-128-2-x86_64.pkg.tar.zst .PKGINFO | grep '^provides = '
 ```
 
-`python3 tests/test-abi-soname-pins.py` gains the polkit row, and the still-open register
+`python3 tests/test_abi_soname_pins.py` gains the polkit row, and the still-open register
 above drops the polkit pair.
 
 Validation: the three touched recipes pass `bash -n` and regenerate `.SRCINFO` through
@@ -974,6 +974,6 @@ and depend lines. Run against the published archive, the recipe's probes accept 
 SONAMEs and reject a wrong one. Simulating the two new provisions against the published
 catalog leaves `udisks2`, its btrfs/lvm2 splits and `pcsclite` fully resolvable; without
 them the same check reproduces the two unsatisfied libpolkit pins. The full suite passes
-except `tests/test-electron-provider-layout.py`, which fails identically before this
+except `tests/test_electron_provider_layout.py`, which fails identically before this
 change. No provider was rebuilt or published here, so the install failure stays live
 until `polkit 128-2` lands in the databases.

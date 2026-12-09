@@ -107,7 +107,7 @@ Shelly review parsing. All 564 checked bundled-source checksums matched.
 The rebuild-detector adapter passed nine fixture tests. Repeat this check:
 
 ```sh
-python tests/test-rebuild-detector.py
+python tests/test_rebuild_detector.py
 ```
 
 `validation.json` retained Shelly's static findings; successful parsing does not

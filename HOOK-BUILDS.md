@@ -72,7 +72,7 @@ how PackageKit's ALPM hook once killed a consumer's build.
 - All three changed recipes passed metadata, shell syntax, local checksums,
   and Shelly review parsing. The 908-recipe expansion report remains passing.
 
-Run `python tests/test-hook-layout.py` to repeat the local hook checks. The
+Run `python tests/test_hook_layout.py` to repeat the local hook checks. The
 audit summary, `summary.json`; the hook inventory, `hooks.json`; and the recipe
 validation, `validation.json`, recorded the evidence. The hook audit outputs
 were generated on 2026-10-08 and are not retained in this repository. The

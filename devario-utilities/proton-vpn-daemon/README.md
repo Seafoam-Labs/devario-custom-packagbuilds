@@ -23,7 +23,7 @@ packaging archive recorded in `DEVARIO-UPSTREAM.json`, including
 that recipe ships in the directory but never names in `source=`, so it is
 carried along untouched. The `dbus.conf`, `dbus.service` and `systemd.service`
 files are fetched from Proton's `stable` branch at build time, not vendored.
-`tests/test-proton-vpn-daemon-scriptlets.py` exercises all three actions with
+`tests/test_proton_vpn_daemon_scriptlets.py` exercises all three actions with
 and without a failing `systemctl`.
 
 ## Publication

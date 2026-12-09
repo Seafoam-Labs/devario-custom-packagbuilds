@@ -88,7 +88,7 @@ Administrator masks are intentional overrides and should be reviewed first.
 
 ## Validation
 
-Run `python tests/test-pipewire-scriptlets.py -v` from the repository root.
+Run `python tests/test_pipewire_scriptlets.py -v` from the repository root.
 The five tests cover absent systemctl, failed commands with visible warnings,
 upgrade behavior without vercmp, real offline systemctl enable/disable in
 temporary roots, and preservation of masks. No host service state is changed.

@@ -51,7 +51,7 @@ shelly build --isolated --check ./devario-core/kmod/PKGBUILD
   `depmod` argument in `depmod.script`.
 - 34.4 keeps libtool version `2.5.1`, so the library remains `libkmod.so.2` and
   the ABI pin is unchanged; the published `kmod 34.3-2` on the host confirms the
-  SONAME, and `tests/test-abi-soname-pins.py` still lists the matching pair.
+  SONAME, and `tests/test_abi_soname_pins.py` still lists the matching pair.
 - The isolated build has not been rerun here: Shelly's privileged coordinator
   needs an interactive sudo password. Run the isolated command above on the
   worker before publishing.

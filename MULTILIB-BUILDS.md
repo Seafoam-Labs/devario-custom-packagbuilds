@@ -95,7 +95,7 @@ matching ELF32 SONAMEs and reject a wrong SONAME and the native ELF64 library.
 Simulating the three new provisions against the published catalog leaves all six
 fontconfig/pipewire outputs fully resolvable; without them the same check
 reproduces the reported unsatisfied pins. The full suite passes except
-`tests/test-electron-provider-layout.py`, which fails identically before this
+`tests/test_electron_provider_layout.py`, which fails identically before this
 change. No provider was rebuilt or published here, so the install failure stays
 live until the three releases land in the databases.
 

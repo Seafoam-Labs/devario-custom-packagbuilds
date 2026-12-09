@@ -82,7 +82,7 @@ To repeat the native fixtures with the checksum-pinned upstream archive:
 
 ```sh
 DEVARIO_REFLECTOR_ARCHIVE=/path/to/reflector-2023.tar.xz \
-  python tests/test-native-package-adaptations.py
+  python tests/test_native_package_adaptations.py
 ```
 
 This audit covers the expansion manifest, not unrelated existing recipes or

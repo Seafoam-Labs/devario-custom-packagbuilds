@@ -28,7 +28,7 @@ the `git` makedepend — reported the same missing provider.
 
 ## Closing it
 
-Publish the provider; never loosen the consumer's pin. `tests/test-abi-soname-pins.py` guards
+Publish the provider; never loosen the consumer's pin. `tests/test_abi_soname_pins.py` guards
 these provisions.
 
 | Stage | Recipe | Release | Provision the plan needs |
@@ -74,7 +74,7 @@ shelly build --isolated --no-check ./devario-libs/lib32-glib2/PKGBUILD
 - Shelly review reports no findings, and `--makesrcinfo` regenerates each touched `.SRCINFO`
   unchanged. The stale `checkdepends` and `lib32-dbus` rows this folder's `.SRCINFO` still carried
   from before the `check()` removal are gone with it.
-- All three guards in `tests/test-abi-soname-pins.py` pass, including the new `util-linux` and
+- All three guards in `tests/test_abi_soname_pins.py` pass, including the new `util-linux` and
   `file` rows and their probes.
 
 Not run: the compile itself, the meson suite, isolated provisioning, and publication. The six

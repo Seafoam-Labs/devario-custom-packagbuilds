@@ -34,7 +34,7 @@ packager keeps only the bare form.
 
 ## Validation
 
-`python3 tests/test-wireplumber-scriptlets.py` from the repository root covers
+`python3 tests/test_wireplumber_scriptlets.py` from the repository root covers
 absent `systemctl`, failed commands with visible warnings, the no-op upgrade
 path, offline enable and disable in a temporary root, and mask preservation.
 `bash -n`, `makepkg --printsrcinfo` agreement with the committed `.SRCINFO`, and
