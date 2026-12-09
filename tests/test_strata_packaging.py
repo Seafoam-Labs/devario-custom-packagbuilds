@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Exercise the setup helper without a GPU, network, model downloads or server."""
 
 import json
@@ -38,7 +39,8 @@ def stage(tmp_path):
         """#!/usr/bin/env python3
 import json, os, sys
 with open(os.environ['STRATA_TEST_LOG'], 'a') as f:
-    f.write(json.dumps({'args': sys.argv[1:], 'control': os.getenv('STRATA_CONTROL_INSTALL')}) + '\\n')
+    entry = {'args': sys.argv[1:], 'control': os.getenv('STRATA_CONTROL_INSTALL')}
+    f.write(json.dumps(entry) + '\\n')
 if '--output' in sys.argv:
     print(os.getenv('STRATA_TEST_RESULT', '{"ok": true, "urls": {"api": "http://127.0.0.1:8080/v1"}}'))
     sys.exit(int(os.getenv('STRATA_TEST_EXIT', '0')))
@@ -66,11 +68,7 @@ print('{"status":"ok"}')
         return result
 
     def calls():
-        return (
-            [json.loads(line) for line in log.read_text().splitlines()]
-            if log.exists()
-            else []
-        )
+        return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
 
     return types.SimpleNamespace(work=work, env=env, run_helper=run_helper, calls=calls)
 

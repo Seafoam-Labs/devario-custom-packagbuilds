@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Guard the versioned SONAME provisions of the fan-in ABI libraries in this tree.
 
 Each recipe here publishes a shared object, so every bare `libfoo.so` provision it declares
@@ -7,8 +8,8 @@ the tree-sitter 0.27 break load an incompatible library, and a consumer that pin
 nothing published declares makes every isolated build root unresolvable.
 """
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -480,7 +481,7 @@ UNPINNED_PROVIDERS = {
     "libexiv2.so",
 }
 
-ARRAY = re.compile(r"^(\s*)(\w+)(\+?)=\((.*?)\)", re.M | re.S)
+ARRAY = re.compile(r"^(\s*)(\w+)(\+?)=\((.*?)\)", re.MULTILINE | re.DOTALL)
 ELEMENT = re.compile(r"'[^']*'|\"[^\"]*\"|[^\s'\"#]+")
 
 
@@ -528,8 +529,8 @@ def arrays(recipe, key):
     for match in ARRAY.finditer(text):
         if match.group(2) != key:
             continue
-        for element in ELEMENT.findall(match.group(4)):
-            element = element.strip("'\"")
+        for raw in ELEMENT.findall(match.group(4)):
+            element = raw.strip("'\"")
             if element:
                 found.extend(braces(element))
     return found
@@ -539,7 +540,7 @@ def recipes():
     for pkgbase in sorted(PINNED):
         group = GROUP.get(pkgbase, "devario-core")
         recipe = ROOT / group / FOLDER.get(pkgbase, pkgbase)
-        name = "%s/%s" % (group, pkgbase)
+        name = f"{group}/{pkgbase}"
         assert (recipe / "PKGBUILD").is_file(), f"{name}/PKGBUILD is missing"
         assert (recipe / ".SRCINFO").is_file(), f"{name}/.SRCINFO is missing"
         yield name, recipe
@@ -553,9 +554,7 @@ def test_every_bare_provision_is_paired_with_its_versioned_form():
             assert pinned in declared, f"{name} does not declare {pinned}"
         srcinfo = (recipe / ".SRCINFO").read_text()
         for pinned in PINNED[name.split("/")[1]].values():
-            assert f"provides = {pinned}" in srcinfo, (
-                f"{name}/.SRCINFO is stale: no {pinned}"
-            )
+            assert f"provides = {pinned}" in srcinfo, f"{name}/.SRCINFO is stale: no {pinned}"
 
 
 def test_every_pinned_provision_has_a_matching_probe():
@@ -573,15 +572,11 @@ def test_every_pinned_provision_has_a_matching_probe():
                 + r"\s*\|\|\s*return 1",
                 text,
             )
-            assert probe is not None, (
-                f"{name} declares {pinned} without probing {soname}"
-            )
+            assert probe is not None, f"{name} declares {pinned} without probing {soname}"
 
 
 def test_no_recipe_here_depends_on_an_unpinned_provision_it_can_pin():
-    provided = {
-        bare: pinned for pins in PINNED.values() for bare, pinned in pins.items()
-    }
+    provided = {bare: pinned for pins in PINNED.values() for bare, pinned in pins.items()}
     for name, recipe in recipes():
         if name.split("/")[1] in DEPENDS_EXEMPT:
             continue
@@ -598,6 +593,5 @@ def test_no_recipe_here_depends_on_an_unpinned_provision_it_can_pin():
             if "=" in dep:
                 continue  # pinned against a provider that already declares the versioned form
             assert base in UNPINNED_PROVIDERS, (
-                f"{name} depends on bare {base} with no pinned provider "
-                "recorded for it"
+                f"{name} depends on bare {base} with no pinned provider recorded for it"
             )

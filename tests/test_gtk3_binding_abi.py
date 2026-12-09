@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Exercise both binding generations' package ABI guards with real ELF fixtures."""
 
 import subprocess
@@ -8,7 +9,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def vercmp(left, right):
+# vercmp stays one function so it can be read side by side with pacman's algorithm.
+def vercmp(left, right):  # noqa: C901
     """Compare two full versions with pacman's algorithm, without needing vercmp(8)."""
 
     def split(full):
@@ -21,7 +23,7 @@ def vercmp(left, right):
         return int(epoch or 0), version, release
 
     def segments(value):
-        # rpmvercmp: compare digit runs numerically, letter runs lexically, other separators drop out.
+        # rpmvercmp: digit runs compare numerically, letter runs lexically; separators drop out.
         tokens, index = [], 0
         while index < len(value):
             character = value[index]
@@ -32,11 +34,7 @@ def vercmp(left, right):
                 tokens.append(("num", value[start:index].lstrip("0") or "0"))
             elif character.isascii() and character.isalpha():
                 start = index
-                while (
-                    index < len(value)
-                    and value[index].isascii()
-                    and value[index].isalpha()
-                ):
+                while index < len(value) and value[index].isascii() and value[index].isalpha():
                     index += 1
                 tokens.append(("alpha", value[start:index]))
             else:
@@ -46,7 +44,8 @@ def vercmp(left, right):
     def compare(left_version, right_version):
         left_segments = segments(left_version)
         right_segments = segments(right_version)
-        for (kind, one), (other_kind, other) in zip(left_segments, right_segments):
+        # Segment counts may differ; the length comparison below decides that case.
+        for (kind, one), (other_kind, other) in zip(left_segments, right_segments, strict=False):
             if kind != other_kind:
                 # A digit run is newer than a letter run, per rpmvercmp.
                 return 1 if kind == "num" else -1
@@ -80,11 +79,8 @@ CASES = (
 ABI_VARIANTS = [
     (name, variant, faulty_library)
     for name, libraries, _ in CASES
-    for variant, faulty_library in [("correct", None)] + [
-        (variant, library)
-        for library, _ in libraries
-        for variant in ("wrong", "missing")
-    ]
+    for variant, faulty_library in [("correct", None)]
+    + [(variant, library) for library, _ in libraries for variant in ("wrong", "missing")]
 ]
 
 
@@ -187,14 +183,10 @@ def test_new_generations_have_distinct_package_names_and_abi_provisions():
         all_names.update(names)
         provides = set(fields["provides"])
         expected = {
-            item
-            for library, major in libraries
-            for item in (library, f"{library}={major}-64")
+            item for library, major in libraries for item in (library, f"{library}={major}-64")
         }
         assert provides == expected
         assert not provides & all_libraries
         all_libraries.update(provides)
         for key in ("provides", "conflicts", "replaces"):
-            assert not (
-                {value.split("=")[0] for value in fields.get(key, [])} & legacy
-            )
+            assert not ({value.split("=")[0] for value in fields.get(key, [])} & legacy)

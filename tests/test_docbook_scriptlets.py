@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Exercise docbook catalog migrations in a temporary root."""
 
 import os
@@ -28,6 +29,7 @@ def root(tmp_path):
 
 
 def hook(root, path, function, *arguments):
+    assert BASH is not None
     result = subprocess.run(
         [
             BASH,
@@ -57,9 +59,7 @@ def test_docbook_xml_upgrade_keeps_one_delegate_per_uri(root):
     result = hook(root, XML_HOOK, "post_upgrade", "4.5-12", "4.5-11")
     assert result.stderr == ""
     assert len(entries(root)) == 4
-    assert {entry.attrib["catalog"] for entry in entries(root)} == {
-        "file:///etc/xml/docbook-xml"
-    }
+    assert {entry.attrib["catalog"] for entry in entries(root)} == {"file:///etc/xml/docbook-xml"}
 
 
 def test_docbook_xsl_upgrade_removes_old_stylesheet_rewrites(root):

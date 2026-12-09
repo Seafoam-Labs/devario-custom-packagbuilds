@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Prove the two Electron 44 providers publish the same tree.
 
 `devario-libs/electron44` builds Electron from Chromium sources; `devario-libs/electron44-bin`
@@ -44,8 +45,9 @@ def _variable(recipe: Path, name: str) -> str:
         capture_output=True,
         text=True,
     )
-    if result.returncode != 0 or not result.stdout:
-        raise AssertionError(f"{recipe.name}: no ${name}: {result.stderr.strip()}")
+    message = f"{recipe.name}: no ${name}: {result.stderr.strip()}"
+    assert result.returncode == 0, message
+    assert result.stdout, message
     return result.stdout
 
 
@@ -78,8 +80,13 @@ DIST_ARCHIVE = f"{RUNTIME}-{BIN_PKGVER}-{CARCH}.zip"
 CHROMEDRIVER_ARCHIVE = f"{RUNTIME}-chromedriver-{BIN_PKGVER}-{CARCH}.zip"
 
 # Executables in the fixture, which need a mode the recipes can find and keep.
-_EXECUTABLES = ("electron", "chrome-sandbox", "chromedriver",
-                "chrome_crashpad_handler", "libffmpeg.so")
+_EXECUTABLES = (
+    "electron",
+    "chrome-sandbox",
+    "chromedriver",
+    "chrome_crashpad_handler",
+    "libffmpeg.so",
+)
 
 
 def _archive(archive: Path, files: dict[str, str]) -> None:
@@ -121,10 +128,9 @@ def _package(recipe: Path, pkgname: str, srcdir: Path, pkgdir: Path, *functions:
         text=True,
         env={**os.environ, "CARCH": CARCH},
     )
-    if result.returncode != 0:
-        raise AssertionError(
-            f"{recipe} {' '.join(functions)} as {pkgname} failed:\n{result.stderr}"
-        )
+    assert result.returncode == 0, (
+        f"{recipe} {' '.join(functions)} as {pkgname} failed:\n{result.stderr}"
+    )
 
 
 def _tree(pkgdir: Path, prefix: str) -> dict[str, tuple[str, str]]:
@@ -136,7 +142,7 @@ def _tree(pkgdir: Path, prefix: str) -> dict[str, tuple[str, str]]:
             continue
         relative = path.relative_to(pkgdir).as_posix()
         if path.is_symlink():
-            entries[relative] = ("link", os.readlink(path))
+            entries[relative] = ("link", str(path.readlink()))
         else:
             mode = path.stat().st_mode & 0o7777
             entries[relative] = (oct(mode), hashlib.sha256(path.read_bytes()).hexdigest())
@@ -177,22 +183,25 @@ def layout(tmp_path_factory):
     shutil.copy2(BIN_RECIPE.parent / "electron-launcher.sh", srcdir)
     # The source recipe rewrites @ELECTRON@ in its prepare(), which builds Chromium.
     launcher = (srcdir / "electron-launcher.sh").read_text()
-    (srcdir / "electron-launcher.sh").write_text(
-        launcher.replace("@ELECTRON@", RUNTIME)
-    )
+    (srcdir / "electron-launcher.sh").write_text(launcher.replace("@ELECTRON@", RUNTIME))
 
     prebuilt = work / "pkg-prebuilt"
     prebuilt_driver = work / "pkg-prebuilt-driver"
     source = work / "pkg-source"
     for directory in (prebuilt, prebuilt_driver, source):
         directory.mkdir()
-    _package(BIN_RECIPE, f"{RUNTIME}-bin", srcdir, prebuilt,
-             "prepare", f"package_{RUNTIME}-bin")
-    _package(BIN_RECIPE, f"{RUNTIME}-bin-chromedriver", srcdir, prebuilt_driver,
-             f"package_{RUNTIME}-bin-chromedriver")
+    _package(BIN_RECIPE, f"{RUNTIME}-bin", srcdir, prebuilt, "prepare", f"package_{RUNTIME}-bin")
+    _package(
+        BIN_RECIPE,
+        f"{RUNTIME}-bin-chromedriver",
+        srcdir,
+        prebuilt_driver,
+        f"package_{RUNTIME}-bin-chromedriver",
+    )
     _package(SOURCE_RECIPE, RUNTIME, srcdir, source, "package")
-    return types.SimpleNamespace(srcdir=srcdir, prebuilt=prebuilt,
-                                 prebuilt_driver=prebuilt_driver, source=source)
+    return types.SimpleNamespace(
+        srcdir=srcdir, prebuilt=prebuilt, prebuilt_driver=prebuilt_driver, source=source
+    )
 
 
 def test_both_recipes_publish_the_same_runtime_name():
@@ -231,7 +240,7 @@ def test_license_entries_are_relative_links_into_the_payload(layout):
         for name in names:
             link = licenses / name
             assert link.is_symlink(), f"{link} is not a symlink"
-            assert (link.parent / os.readlink(link)).is_file()
+            assert (link.parent / link.readlink()).is_file()
 
 
 def test_icon_is_the_only_file_the_prebuilt_provider_omits(layout):

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Reject live vercmp calls in imported .install scriptlets and PKGBUILDs."""
 
 import re
@@ -19,9 +20,7 @@ def offenders(pattern):
         relative = path.relative_to(ROOT).as_posix()
         if relative in ALLOWED:
             continue
-        for number, line in enumerate(
-            path.read_text(encoding="utf-8").splitlines(), 1
-        ):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if VERCMP_CALL.match(line):
                 found.append(f"{relative}:{number}: {line.strip()}")
     return found

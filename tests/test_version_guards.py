@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Exercise the vercmp-free version guards in build-time check() functions."""
 
 import re
@@ -89,10 +90,10 @@ def test_guard_trips_only_when_pin_is_newer(pin, minimum, trips):
     match = re.search(
         r'^  if \[ "\$\{uv_pin\}" != "\$\{_uvmin\}" \].*?^  fi$',
         HERMES.read_text(encoding="utf-8"),
-        re.M | re.S,
+        re.MULTILINE | re.DOTALL,
     )
     assert match is not None, "uv pin guard not found in hermes-agent PKGBUILD"
-    code = 'uv_pin=$1; _uvmin=$2; guard() {\n' + match.group(0) + "\n}; guard"
+    code = "uv_pin=$1; _uvmin=$2; guard() {\n" + match.group(0) + "\n}; guard"
     result = bash(code, pin, minimum)
     assert result.returncode == (1 if trips else 0), result.stdout + result.stderr
     assert result.stderr == ""

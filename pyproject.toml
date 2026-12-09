@@ -29,8 +29,12 @@ ignore = ["COM812", "CPY001", "D", "ISC001"]
     "PLW1510", # tests inspect return codes instead of always check=True
     "PLR2004", # fixture/magic values are readable in tests
     "ANN",     # legacy tests are typed incrementally
-    "PT009",   # transitional: dropped in Phase 3 with the last unittest assertion
-    "PT027",   # transitional: dropped with the last unittest assertRaises
+]
+"tests/test_docbook5_catalog.py" = [
+    "S314", # parses only catalogs the test itself generated under tmp_path
+]
+"tests/test_docbook_scriptlets.py" = [
+    "S314", # parses only catalogs the test itself generated under tmp_path
 ]
 
 [tool.ty.environment]

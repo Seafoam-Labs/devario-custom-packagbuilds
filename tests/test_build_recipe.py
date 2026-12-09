@@ -197,7 +197,12 @@ def test_review_digest() -> None:
         options, destination="/out", isolated=False, review_digest=digest
     )
     assert arguments == [
-        "build", "--no-confirm", "--review-digest", digest, "--package-destination", "/out",
+        "build",
+        "--no-confirm",
+        "--review-digest",
+        digest,
+        "--package-destination",
+        "/out",
     ]
 
 
@@ -206,7 +211,11 @@ def test_isolated() -> None:
         options = build_recipe.parse_args(["--sync-deps", "--install", str(directory)])
     arguments = build_recipe.shelly_arguments(options, destination="/artifacts", isolated=True)
     assert arguments == [
-        "build", "--isolated", "--no-confirm", "--package-destination", "/artifacts",
+        "build",
+        "--isolated",
+        "--no-confirm",
+        "--package-destination",
+        "/artifacts",
     ]
 
 
@@ -316,9 +325,7 @@ def completed(
     returncode: int = 0, stderr: str = "", stdout: str = ""
 ) -> subprocess.CompletedProcess[str]:
     """A stand-in result for a mocked execute()."""
-    return subprocess.CompletedProcess(
-        args=[], returncode=returncode, stdout=stdout, stderr=stderr
-    )
+    return subprocess.CompletedProcess(args=[], returncode=returncode, stdout=stdout, stderr=stderr)
 
 
 DIGEST = "b" * 64
@@ -573,9 +580,7 @@ def test_container_cancellation_is_reported(monkeypatch: pytest.MonkeyPatch) -> 
         resolved = build_recipe.resolve_recipes(options.recipes)
         collect = Recorder()
         monkeypatch.setattr(build_recipe, "execute", Recorder(completed()))
-        monkeypatch.setattr(
-            build_recipe, "execute_build", Recorder(build_run(cancelled=True))
-        )
+        monkeypatch.setattr(build_recipe, "execute_build", Recorder(build_run(cancelled=True)))
         monkeypatch.setattr(build_recipe, "collect_artifacts", collect)
         with pytest.raises(build_recipe.BuildError) as caught:
             build_recipe.build_in_container(options, resolved[0])
@@ -632,9 +637,7 @@ def test_nspawn_accept_review_threads_digest(monkeypatch: pytest.MonkeyPatch) ->
             assert "--review-digest" in command
             return build_run()
 
-        monkeypatch.setattr(
-            build_recipe, "execute", Recorder(completed(stdout=REVIEW_JSON))
-        )
+        monkeypatch.setattr(build_recipe, "execute", Recorder(completed(stdout=REVIEW_JSON)))
         monkeypatch.setattr(build_recipe, "execute_build", Recorder(side_effect=fake_build))
         monkeypatch.setattr(build_recipe, "package_metadata", Recorder(""))
         with contextlib.redirect_stdout(io.StringIO()):

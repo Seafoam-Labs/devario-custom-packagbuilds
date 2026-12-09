@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Guard the hermes-agent split-output contract without building ~37k files.
 
 One recipe base (`pkgbase=hermes-agent`) emits the agent runtime and the Electron
@@ -45,21 +46,19 @@ STORE_PACKAGES = {
 
 def _scalar(text, name):
     """A top-level `name=value` scalar, ignoring its trailing comment."""
-    match = re.search(rf"^{re.escape(name)}=(\S+)", text, re.M)
-    if not match:
-        raise AssertionError(f"{name} is not declared at the top level")
+    match = re.search(rf"^{re.escape(name)}=(\S+)", text, re.MULTILINE)
+    assert match, f"{name} is not declared at the top level"
     return match.group(1)
 
 
 def _code():
     """The recipe without its comment lines."""
-    return "\n".join(l for l in PKGBUILD.splitlines() if not l.lstrip().startswith("#"))
+    return "\n".join(line for line in PKGBUILD.splitlines() if not line.lstrip().startswith("#"))
 
 
 def _function(name):
-    match = re.search(rf"^{re.escape(name)}\(\) \{{\n(.*?)^\}}", PKGBUILD, re.M | re.S)
-    if not match:
-        raise AssertionError(f'{RECIPE / "PKGBUILD"} defines no {name}()')
+    match = re.search(rf"^{re.escape(name)}\(\) \{{\n(.*?)^\}}", PKGBUILD, re.MULTILINE | re.DOTALL)
+    assert match, f"{RECIPE / 'PKGBUILD'} defines no {name}()"
     return match.group(1)
 
 
@@ -73,7 +72,9 @@ def _array(name, where=PKGBUILD):
         elif where[end] == ")":
             depth -= 1
         end += 1
-    return [token.strip("'\"") for token in where[start:end - 1].split() if not token.startswith("#")]
+    return [
+        token.strip("'\"") for token in where[start : end - 1].split() if not token.startswith("#")
+    ]
 
 
 def _literal(tree, name):
@@ -83,18 +84,24 @@ def _literal(tree, name):
             isinstance(target, ast.Name) and target.id == name for target in node.targets
         ):
             return ast.literal_eval(node.value)
-    raise AssertionError(f"system-tools.py assigns no {name}")
+    pytest.fail(f"system-tools.py assigns no {name}")
 
 
 def _run_package(srcdir, pkgdir, function="package_hermes-agent-desktop"):
     return subprocess.run(
         [
-            "bash", "-e", "-c",
+            "bash",
+            "-e",
+            "-c",
             'source "$1"; srcdir="$2"; pkgdir="$3"; pkgname=hermes-agent-desktop; '
             'cd "$srcdir"; ' + function,
-            "fixture", str(RECIPE / "PKGBUILD"), str(srcdir), str(pkgdir),
+            "fixture",
+            str(RECIPE / "PKGBUILD"),
+            str(srcdir),
+            str(pkgdir),
         ],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     )
 
 
@@ -211,17 +218,17 @@ def test_lazy_installs_leave_opt_and_the_agent_tree_sealed():
     assert 'HERMES_LAZY_INSTALL_TARGET="$XDG_DATA_HOME/hermes-agent/python"' in package
     assert 'os.environ.get("XDG_DATA_HOME")' in AGENT_ENV
     assert '"/opt/hermes-agent/apps/desktop/dist-webapp"' in AGENT_ENV
-    assert 'export HERMES_WEBAPP_DIST=/opt/${_optname}/apps/desktop/dist-webapp' in package
+    assert "export HERMES_WEBAPP_DIST=/opt/${_optname}/apps/desktop/dist-webapp" in package
     assert _scalar(PKGBUILD, "_optname") == "hermes-agent"
     # No package hook, no shipped unit: config seeding stays in first-run.
-    assert not re.search(r"^install=", PKGBUILD, re.M)
+    assert not re.search(r"^install=", PKGBUILD, re.MULTILINE)
     assert ".service" not in PKGBUILD
 
 
 def test_version_drift_stops_the_build():
     assert "move _pnpmver and sha256sums_x86_64" in _function("prepare")
     assert "raise _uvmin" in _function("check")
-    assert len(re.findall(r"^  patch --batch --fuzz=0", PKGBUILD, re.M)) == 6
+    assert len(re.findall(r"^  patch --batch --fuzz=0", PKGBUILD, re.MULTILINE)) == 6
 
 
 def test_the_icon_lands_in_a_directory_of_its_own_size():
@@ -233,8 +240,14 @@ def test_the_icon_lands_in_a_directory_of_its_own_size():
 def test_builder_resources_are_allowlisted_and_the_renderer_is_styled():
     package = _function("package_hermes-agent-desktop")
     assert "unexpected electron-builder resource" in package
-    for resource in ("app.asar", "app.asar.unpacked", "install-stamp.json", "icon.ico",
-                     "app-update.yml", "default_app.asar"):
+    for resource in (
+        "app.asar",
+        "app.asar.unpacked",
+        "install-stamp.json",
+        "icon.ico",
+        "app-update.yml",
+        "default_app.asar",
+    ):
         assert resource in package
     assert r"'\.flex{'" in _function("check")
 
@@ -277,23 +290,29 @@ def test_ships_resources_launcher_and_desktop_entry(desktop):
     assert "MimeType=x-scheme-handler/hermes;" in entry
     assert "StartupWMClass=Hermes" in entry
     # The Icon= key must name the bitmap the recipe actually installs.
-    icon = re.search(r"^Icon=(\S+)$", entry, re.M).group(1)
+    icon_match = re.search(r"^Icon=(\S+)$", entry, re.MULTILINE)
+    assert icon_match is not None
+    icon = icon_match.group(1)
     assert (desktop.dest / f"usr/share/icons/hicolor/1024x1024/apps/{icon}.png").is_file()
     # Electron itself is never carried: the launcher runs /usr/bin/electronNN.
     assert not (lib / "electron").exists()
 
 
 def test_an_unexpected_builder_resource_stops_the_packaging(desktop):
-    (desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
-     "/resources/chrome_100_percent.pak").write_text("new resource")
+    (
+        desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
+        "/resources/chrome_100_percent.pak"
+    ).write_text("new resource")
     result = _run_package(desktop.srcdir, desktop.dest)
     assert result.returncode != 0
     assert "unexpected electron-builder resource" in result.stdout + result.stderr
 
 
 def test_a_missing_asar_stops_the_packaging(desktop):
-    (desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
-     "/resources/app.asar").unlink()
+    (
+        desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
+        "/resources/app.asar"
+    ).unlink()
     result = _run_package(desktop.srcdir, desktop.dest)
     assert result.returncode != 0
     assert "missing required app resources" in result.stdout + result.stderr
@@ -301,12 +320,18 @@ def test_a_missing_asar_stops_the_packaging(desktop):
 
 @pytest.mark.skipif(not shutil.which("node"), reason="the launcher's own tests need node")
 def test_the_launcher_behaves_as_packaged():
+    node = shutil.which("node")
+    assert node is not None  # the skipif marker above guarantees node
     result = subprocess.run(
         ["node", str(RECIPE / "launcher.test.cjs")],
-        capture_output=True, text=True,
-        env={"PATH": os.pathsep.join(filter(None, [os.path.dirname(shutil.which("node")), "/usr/bin", "/bin"])),
-             "HOME": tempfile.gettempdir(), "TMPDIR": tempfile.gettempdir(),
-             "HERMES_LAUNCHER_PATH": str(RECIPE / "hermes-desktop")},
+        capture_output=True,
+        text=True,
+        env={
+            "PATH": os.pathsep.join([str(Path(node).parent), "/usr/bin", "/bin"]),
+            "HOME": tempfile.gettempdir(),
+            "TMPDIR": tempfile.gettempdir(),
+            "HERMES_LAUNCHER_PATH": str(RECIPE / "hermes-desktop"),
+        },
     )
     assert result.returncode == 0, result.stdout + result.stderr
     # node:test in either reporter format: four launcher cases, none failing.
@@ -319,7 +344,7 @@ def test_the_launcher_behaves_as_packaged():
 
 def sections():
     text = (RECIPE / ".SRCINFO").read_text()
-    parts = re.split(r"^pkgname = ", text, flags=re.M)
+    parts = re.split(r"^pkgname = ", text, flags=re.MULTILINE)
     assert [p.splitlines()[0] for p in parts[1:]] == ["hermes-agent", "hermes-agent-desktop"]
     return parts[1:]
 
@@ -330,12 +355,14 @@ def test_version_dependency_intervals_are_not_empty():
 
     for section in sections():
         above, below = {}, {}
-        for dep in re.findall(r"^\tdepends = (\S+)$", section, re.M):
+        for dep in re.findall(r"^\tdepends = (\S+)$", section, re.MULTILINE):
             match = re.fullmatch(r"([A-Za-z0-9@._+-]+?)([<>]=?)(.+)", dep)
             if not match:
                 continue
             name, operator, version = match.groups()
-            (above if operator in (">", ">=") else below).setdefault(name, []).append(number(version))
+            (above if operator in (">", ">=") else below).setdefault(name, []).append(
+                number(version)
+            )
         for name, floors in above.items():
             for ceiling in below.get(name, ()):
                 assert any(floor < ceiling for floor in floors), (

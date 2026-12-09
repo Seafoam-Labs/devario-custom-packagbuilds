@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Exercise GGML split-package ownership without a GPU or installed SDKs."""
 
 import subprocess
@@ -42,10 +43,7 @@ def test_split_packages_cover_install_without_overlapping_files(tmp_path):
             [
                 "bash",
                 "-ec",
-                (
-                    'source "$1"; cd "$2"; pkgname=$3; '
-                    'pkgdir=$4; "package_$pkgname"'
-                ),
+                ('source "$1"; cd "$2"; pkgname=$3; pkgdir=$4; "package_$pkgname"'),
                 "bash",
                 str(RECIPE),
                 str(work),
@@ -61,7 +59,7 @@ def test_split_packages_cover_install_without_overlapping_files(tmp_path):
                 assert relative not in owners, f"file conflict: {relative}"
                 owners[relative] = name
 
-    for name in files + ["usr/lib/libggml.so"]:
+    for name in [*files, "usr/lib/libggml.so"]:
         assert name in owners, f"lost installed file: {name}"
     for name in PACKAGES[1:]:
         assert owners[f"usr/lib/ggml/lib{name}.so"] == name
@@ -108,9 +106,7 @@ done
     for block in output.split("==>")[1:]:
         lines = block.splitlines()
         sections[lines[0]] = [
-            line.split(" = ", 1)[1]
-            for line in lines[1:]
-            if line.startswith("depends = ")
+            line.split(" = ", 1)[1] for line in lines[1:] if line.startswith("depends = ")
         ]
     return sections
 
@@ -119,9 +115,7 @@ def test_cpu_install_does_not_require_accelerator_runtimes(tmp_path):
     sections = recipe_metadata(tmp_path)
     base = sections["ggml"]
     assert base
-    assert set(base).isdisjoint(
-        {"cuda", "nccl", "zendnn", "openvino", "vulkan-icd-loader"}
-    )
+    assert set(base).isdisjoint({"cuda", "nccl", "zendnn", "openvino", "vulkan-icd-loader"})
     pin = subprocess.run(
         [
             "bash",
