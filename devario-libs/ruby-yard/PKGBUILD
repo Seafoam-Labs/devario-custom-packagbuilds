@@ -3,7 +3,7 @@
 
 _gemname=yard
 pkgname=ruby-${_gemname}
-pkgver=0.9.46
+pkgver=0.9.47
 pkgrel=1
 pkgdesc='YARD is a Ruby Documentation tool. The Y stands for "Yay!"'
 url='https://yardoc.org/'
@@ -20,9 +20,9 @@ makedepends=(
   ruby-samus
 )
 options=('!emptydirs')
-source=(https://github.com/lsegal/yard/archive/refs/tags/v0.9.46.tar.gz)
-sha512sums=('2f96792182597c61af82d1157bb3f5547901cce3ab34d8cf371e7412fe3d4dfeee459c4a9b63695269d0482d54ce230bf1c6f061993cf7a1df2e7f54463b59d2')
-b2sums=('d67beca6e7b7701b1e3e567bb0a8c443fa6774c0cb589dfd3ba15984064f08b5c4d592e86b13fa58ae32ffc341e80423a5af5d4ae26a521c8d8543a625486ab9')
+source=(https://github.com/lsegal/yard/archive/refs/tags/v0.9.47.tar.gz)
+sha512sums=('63e89140075f3c64c942acd3d3cf167554e71475045c563972daeca5012956e6de70151c3ac9361d7494943c5b74affaee867e329829bf1e30de85f3a42ce745')
+b2sums=('7eb42d4eeca575dcbab9115f07bbeba0b4aa7a0e5026f76c9b6ab4ccdd9ba94439fe2f8d96c5acc447be979bba28640cc58a9ae748eccba203f38324414e4d1b')
 
 build() {
   cd ${_gemname}-${pkgver}
