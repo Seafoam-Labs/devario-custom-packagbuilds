@@ -11,7 +11,7 @@ pkgname=(
   aws-sdk-cpp-kinesis
   aws-sdk-cpp-s3
 )
-pkgver=1.11.947
+pkgver=1.11.948
 pkgrel=1
 pkgdesc='AWS SDK for C++'
 arch=(x86_64)
@@ -33,7 +33,7 @@ makedepends=(
   zlib
 )
 source=("$url/archive/refs/tags/$pkgver.tar.gz")
-b2sums=('d1d7df6ba27c3298e66892de38a3c639fe6703f60d4a2ab81e2de92368293e7676c0bc43c65cb4bf3e544e6ed8a182f66c423645c175daea12d2a71a057682d1')
+b2sums=('ce7f9b63781c617e2596c332f713a12c3b0f04f1b6300805942fda4556752b8fd30a2071fe8397829b3da20305555de4d7415fb1123f9fd53445506f9b36464c')
 
 prepare() {
   cd $pkgbase-$pkgver
