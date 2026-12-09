@@ -1,18 +1,21 @@
 pkgname=go
 epoch=2
-pkgver=1.27.4
+pkgver=1.27.5
 pkgrel=1
 pkgdesc='Core compiler tools for the Go programming language'
 arch=(x86_64)
 url='https://go.dev/'
 license=(BSD-3-Clause)
 makedepends=(git 'go>=2:1.24.6')
+# net's cgo port tests resolve service names through /etc/services, which the
+# build root only provides through iana-etc.
+checkdepends=(iana-etc)
 replaces=(go-pie)
 provides=(go-pie)
 options=(!strip staticlibs)
 source=("https://go.dev/dl/go${pkgver}.src.tar.gz"{,.asc})
 validpgpkeys=('EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796')
-sha256sums=('73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099'
+sha256sums=('72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779'
             'SKIP')
 
 build() {
@@ -32,9 +35,11 @@ check() {
   export GO_TEST_TIMEOUT_SCALE=3
 
   cd $pkgname/src
-  # TODO: Disable LSAN tests as it's crashing and we don't want to wait for upstream.
-  #       See: https://github.com/golang/go/issues/74476
-  ./run.bash --no-rebuild -v -v -v -k -run "!cmd/cgo/internal/testsanitizers"
+  # Go 1.27 fixed the LSAN crash (golang/go#74476), so testsanitizers runs again.
+  # Only the two static cgo link variants are skipped: statically linked glibc
+  # cannot cancel threads — pthread_cancel/pthread_join segfault, which kills
+  # Test6997. Reproducible in pure C here, so it is not a Go defect.
+  ./run.bash --no-rebuild -v -v -v -k -run '!cmd/cgo/internal/test:(static|auto-static)'
 }
 
 package() {
@@ -64,6 +69,14 @@ package() {
 
   # https://github.com/golang/go/issues/57179
   install -Dm644 go.env "$pkgdir/usr/lib/go/go.env"
+
+  # Repackaged toolchains must not fetch a Go toolchain over the network; a
+  # module that needs a newer one has to fail instead (as Fedora and RHEL do).
+  # The lines describing the auto-download default are rewritten with the value.
+  sed -i -e 's|^# Automatically download newer toolchains as directed by go\.mod files\.$|# Do not download toolchains: a module requiring a newer Go must fail, so|' \
+         -e 's|^# See https://go\.dev/doc/toolchain for details\.$|# every build uses the compiler packaged here (see go.dev/doc/toolchain).|' \
+         -e 's/^GOTOOLCHAIN=auto$/GOTOOLCHAIN=local/' "$pkgdir/usr/lib/go/go.env"
+  grep -q '^GOTOOLCHAIN=local$' "$pkgdir/usr/lib/go/go.env"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

@@ -1,0 +1,10 @@
+{
+  "name": "go",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/go/-/archive/main/go-main.tar.gz",
+  "sha256": "22c8e6ec677f7a31d53c98e6cb30002570e68cbea366ac741c229e145ca027e0",
+  "bytes": 34823,
+  "commit": "27e2b5755b8f3085eb3f6c963365cb363588fbf6",
+  "local_adaptation": true,
+  "retrieved_on": "2026-12-09",
+  "note": "Mirrors Arch extra/go with local deviations: x86_64 only, and the bootstrap minimum stated in makedepends ('go>=2:1.24.6', src/cmd/dist minBootstrap) rather than a bare 'go'. check() also needs iana-etc for /etc/services, which the build root otherwise lacks, and the packaged go.env is pinned to GOTOOLCHAIN=local so builds never fetch a toolchain from the network."
+}
