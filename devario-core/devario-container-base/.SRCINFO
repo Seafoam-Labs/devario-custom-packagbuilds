@@ -46,7 +46,7 @@ pkgbase = devario-container-base
 	backup = etc/shelly.conf
 	source = shelly.conf
 	source = devario-container-entrypoint
-	sha256sums = 6a612b1b3041a1b0b1f81b27e6547a056d81d60e0945acbd214b99a464d71b6a
+	sha256sums = 62f3be2fad61db1bd372df1a6a82352c04d2709cecf42a09bf5d191793471bf5
 	sha256sums = c2ab765551d119a3a0255a2e6b1f86bdf2d86858e9cf483bf6947c4153c7cd32
 
 pkgname = devario-container-base
