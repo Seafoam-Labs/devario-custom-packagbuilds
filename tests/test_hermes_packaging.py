@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Guard the hermes-agent split-output contract without building ~37k files.
 
 One recipe base (`pkgbase=hermes-agent`) emits the agent runtime and the Electron
@@ -13,14 +12,16 @@ the AUR recipe) runs against the launcher exactly as packaged — no downloads, 
 chroot, no Electron.
 """
 
-from pathlib import Path
 import ast
 import os
 import re
 import shutil
 import subprocess
 import tempfile
-import unittest
+import types
+from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / "devario-productivity/hermes-agent"
@@ -111,242 +112,247 @@ def _fixture(source):
     (tree / "LICENSE").write_text("MIT\n")
 
 
-class SplitDeclaration(unittest.TestCase):
-    def test_one_base_emits_both_outputs_in_order(self):
-        self.assertEqual(_scalar(PKGBUILD, "pkgbase"), "hermes-agent")
-        self.assertEqual(_array("pkgname"), ["hermes-agent", "hermes-agent-desktop"])
-        for function in ("package_hermes-agent", "package_hermes-agent-desktop"):
-            _function(function)
-
-    def test_desktop_pins_the_sibling_output_not_a_bin_twin(self):
-        depends = _array("depends", _function("package_hermes-agent-desktop"))
-        self.assertIn("hermes-agent>=${pkgver}", depends)
-        self.assertIn("${_electron}", depends)
-        self.assertNotIn("conflicts=", _code())
-        self.assertNotIn("provides=", _code())
-        for entry in depends + _array("optdepends", _function("package_hermes-agent-desktop")):
-            self.assertNotIn("-bin", entry)
-
-    def test_x86_64_only_while_the_pnpm_pin_is(self):
-        self.assertEqual(_array("arch"), ["x86_64"])
-        self.assertIn("@pnpm/exe.linux-x64", PKGBUILD)
+def test_one_base_emits_both_outputs_in_order():
+    assert _scalar(PKGBUILD, "pkgbase") == "hermes-agent"
+    assert _array("pkgname") == ["hermes-agent", "hermes-agent-desktop"]
+    for function in ("package_hermes-agent", "package_hermes-agent-desktop"):
+        _function(function)
 
 
-class ElectronWiring(unittest.TestCase):
-    def test_launcher_names_the_system_runtime_and_the_agent_cli(self):
-        electron = _scalar(PKGBUILD, "_electron")
-        libdir = _scalar(PKGBUILD, "_libname")
-        self.assertIn(f"exec /usr/bin/{electron} ", LAUNCHER)
-        self.assertIn("export HERMES_DESKTOP_HERMES=/usr/bin/hermes", LAUNCHER)
-        self.assertIn(f"export HERMES_DESKTOP_RESOURCES_PATH=/usr/lib/{libdir}", LAUNCHER)
-        self.assertIn("export HERMES_DESKTOP_PACKAGE_MANAGED_RUNTIME=1", LAUNCHER)
-        # The agent runtime is this recipe's own output; no AUR helper, no -bin twin.
-        self.assertNotIn("AUR", LAUNCHER)
-        self.assertNotIn("-bin", LAUNCHER)
-
-    def test_named_runtime_is_published_by_this_tree(self):
-        provider = ELECTRON_PROVIDER.read_text()
-        self.assertEqual(_scalar(PKGBUILD, "_electron"), "electron" + _scalar(provider, "_major"))
-        self.assertIn("_runtime=electron${_major}", provider)
-        self.assertIn('provides=("${_runtime}=${pkgver}")', provider)
-
-    def test_the_runtime_that_gets_staged_is_installed_while_building(self):
-        # prepare() copies /usr/lib/electronNN over the locked electron package's
-        # dist/ and check() loads node-pty under that binary, so the build root has
-        # to hold the runtime. The desktop output's depends=() does not do it: the
-        # resolver hands bootstrap/build/check requirements to the root and treats
-        # split depends as installer metadata (electron44 resolves through
-        # devario-libs/electron44-bin's provides).
-        self.assertIn("${_electron}", _array("makedepends"))
-        self.assertIn('! -s "/usr/lib/${_electron}/version"', _function("prepare"))
-
-    def test_an_older_system_runtime_is_refused(self):
-        prepare = _function("prepare")
-        self.assertIn("${locked_electron%%.*} > ${system_electron%%.*}", prepare)
-        self.assertIn('"/usr/lib/${_electron}/version"', prepare)
-        # Upstream's packager admits only a dist/version naming its own lock.
-        self.assertIn('"${electron_dir}/dist/version"', prepare)
+def test_desktop_pins_the_sibling_output_not_a_bin_twin():
+    depends = _array("depends", _function("package_hermes-agent-desktop"))
+    assert "hermes-agent>=${pkgver}" in depends
+    assert "${_electron}" in depends
+    assert "conflicts=" not in _code()
+    assert "provides=" not in _code()
+    for entry in depends + _array("optdepends", _function("package_hermes-agent-desktop")):
+        assert "-bin" not in entry
 
 
-class StoreAgainstDepends(unittest.TestCase):
-    def test_every_stored_tool_is_a_dependency(self):
-        self.assertEqual(sorted(_literal(SYSTEM_TOOLS, "TOOLS")), sorted(STORE_PACKAGES))
-        self.assertEqual(_literal(SYSTEM_TOOLS, "ON_PATH"), ("node", "npm"))
-        depends = _array("depends", _function("package_hermes-agent"))
-        for package in STORE_PACKAGES.values():
-            self.assertTrue(
-                any(re.split(r"[<>=]", entry)[0] == package for entry in depends),
-                f"system-tools.py stores {package}, depends=() does not require it",
-            )
-
-    def test_python_minor_is_pinned_by_both_the_venv_and_depends(self):
-        # The venv only runs on the minor it was built for, so depends=() must
-        # ask for that minor and no newer — and the interval must not be empty.
-        low = tuple(map(int, _scalar(PKGBUILD, "_pyver").split(".")))
-        high = tuple(map(int, _scalar(PKGBUILD, "_pymax").split(".")))
-        self.assertLess(low, high)
-        package = _function("package_hermes-agent")
-        self.assertIn("python>=${_pyver}", package)
-        self.assertIn("python<${_pymax}", package)
-        self.assertIn('--python "/usr/bin/python${_pyver}"', _function("build"))
-        self.assertIn("UV_PYTHON_DOWNLOADS=never", _function("build"))
+def test_x86_64_only_while_the_pnpm_pin_is():
+    assert _array("arch") == ["x86_64"]
+    assert "@pnpm/exe.linux-x64" in PKGBUILD
 
 
-class StampAndRuntimeDir(unittest.TestCase):
-    def test_stamp_names_pacman_as_steward_and_the_store_as_runtime_dir(self):
-        package = _function("package_hermes-agent")
-        self.assertEqual(_scalar(PKGBUILD, "_optname"), "hermes-agent")
-        self.assertIn("--update-mechanism external", package)
-        self.assertIn('stamp["distribution"] = "pacman"', package)
-        self.assertIn('stamp["runtimeDir"] = store', package)
-        self.assertIn('"/opt/${_optname}/system-store/tools"', package)
-        self.assertIn('venv/bin/python -B "$srcdir/system-tools.py"', package)
-
-    def test_lazy_installs_leave_opt_and_the_agent_tree_sealed(self):
-        package = _function("package_hermes-agent")
-        self.assertIn("HERMES_DISABLE_LAZY_INSTALLS=1", package)
-        self.assertIn('HERMES_LAZY_INSTALL_TARGET="$XDG_DATA_HOME/hermes-agent/python"', package)
-        self.assertIn('os.environ.get("XDG_DATA_HOME")', AGENT_ENV)
-        self.assertIn('"/opt/hermes-agent/apps/desktop/dist-webapp"', AGENT_ENV)
-        self.assertIn('export HERMES_WEBAPP_DIST=/opt/${_optname}/apps/desktop/dist-webapp', package)
-        self.assertEqual(_scalar(PKGBUILD, "_optname"), "hermes-agent")
-        # No package hook, no shipped unit: config seeding stays in first-run.
-        self.assertFalse(re.search(r"^install=", PKGBUILD, re.M))
-        self.assertNotIn(".service", PKGBUILD)
+def test_launcher_names_the_system_runtime_and_the_agent_cli():
+    electron = _scalar(PKGBUILD, "_electron")
+    libdir = _scalar(PKGBUILD, "_libname")
+    assert f"exec /usr/bin/{electron} " in LAUNCHER
+    assert "export HERMES_DESKTOP_HERMES=/usr/bin/hermes" in LAUNCHER
+    assert f"export HERMES_DESKTOP_RESOURCES_PATH=/usr/lib/{libdir}" in LAUNCHER
+    assert "export HERMES_DESKTOP_PACKAGE_MANAGED_RUNTIME=1" in LAUNCHER
+    # The agent runtime is this recipe's own output; no AUR helper, no -bin twin.
+    assert "AUR" not in LAUNCHER
+    assert "-bin" not in LAUNCHER
 
 
-class BuildGuards(unittest.TestCase):
-    def test_version_drift_stops_the_build(self):
-        self.assertIn("move _pnpmver and sha256sums_x86_64", _function("prepare"))
-        self.assertIn("raise _uvmin", _function("check"))
-        self.assertEqual(len(re.findall(r"^  patch --batch --fuzz=0", PKGBUILD, re.M)), 6)
-
-    def test_the_icon_lands_in_a_directory_of_its_own_size(self):
-        # assets/icon.png is 1024x1024; the AUR recipe installs it under a
-        # hicolor size directory that disagrees with the bitmap.
-        self.assertIn("hicolor/1024x1024/apps/${_upstream,,}.png", PKGBUILD)
-
-    def test_builder_resources_are_allowlisted_and_the_renderer_is_styled(self):
-        package = _function("package_hermes-agent-desktop")
-        self.assertIn("unexpected electron-builder resource", package)
-        for resource in ("app.asar", "app.asar.unpacked", "install-stamp.json", "icon.ico",
-                         "app-update.yml", "default_app.asar"):
-            self.assertIn(resource, package)
-        self.assertIn(r"'\.flex{'", _function("check"))
-
-    def test_strip_stays_out_of_makepkg_hands(self):
-        self.assertIn("!strip", _array("options"))
-        self.assertIn("strip --strip-unneeded", _function("package_hermes-agent"))
-        self.assertIn("compileall", _function("package_hermes-agent"))
-        package = _function("package_hermes-agent")
-        self.assertIn('rm -f "$_optdir/venv/.lock"', package)
-        self.assertIn("chmod -R a+rX", package)
+def test_named_runtime_is_published_by_this_tree():
+    provider = ELECTRON_PROVIDER.read_text()
+    assert _scalar(PKGBUILD, "_electron") == "electron" + _scalar(provider, "_major")
+    assert "_runtime=electron${_major}" in provider
+    assert 'provides=("${_runtime}=${pkgver}")' in provider
 
 
-class DesktopPackaging(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="devario-hermes-")
-        self.addCleanup(self.temp.cleanup)
-        self.srcdir = Path(self.temp.name)
-        _fixture(self.srcdir)
-        self.dest = self.srcdir / "pkg"
-        self.dest.mkdir()
+def test_the_runtime_that_gets_staged_is_installed_while_building():
+    # prepare() copies /usr/lib/electronNN over the locked electron package's
+    # dist/ and check() loads node-pty under that binary, so the build root has
+    # to hold the runtime. The desktop output's depends=() does not do it: the
+    # resolver hands bootstrap/build/check requirements to the root and treats
+    # split depends as installer metadata (electron44 resolves through
+    # devario-libs/electron44-bin's provides).
+    assert "${_electron}" in _array("makedepends")
+    assert '! -s "/usr/lib/${_electron}/version"' in _function("prepare")
 
-    def test_ships_resources_launcher_and_desktop_entry(self):
-        result = _run_package(self.srcdir, self.dest)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        lib = self.dest / "usr/lib/hermes-agent-desktop"
-        for path in (
-            lib / "app.asar",
-            lib / "app.asar.unpacked/dist/assets/main-abc123.css",
-            lib / "install-stamp.json",
-            self.dest / "usr/bin/hermes-desktop",
-            self.dest / "usr/share/applications/hermes-desktop.desktop",
-            self.dest / "usr/share/icons/hicolor/1024x1024/apps/hermes.png",
-            self.dest / "usr/share/licenses/hermes-agent-desktop/LICENSE",
-        ):
-            self.assertTrue(path.is_file(), f"{path.relative_to(self.dest)} is missing")
-        self.assertTrue(os.access(self.dest / "usr/bin/hermes-desktop", os.X_OK))
-        desktop = (self.dest / "usr/share/applications/hermes-desktop.desktop").read_text()
-        self.assertIn("Exec=/usr/bin/hermes-desktop %U", desktop)
-        self.assertIn("MimeType=x-scheme-handler/hermes;", desktop)
-        self.assertIn("StartupWMClass=Hermes", desktop)
-        # The Icon= key must name the bitmap the recipe actually installs.
-        icon = re.search(r"^Icon=(\S+)$", desktop, re.M).group(1)
-        self.assertTrue(
-            (self.dest / f"usr/share/icons/hicolor/1024x1024/apps/{icon}.png").is_file()
+
+def test_an_older_system_runtime_is_refused():
+    prepare = _function("prepare")
+    assert "${locked_electron%%.*} > ${system_electron%%.*}" in prepare
+    assert '"/usr/lib/${_electron}/version"' in prepare
+    # Upstream's packager admits only a dist/version naming its own lock.
+    assert '"${electron_dir}/dist/version"' in prepare
+
+
+def test_every_stored_tool_is_a_dependency():
+    assert sorted(_literal(SYSTEM_TOOLS, "TOOLS")) == sorted(STORE_PACKAGES)
+    assert _literal(SYSTEM_TOOLS, "ON_PATH") == ("node", "npm")
+    depends = _array("depends", _function("package_hermes-agent"))
+    for package in STORE_PACKAGES.values():
+        assert any(re.split(r"[<>=]", entry)[0] == package for entry in depends), (
+            f"system-tools.py stores {package}, depends=() does not require it"
         )
-        # Electron itself is never carried: the launcher runs /usr/bin/electronNN.
-        self.assertFalse((lib / "electron").exists())
-
-    def test_an_unexpected_builder_resource_stops_the_packaging(self):
-        (self.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
-         "/resources/chrome_100_percent.pak").write_text("new resource")
-        result = _run_package(self.srcdir, self.dest)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("unexpected electron-builder resource", result.stdout + result.stderr)
-
-    def test_a_missing_asar_stops_the_packaging(self):
-        (self.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
-         "/resources/app.asar").unlink()
-        result = _run_package(self.srcdir, self.dest)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("missing required app resources", result.stdout + result.stderr)
-
-    @unittest.skipUnless(shutil.which("node"), "the launcher's own tests need node")
-    def test_the_launcher_behaves_as_packaged(self):
-        result = subprocess.run(
-            ["node", str(RECIPE / "launcher.test.cjs")],
-            capture_output=True, text=True,
-            env={"PATH": os.pathsep.join(filter(None, [os.path.dirname(shutil.which("node")), "/usr/bin", "/bin"])),
-                 "HOME": tempfile.gettempdir(), "TMPDIR": tempfile.gettempdir(),
-                 "HERMES_LAUNCHER_PATH": str(RECIPE / "hermes-desktop")},
-        )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        # node:test in either reporter format: four launcher cases, none failing.
-        self.assertRegex(result.stdout, r"(?:#|\u2139) pass 4")
-        self.assertNotRegex(result.stdout, r"(?:#|\u2139) fail [1-9]")
 
 
-class PublishedMetadata(unittest.TestCase):
-    """`.SRCINFO` is what the resolver and the builder read, not the shell variables."""
-
-    def sections(self):
-        text = (RECIPE / ".SRCINFO").read_text()
-        parts = re.split(r"^pkgname = ", text, flags=re.M)
-        self.assertEqual([p.splitlines()[0] for p in parts[1:]], ["hermes-agent", "hermes-agent-desktop"])
-        return parts[1:]
-
-    def test_version_dependency_intervals_are_not_empty(self):
-        def number(value):
-            return tuple(int(part) for part in re.findall(r"\d+", value.split("-", 1)[0]))
-
-        for section in self.sections():
-            above, below = {}, {}
-            for dep in re.findall(r"^\tdepends = (\S+)$", section, re.M):
-                match = re.fullmatch(r"([A-Za-z0-9@._+-]+?)([<>]=?)(.+)", dep)
-                if not match:
-                    continue
-                name, operator, version = match.groups()
-                (above if operator in (">", ">=") else below).setdefault(name, []).append(number(version))
-            for name, floors in above.items():
-                for ceiling in below.get(name, ()):
-                    self.assertTrue(any(floor < ceiling for floor in floors),
-                                    f".SRCINFO asks for {name}>={floors} and {name}<{ceiling}")
-
-    def test_the_electron_runtime_reaches_the_isolated_build_root(self):
-        base = (RECIPE / ".SRCINFO").read_text().split("pkgname = ", 1)[0]
-        self.assertIn("\tmakedepends = electron44", base)
-
-    def test_sibling_provisions_survive_the_split(self):
-        agent, desktop = self.sections()
-        self.assertIn("\tdepends = hermes-agent>=0.23.6", desktop)
-        self.assertIn("\tdepends = electron44", desktop)
-        self.assertIn("\tdepends = python>=3.14", agent)
-        self.assertIn("\tdepends = python<3.15", agent)
-        self.assertNotIn("\tconflicts = ", agent + desktop)
-        self.assertNotIn("\tprovides = ", agent + desktop)
+def test_python_minor_is_pinned_by_both_the_venv_and_depends():
+    # The venv only runs on the minor it was built for, so depends=() must
+    # ask for that minor and no newer — and the interval must not be empty.
+    low = tuple(map(int, _scalar(PKGBUILD, "_pyver").split(".")))
+    high = tuple(map(int, _scalar(PKGBUILD, "_pymax").split(".")))
+    assert low < high
+    package = _function("package_hermes-agent")
+    assert "python>=${_pyver}" in package
+    assert "python<${_pymax}" in package
+    assert '--python "/usr/bin/python${_pyver}"' in _function("build")
+    assert "UV_PYTHON_DOWNLOADS=never" in _function("build")
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_stamp_names_pacman_as_steward_and_the_store_as_runtime_dir():
+    package = _function("package_hermes-agent")
+    assert _scalar(PKGBUILD, "_optname") == "hermes-agent"
+    assert "--update-mechanism external" in package
+    assert 'stamp["distribution"] = "pacman"' in package
+    assert 'stamp["runtimeDir"] = store' in package
+    assert '"/opt/${_optname}/system-store/tools"' in package
+    assert 'venv/bin/python -B "$srcdir/system-tools.py"' in package
+
+
+def test_lazy_installs_leave_opt_and_the_agent_tree_sealed():
+    package = _function("package_hermes-agent")
+    assert "HERMES_DISABLE_LAZY_INSTALLS=1" in package
+    assert 'HERMES_LAZY_INSTALL_TARGET="$XDG_DATA_HOME/hermes-agent/python"' in package
+    assert 'os.environ.get("XDG_DATA_HOME")' in AGENT_ENV
+    assert '"/opt/hermes-agent/apps/desktop/dist-webapp"' in AGENT_ENV
+    assert 'export HERMES_WEBAPP_DIST=/opt/${_optname}/apps/desktop/dist-webapp' in package
+    assert _scalar(PKGBUILD, "_optname") == "hermes-agent"
+    # No package hook, no shipped unit: config seeding stays in first-run.
+    assert not re.search(r"^install=", PKGBUILD, re.M)
+    assert ".service" not in PKGBUILD
+
+
+def test_version_drift_stops_the_build():
+    assert "move _pnpmver and sha256sums_x86_64" in _function("prepare")
+    assert "raise _uvmin" in _function("check")
+    assert len(re.findall(r"^  patch --batch --fuzz=0", PKGBUILD, re.M)) == 6
+
+
+def test_the_icon_lands_in_a_directory_of_its_own_size():
+    # assets/icon.png is 1024x1024; the AUR recipe installs it under a
+    # hicolor size directory that disagrees with the bitmap.
+    assert "hicolor/1024x1024/apps/${_upstream,,}.png" in PKGBUILD
+
+
+def test_builder_resources_are_allowlisted_and_the_renderer_is_styled():
+    package = _function("package_hermes-agent-desktop")
+    assert "unexpected electron-builder resource" in package
+    for resource in ("app.asar", "app.asar.unpacked", "install-stamp.json", "icon.ico",
+                     "app-update.yml", "default_app.asar"):
+        assert resource in package
+    assert r"'\.flex{'" in _function("check")
+
+
+def test_strip_stays_out_of_makepkg_hands():
+    assert "!strip" in _array("options")
+    assert "strip --strip-unneeded" in _function("package_hermes-agent")
+    assert "compileall" in _function("package_hermes-agent")
+    package = _function("package_hermes-agent")
+    assert 'rm -f "$_optdir/venv/.lock"' in package
+    assert "chmod -R a+rX" in package
+
+
+@pytest.fixture
+def desktop(tmp_path):
+    srcdir = tmp_path
+    _fixture(srcdir)
+    dest = srcdir / "pkg"
+    dest.mkdir()
+    return types.SimpleNamespace(srcdir=srcdir, dest=dest)
+
+
+def test_ships_resources_launcher_and_desktop_entry(desktop):
+    result = _run_package(desktop.srcdir, desktop.dest)
+    assert result.returncode == 0, result.stdout + result.stderr
+    lib = desktop.dest / "usr/lib/hermes-agent-desktop"
+    for path in (
+        lib / "app.asar",
+        lib / "app.asar.unpacked/dist/assets/main-abc123.css",
+        lib / "install-stamp.json",
+        desktop.dest / "usr/bin/hermes-desktop",
+        desktop.dest / "usr/share/applications/hermes-desktop.desktop",
+        desktop.dest / "usr/share/icons/hicolor/1024x1024/apps/hermes.png",
+        desktop.dest / "usr/share/licenses/hermes-agent-desktop/LICENSE",
+    ):
+        assert path.is_file(), f"{path.relative_to(desktop.dest)} is missing"
+    assert os.access(desktop.dest / "usr/bin/hermes-desktop", os.X_OK)
+    entry = (desktop.dest / "usr/share/applications/hermes-desktop.desktop").read_text()
+    assert "Exec=/usr/bin/hermes-desktop %U" in entry
+    assert "MimeType=x-scheme-handler/hermes;" in entry
+    assert "StartupWMClass=Hermes" in entry
+    # The Icon= key must name the bitmap the recipe actually installs.
+    icon = re.search(r"^Icon=(\S+)$", entry, re.M).group(1)
+    assert (desktop.dest / f"usr/share/icons/hicolor/1024x1024/apps/{icon}.png").is_file()
+    # Electron itself is never carried: the launcher runs /usr/bin/electronNN.
+    assert not (lib / "electron").exists()
+
+
+def test_an_unexpected_builder_resource_stops_the_packaging(desktop):
+    (desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
+     "/resources/chrome_100_percent.pak").write_text("new resource")
+    result = _run_package(desktop.srcdir, desktop.dest)
+    assert result.returncode != 0
+    assert "unexpected electron-builder resource" in result.stdout + result.stderr
+
+
+def test_a_missing_asar_stops_the_packaging(desktop):
+    (desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
+     "/resources/app.asar").unlink()
+    result = _run_package(desktop.srcdir, desktop.dest)
+    assert result.returncode != 0
+    assert "missing required app resources" in result.stdout + result.stderr
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="the launcher's own tests need node")
+def test_the_launcher_behaves_as_packaged():
+    result = subprocess.run(
+        ["node", str(RECIPE / "launcher.test.cjs")],
+        capture_output=True, text=True,
+        env={"PATH": os.pathsep.join(filter(None, [os.path.dirname(shutil.which("node")), "/usr/bin", "/bin"])),
+             "HOME": tempfile.gettempdir(), "TMPDIR": tempfile.gettempdir(),
+             "HERMES_LAUNCHER_PATH": str(RECIPE / "hermes-desktop")},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    # node:test in either reporter format: four launcher cases, none failing.
+    assert re.search(r"(?:#|\u2139) pass 4", result.stdout)
+    assert not re.search(r"(?:#|\u2139) fail [1-9]", result.stdout)
+
+
+# `.SRCINFO` is what the resolver and the builder read, not the shell variables.
+
+
+def sections():
+    text = (RECIPE / ".SRCINFO").read_text()
+    parts = re.split(r"^pkgname = ", text, flags=re.M)
+    assert [p.splitlines()[0] for p in parts[1:]] == ["hermes-agent", "hermes-agent-desktop"]
+    return parts[1:]
+
+
+def test_version_dependency_intervals_are_not_empty():
+    def number(value):
+        return tuple(int(part) for part in re.findall(r"\d+", value.split("-", 1)[0]))
+
+    for section in sections():
+        above, below = {}, {}
+        for dep in re.findall(r"^\tdepends = (\S+)$", section, re.M):
+            match = re.fullmatch(r"([A-Za-z0-9@._+-]+?)([<>]=?)(.+)", dep)
+            if not match:
+                continue
+            name, operator, version = match.groups()
+            (above if operator in (">", ">=") else below).setdefault(name, []).append(number(version))
+        for name, floors in above.items():
+            for ceiling in below.get(name, ()):
+                assert any(floor < ceiling for floor in floors), (
+                    f".SRCINFO asks for {name}>={floors} and {name}<{ceiling}"
+                )
+
+
+def test_the_electron_runtime_reaches_the_isolated_build_root():
+    base = (RECIPE / ".SRCINFO").read_text().split("pkgname = ", 1)[0]
+    assert "\tmakedepends = electron44" in base
+
+
+def test_sibling_provisions_survive_the_split():
+    agent, desktop = sections()
+    assert "\tdepends = hermes-agent>=0.23.6" in desktop
+    assert "\tdepends = electron44" in desktop
+    assert "\tdepends = python>=3.14" in agent
+    assert "\tdepends = python<3.15" in agent
+    assert "\tconflicts = " not in agent + desktop
+    assert "\tprovides = " not in agent + desktop

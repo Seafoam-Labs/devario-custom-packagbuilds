@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Guard the versioned SONAME provisions of the fan-in ABI libraries in this tree.
 
 Each recipe here publishes a shared object, so every bare `libfoo.so` provision it declares
@@ -10,7 +9,6 @@ nothing published declares makes every isolated build root unresolvable.
 
 from pathlib import Path
 import re
-import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -537,81 +535,69 @@ def arrays(recipe, key):
     return found
 
 
-class AbiSonamePins(unittest.TestCase):
-    def recipes(self):
-        for pkgbase in sorted(PINNED):
-            group = GROUP.get(pkgbase, "devario-core")
-            recipe = ROOT / group / FOLDER.get(pkgbase, pkgbase)
-            name = "%s/%s" % (group, pkgbase)
-            self.assertTrue(
-                (recipe / "PKGBUILD").is_file(), f"{name}/PKGBUILD is missing"
+def recipes():
+    for pkgbase in sorted(PINNED):
+        group = GROUP.get(pkgbase, "devario-core")
+        recipe = ROOT / group / FOLDER.get(pkgbase, pkgbase)
+        name = "%s/%s" % (group, pkgbase)
+        assert (recipe / "PKGBUILD").is_file(), f"{name}/PKGBUILD is missing"
+        assert (recipe / ".SRCINFO").is_file(), f"{name}/.SRCINFO is missing"
+        yield name, recipe
+
+
+def test_every_bare_provision_is_paired_with_its_versioned_form():
+    for name, recipe in recipes():
+        declared = arrays(recipe, "provides")
+        for bare, pinned in PINNED[name.split("/")[1]].items():
+            assert bare in declared, f"{name} dropped the bare {bare} provide"
+            assert pinned in declared, f"{name} does not declare {pinned}"
+        srcinfo = (recipe / ".SRCINFO").read_text()
+        for pinned in PINNED[name.split("/")[1]].values():
+            assert f"provides = {pinned}" in srcinfo, (
+                f"{name}/.SRCINFO is stale: no {pinned}"
             )
-            self.assertTrue(
-                (recipe / ".SRCINFO").is_file(), f"{name}/.SRCINFO is missing"
+
+
+def test_every_pinned_provision_has_a_matching_probe():
+    for name, recipe in recipes():
+        pkgbase = name.split("/")[1]
+        text = (recipe / "PKGBUILD").read_text()
+        for bare, pinned in PINNED[pkgbase].items():
+            soname = f"{bare}.{pinned.split('=')[1].split('-')[0]}"
+            probed = PROBE_PATH.get(pkgbase, {}).get(bare, bare)
+            probe = re.search(
+                r'_verify_soname\s+"?\$\{?pkgdir\}?[^"]*?/'
+                + re.escape(probed)
+                + r'"+\s+'
+                + re.escape(soname)
+                + r"\s*\|\|\s*return 1",
+                text,
             )
-            yield name, recipe
+            assert probe is not None, (
+                f"{name} declares {pinned} without probing {soname}"
+            )
 
-    def test_every_bare_provision_is_paired_with_its_versioned_form(self):
-        for name, recipe in self.recipes():
-            declared = arrays(recipe, "provides")
-            for bare, pinned in PINNED[name.split("/")[1]].items():
-                self.assertIn(bare, declared, f"{name} dropped the bare {bare} provide")
-                self.assertIn(pinned, declared, f"{name} does not declare {pinned}")
-            srcinfo = (recipe / ".SRCINFO").read_text()
-            for pinned in PINNED[name.split("/")[1]].values():
-                self.assertIn(
-                    f"provides = {pinned}",
-                    srcinfo,
-                    f"{name}/.SRCINFO is stale: no {pinned}",
-                )
 
-    def test_every_pinned_provision_has_a_matching_probe(self):
-        for name, recipe in self.recipes():
-            pkgbase = name.split("/")[1]
-            text = (recipe / "PKGBUILD").read_text()
-            for bare, pinned in PINNED[pkgbase].items():
-                soname = f"{bare}.{pinned.split('=')[1].split('-')[0]}"
-                probed = PROBE_PATH.get(pkgbase, {}).get(bare, bare)
-                probe = re.search(
-                    r'_verify_soname\s+"?\$\{?pkgdir\}?[^"]*?/'
-                    + re.escape(probed)
-                    + r'"+\s+'
-                    + re.escape(soname)
-                    + r"\s*\|\|\s*return 1",
-                    text,
-                )
-                self.assertIsNotNone(
-                    probe, f"{name} declares {pinned} without probing {soname}"
-                )
-
-    def test_no_recipe_here_depends_on_an_unpinned_provision_it_can_pin(self):
-        provided = {
-            bare: pinned for pins in PINNED.values() for bare, pinned in pins.items()
-        }
-        for name, recipe in self.recipes():
-            if name.split("/")[1] in DEPENDS_EXEMPT:
+def test_no_recipe_here_depends_on_an_unpinned_provision_it_can_pin():
+    provided = {
+        bare: pinned for pins in PINNED.values() for bare, pinned in pins.items()
+    }
+    for name, recipe in recipes():
+        if name.split("/")[1] in DEPENDS_EXEMPT:
+            continue
+        for dep in arrays(recipe, "depends"):
+            base = re.split(r"[=<>]", dep)[0]
+            if not base.endswith(".so"):
                 continue
-            for dep in arrays(recipe, "depends"):
-                base = re.split(r"[=<>]", dep)[0]
-                if not base.endswith(".so"):
-                    continue
-                if base in provided:
-                    self.assertEqual(
-                        dep,
-                        provided[base],
-                        f"{name} depends on bare {base}, which is "
-                        f"published as {provided[base]} in this recipe set",
-                    )
-                    continue
-                if "=" in dep:
-                    continue  # pinned against a provider that already declares the versioned form
-                self.assertIn(
-                    base,
-                    UNPINNED_PROVIDERS,
-                    f"{name} depends on bare {base} with no pinned provider "
-                    "recorded for it",
+            if base in provided:
+                assert dep == provided[base], (
+                    f"{name} depends on bare {base}, which is "
+                    f"published as {provided[base]} in this recipe set"
                 )
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+                continue
+            if "=" in dep:
+                continue  # pinned against a provider that already declares the versioned form
+            assert base in UNPINNED_PROVIDERS, (
+                f"{name} depends on bare {base} with no pinned provider "
+                "recorded for it"
+            )

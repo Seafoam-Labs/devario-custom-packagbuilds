@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Guard the openmp payload shape against the published openmp-23.1.2-1 archive.
 
 The recipe drives a standalone `runtimes` build, whose install output is not the
@@ -13,12 +12,13 @@ Arch's split llvm pkgbase declares for every output.
 """
 
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
-import unittest
+import types
+from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'devario-core' / 'openmp'
@@ -106,81 +106,80 @@ def payload(pkgusr):
     return files, links
 
 
-class OpenmpPayloadLayout(unittest.TestCase):
-    def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self.major = pkgver().split('.')[0]
-        self.pkgusr = run_package(Path(self._tmp.name))
-        self.files, self.links = payload(self.pkgusr)
-
-    def tearDown(self):
-        self._tmp.cleanup()
-
-    def expected_files(self):
-        tag = sys.implementation.cache_tag
-        files = {f'lib/clang/{self.major}/include/{name}' for name in HEADERS}
-        files |= {f'lib/{CHOST}/{name}' for name in LIBRARIES}
-        files.add(f'lib/{CHOST}/cmake/openmp/FindOpenMPTarget.cmake')
-        files |= {f'share/gdb/python/ompd/{name}' for name in GDB_SCRIPTS}
-        files.add('share/gdb/python/ompd/ompdModule.so')
-        files.add('share/licenses/openmp/LICENSE')
-        for script in GDB_SCRIPTS:
-            stem = script[: -len('.py')]
-            for suffix in ('', '.opt-1', '.opt-2'):
-                files.add(f'share/gdb/python/ompd/__pycache__/{stem}.{tag}{suffix}.pyc')
-        return files
-
-    def expected_links(self):
-        links = {f'include/{name}': f'../lib/clang/{self.major}/include/{name}'
-                 for name in HEADERS}
-        links.update({f'lib/{name}': f'{CHOST}/{name}' for name in LIBRARIES})
-        links[f'lib/cmake/openmp'] = f'../{CHOST}/cmake/openmp'
-        return links
-
-    def test_files_match_published_payload(self):
-        self.assertEqual(self.files, self.expected_files())
-
-    def test_header_and_library_links_match_published_payload(self):
-        self.assertEqual(self.links, self.expected_links())
-
-    def test_no_static_archives(self):
-        self.assertFalse([name for name in self.files if name.endswith('.a')],
-                         'the published openmp ships no static archives')
-
-    def test_fails_without_per_target_directory(self):
-        # The mirror pass globs usr/lib/$CHOST, so a moved install output has to
-        # abort package() instead of yielding a tree with no /usr/lib/libomp.so.
-        with (tempfile.TemporaryDirectory() as tmp,
-              self.assertRaises(AssertionError) as caught):
-            run_package(Path(tmp), per_target=False)
-        self.assertIn('no per-target runtime directory', caught.exception.args[0])
-
-    def test_runtimes_build_shape(self):
-        # Removing these reintroduces the standalone-openmp failure and drops the
-        # per-target directory the flat links point into.
-        text = read_pkgbuild()
-        for option in ('-S runtimes',
-                       '-DLLVM_ENABLE_RUNTIMES=openmp',
-                       '-DLLVM_DEFAULT_TARGET_TRIPLE=$CHOST',
-                       '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
-                       '-DLIBOMP_INSTALL_ALIASES=OFF'):
-            self.assertIn(option, text)
-
-    def test_dependency_metadata(self):
-        # readelf -d on the published 23.1.2 libraries: libomp.so needs libc only,
-        # libompd.so and libarcher.so add libstdc++/libm/libgcc_s. llvm-libs, libelf
-        # and libffi come from Arch's shared pkgbase depends and are linked by
-        # nothing here; every consumer reaches them through its own dependencies.
-        self.assertEqual(recipe_array('depends'), ['glibc', 'libstdc++', 'libgcc'])
-        # The headers install into clang's resource directory, and the runtimes
-        # build never invokes the lit/FileCheck that the llvm package supplies.
-        self.assertIn('clang=$pkgver', recipe_array('makedepends'))
-        self.assertNotIn('llvm', recipe_array('makedepends'))
-        # offload is an orphan whose device bitcode is coupled to clang's version,
-        # so recommending it here advertises a combination that cannot work.
-        self.assertFalse([entry for entry in recipe_array('optdepends')
-                          if entry.split(':')[0] == 'offload'])
+def expected_files(major):
+    tag = sys.implementation.cache_tag
+    files = {f'lib/clang/{major}/include/{name}' for name in HEADERS}
+    files |= {f'lib/{CHOST}/{name}' for name in LIBRARIES}
+    files.add(f'lib/{CHOST}/cmake/openmp/FindOpenMPTarget.cmake')
+    files |= {f'share/gdb/python/ompd/{name}' for name in GDB_SCRIPTS}
+    files.add('share/gdb/python/ompd/ompdModule.so')
+    files.add('share/licenses/openmp/LICENSE')
+    for script in GDB_SCRIPTS:
+        stem = script[: -len('.py')]
+        for suffix in ('', '.opt-1', '.opt-2'):
+            files.add(f'share/gdb/python/ompd/__pycache__/{stem}.{tag}{suffix}.pyc')
+    return files
 
 
-if __name__ == '__main__':
-    unittest.main(verbosity=2)
+def expected_links(major):
+    links = {f'include/{name}': f'../lib/clang/{major}/include/{name}'
+             for name in HEADERS}
+    links.update({f'lib/{name}': f'{CHOST}/{name}' for name in LIBRARIES})
+    links['lib/cmake/openmp'] = f'../{CHOST}/cmake/openmp'
+    return links
+
+
+@pytest.fixture
+def installed(tmp_path):
+    major = pkgver().split('.')[0]
+    files, links = payload(run_package(tmp_path))
+    return types.SimpleNamespace(major=major, files=files, links=links)
+
+
+def test_files_match_published_payload(installed):
+    assert installed.files == expected_files(installed.major)
+
+
+def test_header_and_library_links_match_published_payload(installed):
+    assert installed.links == expected_links(installed.major)
+
+
+def test_no_static_archives(installed):
+    assert not [name for name in installed.files if name.endswith('.a')], (
+        'the published openmp ships no static archives')
+
+
+def test_fails_without_per_target_directory(tmp_path):
+    # The mirror pass globs usr/lib/$CHOST, so a moved install output has to
+    # abort package() instead of yielding a tree with no /usr/lib/libomp.so.
+    with pytest.raises(AssertionError) as caught:
+        run_package(tmp_path, per_target=False)
+    assert 'no per-target runtime directory' in caught.value.args[0]
+
+
+def test_runtimes_build_shape():
+    # Removing these reintroduces the standalone-openmp failure and drops the
+    # per-target directory the flat links point into.
+    text = read_pkgbuild()
+    for option in ('-S runtimes',
+                   '-DLLVM_ENABLE_RUNTIMES=openmp',
+                   '-DLLVM_DEFAULT_TARGET_TRIPLE=$CHOST',
+                   '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
+                   '-DLIBOMP_INSTALL_ALIASES=OFF'):
+        assert option in text
+
+
+def test_dependency_metadata():
+    # readelf -d on the published 23.1.2 libraries: libomp.so needs libc only,
+    # libompd.so and libarcher.so add libstdc++/libm/libgcc_s. llvm-libs, libelf
+    # and libffi come from Arch's shared pkgbase depends and are linked by
+    # nothing here; every consumer reaches them through its own dependencies.
+    assert recipe_array('depends') == ['glibc', 'libstdc++', 'libgcc']
+    # The headers install into clang's resource directory, and the runtimes
+    # build never invokes the lit/FileCheck that the llvm package supplies.
+    assert 'clang=$pkgver' in recipe_array('makedepends')
+    assert 'llvm' not in recipe_array('makedepends')
+    # offload is an orphan whose device bitcode is coupled to clang's version,
+    # so recommending it here advertises a combination that cannot work.
+    assert not [entry for entry in recipe_array('optdepends')
+                if entry.split(':')[0] == 'offload']

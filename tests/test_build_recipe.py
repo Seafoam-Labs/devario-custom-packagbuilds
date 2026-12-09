@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Guard scripts/build_recipe.py's argument handling and command assembly."""
 
+from __future__ import annotations
+
 import contextlib
 import importlib.util
 import io
@@ -9,11 +11,14 @@ import os
 import subprocess
 import sys
 import tempfile
-import types
-import unittest
-from collections.abc import Generator
 from pathlib import Path
-from unittest import mock
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+if TYPE_CHECKING:
+    import types
+    from collections.abc import Callable, Generator
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "build_recipe.py"
@@ -35,20 +40,47 @@ def load_module() -> types.ModuleType:
 build_recipe = load_module()
 
 
+class Recorder:
+    """A monkeypatch stand-in that records calls and returns canned results."""
+
+    def __init__(
+        self,
+        result: object = None,
+        side_effect: Callable[..., object] | None = None,
+    ) -> None:
+        self.result = result
+        self.side_effect = side_effect
+        self.calls: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
+
+    def __call__(self, *args: Any, **kwargs: Any) -> object:
+        self.calls.append((args, kwargs))
+        if self.side_effect is not None:
+            return self.side_effect(*args, **kwargs)
+        return self.result
+
+    @property
+    def commands(self) -> list[Any]:
+        """The first positional argument of every recorded call."""
+        return [args[0] for args, _ in self.calls]
+
+
 def run_cli(*args: str, env: dict[str, str] | None = None) -> tuple[int, str, str]:
     """Call main() in-process and capture both streams and the exit status."""
     stdout = io.StringIO()
     stderr = io.StringIO()
     base = {key: value for key, value in os.environ.items() if not key.startswith("DEVARIO_BUILD_")}
-    with (
-        mock.patch.dict(os.environ, {**base, **(env or {})}, clear=True),
-        contextlib.redirect_stdout(stdout),
-        contextlib.redirect_stderr(stderr),
-    ):
-        try:
-            code = build_recipe.main(list(args))
-        except SystemExit as exit_error:
-            code = int(exit_error.code or 0)
+    saved = dict(os.environ)
+    os.environ.clear()
+    os.environ.update(base, **(env or {}))
+    try:
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            try:
+                code = build_recipe.main(list(args))
+            except SystemExit as exit_error:
+                code = int(exit_error.code or 0)
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
     return code, stdout.getvalue(), stderr.getvalue()
 
 
@@ -63,212 +95,221 @@ def recipe(name: str = "which") -> Generator[Path]:
         yield directory
 
 
-class Arguments(unittest.TestCase):
-    def test_help(self) -> None:
-        code, stdout, _ = run_cli("--help")
-        self.assertEqual(code, 0)
-        self.assertIn("RECIPE", stdout)
-        self.assertIn("--backend", stdout)
-
-    def test_no_recipe(self) -> None:
-        code, _, stderr = run_cli()
-        self.assertEqual(code, 2)
-        self.assertIn("RECIPE", stderr)
-
-    def test_unknown_option(self) -> None:
-        code, _, stderr = run_cli("--bogus", "recipe")
-        self.assertEqual(code, 2)
-        self.assertIn("--bogus", stderr)
-
-    def test_unknown_backend(self) -> None:
-        code, _, stderr = run_cli("--backend", "docker", "recipe")
-        self.assertEqual(code, 2)
-        self.assertIn("docker", stderr)
-
-    def test_review_only_rejects_build_flags(self) -> None:
-        for flags in (("--install",), ("--sync-deps",), ("--check",), ("--accept-review",)):
-            code, _, stderr = run_cli("--review-only", *flags, "recipe")
-            self.assertEqual(code, 2, flags)
-            self.assertIn("--review-only", stderr)
-
-    def test_nspawn_rejects_install(self) -> None:
-        code, _, stderr = run_cli("--backend", "nspawn", "--install", "recipe")
-        self.assertEqual(code, 2)
-        self.assertIn("host transaction", stderr)
-
-    def test_missing_recipe(self) -> None:
-        code, _, stderr = run_cli("no-such-recipe")
-        self.assertEqual(code, 1)
-        self.assertIn("no PKGBUILD at no-such-recipe", stderr)
-
-    def test_duplicate_names(self) -> None:
-        with tempfile.TemporaryDirectory() as raw:
-            first = Path(raw) / "one" / "pkg"
-            second = Path(raw) / "two" / "pkg"
-            for directory in (first, second):
-                directory.mkdir(parents=True)
-                (directory / "PKGBUILD").write_text("pkgname=pkg\n")
-            code, _, stderr = run_cli(str(first), str(second))
-        self.assertEqual(code, 1)
-        self.assertIn("two recipes are named pkg", stderr)
+def test_help() -> None:
+    code, stdout, _ = run_cli("--help")
+    assert code == 0
+    assert "RECIPE" in stdout
+    assert "--backend" in stdout
 
 
-class CommandAssembly(unittest.TestCase):
-    def test_build(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args([str(directory)])
-        arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
-        self.assertEqual(
-            arguments,
-            ["build", "--no-confirm", "--package-destination", "/out"],
+def test_no_recipe() -> None:
+    code, _, stderr = run_cli()
+    assert code == 2
+    assert "RECIPE" in stderr
+
+
+def test_unknown_option() -> None:
+    code, _, stderr = run_cli("--bogus", "recipe")
+    assert code == 2
+    assert "--bogus" in stderr
+
+
+def test_unknown_backend() -> None:
+    code, _, stderr = run_cli("--backend", "docker", "recipe")
+    assert code == 2
+    assert "docker" in stderr
+
+
+def test_review_only_rejects_build_flags() -> None:
+    for flags in (("--install",), ("--sync-deps",), ("--check",), ("--accept-review",)):
+        code, _, stderr = run_cli("--review-only", *flags, "recipe")
+        assert code == 2, flags
+        assert "--review-only" in stderr
+
+
+def test_nspawn_rejects_install() -> None:
+    code, _, stderr = run_cli("--backend", "nspawn", "--install", "recipe")
+    assert code == 2
+    assert "host transaction" in stderr
+
+
+def test_missing_recipe() -> None:
+    code, _, stderr = run_cli("no-such-recipe")
+    assert code == 1
+    assert "no PKGBUILD at no-such-recipe" in stderr
+
+
+def test_duplicate_names() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        first = Path(raw) / "one" / "pkg"
+        second = Path(raw) / "two" / "pkg"
+        for directory in (first, second):
+            directory.mkdir(parents=True)
+            (directory / "PKGBUILD").write_text("pkgname=pkg\n")
+        code, _, stderr = run_cli(str(first), str(second))
+    assert code == 1
+    assert "two recipes are named pkg" in stderr
+
+
+def test_build() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args([str(directory)])
+    arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
+    assert arguments == ["build", "--no-confirm", "--package-destination", "/out"]
+
+
+def test_passthrough_flags() -> None:
+    with recipe() as directory:
+        flags = ["--check", "--sync-deps", "--install", str(directory)]
+        options = build_recipe.parse_args(flags)
+    arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
+    assert arguments == [
+        "build",
+        "--no-confirm",
+        "--package-destination",
+        "/out",
+        "--check",
+        "--sync-deps",
+        "--install",
+    ]
+
+
+def test_no_check() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args(["--no-check", str(directory)])
+    arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
+    assert "--no-check" in arguments
+    assert "--check" not in arguments
+
+
+def test_review() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args(["--review-only", str(directory)])
+    arguments = build_recipe.shelly_arguments(options, destination=None, isolated=False)
+    assert arguments == ["build", "--review-only", "--json"]
+
+
+def test_review_digest() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args(["--accept-review", str(directory)])
+    digest = "a" * 64
+    arguments = build_recipe.shelly_arguments(
+        options, destination="/out", isolated=False, review_digest=digest
+    )
+    assert arguments == [
+        "build", "--no-confirm", "--review-digest", digest, "--package-destination", "/out",
+    ]
+
+
+def test_isolated() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args(["--sync-deps", "--install", str(directory)])
+    arguments = build_recipe.shelly_arguments(options, destination="/artifacts", isolated=True)
+    assert arguments == [
+        "build", "--isolated", "--no-confirm", "--package-destination", "/artifacts",
+    ]
+
+
+def test_volume_names() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args(["--container", "alt", str(directory)])
+    assert build_recipe.volume_names(options) == ("alt-db", "alt-cache")
+
+
+def test_recipe_resolution() -> None:
+    with recipe() as directory:
+        for argument in (str(directory), str(directory / "PKGBUILD")):
+            recipes = build_recipe.resolve_recipes([Path(argument)])
+            resolved = [(item.name, item.directory) for item in recipes]
+            assert resolved == [("which", directory.resolve())]
+
+
+def test_relative_out() -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args(["--out", "artifacts", str(directory)])
+    assert options.out_root.is_absolute()
+    assert options.out_root.name == "artifacts"
+
+
+def test_container_plan() -> None:
+    with recipe() as directory, tempfile.TemporaryDirectory() as out:
+        destination = Path(out) / "which"
+        code, stdout, _ = run_cli("--dry-run", "--out", out, str(directory))
+    assert code == 0
+    assert f"podman cp {directory}/. devario-recipe-builder:/build/which" in stdout
+    assert (
+        "podman exec --user devario-build --workdir /build/which devario-recipe-builder "
+        "shelly build --no-confirm --package-destination /out PKGBUILD"
+    ) in stdout
+    assert f"podman cp devario-recipe-builder:/out/PACKAGE {destination}/" in stdout
+    assert not destination.exists()
+
+
+def test_container_plan_review() -> None:
+    with recipe() as directory:
+        code, stdout, _ = run_cli("--dry-run", "--review-only", str(directory))
+    assert code == 0
+    assert "shelly build --review-only --json PKGBUILD" in stdout
+    assert "--package-destination" not in stdout
+
+
+def test_container_plan_accept_review() -> None:
+    with recipe() as directory:
+        code, stdout, _ = run_cli("--dry-run", "--accept-review", str(directory))
+    assert code == 0
+    assert "shelly build --review-only --json PKGBUILD" in stdout
+    assert (
+        "shelly build --no-confirm --review-digest '<review-digest>' "
+        "--package-destination /out PKGBUILD"
+    ) in stdout
+
+
+def test_container_override() -> None:
+    with recipe() as directory:
+        code, stdout, _ = run_cli("--dry-run", "--container", "alt", str(directory))
+    assert code == 0
+    assert "alt:/build/which" in stdout
+
+
+def test_environment_overrides() -> None:
+    with recipe() as directory, tempfile.TemporaryDirectory() as out:
+        code, stdout, _ = run_cli(
+            "--dry-run",
+            str(directory),
+            env={"DEVARIO_BUILD_CONTAINER": "envname", "DEVARIO_BUILD_OUT": out},
         )
-
-    def test_passthrough_flags(self) -> None:
-        with recipe() as directory:
-            flags = ["--check", "--sync-deps", "--install", str(directory)]
-            options = build_recipe.parse_args(flags)
-        arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
-        self.assertEqual(
-            arguments,
-            [
-                "build",
-                "--no-confirm",
-                "--package-destination",
-                "/out",
-                "--check",
-                "--sync-deps",
-                "--install",
-            ],
-        )
-
-    def test_no_check(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args(["--no-check", str(directory)])
-        arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
-        self.assertIn("--no-check", arguments)
-        self.assertNotIn("--check", arguments)
-
-    def test_review(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args(["--review-only", str(directory)])
-        arguments = build_recipe.shelly_arguments(options, destination=None, isolated=False)
-        self.assertEqual(arguments, ["build", "--review-only", "--json"])
-
-    def test_review_digest(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args(["--accept-review", str(directory)])
-        digest = "a" * 64
-        arguments = build_recipe.shelly_arguments(
-            options, destination="/out", isolated=False, review_digest=digest
-        )
-        self.assertEqual(
-            arguments,
-            ["build", "--no-confirm", "--review-digest", digest, "--package-destination", "/out"],
-        )
-
-    def test_isolated(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args(["--sync-deps", "--install", str(directory)])
-        arguments = build_recipe.shelly_arguments(options, destination="/artifacts", isolated=True)
-        self.assertEqual(
-            arguments,
-            ["build", "--isolated", "--no-confirm", "--package-destination", "/artifacts"],
-        )
-
-    def test_volume_names(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args(["--container", "alt", str(directory)])
-        self.assertEqual(build_recipe.volume_names(options), ("alt-db", "alt-cache"))
-
-    def test_recipe_resolution(self) -> None:
-        with recipe() as directory:
-            for argument in (str(directory), str(directory / "PKGBUILD")):
-                recipes = build_recipe.resolve_recipes([Path(argument)])
-                resolved = [(item.name, item.directory) for item in recipes]
-                self.assertEqual(resolved, [("which", directory.resolve())])
-
-    def test_relative_out(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args(["--out", "artifacts", str(directory)])
-        self.assertTrue(options.out_root.is_absolute())
-        self.assertEqual(options.out_root.name, "artifacts")
+        assert "envname:/build/which" in stdout
+        assert f"{out}/which/" in stdout
+    assert code == 0
 
 
-class Plans(unittest.TestCase):
-    def test_container_plan(self) -> None:
-        with recipe() as directory, tempfile.TemporaryDirectory() as out:
-            destination = Path(out) / "which"
-            code, stdout, _ = run_cli("--dry-run", "--out", out, str(directory))
-        self.assertEqual(code, 0)
-        self.assertIn(f"podman cp {directory}/. devario-recipe-builder:/build/which", stdout)
-        self.assertIn(
-            "podman exec --user devario-build --workdir /build/which devario-recipe-builder "
-            "shelly build --no-confirm --package-destination /out PKGBUILD",
-            stdout,
-        )
-        self.assertIn(f"podman cp devario-recipe-builder:/out/PACKAGE {destination}/", stdout)
-        self.assertFalse(destination.exists())
+def test_nspawn_plan() -> None:
+    with recipe() as directory, tempfile.TemporaryDirectory() as out:
+        arguments = ("--dry-run", "--backend", "nspawn", "--out", out, str(directory))
+        code, stdout, _ = run_cli(*arguments)
+        assert f"cd {directory} && shelly build --isolated --no-confirm" in stdout
+        assert f"--package-destination {out}/which" in stdout
+        assert f"{directory}/PKGBUILD" in stdout
+    assert code == 0
+    assert not (Path(out) / "which").exists()
 
-    def test_container_plan_review(self) -> None:
-        with recipe() as directory:
-            code, stdout, _ = run_cli("--dry-run", "--review-only", str(directory))
-        self.assertEqual(code, 0)
-        self.assertIn("shelly build --review-only --json PKGBUILD", stdout)
-        self.assertNotIn("--package-destination", stdout)
 
-    def test_container_plan_accept_review(self) -> None:
-        with recipe() as directory:
-            code, stdout, _ = run_cli("--dry-run", "--accept-review", str(directory))
-        self.assertEqual(code, 0)
-        self.assertIn("shelly build --review-only --json PKGBUILD", stdout)
-        self.assertIn(
-            "shelly build --no-confirm --review-digest '<review-digest>' "
-            "--package-destination /out PKGBUILD",
-            stdout,
-        )
+def test_nspawn_plan_accept_review() -> None:
+    with recipe() as directory:
+        arguments = ("--dry-run", "--backend", "nspawn", "--accept-review", str(directory))
+        code, stdout, _ = run_cli(*arguments)
+    assert code == 0
+    assert "shelly build --review-only --json" in stdout
+    assert "--isolated --no-confirm --review-digest '<review-digest>'" in stdout
 
-    def test_container_override(self) -> None:
-        with recipe() as directory:
-            code, stdout, _ = run_cli("--dry-run", "--container", "alt", str(directory))
-        self.assertEqual(code, 0)
-        self.assertIn("alt:/build/which", stdout)
 
-    def test_environment_overrides(self) -> None:
-        with recipe() as directory, tempfile.TemporaryDirectory() as out:
-            code, stdout, _ = run_cli(
-                "--dry-run",
-                str(directory),
-                env={"DEVARIO_BUILD_CONTAINER": "envname", "DEVARIO_BUILD_OUT": out},
-            )
-            self.assertIn("envname:/build/which", stdout)
-            self.assertIn(f"{out}/which/", stdout)
-        self.assertEqual(code, 0)
-
-    def test_nspawn_plan(self) -> None:
-        with recipe() as directory, tempfile.TemporaryDirectory() as out:
-            arguments = ("--dry-run", "--backend", "nspawn", "--out", out, str(directory))
-            code, stdout, _ = run_cli(*arguments)
-            self.assertIn(f"cd {directory} && shelly build --isolated --no-confirm", stdout)
-            self.assertIn(f"--package-destination {out}/which", stdout)
-            self.assertIn(f"{directory}/PKGBUILD", stdout)
-        self.assertEqual(code, 0)
-        self.assertFalse((Path(out) / "which").exists())
-
-    def test_nspawn_plan_accept_review(self) -> None:
-        with recipe() as directory:
-            arguments = ("--dry-run", "--backend", "nspawn", "--accept-review", str(directory))
-            code, stdout, _ = run_cli(*arguments)
-        self.assertEqual(code, 0)
-        self.assertIn("shelly build --review-only --json", stdout)
-        self.assertIn("--isolated --no-confirm --review-digest '<review-digest>'", stdout)
-
-    def test_nspawn_plan_review(self) -> None:
-        with recipe() as directory:
-            arguments = ("--dry-run", "--backend", "nspawn", "--review-only", str(directory))
-            code, stdout, _ = run_cli(*arguments)
-        self.assertEqual(code, 0)
-        self.assertIn("shelly build --review-only --json", stdout)
-        self.assertNotIn("--isolated", stdout)
+def test_nspawn_plan_review() -> None:
+    with recipe() as directory:
+        arguments = ("--dry-run", "--backend", "nspawn", "--review-only", str(directory))
+        code, stdout, _ = run_cli(*arguments)
+    assert code == 0
+    assert "shelly build --review-only --json" in stdout
+    assert "--isolated" not in stdout
 
 
 def completed(
@@ -300,401 +341,374 @@ def build_run(
     )
 
 
-class ReviewPass(unittest.TestCase):
-    def test_digest_parsed_from_json_line(self) -> None:
-        result = completed(stdout=f":: progress\n{REVIEW_JSON}\n")
-        with mock.patch.object(build_recipe, "execute", return_value=result):
-            digest = build_recipe.review_digest(["shelly", "build", "--review-only", "--json"])
-        self.assertEqual(digest, DIGEST)
-
-    def test_review_failure_surfaces_stderr(self) -> None:
-        result = completed(returncode=1, stderr="bad PKGBUILD")
-        with (
-            mock.patch.object(build_recipe, "execute", return_value=result),
-            self.assertRaises(build_recipe.BuildError) as caught,
-        ):
-            build_recipe.review_digest(["shelly"])
-        self.assertIn("bad PKGBUILD", str(caught.exception))
-
-    def test_missing_digest(self) -> None:
-        with (
-            mock.patch.object(build_recipe, "execute", return_value=completed()),
-            self.assertRaises(build_recipe.BuildError) as caught,
-        ):
-            build_recipe.review_digest(["shelly"])
-        self.assertIn("no reviewDigest", str(caught.exception))
+def test_digest_parsed_from_json_line(monkeypatch: pytest.MonkeyPatch) -> None:
+    result = completed(stdout=f":: progress\n{REVIEW_JSON}\n")
+    monkeypatch.setattr(build_recipe, "execute", Recorder(result))
+    digest = build_recipe.review_digest(["shelly", "build", "--review-only", "--json"])
+    assert digest == DIGEST
 
 
-class StreamedBuild(unittest.TestCase):
-    def test_markers_and_live_echo(self) -> None:
-        script = (
-            "printf 'Build packages from this PKGBUILD? (y/N) Operation cancelled.\\n';"
-            "printf 'arch-meson: command not found\\n' >&2; exit 0"
-        )
-        echo = io.StringIO()
-        with contextlib.redirect_stdout(echo):
-            run = build_recipe.execute_build(["sh", "-c", script])
-        self.assertEqual(run.returncode, 0)
-        self.assertTrue(run.cancelled)
-        self.assertTrue(run.missing_tool)
-        self.assertIn("Operation cancelled", echo.getvalue())
-        self.assertIn("command not found", echo.getvalue())
+def test_review_failure_surfaces_stderr(monkeypatch: pytest.MonkeyPatch) -> None:
+    result = completed(returncode=1, stderr="bad PKGBUILD")
+    monkeypatch.setattr(build_recipe, "execute", Recorder(result))
+    with pytest.raises(build_recipe.BuildError) as caught:
+        build_recipe.review_digest(["shelly"])
+    assert "bad PKGBUILD" in str(caught.value)
 
-    def test_key_decline_marker(self) -> None:
-        script = (
-            "printf 'error: Operation cancelled because the "
-            "source-signing key import was declined.\\n'; exit 1"
-        )
-        with contextlib.redirect_stdout(io.StringIO()):
-            run = build_recipe.execute_build(["sh", "-c", script])
-        self.assertEqual(run.returncode, 1)
-        self.assertTrue(run.key_declined)
-        self.assertFalse(run.cancelled)
+
+def test_missing_digest(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(build_recipe, "execute", Recorder(completed()))
+    with pytest.raises(build_recipe.BuildError) as caught:
+        build_recipe.review_digest(["shelly"])
+    assert "no reviewDigest" in str(caught.value)
+
+
+def test_markers_and_live_echo() -> None:
+    script = (
+        "printf 'Build packages from this PKGBUILD? (y/N) Operation cancelled.\\n';"
+        "printf 'arch-meson: command not found\\n' >&2; exit 0"
+    )
+    echo = io.StringIO()
+    with contextlib.redirect_stdout(echo):
+        run = build_recipe.execute_build(["sh", "-c", script])
+    assert run.returncode == 0
+    assert run.cancelled
+    assert run.missing_tool
+    assert "Operation cancelled" in echo.getvalue()
+    assert "command not found" in echo.getvalue()
+
+
+def test_key_decline_marker() -> None:
+    script = (
+        "printf 'error: Operation cancelled because the "
+        "source-signing key import was declined.\\n'; exit 1"
+    )
+    with contextlib.redirect_stdout(io.StringIO()):
+        run = build_recipe.execute_build(["sh", "-c", script])
+    assert run.returncode == 1
+    assert run.key_declined
+    assert not run.cancelled
 
 
 FP = "6113D89CA825C5CEDD02C87273B35DA54ACB7D10"
 FP2 = "AC8E115BF73E2D8D47FA9908E98E9B2D19C6C8BD"
 
 
-class SourceSigningKeys(unittest.TestCase):
-    def options(self, directory: Path) -> build_recipe.Options:
-        return build_recipe.parse_args([str(directory)])
+def signing_options(directory: Path) -> build_recipe.Options:
+    return build_recipe.parse_args([str(directory)])
 
-    def test_fingerprints_parsed(self) -> None:
-        with tempfile.TemporaryDirectory() as raw:
-            pkgbuild = Path(raw) / "PKGBUILD"
-            pkgbuild.write_text(
-                "pkgname=probe\n"
-                "# validpgpkeys=(FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)\n"
-                f"validpgpkeys=('{FP.lower()}'  # comment\n"
-                f"  '{FP2}')\n"
-                f"validpgpkeys+=('{FP}')\n",
-            )
-            self.assertEqual(build_recipe.pgp_fingerprints(pkgbuild), [FP, FP2])
 
-    def test_no_validpgpkeys(self) -> None:
-        with recipe() as directory:
-            self.assertEqual(build_recipe.pgp_fingerprints(directory / "PKGBUILD"), [])
-            options = self.options(directory)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            self.assertEqual(build_recipe.key_import_commands(options, resolved[0]), [])
-
-    def test_shipped_keys_imported_from_both_locations(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(
-                f"pkgname=which\nvalidpgpkeys=('{FP}' '{FP2}')\n",
-            )
-            keys = directory / "keys" / "pgp"
-            keys.mkdir(parents=True)
-            (keys / f"{FP}.asc").write_text("")
-            (directory / f"{FP2}.asc").write_text("")
-            options = self.options(directory)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            commands = build_recipe.key_import_commands(options, resolved[0])
-        self.assertEqual(len(commands), 1)
-        command = commands[0]
-        self.assertEqual(
-            command[:7],
-            [
-                "podman",
-                "exec",
-                "--user",
-                "devario-build",
-                "--workdir",
-                "/build/which",
-                "devario-recipe-builder",
-            ],
+def test_fingerprints_parsed() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        pkgbuild = Path(raw) / "PKGBUILD"
+        pkgbuild.write_text(
+            "pkgname=probe\n"
+            "# validpgpkeys=(FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)\n"
+            f"validpgpkeys=('{FP.lower()}'  # comment\n"
+            f"  '{FP2}')\n"
+            f"validpgpkeys+=('{FP}')\n",
         )
-        self.assertEqual(command[7:10], ["gpg", "--batch", "--import"])
-        self.assertEqual(
-            command[10:],
-            [f"/build/which/keys/pgp/{FP}.asc", f"/build/which/{FP2}.asc"],
+        assert build_recipe.pgp_fingerprints(pkgbuild) == [FP, FP2]
+
+
+def test_no_validpgpkeys() -> None:
+    with recipe() as directory:
+        assert build_recipe.pgp_fingerprints(directory / "PKGBUILD") == []
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        assert build_recipe.key_import_commands(options, resolved[0]) == []
+
+
+def test_shipped_keys_imported_from_both_locations() -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(
+            f"pkgname=which\nvalidpgpkeys=('{FP}' '{FP2}')\n",
         )
+        keys = directory / "keys" / "pgp"
+        keys.mkdir(parents=True)
+        (keys / f"{FP}.asc").write_text("")
+        (directory / f"{FP2}.asc").write_text("")
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        commands = build_recipe.key_import_commands(options, resolved[0])
+    assert len(commands) == 1
+    command = commands[0]
+    assert command[:7] == [
+        "podman",
+        "exec",
+        "--user",
+        "devario-build",
+        "--workdir",
+        "/build/which",
+        "devario-recipe-builder",
+    ]
+    assert command[7:10] == ["gpg", "--batch", "--import"]
+    assert command[10:] == [f"/build/which/keys/pgp/{FP}.asc", f"/build/which/{FP2}.asc"]
 
-    def test_unshipped_fingerprint_received(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
-            options = self.options(directory)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            commands = build_recipe.key_import_commands(options, resolved[0])
-        self.assertEqual(len(commands), 1)
-        self.assertEqual(
-            commands[0][7:],
-            ["shelly", "keyring", "recv", "--user", "--no-confirm", FP],
+
+def test_unshipped_fingerprint_received() -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        commands = build_recipe.key_import_commands(options, resolved[0])
+    assert len(commands) == 1
+    assert commands[0][7:] == ["shelly", "keyring", "recv", "--user", "--no-confirm", FP]
+
+
+def test_mixed_shipped_and_received() -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(
+            f"pkgname=which\nvalidpgpkeys=('{FP}' '{FP2}')\n",
         )
+        keys = directory / "keys" / "pgp"
+        keys.mkdir(parents=True)
+        (keys / f"{FP}.asc").write_text("")
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        commands = build_recipe.key_import_commands(options, resolved[0])
+    assert len(commands) == 2
+    assert commands[0][7:10] == ["gpg", "--batch", "--import"]
+    assert commands[1][7:] == ["shelly", "keyring", "recv", "--user", "--no-confirm", FP2]
 
-    def test_mixed_shipped_and_received(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(
-                f"pkgname=which\nvalidpgpkeys=('{FP}' '{FP2}')\n",
-            )
-            keys = directory / "keys" / "pgp"
-            keys.mkdir(parents=True)
-            (keys / f"{FP}.asc").write_text("")
-            options = self.options(directory)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            commands = build_recipe.key_import_commands(options, resolved[0])
-        self.assertEqual(len(commands), 2)
-        self.assertEqual(commands[0][7:10], ["gpg", "--batch", "--import"])
-        self.assertEqual(
-            commands[1][7:],
-            ["shelly", "keyring", "recv", "--user", "--no-confirm", FP2],
+
+def test_plan_includes_key_import() -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+        keys = directory / "keys" / "pgp"
+        keys.mkdir(parents=True)
+        (keys / f"{FP}.asc").write_text("")
+        code, stdout, _ = run_cli("--dry-run", str(directory))
+    assert code == 0
+    assert (
+        "podman exec --user devario-build --workdir /build/which devario-recipe-builder "
+        f"gpg --batch --import /build/which/keys/pgp/{FP}.asc"
+    ) in stdout
+
+
+def test_container_key_decline_reports_fingerprint(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        collect = Recorder()
+        monkeypatch.setattr(build_recipe, "execute", Recorder(completed()))
+        monkeypatch.setattr(
+            build_recipe, "execute_build", Recorder(build_run(1, key_declined=True))
         )
+        monkeypatch.setattr(build_recipe, "collect_artifacts", collect)
+        with pytest.raises(build_recipe.BuildError) as caught:
+            build_recipe.build_in_container(options, resolved[0])
+    message = str(caught.value)
+    assert "source-signing key import" in message
+    assert FP in message
+    assert "shelly keyring recv --user" in message
+    assert "security review" not in message
+    assert not collect.calls
 
-    def test_plan_includes_key_import(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
-            keys = directory / "keys" / "pgp"
-            keys.mkdir(parents=True)
-            (keys / f"{FP}.asc").write_text("")
-            code, stdout, _ = run_cli("--dry-run", str(directory))
-        self.assertEqual(code, 0)
-        self.assertIn(
-            "podman exec --user devario-build --workdir /build/which devario-recipe-builder "
-            f"gpg --batch --import /build/which/keys/pgp/{FP}.asc",
-            stdout,
+
+def test_nspawn_key_decline_points_at_host_keyring(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+        options = build_recipe.parse_args(["--backend", "nspawn", str(directory)])
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        monkeypatch.setattr(
+            build_recipe, "execute_build", Recorder(build_run(1, key_declined=True))
         )
-
-    def test_container_key_decline_reports_fingerprint(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
-            options = self.options(directory)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            with (
-                mock.patch.object(build_recipe, "execute", return_value=completed()),
-                mock.patch.object(
-                    build_recipe,
-                    "execute_build",
-                    return_value=build_run(1, key_declined=True),
-                ),
-                mock.patch.object(build_recipe, "collect_artifacts") as collect,
-                self.assertRaises(build_recipe.BuildError) as caught,
-            ):
-                build_recipe.build_in_container(options, resolved[0])
-        message = str(caught.exception)
-        self.assertIn("source-signing key import", message)
-        self.assertIn(FP, message)
-        self.assertIn("shelly keyring recv --user", message)
-        self.assertNotIn("security review", message)
-        collect.assert_not_called()
-
-    def test_nspawn_key_decline_points_at_host_keyring(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
-            options = build_recipe.parse_args(["--backend", "nspawn", str(directory)])
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            with (
-                mock.patch.object(
-                    build_recipe,
-                    "execute_build",
-                    return_value=build_run(1, key_declined=True),
-                ),
-                self.assertRaises(build_recipe.BuildError) as caught,
-            ):
-                build_recipe.build_with_nspawn(options, resolved[0])
-        message = str(caught.exception)
-        self.assertIn(FP, message)
-        self.assertIn("host", message)
-        self.assertNotIn("podman", message)
-
-    def test_key_import_failure_warns_but_builds(self) -> None:
-        with recipe() as directory:
-            (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
-            options = self.options(directory)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            stderr = io.StringIO()
-
-            def fake_execute(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
-                if "keyring" in command:
-                    return completed(returncode=1, stderr="keyserver unreachable")
-                return completed()
-
-            with (
-                mock.patch.object(build_recipe, "execute", side_effect=fake_execute),
-                mock.patch.object(
-                    build_recipe, "execute_build", return_value=build_run()
-                ) as run_build,
-                mock.patch.object(build_recipe, "collect_artifacts") as collect,
-                contextlib.redirect_stderr(stderr),
-            ):
-                code = build_recipe.build_in_container(options, resolved[0])
-        self.assertEqual(code, 0)
-        self.assertIn("key import failed", stderr.getvalue())
-        self.assertIn("keyserver unreachable", stderr.getvalue())
-        run_build.assert_called_once()
-        collect.assert_called_once()
+        with pytest.raises(build_recipe.BuildError) as caught:
+            build_recipe.build_with_nspawn(options, resolved[0])
+    message = str(caught.value)
+    assert FP in message
+    assert "host" in message
+    assert "podman" not in message
 
 
-class Execution(unittest.TestCase):
-    def options(self, *flags: str) -> build_recipe.Options:
-        with recipe() as directory:
-            return build_recipe.parse_args([*flags, str(directory)])
+def test_key_import_failure_warns_but_builds(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(f"pkgname=which\nvalidpgpkeys=({FP})\n")
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        stderr = io.StringIO()
 
-    def test_nspawn_review_creates_no_destination(self) -> None:
-        with recipe() as directory, tempfile.TemporaryDirectory() as out:
-            flags = ["--backend", "nspawn", "--review-only", "--out", out, str(directory)]
-            options = build_recipe.parse_args(flags)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            with mock.patch.object(build_recipe, "execute", return_value=completed()) as run:
-                code = build_recipe.build_with_nspawn(options, resolved[0])
-            self.assertEqual(code, 0)
-            self.assertIn("--review-only", run.call_args.args[0])
-            self.assertFalse((Path(out) / "which").exists())
+        def fake_execute(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+            if "keyring" in command:
+                return completed(returncode=1, stderr="keyserver unreachable")
+            return completed()
 
-    def test_container_cancellation_is_reported(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args([str(directory)])
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            with (
-                mock.patch.object(build_recipe, "execute", return_value=completed()),
-                mock.patch.object(
-                    build_recipe, "execute_build", return_value=build_run(cancelled=True)
-                ),
-                mock.patch.object(build_recipe, "collect_artifacts") as collect,
-                self.assertRaises(build_recipe.BuildError) as caught,
-            ):
-                build_recipe.build_in_container(options, resolved[0])
-        self.assertIn("declined the security review", str(caught.exception))
-        self.assertIn("--accept-review", str(caught.exception))
-        collect.assert_not_called()
-
-    def test_container_accept_review_threads_digest(self) -> None:
-        with recipe() as directory, tempfile.TemporaryDirectory() as out:
-            options = build_recipe.parse_args(["--accept-review", "--out", out, str(directory)])
-            resolved = build_recipe.resolve_recipes(options.recipes)
-
-            def fake_execute(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
-                if "--review-only" in command:
-                    return completed(stdout=REVIEW_JSON)
-                return completed()
-
-            with (
-                mock.patch.object(build_recipe, "execute", side_effect=fake_execute),
-                mock.patch.object(
-                    build_recipe, "execute_build", return_value=build_run()
-                ) as run_build,
-                mock.patch.object(build_recipe, "collect_artifacts"),
-            ):
-                code = build_recipe.build_in_container(options, resolved[0])
-        self.assertEqual(code, 0)
-        arguments = run_build.call_args.args[0]
-        self.assertIn("--review-digest", arguments)
-        self.assertEqual(arguments[arguments.index("--review-digest") + 1], DIGEST)
-
-    def test_missing_tool_hints_sync_deps(self) -> None:
-        with recipe() as directory:
-            options = build_recipe.parse_args([str(directory)])
-            resolved = build_recipe.resolve_recipes(options.recipes)
-            stderr = io.StringIO()
-            with (
-                mock.patch.object(build_recipe, "execute", return_value=completed()),
-                mock.patch.object(
-                    build_recipe, "execute_build", return_value=build_run(127, missing_tool=True)
-                ),
-                contextlib.redirect_stderr(stderr),
-            ):
-                code = build_recipe.build_in_container(options, resolved[0])
-        self.assertEqual(code, 127)
-        self.assertIn("--sync-deps", stderr.getvalue())
-
-    def test_nspawn_accept_review_threads_digest(self) -> None:
-        with recipe() as directory, tempfile.TemporaryDirectory() as out:
-            flags = ["--backend", "nspawn", "--accept-review", "--out", out, str(directory)]
-            options = build_recipe.parse_args(flags)
-            resolved = build_recipe.resolve_recipes(options.recipes)
-
-            def fake_build(command: list[str], **_: object) -> build_recipe.BuildRun:
-                package = Path(out) / "which" / "which-2.25-1-x86_64.pkg.tar.zst"
-                package.write_bytes(b"x")
-                self.assertIn("--review-digest", command)
-                return build_run()
-
-            with (
-                mock.patch.object(
-                    build_recipe, "execute", return_value=completed(stdout=REVIEW_JSON)
-                ),
-                mock.patch.object(build_recipe, "execute_build", side_effect=fake_build),
-                mock.patch.object(build_recipe, "package_metadata", return_value=""),
-                contextlib.redirect_stdout(io.StringIO()),
-            ):
-                code = build_recipe.build_with_nspawn(options, resolved[0])
-        self.assertEqual(code, 0)
-
-    def test_container_run_failure_surfaces_stderr(self) -> None:
-        options = self.options()
-        failure = completed(returncode=125, stderr="name already in use")
-        with (
-            mock.patch.object(build_recipe, "container_exists", return_value=False),
-            mock.patch.object(build_recipe, "volume_exists", return_value=True),
-            mock.patch.object(build_recipe, "status", return_value=0),
-            mock.patch.object(build_recipe, "execute", return_value=failure),
-            self.assertRaises(build_recipe.BuildError) as caught,
-        ):
-            build_recipe.ensure_container(options)
-        self.assertIn("name already in use", str(caught.exception))
-
-    def test_fresh_drops_container_and_database_only(self) -> None:
-        options = self.options("--fresh")
-        with (
-            mock.patch.object(build_recipe, "container_exists", return_value=True),
-            mock.patch.object(build_recipe, "volume_exists", return_value=True),
-            mock.patch.object(build_recipe, "status", return_value=0),
-            mock.patch.object(build_recipe, "execute", return_value=completed()) as run,
-        ):
-            build_recipe.ensure_container(options)
-        commands = [call.args[0] for call in run.call_args_list]
-        self.assertIn(["podman", "rm", "-f", options.container], commands)
-        self.assertIn(["podman", "volume", "rm", "-f", f"{options.container}-db"], commands)
-        both = [
-            "podman",
-            "volume",
-            "rm",
-            "-f",
-            f"{options.container}-db",
-            f"{options.container}-cache",
-        ]
-        self.assertNotIn(both, commands)
-
-    def test_create_caps_pids(self) -> None:
-        options = self.options()
-        with (
-            mock.patch.object(build_recipe, "container_exists", return_value=False),
-            mock.patch.object(build_recipe, "volume_exists", return_value=True),
-            mock.patch.object(build_recipe, "status", return_value=0),
-            mock.patch.object(build_recipe, "execute", return_value=completed()) as run,
-        ):
-            build_recipe.ensure_container(options)
-        commands = [call.args[0] for call in run.call_args_list]
-        create = next(command for command in commands if command[:2] == ["podman", "run"])
-        limit = create.index("--pids-limit")
-        self.assertEqual(create[limit + 1], str(build_recipe.PIDS_LIMIT))
-
-    def test_existing_container_requires_current_pids_limit(self) -> None:
-        options = self.options()
-        with (
-            mock.patch.object(build_recipe, "container_exists", return_value=True),
-            mock.patch.object(
-                build_recipe,
-                "mounted_destinations",
-                return_value={"/var/lib/shelly", "/var/cache/shelly"},
-            ),
-            mock.patch.object(build_recipe, "container_pids_limit", return_value="2048"),
-            self.assertRaises(build_recipe.BuildError) as caught,
-        ):
-            build_recipe.ensure_container(options)
-        self.assertIn("caps pids at 2048", str(caught.exception))
-        self.assertIn("--fresh", str(caught.exception))
-
-    def test_existing_container_requires_volumes(self) -> None:
-        options = self.options()
-        with (
-            mock.patch.object(build_recipe, "container_exists", return_value=True),
-            mock.patch.object(build_recipe, "mounted_destinations", return_value=set()),
-            self.assertRaises(build_recipe.BuildError) as caught,
-        ):
-            build_recipe.ensure_container(options)
-        self.assertIn("does not mount", str(caught.exception))
+        run_build = Recorder(build_run())
+        collect = Recorder()
+        monkeypatch.setattr(build_recipe, "execute", Recorder(side_effect=fake_execute))
+        monkeypatch.setattr(build_recipe, "execute_build", run_build)
+        monkeypatch.setattr(build_recipe, "collect_artifacts", collect)
+        with contextlib.redirect_stderr(stderr):
+            code = build_recipe.build_in_container(options, resolved[0])
+    assert code == 0
+    assert "key import failed" in stderr.getvalue()
+    assert "keyserver unreachable" in stderr.getvalue()
+    assert len(run_build.calls) == 1
+    assert len(collect.calls) == 1
 
 
-if __name__ == "__main__":
-    unittest.main()
+def execution_options(*flags: str) -> build_recipe.Options:
+    with recipe() as directory:
+        return build_recipe.parse_args([*flags, str(directory)])
+
+
+def test_nspawn_review_creates_no_destination(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory, tempfile.TemporaryDirectory() as out:
+        flags = ["--backend", "nspawn", "--review-only", "--out", out, str(directory)]
+        options = build_recipe.parse_args(flags)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        run = Recorder(completed())
+        monkeypatch.setattr(build_recipe, "execute", run)
+        code = build_recipe.build_with_nspawn(options, resolved[0])
+        assert code == 0
+        assert "--review-only" in run.calls[-1][0][0]
+        assert not (Path(out) / "which").exists()
+
+
+def test_container_cancellation_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args([str(directory)])
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        collect = Recorder()
+        monkeypatch.setattr(build_recipe, "execute", Recorder(completed()))
+        monkeypatch.setattr(
+            build_recipe, "execute_build", Recorder(build_run(cancelled=True))
+        )
+        monkeypatch.setattr(build_recipe, "collect_artifacts", collect)
+        with pytest.raises(build_recipe.BuildError) as caught:
+            build_recipe.build_in_container(options, resolved[0])
+    assert "declined the security review" in str(caught.value)
+    assert "--accept-review" in str(caught.value)
+    assert not collect.calls
+
+
+def test_container_accept_review_threads_digest(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory, tempfile.TemporaryDirectory() as out:
+        options = build_recipe.parse_args(["--accept-review", "--out", out, str(directory)])
+        resolved = build_recipe.resolve_recipes(options.recipes)
+
+        def fake_execute(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+            if "--review-only" in command:
+                return completed(stdout=REVIEW_JSON)
+            return completed()
+
+        run_build = Recorder(build_run())
+        monkeypatch.setattr(build_recipe, "execute", Recorder(side_effect=fake_execute))
+        monkeypatch.setattr(build_recipe, "execute_build", run_build)
+        monkeypatch.setattr(build_recipe, "collect_artifacts", Recorder())
+        code = build_recipe.build_in_container(options, resolved[0])
+    assert code == 0
+    arguments = run_build.calls[-1][0][0]
+    assert "--review-digest" in arguments
+    assert arguments[arguments.index("--review-digest") + 1] == DIGEST
+
+
+def test_missing_tool_hints_sync_deps(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory:
+        options = build_recipe.parse_args([str(directory)])
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        stderr = io.StringIO()
+        monkeypatch.setattr(build_recipe, "execute", Recorder(completed()))
+        monkeypatch.setattr(
+            build_recipe, "execute_build", Recorder(build_run(127, missing_tool=True))
+        )
+        with contextlib.redirect_stderr(stderr):
+            code = build_recipe.build_in_container(options, resolved[0])
+    assert code == 127
+    assert "--sync-deps" in stderr.getvalue()
+
+
+def test_nspawn_accept_review_threads_digest(monkeypatch: pytest.MonkeyPatch) -> None:
+    with recipe() as directory, tempfile.TemporaryDirectory() as out:
+        flags = ["--backend", "nspawn", "--accept-review", "--out", out, str(directory)]
+        options = build_recipe.parse_args(flags)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+
+        def fake_build(command: list[str], **_: object) -> build_recipe.BuildRun:
+            package = Path(out) / "which" / "which-2.25-1-x86_64.pkg.tar.zst"
+            package.write_bytes(b"x")
+            assert "--review-digest" in command
+            return build_run()
+
+        monkeypatch.setattr(
+            build_recipe, "execute", Recorder(completed(stdout=REVIEW_JSON))
+        )
+        monkeypatch.setattr(build_recipe, "execute_build", Recorder(side_effect=fake_build))
+        monkeypatch.setattr(build_recipe, "package_metadata", Recorder(""))
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = build_recipe.build_with_nspawn(options, resolved[0])
+    assert code == 0
+
+
+def test_container_run_failure_surfaces_stderr(monkeypatch: pytest.MonkeyPatch) -> None:
+    options = execution_options()
+    failure = completed(returncode=125, stderr="name already in use")
+    monkeypatch.setattr(build_recipe, "container_exists", Recorder(result=False))
+    monkeypatch.setattr(build_recipe, "volume_exists", Recorder(result=True))
+    monkeypatch.setattr(build_recipe, "status", Recorder(0))
+    monkeypatch.setattr(build_recipe, "execute", Recorder(failure))
+    with pytest.raises(build_recipe.BuildError) as caught:
+        build_recipe.ensure_container(options)
+    assert "name already in use" in str(caught.value)
+
+
+def test_fresh_drops_container_and_database_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    options = execution_options("--fresh")
+    run = Recorder(completed())
+    monkeypatch.setattr(build_recipe, "container_exists", Recorder(result=True))
+    monkeypatch.setattr(build_recipe, "volume_exists", Recorder(result=True))
+    monkeypatch.setattr(build_recipe, "status", Recorder(0))
+    monkeypatch.setattr(build_recipe, "execute", run)
+    build_recipe.ensure_container(options)
+    commands = run.commands
+    assert ["podman", "rm", "-f", options.container] in commands
+    assert ["podman", "volume", "rm", "-f", f"{options.container}-db"] in commands
+    both = [
+        "podman",
+        "volume",
+        "rm",
+        "-f",
+        f"{options.container}-db",
+        f"{options.container}-cache",
+    ]
+    assert both not in commands
+
+
+def test_create_caps_pids(monkeypatch: pytest.MonkeyPatch) -> None:
+    options = execution_options()
+    run = Recorder(completed())
+    monkeypatch.setattr(build_recipe, "container_exists", Recorder(result=False))
+    monkeypatch.setattr(build_recipe, "volume_exists", Recorder(result=True))
+    monkeypatch.setattr(build_recipe, "status", Recorder(0))
+    monkeypatch.setattr(build_recipe, "execute", run)
+    build_recipe.ensure_container(options)
+    commands = run.commands
+    create = next(command for command in commands if command[:2] == ["podman", "run"])
+    limit = create.index("--pids-limit")
+    assert create[limit + 1] == str(build_recipe.PIDS_LIMIT)
+
+
+def test_existing_container_requires_current_pids_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    options = execution_options()
+    monkeypatch.setattr(build_recipe, "container_exists", Recorder(result=True))
+    monkeypatch.setattr(
+        build_recipe,
+        "mounted_destinations",
+        Recorder({"/var/lib/shelly", "/var/cache/shelly"}),
+    )
+    monkeypatch.setattr(build_recipe, "container_pids_limit", Recorder("2048"))
+    with pytest.raises(build_recipe.BuildError) as caught:
+        build_recipe.ensure_container(options)
+    assert "caps pids at 2048" in str(caught.value)
+    assert "--fresh" in str(caught.value)
+
+
+def test_existing_container_requires_volumes(monkeypatch: pytest.MonkeyPatch) -> None:
+    options = execution_options()
+    monkeypatch.setattr(build_recipe, "container_exists", Recorder(result=True))
+    monkeypatch.setattr(build_recipe, "mounted_destinations", Recorder(set()))
+    with pytest.raises(build_recipe.BuildError) as caught:
+        build_recipe.ensure_container(options)
+    assert "does not mount" in str(caught.value)

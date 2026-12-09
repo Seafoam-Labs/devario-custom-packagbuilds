@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Prove the two Electron 44 providers publish the same tree.
 
 `devario-libs/electron44` builds Electron from Chromium sources; `devario-libs/electron44-bin`
@@ -21,9 +20,10 @@ import os
 import shutil
 import subprocess
 import tempfile
-import unittest
+import types
 from pathlib import Path
-from typing import ClassVar, override
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_RECIPE = ROOT / "devario-libs/electron44/PKGBUILD"
@@ -162,121 +162,113 @@ def _numbers(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in version.split("."))
 
 
-class ElectronProviderLayout(unittest.TestCase):
-    # Shared fixtures: one srcdir with the payload archives, one pkgdir per recipe.
-    work: ClassVar[tempfile.TemporaryDirectory[str]]
-    srcdir: ClassVar[Path]
-    prebuilt: ClassVar[Path]
-    prebuilt_driver: ClassVar[Path]
-    source: ClassVar[Path]
+@pytest.fixture(scope="module")
+def layout(tmp_path_factory):
+    """Shared fixtures: one srcdir with the payload archives, one pkgdir per recipe."""
+    work = tmp_path_factory.mktemp("electron")
+    srcdir = work / "src"
+    (srcdir / "src/out/Release").mkdir(parents=True)
+    _archive(srcdir / "src/out/Release/dist.zip", PAYLOAD)
+    # The icon lives in the Electron checkout the source recipe builds in $srcdir/src.
+    (srcdir / "src/electron/default_app").mkdir(parents=True)
+    (srcdir / "src/electron/default_app/icon.png").write_text("PNG\n")
+    _archive(srcdir / DIST_ARCHIVE, PAYLOAD)
+    _archive(srcdir / CHROMEDRIVER_ARCHIVE, CHROMEDRIVER)
+    shutil.copy2(BIN_RECIPE.parent / "electron-launcher.sh", srcdir)
+    # The source recipe rewrites @ELECTRON@ in its prepare(), which builds Chromium.
+    launcher = (srcdir / "electron-launcher.sh").read_text()
+    (srcdir / "electron-launcher.sh").write_text(
+        launcher.replace("@ELECTRON@", RUNTIME)
+    )
 
-    @classmethod
-    @override
-    def setUpClass(cls) -> None:
-        cls.work = tempfile.TemporaryDirectory(prefix="devario-electron-")
-        cls.srcdir = Path(cls.work.name) / "src"
-        (cls.srcdir / "src/out/Release").mkdir(parents=True)
-        _archive(cls.srcdir / "src/out/Release/dist.zip", PAYLOAD)
-        # The icon lives in the Electron checkout the source recipe builds in $srcdir/src.
-        (cls.srcdir / "src/electron/default_app").mkdir(parents=True)
-        (cls.srcdir / "src/electron/default_app/icon.png").write_text("PNG\n")
-        _archive(cls.srcdir / DIST_ARCHIVE, PAYLOAD)
-        _archive(cls.srcdir / CHROMEDRIVER_ARCHIVE, CHROMEDRIVER)
-        shutil.copy2(BIN_RECIPE.parent / "electron-launcher.sh", cls.srcdir)
-        # The source recipe rewrites @ELECTRON@ in its prepare(), which builds Chromium.
-        launcher = (cls.srcdir / "electron-launcher.sh").read_text()
-        (cls.srcdir / "electron-launcher.sh").write_text(
-            launcher.replace("@ELECTRON@", RUNTIME)
-        )
-
-        cls.prebuilt = Path(cls.work.name) / "pkg-prebuilt"
-        cls.prebuilt_driver = Path(cls.work.name) / "pkg-prebuilt-driver"
-        cls.source = Path(cls.work.name) / "pkg-source"
-        for directory in (cls.prebuilt, cls.prebuilt_driver, cls.source):
-            directory.mkdir()
-        _package(BIN_RECIPE, f"{RUNTIME}-bin", cls.srcdir, cls.prebuilt,
-                 "prepare", f"package_{RUNTIME}-bin")
-        _package(BIN_RECIPE, f"{RUNTIME}-bin-chromedriver", cls.srcdir, cls.prebuilt_driver,
-                 f"package_{RUNTIME}-bin-chromedriver")
-        _package(SOURCE_RECIPE, RUNTIME, cls.srcdir, cls.source, "package")
-
-    @classmethod
-    @override
-    def tearDownClass(cls) -> None:
-        cls.work.cleanup()
-
-    def test_both_recipes_publish_the_same_runtime_name(self):
-        # Every path comparison below assumes one runtime name; a bump that moves only one
-        # recipe would otherwise silently compare electronNN against electronMM.
-        self.assertEqual(_variable(SOURCE_RECIPE, "pkgname"), RUNTIME)
-
-    def test_payload_tree_matches_the_source_recipe_byte_for_byte(self):
-        prebuilt = _tree(self.prebuilt, f"usr/lib/{RUNTIME}")
-        source = _tree(self.source, f"usr/lib/{RUNTIME}")
-        self.assertTrue(prebuilt)
-        self.assertEqual(prebuilt, source)
-
-    def test_sandbox_helper_stays_setuid_in_both_providers(self):
-        for pkgdir in (self.prebuilt, self.source):
-            helper = pkgdir / f"usr/lib/{RUNTIME}/chrome-sandbox"
-            self.assertTrue(helper.stat().st_mode & 0o4000, f"no setuid bit in {pkgdir.name}")
-
-    def test_launcher_matches_the_source_recipe(self):
-        prebuilt = self.prebuilt / f"usr/bin/{RUNTIME}"
-        source = self.source / f"usr/bin/{RUNTIME}"
-        self.assertEqual(prebuilt.read_bytes(), source.read_bytes())
-        self.assertNotIn(b"@ELECTRON@", prebuilt.read_bytes())
-        self.assertIn(f"name={RUNTIME}".encode(), prebuilt.read_bytes())
-        self.assertIn(b"/usr/lib/${name}/electron", prebuilt.read_bytes())
-
-    def test_license_entries_are_relative_links_into_the_payload(self):
-        for pkgdir, package in ((self.prebuilt, f"{RUNTIME}-bin"), (self.source, RUNTIME)):
-            licenses = pkgdir / "usr/share/licenses" / package
-            names = sorted(p.name for p in licenses.iterdir())
-            self.assertEqual(names, ["LICENSE", "LICENSES.chromium.html"])
-            for name in names:
-                link = licenses / name
-                self.assertTrue(link.is_symlink(), f"{link} is not a symlink")
-                self.assertTrue((link.parent / os.readlink(link)).is_file())
-
-    def test_icon_is_the_only_file_the_prebuilt_provider_omits(self):
-        prebuilt = set(_without_licenses(_tree(self.prebuilt, "usr")))
-        source = set(_without_licenses(_tree(self.source, "usr")))
-        self.assertEqual(source - prebuilt, {f"usr/share/pixmaps/{RUNTIME}.png"})
-        self.assertEqual(prebuilt - source, set())
-
-    def test_chromedriver_output_excludes_build_artifacts(self):
-        drivers = _tree(self.prebuilt_driver, "usr")
-        payload = _tree(self.prebuilt, "usr")
-        self.assertIn(f"usr/lib/{RUNTIME}/chromedriver", drivers)
-        self.assertIn(f"usr/share/licenses/{RUNTIME}-bin-chromedriver/LICENSE", drivers)
-        self.assertFalse(any(p.endswith(".debug") for p in drivers))
-        self.assertFalse(any(p in payload for p in drivers), "split outputs share a file")
-
-    def test_prebuilt_recipe_declares_the_electron44_provision(self):
-        fields = _srcinfo_fields(BIN_SRCINFO)
-        # The published metadata has to carry the version the recipe actually builds at, or
-        # the provides/conflicts entries below are a number nothing produces.
-        self.assertEqual(fields.get("pkgver"), [BIN_PKGVER])
-        self.assertIn(f"{RUNTIME}={BIN_PKGVER}", fields.get("provides", []))
-        self.assertIn(RUNTIME, fields.get("conflicts", []))
-        self.assertIn(f"{RUNTIME}-chromedriver={BIN_PKGVER}", fields.get("provides", []))
-        self.assertIn(f"{RUNTIME}-chromedriver", fields.get("conflicts", []))
-
-    def test_prebuilt_version_is_never_behind_the_source_recipe(self):
-        # Flipping an app to -bin must not downgrade it.
-        self.assertGreaterEqual(_numbers(BIN_PKGVER), _numbers(SOURCE_PKGVER))
-
-    def test_both_recipes_ship_the_same_launcher_source(self):
-        self.assertTrue(
-            filecmp.cmp(
-                BIN_RECIPE.parent / "electron-launcher.sh",
-                SOURCE_RECIPE.parent / "electron-launcher.sh",
-                shallow=False,
-            ),
-            "the two providers must ship the same launcher",
-        )
+    prebuilt = work / "pkg-prebuilt"
+    prebuilt_driver = work / "pkg-prebuilt-driver"
+    source = work / "pkg-source"
+    for directory in (prebuilt, prebuilt_driver, source):
+        directory.mkdir()
+    _package(BIN_RECIPE, f"{RUNTIME}-bin", srcdir, prebuilt,
+             "prepare", f"package_{RUNTIME}-bin")
+    _package(BIN_RECIPE, f"{RUNTIME}-bin-chromedriver", srcdir, prebuilt_driver,
+             f"package_{RUNTIME}-bin-chromedriver")
+    _package(SOURCE_RECIPE, RUNTIME, srcdir, source, "package")
+    return types.SimpleNamespace(srcdir=srcdir, prebuilt=prebuilt,
+                                 prebuilt_driver=prebuilt_driver, source=source)
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_both_recipes_publish_the_same_runtime_name():
+    # Every path comparison below assumes one runtime name; a bump that moves only one
+    # recipe would otherwise silently compare electronNN against electronMM.
+    assert _variable(SOURCE_RECIPE, "pkgname") == RUNTIME
+
+
+def test_payload_tree_matches_the_source_recipe_byte_for_byte(layout):
+    prebuilt = _tree(layout.prebuilt, f"usr/lib/{RUNTIME}")
+    source = _tree(layout.source, f"usr/lib/{RUNTIME}")
+    assert prebuilt
+    assert prebuilt == source
+
+
+def test_sandbox_helper_stays_setuid_in_both_providers(layout):
+    for pkgdir in (layout.prebuilt, layout.source):
+        helper = pkgdir / f"usr/lib/{RUNTIME}/chrome-sandbox"
+        assert helper.stat().st_mode & 0o4000, f"no setuid bit in {pkgdir.name}"
+
+
+def test_launcher_matches_the_source_recipe(layout):
+    prebuilt = layout.prebuilt / f"usr/bin/{RUNTIME}"
+    source = layout.source / f"usr/bin/{RUNTIME}"
+    assert prebuilt.read_bytes() == source.read_bytes()
+    assert b"@ELECTRON@" not in prebuilt.read_bytes()
+    assert f"name={RUNTIME}".encode() in prebuilt.read_bytes()
+    assert b"/usr/lib/${name}/electron" in prebuilt.read_bytes()
+
+
+def test_license_entries_are_relative_links_into_the_payload(layout):
+    for pkgdir, package in ((layout.prebuilt, f"{RUNTIME}-bin"), (layout.source, RUNTIME)):
+        licenses = pkgdir / "usr/share/licenses" / package
+        names = sorted(p.name for p in licenses.iterdir())
+        assert names == ["LICENSE", "LICENSES.chromium.html"]
+        for name in names:
+            link = licenses / name
+            assert link.is_symlink(), f"{link} is not a symlink"
+            assert (link.parent / os.readlink(link)).is_file()
+
+
+def test_icon_is_the_only_file_the_prebuilt_provider_omits(layout):
+    prebuilt = set(_without_licenses(_tree(layout.prebuilt, "usr")))
+    source = set(_without_licenses(_tree(layout.source, "usr")))
+    assert source - prebuilt == {f"usr/share/pixmaps/{RUNTIME}.png"}
+    assert prebuilt - source == set()
+
+
+def test_chromedriver_output_excludes_build_artifacts(layout):
+    drivers = _tree(layout.prebuilt_driver, "usr")
+    payload = _tree(layout.prebuilt, "usr")
+    assert f"usr/lib/{RUNTIME}/chromedriver" in drivers
+    assert f"usr/share/licenses/{RUNTIME}-bin-chromedriver/LICENSE" in drivers
+    assert not any(p.endswith(".debug") for p in drivers)
+    assert not any(p in payload for p in drivers), "split outputs share a file"
+
+
+def test_prebuilt_recipe_declares_the_electron44_provision():
+    fields = _srcinfo_fields(BIN_SRCINFO)
+    # The published metadata has to carry the version the recipe actually builds at, or
+    # the provides/conflicts entries below are a number nothing produces.
+    assert fields.get("pkgver") == [BIN_PKGVER]
+    assert f"{RUNTIME}={BIN_PKGVER}" in fields.get("provides", [])
+    assert RUNTIME in fields.get("conflicts", [])
+    assert f"{RUNTIME}-chromedriver={BIN_PKGVER}" in fields.get("provides", [])
+    assert f"{RUNTIME}-chromedriver" in fields.get("conflicts", [])
+
+
+def test_prebuilt_version_is_never_behind_the_source_recipe():
+    # Flipping an app to -bin must not downgrade it.
+    assert _numbers(BIN_PKGVER) >= _numbers(SOURCE_PKGVER)
+
+
+def test_both_recipes_ship_the_same_launcher_source():
+    assert filecmp.cmp(
+        BIN_RECIPE.parent / "electron-launcher.sh",
+        SOURCE_RECIPE.parent / "electron-launcher.sh",
+        shallow=False,
+    ), "the two providers must ship the same launcher"

@@ -1,8 +1,10 @@
 """Verify the lib32-libxcrypt splits cannot both own a path."""
+
 import subprocess
 import tempfile
-import unittest
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'devario-libs/lib32-libxcrypt'
@@ -13,11 +15,10 @@ MAIN = ('libcrypt.la', 'libcrypt.so', 'libcrypt.so.2', 'libcrypt.so.2.0.0',
 COMPAT = ('libcrypt.la', 'libcrypt.so', 'libcrypt.so.1', 'libcrypt.so.1.1.0')
 
 
-class SplitOwnership(unittest.TestCase):
-    def package(self, function, libraries):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        srcdir = Path(temp.name)
+@pytest.fixture
+def package(tmp_path):
+    def run(function, libraries):
+        srcdir = Path(tempfile.mkdtemp(dir=tmp_path))
         build = srcdir / ('build-libxcrypt' if function.endswith('libxcrypt')
                           else 'build-libxcrypt-compat')
         (build / 'lib').mkdir(parents=True)
@@ -36,19 +37,20 @@ class SplitOwnership(unittest.TestCase):
             raise AssertionError(result.stdout + result.stderr)
         return {str(path.relative_to(pkgdir)) for path in pkgdir.rglob('*') if path.is_file()}
 
-    def test_splits_share_no_path(self):
-        main = self.package('package_lib32-libxcrypt', MAIN)
-        compat = self.package('package_lib32-libxcrypt-compat', COMPAT)
-        self.assertTrue(main and compat)
-        self.assertEqual(main & compat, set())
-
-    def test_only_the_main_split_ships_the_libtool_archive(self):
-        main = self.package('package_lib32-libxcrypt', MAIN)
-        compat = self.package('package_lib32-libxcrypt-compat', COMPAT)
-        self.assertIn('usr/lib32/libcrypt.la', main)
-        self.assertNotIn('usr/lib32/libcrypt.la', compat)
-        self.assertEqual(compat, {'usr/lib32/libcrypt.so.1', 'usr/lib32/libcrypt.so.1.1.0'})
+    return run
 
 
-if __name__ == '__main__':
-    unittest.main()
+def test_splits_share_no_path(package):
+    main = package('package_lib32-libxcrypt', MAIN)
+    compat = package('package_lib32-libxcrypt-compat', COMPAT)
+    assert main
+    assert compat
+    assert main & compat == set()
+
+
+def test_only_the_main_split_ships_the_libtool_archive(package):
+    main = package('package_lib32-libxcrypt', MAIN)
+    compat = package('package_lib32-libxcrypt-compat', COMPAT)
+    assert 'usr/lib32/libcrypt.la' in main
+    assert 'usr/lib32/libcrypt.la' not in compat
+    assert compat == {'usr/lib32/libcrypt.so.1', 'usr/lib32/libcrypt.so.1.1.0'}
