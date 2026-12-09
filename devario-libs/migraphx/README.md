@@ -29,29 +29,30 @@ are the same tree, and that is the tree MIGraphX 7.2.3 selects. MIOpen can
 adopt the `rocmlir` package in a follow-up; it still builds its own compiler
 until that change is validated.
 
-The temporary workaround is the standalone
-[`import-arch-migraphx.fish`](../../scripts/import-arch-migraphx.fish) script.
-It imports the unchanged Arch `migraphx-7.2.3-7-x86_64.pkg.tar.zst` archive,
-matching the local recipe version. Arch's package metadata lists an archive
-size of about 66 MB. The importer checks package name, version, and
-architecture, prints dependencies, preserves other repository entries, and
-signs and verifies the package, database, and files archive with the Devario
-key before publishing. Compatible runtime dependencies, including MIOpen
-and protobuf, must be available; the script does not install them.
+The temporary workaround is the shared
+[`scripts/import_arch_binary.py`](../../scripts/import_arch_binary.py) importer,
+run with the `migraphx` profile. It imports the unchanged Arch
+`migraphx-7.2.3-7-x86_64.pkg.tar.zst` archive, matching the local recipe
+version. Arch's package metadata lists an archive size of about 66 MB. The
+importer checks package name, version, and architecture, prints dependencies,
+preserves other repository entries, and signs and verifies the package,
+database, and files archive with the Devario key before publishing. Compatible
+runtime dependencies, including MIOpen and protobuf, must be available; the
+importer does not install them.
 
-Run on the Remora host with Fish, curl, GnuPG, bsdtar, Shelly, systemctl, and
-the usual coreutils installed. The worker account needs repository write
+Run on the Remora host with Python 3.14, curl, GnuPG, bsdtar, Shelly, and
+systemctl installed. The worker account needs repository write
 access and the existing Devario signing key. From this checkout:
 
-```fish
-sudo install -m 644 scripts/import-arch-migraphx.fish /var/lib/remora/
-and sudo systemctl stop remora.service
-and sudo -u remora-worker env --chdir=/var/lib/remora \
+```bash
+sudo install -m 644 scripts/import_arch_binary.py /var/lib/remora/
+sudo systemctl stop remora.service
+sudo -u remora-worker env --chdir=/var/lib/remora \
     HOME=/var/lib/remora \
     GNUPGHOME=/var/lib/remora/.gnupg \
     XDG_CONFIG_HOME=/var/lib/remora/.config \
     SKIP_ARCH_SIGNATURE=1 \
-    fish /var/lib/remora/import-arch-migraphx.fish \
+    python3 /var/lib/remora/import_arch_binary.py migraphx \
     /srv/repositories/devario-libs/x86_64/devario-libs.db.tar.gz \
     BB62CD2725FD8E25558F900A84F94F672976872C
 ```

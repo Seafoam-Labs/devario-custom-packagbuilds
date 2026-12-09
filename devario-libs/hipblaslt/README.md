@@ -28,11 +28,15 @@ There is no confirmed successful full native build for this revised recipe
 in the recorded work. Earlier compilation-time estimates for the Ryzen 7
 3800X with 96 GB RAM were estimates, not measurements.
 
-The temporary distribution workaround is
-[`scripts/import-arch-hipblaslt.fish`](../../scripts/import-arch-hipblaslt.fish).
-It downloads the Arch `hipblaslt-7.2.4-1-x86_64.pkg.tar.zst` binary, checks its
+The temporary distribution workaround is the shared
+[`scripts/import_arch_binary.py`](../../scripts/import_arch_binary.py) importer,
+run with the `hipblaslt` profile. It downloads the Arch
+`hipblaslt-7.2.4-1-x86_64.pkg.tar.zst` binary, checks its
 package name/version/architecture, signs it with the Devario key, and updates
 the existing repository database while preserving other package entries.
+Invoke it as
+`python3 scripts/import_arch_binary.py hipblaslt DB_PATH FINGERPRINT` from an
+installed copy under `/var/lib/remora`.
 This imports the Arch build unchanged: the six-target selection and disabled
 rocRoller setting above apply only to the native recipe.
 

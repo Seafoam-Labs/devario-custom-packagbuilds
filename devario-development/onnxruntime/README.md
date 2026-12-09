@@ -73,8 +73,9 @@ the generated CUDA architecture flags.
 
 ## Temporary Arch binary import
 
-[`scripts/import-arch-onnxruntime.fish`](../../scripts/import-arch-onnxruntime.fish)
-imports exactly the six packages listed above, pinned to Arch `1.29.0-3`.
+[`scripts/import_arch_binary.py`](../../scripts/import_arch_binary.py) with the
+`onnxruntime` profile imports exactly the six packages listed above, pinned to
+Arch `1.29.0-3`.
 Downloads total about 905 MB and are cached for resumable retries. Dependencies
 are printed for review but are not imported automatically. All six alternatives
 can be hosted in one repository; clients choose their backend according to the
@@ -92,16 +93,16 @@ Run these commands on the Remora host, from this checkout. The example uses
 path if this host publishes ONNX Runtime elsewhere (including `devario-libs`),
 and use its actual `.gz`, `.xz`, or `.zst` suffix.
 
-```fish
+```bash
 sudo systemctl stop remora.service
-sudo install -o remora-worker -m 0644 scripts/import-arch-onnxruntime.fish /var/lib/remora/import-arch-onnxruntime.fish
+sudo install -m 0644 scripts/import_arch_binary.py /var/lib/remora/import_arch_binary.py
 
 sudo -u remora-worker env --chdir=/var/lib/remora \
     HOME=/var/lib/remora \
     GNUPGHOME=/var/lib/remora/.gnupg \
     XDG_CONFIG_HOME=/var/lib/remora/.config \
     SKIP_ARCH_SIGNATURE=1 \
-    fish /var/lib/remora/import-arch-onnxruntime.fish \
+    python3 /var/lib/remora/import_arch_binary.py onnxruntime \
     /srv/repositories/devario-development/x86_64/devario-development.db.tar.gz \
     BB62CD2725FD8E25558F900A84F94F672976872C
 ```
@@ -112,7 +113,7 @@ Either way, the script checks each archive's package name, version, and
 architecture, signs all six unchanged archives with the supplied Devario key,
 and builds and verifies signed `.db` and `.files` archives before publishing.
 The worker account must have repository write access and access to that signing
-key. The script requires Fish, curl, GPG, bsdtar, Shelly, systemctl, and coreutils.
+key. The script requires Python 3.14, curl, GPG, bsdtar, Shelly, and systemctl.
 Allow several GB of free space for the download cache and repository staging.
 
 Keep other repository writers and mirror syncs paused during import. Publication

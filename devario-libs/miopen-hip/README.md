@@ -25,29 +25,30 @@ build now happens once in `rocmlir`, not on every MIOpen pkgrel. Measure the
 remaining MIOpen build and validate the installed package with representative
 model compilation and inference on the retained GPUs.
 
-Use [`import-arch-miopen-hip.fish`](../../scripts/import-arch-miopen-hip.fish)
-to import `miopen-hip-7.2.4-1-x86_64.pkg.tar.zst` from the Arch Linux Archive.
+Use the shared [`scripts/import_arch_binary.py`](../../scripts/import_arch_binary.py)
+importer with the `miopen-hip` profile to import
+`miopen-hip-7.2.4-1-x86_64.pkg.tar.zst` from the Arch Linux Archive.
 The package is pinned to the recipe's ROCm version, rather than following
 whatever version happens to be latest. The Arch archive is about 291 MB and
 is imported unchanged, so its GPU targets and build options remain Arch's.
 Its ROCm dependencies must already be available at compatible versions; the
-script prints the declared dependencies but does not install or rebuild them.
+importer prints the declared dependencies but does not install or rebuild them.
 
-Run on the Remora host with Fish, curl, GnuPG, bsdtar,
-Shelly, systemctl, and the usual coreutils installed. The worker account must
+Run on the Remora host with Python 3.14, curl, GnuPG, bsdtar,
+Shelly, and systemctl installed. The worker account must
 have write access to the repository and access to the existing Devario signing
-key. This is a standalone script; Remora's SQLite state and build status are
+key. This is a standalone tool; Remora's SQLite state and build status are
 managed separately by the DB admin. From this repository checkout, run:
 
-```fish
-sudo install -m 644 scripts/import-arch-miopen-hip.fish /var/lib/remora/
-and sudo systemctl stop remora.service
-and sudo -u remora-worker env --chdir=/var/lib/remora \
+```bash
+sudo install -m 644 scripts/import_arch_binary.py /var/lib/remora/
+sudo systemctl stop remora.service
+sudo -u remora-worker env --chdir=/var/lib/remora \
     HOME=/var/lib/remora \
     GNUPGHOME=/var/lib/remora/.gnupg \
     XDG_CONFIG_HOME=/var/lib/remora/.config \
     SKIP_ARCH_SIGNATURE=1 \
-    fish /var/lib/remora/import-arch-miopen-hip.fish \
+    python3 /var/lib/remora/import_arch_binary.py miopen-hip \
     /srv/repositories/devario-libs/x86_64/devario-libs.db.tar.gz \
     BB62CD2725FD8E25558F900A84F94F672976872C
 ```
