@@ -1,6 +1,6 @@
 pkgbase = frei0r-plugins
 	pkgdesc = Collection of video effect plugins
-	pkgver = 3.8.0
+	pkgver = 3.8.1
 	pkgrel = 1
 	url = https://frei0r.dyne.org/
 	arch = x86_64
@@ -14,8 +14,8 @@ pkgbase = frei0r-plugins
 	depends = libglvnd
 	depends = libstdc++
 	depends = opencv
-	source = git+https://github.com/dyne/frei0r#tag=v3.8.0
+	source = git+https://github.com/dyne/frei0r#tag=v3.8.1
 	validpgpkeys = 6113D89CA825C5CEDD02C87273B35DA54ACB7D10
-	b2sums = d48369071ffb017b942d2ed336aa2798f21558719a3706f4ba5260bb19ac6dea2ab08a65fffbebb1ba9c73ca4ace981c5c680ab5e3fd5136eb97160a0d2d35e8
+	b2sums = c940ab3f7d23baf60afc3dce11d45c82e7e5c29e8e902541ff854913e7fa9c1eec2ca7c61b5fa6bf952f2cffcd63c1b0b33d381c0313f296e68fa834906f56bb
 
 pkgname = frei0r-plugins
