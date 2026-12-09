@@ -1,0 +1,22 @@
+pkgbase = node-gyp
+	pkgdesc = Node.js native addon build tool
+	pkgver = 13.2.0
+	pkgrel = 1
+	url = https://github.com/nodejs/node-gyp
+	arch = any
+	license = MIT
+	checkdepends = python
+	makedepends = git
+	makedepends = jq
+	makedepends = npm
+	depends = nodejs
+	depends = nodejs-nopt
+	depends = semver
+	optdepends = gcc: to build C++ modules
+	optdepends = make: to build C++ modules
+	optdepends = python: to build C++ modules
+	options = !emptydirs
+	source = git+https://github.com/nodejs/node-gyp.git#tag=v13.2.0
+	b2sums = bc4ac677d866f2879ff6d1787e7b7b47d9931d3c10ddf02dfc87e8805d5cacf6deac3df62fad6ae51af7351dbc339caebc5b8a12d05395765dd1ff1dc946ff81
+
+pkgname = node-gyp
