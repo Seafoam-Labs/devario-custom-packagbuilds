@@ -1,6 +1,6 @@
 pkgbase = python-sentry_sdk
 	pkgdesc = The official Python SDK for Sentry.io
-	pkgver = 3.0.2
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://sentry.io/for/python
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = python-sentry_sdk
 	optdepends = python-tornado: adds support for the Tornado Web Framework
 	optdepends = python-pure-eval: for richer stacktraces & additional variables
 	optdepends = python-executing: for richer stacktraces & better function names
-	source = python-sentry_sdk-3.0.2.tar.gz::https://github.com/getsentry/sentry-python/archive/refs/tags/3.0.2.tar.gz
-	sha256sums = e7c643f679a593080f8e95b0592963ff6cdc4abe8e8c2facab6c192c4d5a1f03
+	source = python-sentry_sdk-3.1.0.tar.gz::https://github.com/getsentry/sentry-python/archive/refs/tags/3.1.0.tar.gz
+	sha256sums = 6d5d07031da921d2276f4d1d0cb24e6adacd0df0328b5f30b508372263621024
 
 pkgname = python-sentry_sdk
