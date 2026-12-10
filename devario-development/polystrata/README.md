@@ -48,14 +48,14 @@ On x86-64 Linux with an NVIDIA driver 580 or newer, upstream's `setup.py` first
 tries a ready-made CUDA 13 engine rather than compiling. Its release asset is
 named after a hash of the engine and vision sources in the checkout, so the
 packaged tree has to be the exact tagged source. For this pin the release
-publishes `strata-poly-linux-x64-cuda13-7c16e2d38bef8f3b.tar.gz`, alongside the
-HIP builds `strata-poly-linux-x64-hip-{igpu,rdna1,rdna2,rdna3,rdna4}-12b1aa6eb62bc3af.tar.gz`.
+publishes `strata-poly-linux-x64-cuda13-3a6089fcbb7c60ba.tar.gz`, alongside the
+HIP builds `strata-poly-linux-x64-hip-{igpu,rdna1,rdna2,rdna3,rdna4}-71eddb27e6111acd.tar.gz`.
 That suffix is not a checksum of the archive and the recipe does not download
 any of these assets — the package ships the source snapshot and lets
 `setup.py` pick the right engine at first run. An earlier pin
 (`v0.2.20-poly.6`) was verified to replay `terminal/setup.py:source_hash()` to
 the published pair hash; that check has not been replayed for
-`v0.2.20-poly.12`, so the first run may compile the engine locally instead of
+`v0.2.20-poly.13`, so the first run may compile the engine locally instead of
 fetching the prebuilt one. Run the check after a version bump if you want the
 first run to skip the compile; with a mismatch upstream falls back to building
 the engine for your card.
@@ -95,9 +95,9 @@ happens when the user runs `polystrata`, not during the build.
 3. Regenerate the metadata file: `printf 'y\n' | shelly build --makesrcinfo
    PKGBUILD >.SRCINFO`.
 
-Sources: [PolyStrata v0.2.20-poly.12](https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.12),
-[terminal quick start](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.12/docs/TERMINAL_QUICKSTART.md),
-[install notes](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.12/docs/INSTALL.md).
+Sources: [PolyStrata v0.2.20-poly.13](https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.13),
+[terminal quick start](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.13/docs/TERMINAL_QUICKSTART.md),
+[install notes](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.13/docs/INSTALL.md).
 Upstream is MIT licensed; the recipe files are 0BSD (see `REUSE.toml`), and
 `polystrata.sh` is the AUR launcher with one local change: the
 unmanaged-directory guard exits instead of running that folder's `setup.sh`.
