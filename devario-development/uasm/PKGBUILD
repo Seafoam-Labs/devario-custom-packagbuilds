@@ -4,7 +4,7 @@
 # Contributor: Dan Bryant <$(base64 --decode <<<VanVzdGRhbjk2QGdtYWlsLmNvbQo=)>
 
 pkgname=uasm
-pkgver=2.60
+pkgver=2.61
 pkgrel=1
 pkgdesc='A MASM-compatible assembler'
 arch=(x86_64)
@@ -24,16 +24,16 @@ depends=(glibc sh sed)
 makedepends=(git)
 options=(!makeflags)
 source=(
-  "$pkgname::git+https://github.com/Terraspace/UASM#tag=v2.60"
+  "$pkgname::git+https://github.com/Terraspace/UASM#tag=v2.61"
   'uasm_extended_guide_v2.57.pdf::https://www.terraspace.co.uk/uasm257_ext.pdf'
   uasm-nocolor
   repro-date.patch
 )
-sha512sums=('6bc90c2afbf27d6d5fb315768b975d9d4822a07609e6c52fecba32fa663f4a575f41069223a2f7d959343a68d44dc9791f49c50c03528875ced828d1a4687172'
+sha512sums=('cc9e6aa2694cf33fd2176859af6fa0c357756df56391edb660f25cec6c132573bfe708663d4045517573200c11f8cff66be847953ba9ddea48bf209b4391a9eb'
             'e3b15a17d5ba753fe859fbff5cfda2c5c1d5209d9651e136d00989d41472e281023840b6dc2b0b96de554a659f5594f067c45d620f67296e60fd474a659b2c5d'
             '6099e122db071419e2158f37611726d6e2d9a73a0a6966320c8b7cd0621730df52078eaec70ab03358a40aece7b3312072370ba864cfd7f00f92c791ef98f0ca'
             '194f922ed137b679af2a4b86916cd0a9b613ad9c57617212b9dfe0900bd2f9726f59d4cde8e323de4ff573e5ff670ecb1321642fa69d61598e7266ae82579457')
-b2sums=('2b3c9c7b1b8a85eb8bb04fdb267d3e38c80f399dfc2934fc08738fade028e8fdf1a2b47dac1506df014f417e06def76815fe5d28ec12e6f1f258ccb253a6b093'
+b2sums=('9ca5349384f1bf59bec2c10e34928425c3cab5ebba13c0e834c51c204f8aea88282a651ab78a1c245e440a121c90125e3ba8d61ca347e6e5b9a0dc04a64a97dc'
             'bf2e64b1bbddc6ba7f1cd2b88655168643f60e467f97eb28cd8b2083a7e623c9b801fc38bb7856f00b070057c024de8bf496cc2cf952f172ead20e44e66471d2'
             '29f03fede4f03363b106afe2a502c45b3ef8dcf5ae681f5e0f495908c83309f34b9f6fc663976814f03d3a73e4ca62762963caaa4c96a6c36b0c4ad806b1e1db'
             '385b460bed0ce2ba99bdbf545995bf30f43d993add687c27c58625d5bd18a2a1ef35f9076d8f0d79565b6702fca24f9247409b0df694e92bf76f84d55818de36')
