@@ -1,6 +1,6 @@
 pkgbase = python-uvloop
 	pkgdesc = Ultra fast asyncio event loop
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/MagicStack/uvloop
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = python-uvloop
 	depends = glibc
 	depends = python
 	depends = libuv
-	source = git+https://github.com/MagicStack/uvloop.git#tag=v0.23.0
-	b2sums = a98e93ad7c2beeaf2cb5c31ae699dc8ef11c5deba1999222085877a813cf032e201b5d495a5f5cd3f853050a66f08623b5e18d9816b774909102598020eeb002
+	source = git+https://github.com/MagicStack/uvloop.git#tag=v0.24.0
+	b2sums = 8df551ed4c3ef214ce303755abd6ffca9ca211b7c45067e8ae0e417eda0bb4031c8163903e70ae93eef7a66910b3c6c1ae645209e2ce61b82685e2e2f548be9c
 
 pkgname = python-uvloop
