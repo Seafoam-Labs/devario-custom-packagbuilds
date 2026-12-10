@@ -1,6 +1,6 @@
 pkgbase = go-tools
 	pkgdesc = Developer tools for the Go programming language
-	pkgver = 0.53.0
+	pkgver = 0.54.0
 	pkgrel = 1
 	epoch = 4
 	url = https://golang.org/
@@ -9,7 +9,7 @@ pkgbase = go-tools
 	makedepends = git
 	makedepends = go>=1.26.0
 	depends = glibc
-	source = go-tools::git+https://go.googlesource.com/tools#tag=v0.53.0
-	sha256sums = a69f4ec7b9e79daf70194168d6b212207156d7723bec4c0c01242739e2645b6b
+	source = go-tools::git+https://go.googlesource.com/tools#tag=v0.54.0
+	sha256sums = 68247735ed2702e87133c33186fa37a186b73a1c50f706910cf863afb5a3a7ab
 
 pkgname = go-tools
