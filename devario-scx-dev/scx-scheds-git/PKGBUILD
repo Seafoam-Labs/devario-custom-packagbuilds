@@ -9,7 +9,7 @@ _mode=release-dist
 pkgname=scx-scheds-git
 _gitname=scx
 pkgver=1.1.5.devario.10.r0.g28479fb7b
-pkgrel=2
+pkgrel=3
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
 arch=('x86_64')
@@ -45,7 +45,6 @@ c87e03e110b1f58ccfb731214a465260e392c044 # scx_flow: bump to 5.3.10
 924713a811651294c3716a2edda1a99b01164b16 # scx_flow: bump to 5.3.11
 607d6df77a091a6039c940861e58d1e10e6ba899 # scx_flow: bump to 5.3.12
 88b4cedf070bf93d9ec6059c22cc5d440dd91a53 # scx_cake: Replace IRQ sink polling with event-driven BPF detection (v1.4.6)
-39897b8baf8b867bcf570153697fa41caefc173e # Cargo: update dependencies to latest versions
 )
 
 _reverts=(
