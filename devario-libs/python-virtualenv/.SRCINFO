@@ -1,6 +1,6 @@
 pkgbase = python-virtualenv
 	pkgdesc = Virtual Python Environment builder
-	pkgver = 21.17.2
+	pkgver = 21.17.3
 	pkgrel = 1
 	url = https://virtualenv.pypa.io
 	arch = any
@@ -26,7 +26,7 @@ pkgbase = python-virtualenv
 	conflicts = virtualenv
 	replaces = virtualenv
 	options = !makeflags
-	source = python-virtualenv::git+https://github.com/pypa/virtualenv#tag=21.17.2
+	source = python-virtualenv::git+https://github.com/pypa/virtualenv#tag=21.17.3
 	source = no-llm-crap.patch
 	sha512sums = SKIP
 	sha512sums = 9d198995dabe340d905d63d8bd372980223033155956c522479537f26a93c83149b0a323e81abf8de0e31decd6e1f6063aae3be1f5200f872901d81acefa063e
