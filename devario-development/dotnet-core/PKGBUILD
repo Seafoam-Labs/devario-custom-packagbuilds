@@ -20,7 +20,7 @@ pkgname=(
  aspnet-targeting-pack
  dotnet-source-built-artifacts
 )
-pkgver=11.0.0.sdk100
+pkgver=11.0.1.sdk101
 pkgrel=1
 arch=(x86_64)
 url=https://dotnet.microsoft.com
@@ -51,8 +51,8 @@ options=(
   !lto
   staticlibs
 )
-source=(git+https://github.com/dotnet/dotnet.git#tag=v${pkgver/.*.sdk/.0.})
-b2sums=('2d56922d7853f7c24e6db4acd4b2b0071942d755d4c23e3aa4e679e219ad53c2eafd3ef3e7c79636734dbee10cb1a779188c348c9b3260fea6e75b0b853c8591')
+source=(git+https://github.com/dotnet/dotnet.git#tag=v11.0.101)
+b2sums=('769268c3c6153e7b351d150e4056b2126f64f22cee4141f721c785c95608b707e966e3230c405fa2902e6aebd8d4d0725eec8b706431cea1d7644800f484747e')
 
 prepare() {
   cd dotnet
