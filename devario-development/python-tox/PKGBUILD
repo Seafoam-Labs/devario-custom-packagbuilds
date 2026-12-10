@@ -6,7 +6,7 @@
 
 pkgname=python-tox
 _name="${pkgname#python-}"
-pkgver=4.67.21
+pkgver=4.68.3
 pkgrel=1
 pkgdesc='Python virtualenv management and testing tool'
 arch=('any')
@@ -46,7 +46,7 @@ optdepends=(
   'python-re-assert: for pytest plugin to test tox and its plugins'
 )
 source=("git+$_url.git#tag=$pkgver")
-sha512sums=('8bccd2d4e97938768ef66225f9bbab6725eb7a43c7e58baad8f4fefc043eb0085e11b00e51d12c93037ea357cc674bd42ae0d1d6323fa2f5e21ecd875c4b317b')
+sha512sums=('a2d17a2a72551777f6fa49284e4ade6d2cc8ad97a18622fb34996d3810e3a7e9ce9cb5c68de6e03a99cd97f7353ca46f6f1268a0cf3b5b38a3824fe39c47f530')
 
 build() {
   cd $_name

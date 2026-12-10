@@ -1,6 +1,6 @@
 pkgbase = python-tox
 	pkgdesc = Python virtualenv management and testing tool
-	pkgver = 4.67.21
+	pkgver = 4.68.3
 	pkgrel = 1
 	url = https://tox.readthedocs.io
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = python-tox
 	optdepends = python-pytest: for pytest plugin to test tox and its plugins
 	optdepends = python-pytest-mock: for pytest plugin to test tox and its plugins
 	optdepends = python-re-assert: for pytest plugin to test tox and its plugins
-	source = git+https://github.com/tox-dev/tox.git#tag=4.67.21
-	sha512sums = 8bccd2d4e97938768ef66225f9bbab6725eb7a43c7e58baad8f4fefc043eb0085e11b00e51d12c93037ea357cc674bd42ae0d1d6323fa2f5e21ecd875c4b317b
+	source = git+https://github.com/tox-dev/tox.git#tag=4.68.3
+	sha512sums = a2d17a2a72551777f6fa49284e4ade6d2cc8ad97a18622fb34996d3810e3a7e9ce9cb5c68de6e03a99cd97f7353ca46f6f1268a0cf3b5b38a3824fe39c47f530
 
 pkgname = python-tox
