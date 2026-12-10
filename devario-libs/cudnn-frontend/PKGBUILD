@@ -1,7 +1,7 @@
 # Maintainer: Torsten Keßler <tpkessler@archlinux.org>
 pkgbase=cudnn-frontend
 pkgname=(${pkgbase} python-${pkgbase})
-pkgver=1.34.0
+pkgver=1.35.0
 pkgrel=1
 pkgdesc="Modern, open-source entry point to the cuDNN library"
 arch=("x86_64")
@@ -21,9 +21,9 @@ makedepends=(
 	python-wheel
 	python-setuptools
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/NVIDIA/cudnn-frontend/archive/refs/tags/v1.34.0.tar.gz"
+source=("$pkgname-$pkgver.tar.gz::https://github.com/NVIDIA/cudnn-frontend/archive/refs/tags/v1.35.0.tar.gz"
 	pyproject.patch)
-sha256sums=('d8a61517d3e25fa2938d15f61d542ffe35b2f8f94aec96ebf80b985b42602fbe'
+sha256sums=('45074c3c1c12c9c6efaba5de9c1716a35f99bf5ab36a2786f2d9b420fbcc3b44'
             'c3dc200fbe963e9362f054590ba02958f12942731d752b79b41327efb357abc7')
 
 prepare() {
