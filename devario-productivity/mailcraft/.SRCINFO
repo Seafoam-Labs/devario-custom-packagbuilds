@@ -1,6 +1,6 @@
 pkgbase = mailcraft
 	pkgdesc = Native mail, calendar, contacts and tasks program written in Rust
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://github.com/UCS-Care-Group/mailcraft
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = mailcraft
 	optdepends = xdg-utils: opening attachments with xdg-open
 	optdepends = gnome-keyring: Secret Service for remembered sign-ins (or any other provider)
 	options = !lto
-	source = git+https://github.com/UCS-Care-Group/mailcraft.git#tag=v0.17.0
+	source = git+https://github.com/UCS-Care-Group/mailcraft.git#tag=v0.17.1
 	b2sums = SKIP
 
 pkgname = mailcraft
