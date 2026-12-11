@@ -1,6 +1,6 @@
 pkgbase = s2n-tls
 	pkgdesc = A C99 implementation of the TLS/SSL protocols that is designed to be simple, small, fast, and with security as a priority
-	pkgver = 1.7.15
+	pkgver = 1.7.16
 	pkgrel = 1
 	url = https://github.com/aws/s2n-tls
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = s2n-tls
 	provides = s2n
 	conflicts = s2n
 	replaces = s2n
-	source = https://github.com/aws/s2n-tls/archive/refs/tags/v1.7.15.tar.gz
-	b2sums = 028cb0cf0a7ebb11d38080610b1c09d3018b3bc79ad2b14417b6527f5f0485f8ed0f880f272cc1ddcab4ac58aa826db003a127574c9536304d1ab535b7bb36a9
+	source = https://github.com/aws/s2n-tls/archive/refs/tags/v1.7.16.tar.gz
+	b2sums = 98698aa286a95e789eb35b6f822ef14ed526073a7b62b0cfb9b82e61185f56e34693ce5885ce27868f5ff5142be6ae85ff315e430e6539617ce8969b235c8e27
 
 pkgname = s2n-tls
