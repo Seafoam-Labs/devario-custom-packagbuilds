@@ -1,6 +1,6 @@
 pkgbase = docker
 	pkgdesc = Pack, ship and run any application as a lightweight container
-	pkgver = 29.10.1
+	pkgver = 29.10.2
 	pkgrel = 1
 	epoch = 1
 	url = https://www.docker.com/
@@ -28,12 +28,12 @@ pkgbase = docker
 	optdepends = pigz: parallel gzip compressor support
 	optdepends = docker-buildx: extended build capabilities
 	options = !lto
-	source = git+https://github.com/docker/cli.git#tag=v29.10.1
-	source = git+https://github.com/moby/moby.git#tag=docker-v29.10.1
+	source = git+https://github.com/docker/cli.git#tag=v29.10.2
+	source = git+https://github.com/moby/moby.git#tag=docker-v29.10.2
 	source = git+https://github.com/krallin/tini.git#commit=de40ad007797e0dcd8b7126f27bb87401d224240
 	source = docker.sysusers
-	sha256sums = 175faca0230cba4d444b157f0c085c35c3db8bd6d45e1b3f46223d44b63abacc
-	sha256sums = ae8e1dcb50b800ba70c4ec261027334dac268d46aa8bae4d41139ab7f332446a
+	sha256sums = 4d738f58d39c58fa4320bb31a71f653f25ede228f646bfe73e384c36b8fc2000
+	sha256sums = 41b1801c3d760892aaf304b213b917c42e973e1b1c339e3f3d130f487ce0530a
 	sha256sums = 28a6641d508f60d47315efb3c85d97360188750a45bd6d3c8737d3f1a2b44121
 	sha256sums = 541826011a9836d05a2f42293d5f1beadf2ca8d89fb604487d61a013505678eb
 
