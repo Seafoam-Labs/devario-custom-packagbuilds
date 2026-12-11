@@ -1,7 +1,7 @@
 pkgbase = protonup-qt
 	pkgdesc = Install and manage GE-Proton, Luxtorpeda & more for Steam, Lutris and Heroic
 	pkgver = 2.16.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://davidotek.github.io/protonup-qt
 	arch = any
 	license = GPL-3.0-or-later
@@ -35,6 +35,8 @@ pkgbase = protonup-qt
 	optdepends = xxd: required for SteamTinkerLaunch
 	optdepends = yad: required for SteamTinkerLaunch
 	source = protonup-qt-2.16.0.tar.gz::https://github.com/DavidoTek/ProtonUp-Qt/archive/refs/tags/v2.16.0.tar.gz
+	source = platform-theme.patch
 	sha256sums = e09435bdec57818af41fedbe17eac4a838bb33915eeff95c13302de37df5ab89
+	sha256sums = 4d574c2e2423a2223e061bbf9998550bac6a73419d2aa6fa8f3d129b41b67d44
 
 pkgname = protonup-qt

@@ -2,7 +2,7 @@
 pkgname=protonup-qt
 _app_id=net.davidotek.pupgui2
 pkgver=2.16.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Install and manage GE-Proton, Luxtorpeda & more for Steam, Lutris and Heroic"
 arch=('any')
 url="https://davidotek.github.io/protonup-qt"
@@ -42,8 +42,17 @@ optdepends=(
   'xxd: required for SteamTinkerLaunch'
   'yad: required for SteamTinkerLaunch'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/DavidoTek/ProtonUp-Qt/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e09435bdec57818af41fedbe17eac4a838bb33915eeff95c13302de37df5ab89')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/DavidoTek/ProtonUp-Qt/archive/refs/tags/v$pkgver.tar.gz"
+        'platform-theme.patch')
+sha256sums=('e09435bdec57818af41fedbe17eac4a838bb33915eeff95c13302de37df5ab89'
+            '4d574c2e2423a2223e061bbf9998550bac6a73419d2aa6fa8f3d129b41b67d44')
+
+prepare() {
+  cd "ProtonUp-Qt-$pkgver"
+  # Keep the configured Qt platform theme's style/palette in the auto-detect
+  # branch instead of forcing Fusion (cf. upstream issue #94).
+  patch -Np1 -i ../platform-theme.patch
+}
 
 build() {
   cd "ProtonUp-Qt-$pkgver"

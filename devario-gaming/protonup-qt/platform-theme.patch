@@ -1,0 +1,33 @@
+Subject: [PROTONUP-QT] util: defer to the Qt platform theme in the "system" branch
+
+apply_dark_theme() forces the Fusion style and a standard palette in the
+auto-detect (theme = system) branch unless DESKTOP_SESSION looks like Plasma.
+On desktops driven by a Qt platform theme plugin (QT_QPA_PLATFORMTHEME: kde,
+gtk3, qt5ct/qt6ct, qtengine, ...) that startup style/palette is authoritative,
+so overriding it makes the app ignore the configured theme stack (upstream
+issue #94: a Kvantum-based dark theme is defeated). Treat a configured
+platform theme like the existing Plasma no-op case. Explicit ProtonUp-Qt
+theme choices (light/dark/steam) still win; only the auto branch changes.
+
+--- a/pupgui2/util.py
++++ b/pupgui2/util.py
+@@ -114,6 +114,10 @@
+         app.setStyleSheet(stylesheet.decode('utf-8'))
+     else:
+         is_plasma = 'plasma' in os.environ.get('DESKTOP_SESSION', '')
++        # A configured Qt platform theme (kde, gtk3, qt5ct/qt6ct, qtengine, ...)
++        # has already applied its style and palette at startup. Defer to it, as
++        # the Plasma case below does, instead of forcing Fusion over it.
++        has_platform_theme = bool(os.environ.get('QT_QPA_PLATFORMTHEME', ''))
+         darkmode_enabled = False
+         try:
+             ret = subprocess.run(['gsettings', 'get', 'org.gnome.desktop.interface', 'color-scheme'], capture_output=True).stdout.decode('utf-8').strip().strip("'")
+@@ -125,7 +129,7 @@
+                     darkmode_enabled = True
+         except:
+             pass
+-        if not is_plasma:
++        if not is_plasma and not has_platform_theme:
+             app.setStyle('Fusion')
+             if darkmode_enabled:
+                 app.setPalette(PALETTE_DARK())
