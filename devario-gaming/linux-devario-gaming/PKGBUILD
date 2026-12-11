@@ -23,7 +23,7 @@ _minor=8
 # tag of this channel.
 _channel=gaming
 # Release number N of the devario[-<channel>]-<version>-<N> tag on GitHub.
-_tagrel=1
+_tagrel=2
 
 pkgbase="linux-$_pkgsuffix"
 pkgver=${_major}.${_minor}
@@ -423,5 +423,5 @@ for _p in "${pkgname[@]}"; do
   }"
 done
 
-b2sums=('e0453c660788c490a09ffe51f4ab1633085808ba4aa5ecf43d5eb9c6a5e1c13e5523da0ce502058e6bf1be007e06b4c9d06a406a7be475d694b94809f6268305'
+b2sums=('052fbfd4a3ad8e748b20c09559c0df3292dd9578c8967ea77351eb126e12fd53b509bee10319c3b5d4ecb6eb267383480dd4a695414b8a0d3a424fdccd9757ab'
         'fefa7b277caf083811eecd52fe3c30b8f000171b02a02a9ff0383a84c96cd58c2e69cc605a07e418381100d8f7905aef06583443b91d310bad574d191df7458a')
