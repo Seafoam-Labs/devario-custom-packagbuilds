@@ -6,7 +6,7 @@
 
 pkgname=ostree
 pkgver=2026.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Operating system and container binary deployment and upgrades"
 url="https://ostreedev.github.io/ostree/"
 arch=(x86_64)
@@ -37,7 +37,6 @@ makedepends=(
   libarchive
   libsoup3
   libxslt
-  mkinitcpio
   openssl
   python
   systemd
@@ -93,7 +92,7 @@ build() {
     --with-dracut=yesbutnoconf
     --with-ed25519-libsodium
     --with-grub2-mkconfig-path=/usr/bin/grub-mkconfig
-    --with-mkinitcpio
+    # mkinitcpio integration omitted: Devario ships dracut only.
     --with-modern-grub
     --with-openssl
   )
