@@ -36,7 +36,6 @@ ELECTRON_PROVIDER = ROOT / "devario-libs/electron44-bin/PKGBUILD"
 STORE_PACKAGES = {
     "node": "nodejs",
     "npm": "npm",
-    "pnpm": "pnpm",
     "ffmpeg": "ffmpeg",
     "ripgrep": "ripgrep",
     "python": "python",
@@ -105,10 +104,16 @@ def _run_package(srcdir, pkgdir, function="package_hermes-agent-desktop"):
     )
 
 
+def _extracted_dir(source):
+    """The archive directory name the recipe's _extract_dir() echoes."""
+    tag = _scalar(PKGBUILD, "_pkgver_tag")
+    return source / f"hermes-agent-{tag.lstrip('v')}"
+
+
 def _fixture(source):
     """The extract directory package_hermes-agent-desktop() expects, minus the build."""
     shutil.copy2(RECIPE / "hermes-desktop", source / "hermes-desktop")
-    tree = source / "hermes-agent-0.23.6"
+    tree = _extracted_dir(source)
     resources = tree / "apps/desktop/release/linux-unpacked/resources"
     (resources / "app.asar.unpacked/dist/assets").mkdir(parents=True)
     (resources / "app.asar").write_text("asar")
@@ -300,7 +305,7 @@ def test_ships_resources_launcher_and_desktop_entry(desktop):
 
 def test_an_unexpected_builder_resource_stops_the_packaging(desktop):
     (
-        desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
+        _extracted_dir(desktop.srcdir) / "apps/desktop/release/linux-unpacked"
         "/resources/chrome_100_percent.pak"
     ).write_text("new resource")
     result = _run_package(desktop.srcdir, desktop.dest)
@@ -310,8 +315,7 @@ def test_an_unexpected_builder_resource_stops_the_packaging(desktop):
 
 def test_a_missing_asar_stops_the_packaging(desktop):
     (
-        desktop.srcdir / "hermes-agent-0.23.6/apps/desktop/release/linux-unpacked"
-        "/resources/app.asar"
+        _extracted_dir(desktop.srcdir) / "apps/desktop/release/linux-unpacked/resources/app.asar"
     ).unlink()
     result = _run_package(desktop.srcdir, desktop.dest)
     assert result.returncode != 0
@@ -377,7 +381,7 @@ def test_the_electron_runtime_reaches_the_isolated_build_root():
 
 def test_sibling_provisions_survive_the_split():
     agent, desktop = sections()
-    assert "\tdepends = hermes-agent>=0.23.6" in desktop
+    assert f"\tdepends = hermes-agent>={_scalar(PKGBUILD, 'pkgver')}" in desktop
     assert "\tdepends = electron44" in desktop
     assert "\tdepends = python>=3.14" in agent
     assert "\tdepends = python<3.15" in agent

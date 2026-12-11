@@ -14,8 +14,8 @@
 # AUR's, unchanged.
 pkgbase=hermes-agent
 pkgname=(hermes-agent hermes-agent-desktop)
-_pkgver_tag=v0.23.6
-_commit=a6d60eda2aa6d0bf59189a79647ca8e35600a141
+_pkgver_tag=v1.0.1
+_commit=1432f26bd6df5474ce36fb3c77acf4555de283c7
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches the app's stamp)
 _libname=hermes-agent-desktop      # fixed desktop resource dir, referenced by the launcher
@@ -26,10 +26,12 @@ _pyver=3.14
 _pymax=3.15
 _uvmin=0.13.5                      # pm's uv pin (pm/lock.json); check() stops when it moves
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() stops when it moves
+# The venv's extras (see build()); system-tools.py records them as pm's selection.
+_extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
 # Devario's Electron runtime: the major upstream locks, or a newer one;
 # prepare() points the launcher and its test at it and refuses an older one.
 _electron=electron44
-pkgver=0.23.6
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')                     # @pnpm/exe.linux-x64 is x86_64-only; add the arm64 pins with Electron's arm64 runtime before enabling aarch64
@@ -37,17 +39,15 @@ url='https://github.com/NousResearch/hermes-agent'
 license=('MIT')
 # rsync: the runtime tree copy; cmake: python-olm (matrix extra). gcc, make and
 # pkgconf build node-pty's native addon through node-gyp, which the pinned
-# pnpm's own dist/ supplies — the system pnpm never builds the workspaces, but
-# package() runs system-tools.py, which symlinks /usr/bin/pnpm into pm's store,
-# so pnpm has to be in the build root too. The Electron runtime is a make
-# dependency and not only the desktop output's dependency: the build
-# root has to hold /usr/lib/electronNN, because prepare() copies it into the
+# pnpm's own dist/ supplies; the build runs that pinned pnpm from the source
+# archives, never a system one. The Electron runtime is a make dependency and
+# not only the desktop output's dependency: the build root has to hold /usr/lib/electronNN, because prepare() copies it into the
 # locked electron package's dist/ and check() loads node-pty under that binary.
 # A split output's depends=() is recorded for installers, not installed while
 # building, so it cannot carry that requirement. The same applies to every
 # tool system-tools.py symlinks from the build root's /usr/bin: ffmpeg and
 # ripgrep have to be make dependencies too, not only runtime ones.
-makedepends=("${_electron}" 'rsync' 'cmake' 'nodejs' 'npm' 'pnpm' 'python' "uv>=${_uvmin}" 'gcc' 'make' 'pkgconf' 'ffmpeg' 'ripgrep')
+makedepends=("${_electron}" 'rsync' 'cmake' 'nodejs' 'npm' 'python' "uv>=${_uvmin}" 'gcc' 'make' 'pkgconf' 'ffmpeg' 'ripgrep')
 # The desktop tests create temporary git repositories.
 checkdepends=('nodejs' 'git')
 options=('!debug' '!strip')         # package() strips the native libraries itself
@@ -65,13 +65,13 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c'
+sha256sums=('21364a22fea457c4ce3c52beb5e87933bdf19e7cb34e4f24f563b8b7b0ab92d1'
             'db079e95aec3eb91febb896a59afd7f4d10fe2227a13c371e8771906f46e0362'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '67a67935038e0aa88842d110fb4a5bc8dd29fe12c62cb063450464a5d31062d2'
-            'b079df6f6162180615ba92e67dae6062d7a22600462e76341d29b963aad25571'
+            '0d73829437d20c2fce3ff15cd12e8a122f83b9c65f21d0fd6970105de3d362bc'
             '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8'
-            '2b3f879c1e0bb1320fd5f4349a706036c1c8ec0aa3ec1c7ffac0b71731043241'
+            'c5689042c40ead5746aaee1293d4ddf97a8e85f3ccf80e964993022aec24c8dd'
             '412ad7b2b6bc5149a8d236ad2cb9be54d2ac0ab78dbd3c8e16deb4f4e683713f'
             'ac4077eb2846f90d36858c69d8fe99988606caa0059e85a9606273bb7bc29077'
             '8dd11e51f41cb2d6bc0912d859c5c169fcfd4da9a6ffea3e07fff531af53f9cf'
@@ -113,9 +113,9 @@ _pnpm_env() {
   export pnpm_config_update_notifier=false
 }
 
-# Whether a patched path (from the repository root) can change the renderer's
-# typecheck or the tests of its "ui" vitest project; in doubt it can. $2 is the
-# renderer program's file list (tsc --listFilesOnly).
+# Whether a patched path (from the repository root) can change the tests of
+# the renderer's "ui" vitest project; in doubt it can. $2 is the renderer
+# program's file list (tsc --listFilesOnly).
 _reaches_renderer() {
   local path=$1 program=$2 name files=() found=0
   case "${path}" in
@@ -317,9 +317,10 @@ build() {
     # keeps the network for the private workspace it installs on its own.
     export pnpm_config_offline=true
     # Keep upstream's package.json and lockfile pins intact for deterministic
-    # frozen installs. electron-builder still prepares a throwaway Electron
-    # zip for the packager; package_hermes-agent-desktop() keeps only the app
-    # resources and the launcher runs Devario's ${_electron}.
+    # frozen installs. The prepared packager copies the runtime prepare()
+    # staged into its inputs (a host --dir needs no Electron download);
+    # package_hermes-agent-desktop() keeps only the app resources and the
+    # launcher runs Devario's ${_electron}.
     pnpm run build
 
     # Upstream writes the wall clock into the bundled install stamp. Normalize
@@ -375,7 +376,8 @@ check() {
   test -s hermes_cli/web_dist/index.html
   test -s ui-tui/dist/entry.js
   test -s apps/desktop/dist-webapp/index.html
-  PYTHONPATH="$PWD" venv/bin/python -c \
+  # The import sets up a Hermes home: a throwaway one, not the builder's.
+  HERMES_HOME="${srcdir}/check-home" PYTHONPATH="$PWD" venv/bin/python -c \
     'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, olm'
 
   # pm runs the system uv from the system-tools store. Plugins with Python
@@ -416,11 +418,11 @@ check() {
     test -f "${file}"
   done
 
-  # The renderer took most of the typecheck's time, its "ui" vitest project
-  # (~1300 test files to scan) most of vitest's; upstream's CI runs both.
-  # The renderer's program holds src/ with those tests and every module they
-  # import, so a patched file outside it reaches neither. A file list this
-  # cannot read counts as reached.
+  # The renderer's "ui" vitest project (~1300 test files to scan) took most
+  # of vitest's time; upstream's CI runs it. The renderer's program holds
+  # src/ with those tests and every module they import, so a patched file
+  # outside it reaches none of them. A file list this cannot read counts as
+  # reached.
   local program reaches_renderer=0
   program="$(cd apps/desktop && pnpm exec tsc -p . --listFilesOnly)" || program=
   if [[ "${program}" != *"${PWD}/apps/desktop/src/"* ]]; then
@@ -433,19 +435,14 @@ check() {
     fi
   done
   (( reaches_renderer )) ||
-    echo 'check(): no patched file reaches the renderer: no renderer typecheck, no ui tests'
+    echo 'check(): no patched file reaches the renderer: no ui tests'
 
-  # Upstream's typecheck script; its renderer part only when a patch reaches
-  # the renderer. pnpm exec -c keeps node_modules/.bin ahead of the system's
-  # PATH, like pnpm run.
-  local typecheck renderer='tsc -p . --noEmit'
-  typecheck="$(node -p 'require("./apps/desktop/package.json").scripts.typecheck')"
-  if [[ "${typecheck}" != "${renderer} && "* ]]; then
-    printf 'ERROR: upstream typecheck no longer starts with "%s": %s\n' "${renderer}" "${typecheck}"
-    return 1
-  fi
-  (( reaches_renderer )) || typecheck="${typecheck#"${renderer} && "}"
-  (cd apps/desktop && pnpm exec -c "${typecheck}")
+  # Upstream's typecheck script as it is: since v1 it is one entry point
+  # (apps/desktop/scripts/typecheck.mjs) running the renderer, electron, e2e
+  # and electron-builder checks together, so no renderer part is left to
+  # strip. The reaches_renderer detection above still gates the "ui" vitest
+  # project below.
+  (cd apps/desktop && pnpm run typecheck)
 
   # Without HERMES_PYTHON, vitest's global setup installs Hermes' Python test
   # environment (a CPython, ffmpeg, node and the Python dependencies, from the
@@ -500,7 +497,7 @@ package_hermes-agent() {
   # venv was built for: that minor is pinned deliberately, see build().
   depends=(
     "python>=${_pyver}" "python<${_pymax}"
-    'nodejs>=26' 'npm' 'pnpm' "uv>=${_uvmin}" 'ripgrep' 'ffmpeg'
+    'nodejs>=26' 'npm' "uv>=${_uvmin}" 'ripgrep' 'ffmpeg'
     'nss' 'atk' 'at-spi2-core' 'cups' 'libdrm' 'libxkbcommon' 'mesa' 'pango'
     'cairo' 'alsa-lib' 'libxcomposite' 'libxdamage' 'libxrandr'
     'git' 'curl'
@@ -525,8 +522,13 @@ package_hermes-agent() {
     --exclude='web/eslint.config.js' --exclude='web/README.md' \
     --exclude='ui-tui/src' --exclude='ui-tui/node_modules' \
     --exclude='scripts/tests' --exclude='scripts/install.*' \
-    --exclude='build' --exclude='/tests' --exclude='/.build' \
+    --exclude='build' --exclude='/tests' --exclude='/.build' --exclude='/.cache' \
+    --exclude='apps/desktop/dist' --exclude='apps/desktop/release' \
     . "$_optdir/"
+  # The desktop build's own outputs stay out of the runtime tree: the desktop
+  # output packages its resources from the build tree, nothing under /opt reads
+  # the renderer dist/ or electron-builder's release/, and .cache is the
+  # packager's tool cache, build-root state like .build.
 
   echo "console.log('skipping build, using prebuilt dist/entry.js')" > "$_optdir/ui-tui/scripts/build.mjs"
 
@@ -569,8 +571,9 @@ with open(path, "w", encoding="utf-8") as f:
 PY
 
   # pm's store of the tools depends=() provides: symlinks into /usr/bin under
-  # the pins of pm/lock.json (see system-tools.py).
-  venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools"
+  # the pins of pm/lock.json, plus the venv's extras as pm's selection (see
+  # system-tools.py).
+  venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools" "${_extras}"
 
   # Ship the prebuilt TUI into hermes_cli/tui_dist/ so _find_bundled_tui()
   # finds it and skips the npm install step (which would fail with EACCES on

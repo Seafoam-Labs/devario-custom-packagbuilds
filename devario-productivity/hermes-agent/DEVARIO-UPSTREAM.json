@@ -1,24 +1,25 @@
 {
   "name": "hermes-agent",
   "input_kind": "source-release",
-  "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=hermes-agent&id=6e305599486c3e5eab2f84dacd6316d39fc1ef5d",
-  "sha256": "f4bdbc4febb973f7bd7dfcf6f7a63e1acd365ab0997203e392573e8823738a13",
-  "bytes": 16581,
-  "commit": "6e305599486c3e5eab2f84dacd6316d39fc1ef5d",
-  "retrieved_on": "2026-12-05",
+  "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=hermes-agent&id=06995042ae86656ce91f5d486f2b1f5fa571068c",
+  "sha256": "0638af631cdcc8f6a48507f9454bb70503cb438f770fa703d5449fe9d7abe341",
+  "bytes": 17499,
+  "commit": "06995042ae86656ce91f5d486f2b1f5fa571068c",
+  "retrieved_on": "2026-12-11",
   "local_adaptation": true,
   "companion": {
     "name": "hermes-agent-desktop",
-    "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=hermes-agent-desktop&id=aca61c3403f92546c9e295f2ab3f9f028bb5200c",
-    "sha256": "e119a96fecbc5d2d32d9bcf88e9703e84e3879dcfa6393f5fee18683393e8e5e",
-    "bytes": 21577,
-    "commit": "aca61c3403f92546c9e295f2ab3f9f028bb5200c"
+    "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=hermes-agent-desktop&id=86ea30c93dce9e67d9fa7760308b0d69f2cc1375",
+    "sha256": "39e0ad7717ce6d460037c31b927e72d0e66a7d2946db6c5730ef103ee1855c4b",
+    "bytes": 21043,
+    "commit": "86ea30c93dce9e67d9fa7760308b0d69f2cc1375",
+    "retrieved_on": "2026-12-11"
   },
-  "note": "Reference only; the packaged sources are upstream's v0.23.6 tag tarball and the pnpm archives pm/lock.json pins, fetched from their own project URLs, not from AUR. The six .patch files plus system-tools.py, hermes_agent_env.py, hermes-desktop and launcher.test.cjs are copied from the two AUR recipes (0BSD); AUR/hermes-agent-bin wording in their user-visible strings is reworded for a pacman-managed install, and prepare() still points the launcher at _electron.",
+  "note": "Reference only; the packaged sources are upstream's v1.0.1 tag tarball and the pnpm archives pm/lock.json pins, fetched from their own project URLs, not from AUR. The six .patch files plus system-tools.py, hermes_agent_env.py, hermes-desktop and launcher.test.cjs track the two AUR recipes (0BSD) at the revisions above; package-managed-runtime.patch and system-tools.py carry the AUR's v1 revisions, AUR/hermes-agent-bin wording in their user-visible strings is reworded for a pacman-managed install, and prepare() still points the launcher at _electron.",
   "upstream_source": {
-    "url": "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz",
-    "sha256": "bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c",
-    "commit": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+    "url": "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.1.tar.gz",
+    "sha256": "21364a22fea457c4ce3c52beb5e87933bdf19e7cb34e4f24f563b8b7b0ab92d1",
+    "commit": "1432f26bd6df5474ce36fb3c77acf4555de283c7",
     "links": [
       "https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz",
       "https://registry.npmjs.org/pnpm/-/pnpm-12.15.0.tgz"
@@ -27,8 +28,9 @@
   "local_adaptations": [
     "One recipe base (pkgbase=hermes-agent) emitting hermes-agent and hermes-agent-desktop, so the desktop output can never be published against an older agent than itself; the single pnpm install in prepare() covers the web, ui-tui and desktop workspaces at once.",
     "No -bin twins: Shelly publishes built packages, so the AUR's provides=/conflicts= dance between source and -bin variants is dropped and the desktop output simply depends on hermes-agent>=pkgver.",
-    "Electron comes from devario-libs/electron44-bin, which provides electron44=44.11.3 in the /usr/lib/electronNN layout prepare() expects; upstream's locked 44.10.2 is only staged into node_modules for the packager, never shipped.",
-    "makedepends name what the build runs (nodejs, npm, python, uv, rsync, cmake) plus gcc, make and pkgconf for node-pty's node-gyp build; the pinned pnpm archives supply node-gyp itself, as pm does.",
-    "The install stamp is written with --source pkg instead of --source aur; distribution stays pacman and updateMechanism external, so hermes update refuses and names the package manager."
+    "Electron comes from devario-libs/electron44-bin, which provides electron44=44.12.2 in the /usr/lib/electronNN layout prepare() expects; upstream's locked 44.10.2 is only staged into node_modules for the packager, never shipped.",
+    "makedepends name what the build runs (nodejs, npm, python, uv, rsync, cmake) plus gcc, make and pkgconf for node-pty's node-gyp build; the pinned pnpm archives supply node-gyp itself, as pm does. No system pnpm: since v1 system-tools.py records no pnpm store entry (the package ships prebuilt UIs), matching the AUR's depends.",
+    "The install stamp is written with --source pkg instead of --source aur; distribution stays pacman and updateMechanism external, so hermes update refuses and names the package manager.",
+    "The runtime rsync keeps this recipe's own desktop build outputs out of /opt (apps/desktop/dist, apps/desktop/release, .cache): the AUR runtime recipe never builds the desktop, so its exclusion list never had to; the desktop output packages its resources from the build tree."
   ]
 }
