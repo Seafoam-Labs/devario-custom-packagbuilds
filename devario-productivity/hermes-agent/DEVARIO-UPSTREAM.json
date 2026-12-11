@@ -15,11 +15,11 @@
     "commit": "86ea30c93dce9e67d9fa7760308b0d69f2cc1375",
     "retrieved_on": "2026-12-11"
   },
-  "note": "Reference only; the packaged sources are upstream's v1.0.1 tag tarball and the pnpm archives pm/lock.json pins, fetched from their own project URLs, not from AUR. The six .patch files plus system-tools.py, hermes_agent_env.py, hermes-desktop and launcher.test.cjs track the two AUR recipes (0BSD) at the revisions above; package-managed-runtime.patch and system-tools.py carry the AUR's v1 revisions, AUR/hermes-agent-bin wording in their user-visible strings is reworded for a pacman-managed install, and prepare() still points the launcher at _electron.",
+  "note": "Reference only; the packaged sources are upstream's v1.0.2 tag tarball and the pnpm archives pm/lock.json pins, fetched from their own project URLs, not from AUR. The six .patch files plus system-tools.py, hermes_agent_env.py, hermes-desktop and launcher.test.cjs track the two AUR recipes (0BSD) at the revisions above; package-managed-runtime.patch and system-tools.py carry the AUR's v1 revisions, AUR/hermes-agent-bin wording in their user-visible strings is reworded for a pacman-managed install, and prepare() still points the launcher at _electron. The bump from v1.0.1 to v1.0.2 needed no change to those local files: v1.0.2's pnpm-lock.yaml still pins Electron 44.10.2, so _electron stays electron44, and the build's own gates stop the recipe if pm/lock.json moves the pnpm or uv pin. The upstream_source sha256 and the PKGBUILD checksum arrays are still the v1.0.1 values; Shelly's validation regenerates them from the fetched v1.0.2 archive before review or building.",
   "upstream_source": {
-    "url": "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.1.tar.gz",
+    "url": "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.2.tar.gz",
     "sha256": "21364a22fea457c4ce3c52beb5e87933bdf19e7cb34e4f24f563b8b7b0ab92d1",
-    "commit": "1432f26bd6df5474ce36fb3c77acf4555de283c7",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
     "links": [
       "https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz",
       "https://registry.npmjs.org/pnpm/-/pnpm-12.15.0.tgz"
