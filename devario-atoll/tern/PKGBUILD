@@ -11,8 +11,7 @@
 # pkgver, drop the new tarball beside this PKGBUILD and pin its checksum:
 #   printf 'y\n' | shelly build --updpkgsums PKGBUILD
 # The build service publishes a sha256 per file in its builds API; the pin
-# below is the one published for this artifact by the plumj-am/nixos Nix
-# packaging (packages/tern/tern.nix).
+# below was computed from the tarball downloaded for this release.
 #
 # The tarball holds a single self-contained tern/tern binary. DT_NEEDED is
 # only glibc, libstdc++ and libgcc_s; every other library is dlopen'd at
@@ -21,15 +20,16 @@
 # tdortman/dotfiles), which diff `strings` output between releases: wgpu's
 # Vulkan + EGL/GLES chain, Wayland and X11 (libxcb since 0.5.0, selected with
 # STENCIL_DISPLAY_SERVER), WebKitGTK/WPEWebKit for browser panes, libpipewire
-# for screen sharing and libpulse-simple since 0.7.0. Unlike those Nix
-# wrappers, no LD_LIBRARY_PATH or XDG_DATA_DIRS wrapper is needed here: the
-# libraries, GIO modules and GSettings schemas live in the default prefixes.
+# for screen sharing, libpulse-simple since 0.7.0 and libpam since 0.9.45
+# (tern remote doctor). Unlike those Nix wrappers, no LD_LIBRARY_PATH or
+# XDG_DATA_DIRS wrapper is needed here: the libraries, GIO modules and
+# GSettings schemas live in the default prefixes.
 #
 # Not to be confused with the hosted tour and hook tool at https://tern.sh,
 # which also ships a binary named `tern`.
 
 pkgname=tern
-pkgver=0.9.28
+pkgver=0.9.45
 pkgrel=1
 pkgdesc='Rust-native terminal workspace with persistent daemon sessions, by Stencil'
 arch=('x86_64')
@@ -57,6 +57,7 @@ optdepends=(
   'kdialog: alternative dialogs on Plasma'
   'git: git panes and repository registration'
   'openssh: remote hosts and SSH panes'
+  'pam: PAM diagnostics in tern remote doctor'
   'xdg-utils: open links in the default browser'
   'libnotify: desktop notifications via notify-send'
   'libsecret: credential storage via secret-tool'
@@ -68,7 +69,7 @@ optdepends=(
 # segment, which has none, breaking the bundled fonts.
 options=('!strip' '!debug')
 source=("Tern-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('8322a3abbfca1d829a7280aa6f2532338ee8fdbfbd4773c1f4c2e4f063d38dd4')
+sha256sums=('19a24a9fe90fffe7989ec9dfc56b6ccc6baf60f0ea6efd7f7e41f0e404ac3303')
 
 package() {
   install -Dm755 "$srcdir/tern/tern" "$pkgdir/usr/bin/tern"
@@ -98,11 +99,14 @@ package() {
     return 1
   }
   sed -i "s|$pkgdir||g" "$apps/"*.desktop
-  # Only the main launcher may claim windows; the hidden MIME handler would
-  # otherwise compete with it for taskbar grouping.
-  if [ -f "$apps/so.stencil.tern.open.desktop" ]; then
-    sed -i '/^StartupWMClass=/d' "$apps/so.stencil.tern.open.desktop"
-  fi
+  # Only the main launcher may claim windows; the hidden MIME and URL
+  # handlers would otherwise compete with it for taskbar grouping.
+  local hidden
+  for hidden in so.stencil.tern.open.desktop so.stencil.tern.url.desktop; do
+    if [ -f "$apps/$hidden" ]; then
+      sed -i '/^StartupWMClass=/d' "$apps/$hidden"
+    fi
+  done
 
   install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
   cat >"$pkgdir/usr/share/licenses/$pkgname/LicenseRef-Tern" <<'EOF'

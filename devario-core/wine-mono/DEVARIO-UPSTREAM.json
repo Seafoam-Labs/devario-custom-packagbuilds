@@ -1,0 +1,6 @@
+{
+  "name": "wine-mono",
+  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/wine-mono/-/archive/main/wine-mono-main.tar.gz",
+  "sha256": "880775461821578214d885d73f4ec35732abd46d4a8748a110f28e012a2d7ee2",
+  "bytes": 1969
+}

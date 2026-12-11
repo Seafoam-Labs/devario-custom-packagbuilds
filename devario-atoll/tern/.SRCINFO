@@ -1,6 +1,6 @@
 pkgbase = tern
 	pkgdesc = Rust-native terminal workspace with persistent daemon sessions, by Stencil
-	pkgver = 0.9.28
+	pkgver = 0.9.45
 	pkgrel = 1
 	url = https://stencil.so/tern
 	arch = x86_64
@@ -24,6 +24,7 @@ pkgbase = tern
 	optdepends = kdialog: alternative dialogs on Plasma
 	optdepends = git: git panes and repository registration
 	optdepends = openssh: remote hosts and SSH panes
+	optdepends = pam: PAM diagnostics in tern remote doctor
 	optdepends = xdg-utils: open links in the default browser
 	optdepends = libnotify: desktop notifications via notify-send
 	optdepends = libsecret: credential storage via secret-tool
@@ -31,7 +32,7 @@ pkgbase = tern
 	optdepends = perf: perf since marks in the task manager
 	options = !strip
 	options = !debug
-	source = Tern-0.9.28-linux-x86_64.tar.gz
-	sha256sums = 8322a3abbfca1d829a7280aa6f2532338ee8fdbfbd4773c1f4c2e4f063d38dd4
+	source = Tern-0.9.45-linux-x86_64.tar.gz
+	sha256sums = 19a24a9fe90fffe7989ec9dfc56b6ccc6baf60f0ea6efd7f7e41f0e404ac3303
 
 pkgname = tern
