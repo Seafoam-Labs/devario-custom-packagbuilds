@@ -1,13 +1,13 @@
 pkgbase = rocm-toolchain
 	pkgdesc = Scripts for ROCm packaging
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://gitlab.archlinux.org/tpkessler/rocm-toolchain
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = git
 	depends = bash
-	source = rocm-toolchain::git+https://gitlab.archlinux.org/tpkessler/rocm-toolchain#tag=v0.6.0
-	sha256sums = 0993c57c32bbc2e57e93db389b7c722f8a1d0a401699b869ad10727558255dc2
+	source = rocm-toolchain::git+https://gitlab.archlinux.org/tpkessler/rocm-toolchain#tag=v0.7.0
+	sha256sums = 3fee29dce92d6034fcec01a30859273b08f410b72629a6179bb20e61544ab1c1
 
 pkgname = rocm-toolchain
