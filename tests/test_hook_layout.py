@@ -101,13 +101,12 @@ def test_neovim_hook_and_helper_install_together(tmp_path):
     source.mkdir()
     for name in ("nvimdoc", "nvimdoc.hook"):
         shutil.copy2(recipe / name, source / name)
-    for name in (
-        "LICENSE.txt",
-        "runtime/nvim.desktop",
-        "runtime/nvim.appdata.xml",
-        "runtime/nvim.png",
-    ):
-        path = source / "neovim" / name
+    # Touch every file the recipe's package() installs, so upstream file
+    # renames (e.g. the 0.13 org.neovim.nvim.desktop) keep passing.
+    installed = re.findall(r"install -Dm644 (\S+) -t", (recipe / "PKGBUILD").read_text())
+    assert installed
+    for name in installed:
+        path = source / "neovim" / name.strip("\"'")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.touch()
     run_recipe(
