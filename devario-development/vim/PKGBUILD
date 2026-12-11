@@ -10,7 +10,7 @@
 
 pkgbase=vim
 pkgname=('vim' 'gvim' 'vim-runtime')
-pkgver=9.2.1509
+pkgver=9.2.1514
 _versiondir=92
 pkgrel=1
 pkgdesc='Vi Improved, a highly configurable, improved version of the vi text editor'
@@ -45,8 +45,8 @@ validpgpkeys=('4F19708816918E19AAE19DEEF3F92DA383FDDE09') # Christian Brabandt <
 prepare() {
   (cd vim/src
     # define the place for the global (g)vimrc file (set to /etc/vimrc)
-    sed -E 's|^.*(#define SYS_.*VIMRC_FILE.*\").*$|\1|g' -i feature.h
-    sed -E 's|^.*(#define VIMRC_FILE.*\").*$|\1|g' -i feature.h
+    sed -E 's|^.*(#define SYS_.*VIMRC_FILE.*").*$|\1|g' -i feature.h
+    sed -E 's|^.*(#define VIMRC_FILE.*").*$|\1|g' -i feature.h
     autoconf
   )
   cp -a vim gvim
