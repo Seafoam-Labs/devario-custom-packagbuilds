@@ -1,6 +1,6 @@
 pkgbase = extra-cmake-modules
 	pkgdesc = Extra modules and scripts for CMake
-	pkgver = 6.32.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://develop.kde.org/products/frameworks/
 	arch = any
@@ -13,11 +13,11 @@ pkgbase = extra-cmake-modules
 	optdepends = python-pyxdg: to generate fastlane metadata for Android apps
 	optdepends = python-requests: to generate fastlane metadata for Android apps
 	optdepends = python-yaml: to generate fastlane metadata for Android apps
-	source = https://download.kde.org/stable/frameworks/6.32/extra-cmake-modules-6.32.0.tar.xz
-	source = https://download.kde.org/stable/frameworks/6.32/extra-cmake-modules-6.32.0.tar.xz.sig
+	source = https://download.kde.org/stable/frameworks/6.33/extra-cmake-modules-6.33.0.tar.xz
+	source = https://download.kde.org/stable/frameworks/6.33/extra-cmake-modules-6.33.0.tar.xz.sig
 	validpgpkeys = 53E6B47B45CEA3E0D5B7457758D0EE648A48B3BB
 	validpgpkeys = 90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1
-	sha256sums = 305f4e2b82eb073be6ac3e50ace85578b3c0c409be262ccc51d445449e3d9312
+	sha256sums = fac715dbed88a9faa8ca0c43d7c2fc83d748707a5038178c472ed469cef6fd12
 	sha256sums = SKIP
 
 pkgname = extra-cmake-modules
