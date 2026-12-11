@@ -125,6 +125,14 @@ package_udisks2() {
     'f2fs-tools: for F2FS support in libblockdev-fs'
     'less: for default pager of the udisksctl dump command'
     'nilfs-utils: for NILFS support in libblockdev-fs'
+    # NTFS mount policy: GUI mounts stay on the builtin ntfs3 driver list. Do not set
+    # ntfs_drivers=ntfs,ntfs3 in /etc/udisks2/mount_options.conf while ntfs-3g owns
+    # /usr/bin/mount.ntfs: libblockdev never disables libmount helpers and udisks
+    # retries the driver list only on syscall ENODEV, so the "ntfs" driver name
+    # resolves to the FUSE helper and GUI mounts would silently regress from kernel
+    # ntfs3 to fuseblk on every kernel. Revisit only if the mount.ntfs symlink is
+    # dropped (costs -t ntfs/fstab on kernels without ntfs.ko) or udisks/libblockdev
+    # gain helper-less driver selection.
     'ntfsprogs: for NTFS support in libblockdev-fs'
     'udftools: for UDF support in libblockdev-fs'
     'xfsprogs: for XFS support in libblockdev-fs'
