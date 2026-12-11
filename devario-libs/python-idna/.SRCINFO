@@ -1,6 +1,6 @@
 pkgbase = python-idna
 	pkgdesc = Internationalized Domain Names in Applications (IDNA)
-	pkgver = 3.21
+	pkgver = 3.22
 	pkgrel = 1
 	url = https://github.com/kjd/idna
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-idna
 	makedepends = python-installer
 	makedepends = python-flit-core
 	depends = python
-	source = git+https://github.com/kjd/idna.git#tag=v3.21
+	source = git+https://github.com/kjd/idna.git#tag=v3.22
 	sha512sums = SKIP
 
 pkgname = python-idna
