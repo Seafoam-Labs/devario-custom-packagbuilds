@@ -4,4 +4,8 @@
 !.gitignore
 !/vesktop.sh
 !/vesktop.desktop
+!LICENSE
+!REUSE.toml
+!LICENSES/
+!LICENSES/*
 !/DEVARIO-UPSTREAM.json

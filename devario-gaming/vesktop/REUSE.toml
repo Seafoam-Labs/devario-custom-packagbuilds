@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".SRCINFO",
+    ".gitignore",
+    "DEVARIO-UPSTREAM.json",
+    "PKGBUILD",
+    "vesktop.desktop",
+    "vesktop.sh",
+]
+SPDX-FileCopyrightText = "AUR contributors"
+SPDX-License-Identifier = "0BSD"

@@ -8,4 +8,6 @@
 !.nvchecker.toml
 !LICENSE
 !platform-theme.patch
+!REUSE.toml
+!LICENSES/
 !/DEVARIO-UPSTREAM.json

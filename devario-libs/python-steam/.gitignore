@@ -8,4 +8,6 @@
 !.nvchecker.toml
 !LICENSE
 !pkg_resources.patch
+!REUSE.toml
+!LICENSES/
 !/DEVARIO-UPSTREAM.json

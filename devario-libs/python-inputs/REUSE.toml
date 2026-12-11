@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".SRCINFO",
+    ".gitignore",
+    ".nvchecker.toml",
+    "DEVARIO-UPSTREAM.json",
+    "PKGBUILD",
+]
+SPDX-FileCopyrightText = "AUR contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "3203c9e25f1e14c4316d85d59c536b4e407f569f.patch",
+]
+SPDX-FileCopyrightText = "Jonathan spyreas"
+SPDX-License-Identifier = "BSD-3-Clause"

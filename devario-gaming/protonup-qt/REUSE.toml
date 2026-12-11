@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".SRCINFO",
+    ".gitignore",
+    ".nvchecker.toml",
+    "DEVARIO-UPSTREAM.json",
+    "PKGBUILD",
+]
+SPDX-FileCopyrightText = "AUR contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "platform-theme.patch",
+]
+SPDX-FileCopyrightText = "Devario maintainers"
+SPDX-License-Identifier = "GPL-3.0-or-later"
