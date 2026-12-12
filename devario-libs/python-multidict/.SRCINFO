@@ -1,6 +1,6 @@
 pkgbase = python-multidict
 	pkgdesc = Asyncio-based multidict implementation for Python
-	pkgver = 7.1.0
+	pkgver = 7.2.1
 	pkgrel = 1
 	url = https://github.com/aio-libs/multidict
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = python-multidict
 	makedepends = python-wheel
 	depends = glibc
 	depends = python
-	source = https://github.com/aio-libs/multidict/archive/v7.1.0/python-multidict-7.1.0.tar.gz
-	sha512sums = d2ee0fae5965a8a92f421aaa54ff81007d836731415b4ec22bb12ab90e3b1369b017de454c46837a3c63c5ff6258b77a9e0ba457d9991fca6e3e38d3e390e8b1
-	b2sums = bf6115bb30868357d29f51ccb3686850967dd86b149f828adb5756410e399752b17eb4e021814402d7bb19444837d608450824c2ad99df7b4c5e2fa5e0824cb8
+	source = python-multidict-7.2.1.tar.gz::https://github.com/aio-libs/multidict/archive/refs/tags/v7.2.1.tar.gz
+	sha512sums = a42af12f31fd167fc0c150760f02dcce9fb64246b9c9a6d1d5e91a7303ade39dcab1dfff333c42c72825784c434f3bf62eef623fe6388d710bb5053b76f4f421
+	b2sums = 2cb1bdd7393eaa3853652a8b2f08b3d14381cb9b00c3cc52dfc31d566fc965dd74004b0e5118d8fb3618e832a4e3af08d9bed8eb77b0b04b24cd0d25be4787f9
 
 pkgname = python-multidict
