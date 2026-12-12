@@ -1,6 +1,6 @@
 pkgbase = python-scikit-build-core
 	pkgdesc = Next generation Python CMake adaptor and Python API for plugins
-	pkgver = 1.1.2
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/scikit-build/scikit-build-core
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-scikit-build-core
 	depends = python>=3.9
 	depends = python-packaging
 	depends = python-pathspec
-	source = https://github.com/scikit-build/scikit-build-core/archive/v1.1.2/scikit-build-core-1.1.2.tar.gz
-	b2sums = cf5863c74f78678ea81e8956db00fffa4ba630cee2fdf1e50759b67ef796398c1f72e6e174987c1e1a1c93c75d7e58c5daa552ce684479df322dc680b8372f9c
+	source = scikit-build-core-1.2.0.tar.gz::https://github.com/scikit-build/scikit-build-core/archive/refs/tags/v1.2.0.tar.gz
+	b2sums = e671c8797689551e2e4dfcceeb653753a89727540f5556994d6026da2e526e2e0428c3ccb24ba230536241c6f24e5e303f52729990406c1e169ecb382a962f40
 
 pkgname = python-scikit-build-core
