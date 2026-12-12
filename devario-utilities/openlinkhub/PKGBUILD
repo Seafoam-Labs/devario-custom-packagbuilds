@@ -1,7 +1,7 @@
 # Maintainer: Anton Ždanov <anton@azdanov.dev>
 
 pkgname=openlinkhub
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc="Open source Linux interface for iCUE LINK hubs and other Corsair AIOs and hubs"
 arch=('x86_64')
@@ -36,7 +36,7 @@ source=(
   'openlinkhub.sysusers'
   'openlinkhub.tmpfiles'
 )
-sha256sums=('f2b81c5128d8ea132c3c0febd63bdd88f6c3343542b24d4095a2df5fd34b625c'
+sha256sums=('4c1fdc2c00345197201379c7d1cc859404c8afdfe40f0535cfb13d619f2c4bbd'
             '75eae4f13d228c33655c2690d553e602d94020183a792200340242b526e2e12c'
             '52e9a4fd9f3f293439efaf3bffdee143c997c0cae1991c62b3de61a108b6cf56'
             '129b979310b1a9f52f99512eb81d57fb2f4883eb1c16dbb55530c6b59c1fb46a'
