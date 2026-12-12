@@ -4,7 +4,7 @@
 # Contributor: Dan Bryant <$(base64 --decode <<<VanVzdGRhbjk2QGdtYWlsLmNvbQo=)>
 
 pkgname=uasm
-pkgver=2.61
+pkgver=2.62
 pkgrel=1
 pkgdesc='A MASM-compatible assembler'
 arch=(x86_64)
@@ -24,7 +24,7 @@ depends=(glibc sh sed)
 makedepends=(git)
 options=(!makeflags)
 source=(
-  "$pkgname::git+https://github.com/Terraspace/UASM#tag=v2.61"
+  "$pkgname::git+https://github.com/Terraspace/UASM#tag=v2.62"
   'uasm_extended_guide_v2.57.pdf::https://www.terraspace.co.uk/uasm257_ext.pdf'
   uasm-nocolor
   repro-date.patch
