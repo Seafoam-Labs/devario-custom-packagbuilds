@@ -84,7 +84,7 @@ data; the heavy network work happens on the user's first `ft` run.
 3. If the wheel file names changed (Python tag, CUDA suffix), update the
    `source=()` entries and the matching paths in `freetoken.sh` together.
 
-Sources: [FreeToken v0.2.4 release](https://github.com/FlashML-org/FreeToken/releases/tag/v0.2.4),
-[upstream install.sh](https://github.com/FlashML-org/FreeToken/blob/v0.2.4/install.sh),
-[install docs](https://github.com/FlashML-org/FreeToken/blob/v0.2.4/docs/install.md).
+Sources: [FreeToken v0.2.5 release](https://github.com/FlashML-org/FreeToken/releases/tag/v0.2.5),
+[upstream install.sh](https://github.com/FlashML-org/FreeToken/blob/v0.2.5/install.sh),
+[install docs](https://github.com/FlashML-org/FreeToken/blob/v0.2.5/docs/install.md).
 Upstream is Apache-2.0; the recipe files are 0BSD (see `REUSE.toml`).

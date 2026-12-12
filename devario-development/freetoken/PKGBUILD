@@ -8,7 +8,7 @@
 # kernel cache), so nothing is compiled at package time or first run.
 
 pkgname=freetoken
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc='Edge-native MoE serving engine: run frontier open-weight LLMs locally on consumer GPUs'
 arch=('x86_64')
@@ -29,8 +29,8 @@ source=(
 	"freetoken_kernel_cache-$pkgver+cu130-py3-none-linux_x86_64.whl::https://github.com/FlashML-org/FreeToken/releases/download/v$pkgver/freetoken_kernel_cache-$pkgver%2Bcu130-py3-none-linux_x86_64.whl"
 	'freetoken.sh'
 )
-sha256sums=('794877bbcdb478a3b77c725784bdd20adb59c1e3472e05aac613bb18a2369607'
-            'bb3862bbee44434ccab7f2ac157a20b3b5a3fe208d3dd1f3c9ebef863923e9d3'
+sha256sums=('bdb0dc434e6bb62f2c731df9af63e24145c65c5b350f2617241b7c1250cab39f'
+            '07c9bc05a6da732ec11ecda54b20fe24b79ec977bdb99bfbcf09283b0ce84927'
             '4fda7cc2d57c556181a07eb6bb08704dde79738b7f8f0758c5e5268b89f72717')
 
 prepare() {
