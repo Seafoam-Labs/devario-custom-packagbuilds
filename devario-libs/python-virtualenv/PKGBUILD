@@ -8,7 +8,7 @@
 _build_docs=0
 
 pkgname=python-virtualenv
-pkgver=21.17.4
+pkgver=21.17.5
 pkgrel=1
 pkgdesc='Virtual Python Environment builder'
 arch=(any)
@@ -52,7 +52,7 @@ replaces=(virtualenv)
 conflicts=(virtualenv)
 options=(!makeflags)
 source=(
-  "$pkgname::git+https://github.com/pypa/virtualenv#tag=21.17.4"
+  "$pkgname::git+https://github.com/pypa/virtualenv#tag=21.17.5"
   no-llm-crap.patch
 )
 sha512sums=('SKIP'
