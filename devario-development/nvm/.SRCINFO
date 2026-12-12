@@ -1,6 +1,6 @@
 pkgbase = nvm
 	pkgdesc = Node Version Manager - Simple bash script to manage multiple active node.js versions
-	pkgver = 0.41.0
+	pkgver = 0.42.0
 	pkgrel = 1
 	url = https://github.com/nvm-sh/nvm
 	install = nvm.install
@@ -9,9 +9,9 @@ pkgbase = nvm
 	checkdepends = bash
 	checkdepends = npm
 	makedepends = git
-	source = git+https://github.com/nvm-sh/nvm.git#tag=v0.41.0
+	source = git+https://github.com/nvm-sh/nvm.git#tag=v0.42.0
 	source = init-nvm.sh
-	b2sums = b2be4a2eaa7f81fd73bbf220a09f7c1647a26a7db14463b4464d0fec422502846d4b25aad176b8e849197a5bb95262078415bd42ca3f364c3929097afbbf2752
+	b2sums = db002f0fe49bbf104350ac6b5adbde68d9352880f105b80849d4f377c26f78481357a5bb5ee91ed11bd664dc4ca69930f72210e5d8440b4b29dd03626d042b6f
 	b2sums = d541d4a3411b665ad19e80fce02bc44e19b389a67959944451da4fb3e0a3e10bee0052f0f2ece2a67e4908333a26d23664bef995ef929bdcf44ffa77eff052aa
 
 pkgname = nvm
