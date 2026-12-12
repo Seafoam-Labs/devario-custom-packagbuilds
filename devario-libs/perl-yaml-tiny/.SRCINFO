@@ -1,6 +1,6 @@
 pkgbase = perl-yaml-tiny
 	pkgdesc = Read/Write YAML files with as little code as possible
-	pkgver = 1.77
+	pkgver = 1.78
 	pkgrel = 1
 	url = https://search.cpan.org/dist/YAML-Tiny
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = perl-yaml-tiny
 	checkdepends = perl-pod-coverage
 	depends = perl
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/E/ET/ETHER/YAML-Tiny-1.77.tar.gz
-	sha512sums = a3a1e270d3244fbf2e46eb53bd237a08a0a95cd1a56f021e7b65044404c1f3b97b6ded2d8793497c71e9b4a1369292d7aaea58e03c3752b329d9f86f228d1a65
+	source = https://cpan.metacpan.org/authors/id/E/ET/ETHER/YAML-Tiny-1.78.tar.gz
+	sha512sums = 3afef6528e66fbdea6e4f8d68ff647a5f431864272a1cea6f8863baec1def4b6e8e613b0a7e8e19088766af6eeee4360c905008b9db4f942e5be09db382e91b6
 
 pkgname = perl-yaml-tiny
