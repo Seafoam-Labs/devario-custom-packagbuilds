@@ -3,7 +3,7 @@
 
 _name=pyproject-api
 pkgname=python-pyproject-api
-pkgver=1.13.0
+pkgver=1.14.0
 pkgrel=1
 pkgdesc="API to interact with the python pyproject.toml based projects"
 arch=(any)
@@ -27,8 +27,8 @@ makedepends=(
   'python-sbom>=0.1.2'
 )
 source=($_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz)
-sha512sums=('e900516c07e7bae22311b887793817b97abc14ac4194d38811a1a7cd8840eddf929488079c921616bf7390b448433911d51c20a6bff8b641e9eaaa2444887b11')
-b2sums=('f198502d57dd03142d320a5671c7ea09c2acfd9540461a1e2312166c42922af2af1d66f008c05d2b151c42cc4d77d49080b1c09ffede265d32b3d3ff3aabaa9d')
+sha512sums=('4354b12c52b3ffd27f15010ea81f1d01499757a871cdb4cf23aa1577f70bff15561a4f971357d861910bdc3a222117cff87b753bc6f24b0435a1b63f89af29c1')
+b2sums=('834f7283839047019af75045acd2b77f143062fb5f430638ed96c5599d809b0c4a217298918fe6f7b41943bdccaa3a92b0ddadf781f5ee57d56a10b4a06fc224')
 
 build() {
   cd $_name-$pkgver
