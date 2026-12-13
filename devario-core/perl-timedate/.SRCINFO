@@ -1,6 +1,6 @@
 pkgbase = perl-timedate
 	pkgdesc = Date formating subroutines
-	pkgver = 2.36
+	pkgver = 2.37
 	pkgrel = 1
 	url = https://search.cpan.org/dist/TimeDate/
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = perl-timedate
 	provides = timedate
 	replaces = timedate
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.36.tar.gz
-	sha512sums = 083d616ee3cd45e6276f81076361817f23c4b4b9e6839010d01674adc9c018d18851044c8953258d9e713201fc58a833f96146b0dd5006d8c8fe1932e0ad71e0
+	source = https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.37.tar.gz
+	sha512sums = 10a6c5d4925416f9a6458ace7478ef82b61b73e18305257db4d876a40fe2fa55d5a835709990b1af85a7d932cb831dc2cbf5dc926422b6cf3ca6c19889683815
 
 pkgname = perl-timedate
