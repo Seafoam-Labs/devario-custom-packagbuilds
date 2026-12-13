@@ -1,8 +1,8 @@
 # Maintainer: Devario maintainers
-# Mesa source metadata follows the official Arch mesa 26.2.4 packaging.
+# Mesa source metadata follows the official Arch mesa 26.3.2 packaging.
 pkgname=vulkan-virtio
-pkgver=26.2.4
-pkgrel=3
+pkgver=26.3.2
+pkgrel=1
 epoch=1
 pkgdesc='Open-source Vulkan driver for Virtio-GPU (Venus)'
 arch=('x86_64')
@@ -33,6 +33,7 @@ makedepends=(
   'python-mako'
   'python-packaging'
   'python-yaml'
+  'venus-protocol'
   'wayland-protocols>=1.41'
   'xorgproto'
 )
@@ -47,13 +48,16 @@ source=(
   'venus-wsi.c'
 )
 sha256sums=(
-  'bce5f7fbebb934373b86c999a064d52fb5065878dc57f287f95346648ec832e9'
+  'a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d'
   'SKIP'
   'e8c019c3068a2754b0832b63affcb302cc3f5b50310496726801f870f40458d6'
   'aeb1f14387c0c82124e2cb93d2a5abb85f29728486e16a713e668b5db3b5e985'
   'b89e84df0134650dd87b153b2a4d04312e955681cf0061519b3ee2bb526a4e44'
 )
-validpgpkeys=('57551DE15B968F6341C248F68D8E31AFC32428A6') # Eric Engestrom
+validpgpkeys=(
+  '57551DE15B968F6341C248F68D8E31AFC32428A6' # Eric Engestrom
+  '71C4B75620BC75708B4BDB254C95FAAB3EB073EC' # Dylan Baker
+)
 
 prepare() {
   cd "$srcdir/mesa-$pkgver"

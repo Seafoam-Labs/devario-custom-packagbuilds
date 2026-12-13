@@ -1,16 +1,16 @@
 # Venus Vulkan guest driver
 
-This recipe builds only the VirtIO Vulkan driver from Mesa 26.2.4 for x86_64
+This recipe builds only the VirtIO Vulkan driver from Mesa 26.3.2 for x86_64
 Devario guests. It installs `libvulkan_virtio.so`, `virtio_icd.json`, and the
 upstream license. Wayland and X11 presentation are enabled. Existing Mesa
 packages continue to supply OpenGL, physical GPU drivers, and Vulkan layers.
 
-Package release 3 includes `0001-venus-preserve-identity-use-wsi-blit-policy.patch`.
-It replaces release 2's engine-name exception. Venus keeps its public DRM/PCI
-identity for all applications; its WSI device explicitly requests the PRIME
-buffer-blit path for NVIDIA instead of falsifying device properties. The older
-NVIDIA-driver software-WSI restriction remains in place. No application or engine
-name selects the workaround.
+The recipe carries `0001-venus-preserve-identity-use-wsi-blit-policy.patch`,
+unchanged from the 26.2.4 series. Venus keeps its public DRM/PCI identity for
+all applications; its WSI device explicitly requests the PRIME buffer-blit path
+for NVIDIA instead of falsifying device properties. The older NVIDIA-driver
+software-WSI restriction remains in place. No application or engine name selects
+the workaround.
 
 The recipe builds only Venus, including its private copy of Mesa's common WSI.
 This does not patch the WSI embedded in other installed Vulkan drivers.
@@ -28,13 +28,17 @@ The version and epoch match the inspected Devario repository snapshot. The
 implicit Vulkan layers dependency is pinned to the same upstream Mesa version;
 update these packages together when moving to another Mesa release. This recipe
 does not require rebuilding unrelated Mesa drivers for the current snapshot.
+The devario-core mesa recipe excludes the virtio driver, so this recipe is the
+sole producer of `vulkan-virtio`; publishing mesa must not reintroduce the split.
 
 The source checksum and release signing fingerprint were checked against the
 [official Arch Mesa recipe](https://gitlab.archlinux.org/archlinux/packaging/packages/mesa/-/blob/main/PKGBUILD).
 The source archive is downloaded from the Mesa release server and verified with
 SHA-256 and its detached signature. Make the upstream release key available to
-the build account, verifying fingerprint
-`57551DE15B968F6341C248F68D8E31AFC32428A6` before importing it.
+the build account, verifying the signer's fingerprint before importing it;
+`71C4B75620BC75708B4BDB254C95FAAB3EB073EC` (Dylan Baker) signs 26.3.2, and
+`57551DE15B968F6341C248F68D8E31AFC32428A6` (Eric Engestrom) signed earlier
+releases.
 
 From the package repository root:
 
@@ -80,3 +84,13 @@ ICD library reference, exported ICD entry point, and exact three-file payload
 passed. Shelly review reported no findings. This run did not repeat signature
 verification of the unchanged source archive or the release 2 VM identity probes.
 An isolated signed package build and full VM/client acceptance remain pending.
+
+Validation of the 26.3.2 update on 2026-12-13: the Mesa 26.3.2 archive signature
+verified against Dylan Baker's key shipped with the devario-core/mesa recipe,
+and its SHA-256/B2-256 checksums were recomputed from the downloaded archive.
+The identity/blit-policy patch applied cleanly to the 26.3.2 tree without fuzz
+or offsets; its checksum is unchanged. The policy `check()` test passed against
+the patched 26.3.2 tree (Venus identity, old-driver policy, WSI forced blit,
+native paths, and init failure). `.SRCINFO` was regenerated and Shelly metadata
+parsing passed. The Venus-only build and policy check passed in an isolated
+container build; an isolated signed package build remains pending.
