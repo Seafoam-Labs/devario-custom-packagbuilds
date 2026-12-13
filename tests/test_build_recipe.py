@@ -155,7 +155,14 @@ def test_build() -> None:
     with recipe() as directory:
         options = build_recipe.parse_args([str(directory)])
     arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
-    assert arguments == ["build", "--no-confirm", "--package-destination", "/out"]
+    assert arguments == [
+        "--aur-url",
+        build_recipe.AUR_URL,
+        "build",
+        "--no-confirm",
+        "--package-destination",
+        "/out",
+    ]
 
 
 def test_passthrough_flags() -> None:
@@ -164,6 +171,8 @@ def test_passthrough_flags() -> None:
         options = build_recipe.parse_args(flags)
     arguments = build_recipe.shelly_arguments(options, destination="/out", isolated=False)
     assert arguments == [
+        "--aur-url",
+        build_recipe.AUR_URL,
         "build",
         "--no-confirm",
         "--package-destination",
@@ -186,7 +195,7 @@ def test_review() -> None:
     with recipe() as directory:
         options = build_recipe.parse_args(["--review-only", str(directory)])
     arguments = build_recipe.shelly_arguments(options, destination=None, isolated=False)
-    assert arguments == ["build", "--review-only", "--json"]
+    assert arguments == ["--aur-url", build_recipe.AUR_URL, "build", "--review-only", "--json"]
 
 
 def test_review_digest() -> None:
@@ -197,6 +206,8 @@ def test_review_digest() -> None:
         options, destination="/out", isolated=False, review_digest=digest
     )
     assert arguments == [
+        "--aur-url",
+        build_recipe.AUR_URL,
         "build",
         "--no-confirm",
         "--review-digest",
@@ -211,6 +222,8 @@ def test_isolated() -> None:
         options = build_recipe.parse_args(["--sync-deps", "--install", str(directory)])
     arguments = build_recipe.shelly_arguments(options, destination="/artifacts", isolated=True)
     assert arguments == [
+        "--aur-url",
+        build_recipe.AUR_URL,
         "build",
         "--isolated",
         "--no-confirm",
@@ -248,7 +261,8 @@ def test_container_plan() -> None:
     assert f"podman cp {directory}/. devario-recipe-builder:/build/which" in stdout
     assert (
         "podman exec --user devario-build --workdir /build/which devario-recipe-builder "
-        "shelly build --no-confirm --package-destination /out PKGBUILD"
+        "shelly --aur-url https://atoll.seafoam-labs.org build --no-confirm "
+        "--package-destination /out PKGBUILD"
     ) in stdout
     assert f"podman cp devario-recipe-builder:/out/PACKAGE {destination}/" in stdout
     assert not destination.exists()
@@ -258,7 +272,10 @@ def test_container_plan_review() -> None:
     with recipe() as directory:
         code, stdout, _ = run_cli("--dry-run", "--review-only", str(directory))
     assert code == 0
-    assert "shelly build --review-only --json PKGBUILD" in stdout
+    assert (
+        "shelly --aur-url https://atoll.seafoam-labs.org build --review-only --json PKGBUILD"
+        in stdout
+    )
     assert "--package-destination" not in stdout
 
 
@@ -266,10 +283,13 @@ def test_container_plan_accept_review() -> None:
     with recipe() as directory:
         code, stdout, _ = run_cli("--dry-run", "--accept-review", str(directory))
     assert code == 0
-    assert "shelly build --review-only --json PKGBUILD" in stdout
     assert (
-        "shelly build --no-confirm --review-digest '<review-digest>' "
-        "--package-destination /out PKGBUILD"
+        "shelly --aur-url https://atoll.seafoam-labs.org build --review-only --json PKGBUILD"
+        in stdout
+    )
+    assert (
+        "shelly --aur-url https://atoll.seafoam-labs.org build --no-confirm "
+        "--review-digest '<review-digest>' --package-destination /out PKGBUILD"
     ) in stdout
 
 
@@ -296,7 +316,10 @@ def test_nspawn_plan() -> None:
     with recipe() as directory, tempfile.TemporaryDirectory() as out:
         arguments = ("--dry-run", "--backend", "nspawn", "--out", out, str(directory))
         code, stdout, _ = run_cli(*arguments)
-        assert f"cd {directory} && shelly build --isolated --no-confirm" in stdout
+        assert (
+            f"cd {directory} && shelly --aur-url https://atoll.seafoam-labs.org "
+            "build --isolated --no-confirm"
+        ) in stdout
         assert f"--package-destination {out}/which" in stdout
         assert f"{directory}/PKGBUILD" in stdout
     assert code == 0
@@ -308,7 +331,7 @@ def test_nspawn_plan_accept_review() -> None:
         arguments = ("--dry-run", "--backend", "nspawn", "--accept-review", str(directory))
         code, stdout, _ = run_cli(*arguments)
     assert code == 0
-    assert "shelly build --review-only --json" in stdout
+    assert "shelly --aur-url https://atoll.seafoam-labs.org build --review-only --json" in stdout
     assert "--isolated --no-confirm --review-digest '<review-digest>'" in stdout
 
 
@@ -317,7 +340,7 @@ def test_nspawn_plan_review() -> None:
         arguments = ("--dry-run", "--backend", "nspawn", "--review-only", str(directory))
         code, stdout, _ = run_cli(*arguments)
     assert code == 0
-    assert "shelly build --review-only --json" in stdout
+    assert "shelly --aur-url https://atoll.seafoam-labs.org build --review-only --json" in stdout
     assert "--isolated" not in stdout
 
 

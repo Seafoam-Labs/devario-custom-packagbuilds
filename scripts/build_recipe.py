@@ -93,6 +93,8 @@ PROVISION_MARKER = "/etc/sudoers.d/devario-builder"
 PIDS_LIMIT = 16384
 BACKENDS = ("podman", "nspawn")
 ELEVATORS = ("sudo", "doas", "run0", "pkexec")
+# Devario's AUR service; Shelly's compiled default points at archlinux.org.
+AUR_URL = "https://atoll.seafoam-labs.org"
 # Shelly exits 0 when --no-confirm declines its security prompt, so the build
 # output is the only place a cancellation can be told apart from a build.
 CANCEL_MARKER = "Operation cancelled"
@@ -530,8 +532,8 @@ def shelly_arguments(
 ) -> list[str]:
     """Build the Shelly argument list for one recipe."""
     if options.review_only:
-        return ["build", "--review-only", "--json"]
-    arguments = ["build"]
+        return ["--aur-url", AUR_URL, "build", "--review-only", "--json"]
+    arguments = ["--aur-url", AUR_URL, "build"]
     if isolated:
         arguments.append("--isolated")
     arguments.append("--no-confirm")
@@ -791,7 +793,16 @@ def build_in_container(options: Options, recipe: Recipe) -> int:
         build_dir,
         options.container,
     ]
-    review_command = [*prefix, "shelly", "build", "--review-only", "--json", "PKGBUILD"]
+    review_command = [
+        *prefix,
+        "shelly",
+        "--aur-url",
+        AUR_URL,
+        "build",
+        "--review-only",
+        "--json",
+        "PKGBUILD",
+    ]
 
     def build_command(digest: str | None) -> list[str]:
         arguments = shelly_arguments(
@@ -850,7 +861,7 @@ def build_with_nspawn(options: Options, recipe: Recipe) -> int:
     """Build one recipe in a fresh host systemd-nspawn root."""
     destination = options.out_root / recipe.name
     pkgbuild = str(recipe.directory / "PKGBUILD")
-    review_command = ["shelly", "build", "--review-only", "--json", pkgbuild]
+    review_command = ["shelly", "--aur-url", AUR_URL, "build", "--review-only", "--json", pkgbuild]
 
     def build_command(digest: str | None) -> list[str]:
         arguments = shelly_arguments(
