@@ -1,0 +1,13 @@
+pkgbase = fpc-bootstrap
+	pkgdesc = Prebuilt Free Pascal compiler used only to bootstrap fpc from source
+	pkgver = 3.2.4
+	pkgrel = 1
+	url = https://www.freepascal.org/
+	arch = x86_64
+	license = GPL-2.0-or-later
+	license = LGPL-2.1-or-later
+	options = !strip
+	source = https://downloads.sourceforge.net/project/freepascal/Linux/3.2.4/fpc-3.2.4.x86_64-linux.tar
+	sha512sums = c356c8697c507624a78ca737f45061e6a611f852e2a19e0a75d256f1b2b6fd043c763f6d3cd2448d1fe8bf2efd7df16fd7b63d460e25f02ea2f46b6536c7d228
+
+pkgname = fpc-bootstrap
