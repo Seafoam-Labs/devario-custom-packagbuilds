@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=librewolf
-pkgver=161.0.1_1
+pkgver=162.0_1
 pkgrel=1
 pkgdesc="Community-maintained fork of Firefox, focused on privacy, security and freedom"
 arch=(x86_64)
@@ -69,7 +69,7 @@ source=(
   librewolf.desktop
   MPL-2.0.txt
 )
-sha256sums=('64ab7bae36d4ed0a1c23b96fe4334b42abe7bbc05733898aa5822f95eb5e5ed6'
+sha256sums=('ad4f4eacec638b978f1b664bfe20557b9f5126ba3cdf24c39b06f67963c2d4b5'
             '42546b4dced6795f6facb3e26c839ae1d12c6ddef48e8024d242082c515b1149'
             '66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172')
 
