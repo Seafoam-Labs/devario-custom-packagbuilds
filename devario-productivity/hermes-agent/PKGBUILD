@@ -14,8 +14,8 @@
 # AUR's, unchanged.
 pkgbase=hermes-agent
 pkgname=(hermes-agent hermes-agent-desktop)
-_pkgver_tag=v1.0.2
-_commit=750c82d8c6ea29fe0d431cd71d4baef86692eb64
+_pkgver_tag=v1.0.3
+_commit=0d1146454c1f98757ec420f14ab480c29dc8367e
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches the app's stamp)
 _libname=hermes-agent-desktop      # fixed desktop resource dir, referenced by the launcher
@@ -31,7 +31,7 @@ _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix
 # Devario's Electron runtime: the major upstream locks, or a newer one;
 # prepare() points the launcher and its test at it and refuses an older one.
 _electron=electron44
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')                     # @pnpm/exe.linux-x64 is x86_64-only; add the arm64 pins with Electron's arm64 runtime before enabling aarch64
@@ -65,7 +65,7 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('59492b2b1db24563ed8597791d257ff09f4eb88da4789284d1061c919efed119'
+sha256sums=('96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b'
             'db079e95aec3eb91febb896a59afd7f4d10fe2227a13c371e8771906f46e0362'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '67a67935038e0aa88842d110fb4a5bc8dd29fe12c62cb063450464a5d31062d2'
@@ -244,8 +244,9 @@ prepare() {
   # one: the package ran on electron42 while upstream locked 40.x. The
   # opposite direction is not safe: an app written against a newer major may
   # call APIs this runtime lacks, so stop instead of shipping that build.
-  # v1.0.2 still locks Electron 44.10.2 (pnpm-lock.yaml), the same minor the
-  # v1.0.1 recipe built with, so _electron stays electron44.
+  # v1.0.3's pnpm-lock.yaml still pins Electron 44.10.2 (apps/desktop
+  # devDependencies), the same major _electron provides, so the runtime stays
+  # electron44; prepare() below still stops a newer locked major.
   local locked_electron system_electron
   locked_electron="$(node -p 'require(process.argv[1]).version' "${electron_dir}/package.json")"
   system_electron="$(< "/usr/lib/${_electron}/version")"
