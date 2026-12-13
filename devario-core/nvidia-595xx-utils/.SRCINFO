@@ -1,0 +1,113 @@
+pkgbase = nvidia-595xx-utils
+	pkgdesc = NVIDIA 595xx driver utilities
+	pkgver = 595.112.13
+	pkgrel = 1
+	url = https://www.nvidia.com/
+	arch = x86_64
+	license = LicenseRef-NVIDIA-Driver-License-Agreement
+	makedepends = binutils
+	makedepends = patch
+	noextract = NVIDIA-Linux-x86_64-595.112.13.run
+	options = !strip
+	source = https://download.nvidia.com/XFree86/Linux-x86_64/595.112.13/NVIDIA-Linux-x86_64-595.112.13.run
+	source = https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-595.112.13.tar.xz
+	source = nvidia-drm-outputclass.conf
+	source = nvidia-utils.sysusers
+	source = nvidia.rules
+	source = systemd-homed-override.conf
+	source = systemd-suspend-override.conf
+	source = nvidia-utils.conf
+	source = fix-supported-sensor-limits.patch
+	sha512sums = ae33b6f8d73d6309eb089586c179b223bf43851f051beb989fca5c164d63f8487d2398d6cea43307d3f8e4c5a7a65a2e95bef495408fcc02ecfc98ee92d895d4
+	sha512sums = 8e6fa46e5f7360b7418d6235767cb325673c0e4dfa4ecba2069a9ed28805b7924c970e4b17f554fe14531d0e225421252bda6bf0a8e7ff6cdf807fcb5d8d9f0f
+	sha512sums = de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770
+	sha512sums = 1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891
+	sha512sums = 7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250
+	sha512sums = a0183adce78e40853edf7e6b73867e7a8ea5dabac8e8164e42781f64d5232fbe869f850ab0697c3718ebced5cde760d0e807c05da50a982071dfe1157c31d6b8
+	sha512sums = 55def6319f6abb1a4ccd28a89cd60f1933d155c10ba775b8dfa60a2dc5696b4b472c14b252dc0891f956e70264be87c3d5d4271e929a4fc4b1a68a6902814cee
+	sha512sums = 63f563ab7c4c8d064b769f73c6b3f4fe8d5906ca9f4a82c6eb662b3ef8e36df568305cca096bca76964ce37dc67aebd748ea226f3d63faaf8aa8a78a04600720
+	sha512sums = a754da3da76cb368716f2045c6a9203c192fb581f2a5e6abc702c125336cf53636b123c987d0a8652394b1e495aa8738255550e24f8e088230e9211981fe0329
+
+pkgname = nvidia-595xx-utils
+	pkgdesc = NVIDIA 595xx driver utilities
+	install = nvidia-595xx-utils.install
+	depends = libglvnd
+	depends = egl-wayland>=1.1.9
+	depends = egl-wayland2
+	depends = egl-gbm
+	depends = egl-x11
+	depends = libx11
+	depends = libxext
+	depends = wayland
+	depends = lib32-zlib
+	depends = lib32-gcc-libs
+	depends = lib32-libglvnd
+	optdepends = nvidia-595xx-dkms: proprietary kernel modules for this driver
+	optdepends = nvidia-595xx-open-dkms: open kernel modules for this driver
+	optdepends = nvidia-settings: configuration tool
+	optdepends = xorg-server: Xorg support
+	optdepends = xorg-server-devel: nvidia-xconfig
+	optdepends = opencl-nvidia-595xx: OpenCL support
+	optdepends = lib32-opencl-nvidia-595xx: 32-bit OpenCL support
+	provides = nvidia-utils=595.112.13
+	provides = vulkan-driver
+	provides = opengl-driver
+	provides = nvidia-libgl
+	provides = lib32-nvidia-utils=595.112.13
+	provides = lib32-vulkan-driver
+	provides = lib32-opengl-driver
+	provides = lib32-nvidia-libgl
+	conflicts = nvidia-utils
+	conflicts = nvidia-libgl
+	conflicts = lib32-nvidia-utils
+	conflicts = lib32-nvidia-libgl
+
+pkgname = opencl-nvidia-595xx
+	pkgdesc = NVIDIA 595xx OpenCL implementation
+	depends = zlib
+	depends = opencl-icd-loader
+	optdepends = opencl-headers: headers necessary for OpenCL development
+	provides = opencl-nvidia=595.112.13
+	provides = opencl-driver
+	conflicts = opencl-nvidia
+
+pkgname = lib32-opencl-nvidia-595xx
+	pkgdesc = NVIDIA 595xx OpenCL implementation (32-bit)
+	depends = lib32-zlib
+	depends = lib32-gcc-libs
+	optdepends = opencl-headers: headers necessary for OpenCL development
+	provides = lib32-opencl-nvidia=595.112.13
+	provides = lib32-opencl-driver
+	conflicts = lib32-opencl-nvidia
+
+pkgname = nvidia-595xx-dkms
+	pkgdesc = NVIDIA 595xx proprietary kernel modules (DKMS sources)
+	depends = dkms
+	depends = nvidia-595xx-utils=595.112.13
+	optdepends = linux-headers: headers for the target kernel (use its matching headers package)
+	provides = nvidia-dkms=595.112.13
+	provides = NVIDIA-MODULE
+	conflicts = nvidia
+	conflicts = nvidia-lts
+	conflicts = nvidia-dkms
+	conflicts = nvidia-open
+	conflicts = nvidia-open-lts
+	conflicts = nvidia-open-dkms
+	conflicts = NVIDIA-MODULE
+
+pkgname = nvidia-595xx-open-dkms
+	pkgdesc = NVIDIA 595xx open kernel modules (DKMS sources)
+	license = MIT AND GPL-2.0-only
+	depends = dkms
+	depends = nvidia-595xx-utils=595.112.13
+	optdepends = linux-headers: headers for the target kernel (use its matching headers package)
+	provides = nvidia-open-dkms=595.112.13
+	provides = nvidia-open
+	provides = NVIDIA-MODULE
+	conflicts = nvidia
+	conflicts = nvidia-lts
+	conflicts = nvidia-dkms
+	conflicts = nvidia-open
+	conflicts = nvidia-open-lts
+	conflicts = nvidia-open-dkms
+	conflicts = NVIDIA-MODULE
