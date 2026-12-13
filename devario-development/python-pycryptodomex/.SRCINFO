@@ -1,6 +1,6 @@
 pkgbase = python-pycryptodomex
 	pkgdesc = A self-contained Python package of low-level cryptographic primitives
-	pkgver = 4.7.0
+	pkgver = 4.8.0
 	pkgrel = 1
 	url = https://www.pycryptodome.org/
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = python-pycryptodomex
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
-	source = python-pycryptodomex-4.7.0.tar.gz::https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.7.0.tar.gz
-	sha512sums = 10dc225490c402597c1d86c58ede36d451ab6bafc688163959a2949dc67831429bfadb30b120282050f50d4ef2190f08130b73696304e2157274c6b6ddf03af7
+	source = python-pycryptodomex-4.8.0.tar.gz::https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.8.0.tar.gz
+	sha512sums = e2a481397bf44593c3ed1f3c4f15ad6265d40042581be930acfdf77e8e5512b916b3e13d5db6242f6fc24c6ccfe3cef0e492dc7443f5fa4403aa4fb01130b872
 
 pkgname = python-pycryptodomex
