@@ -1,6 +1,6 @@
 pkgbase = ruby-cucumber-html-formatter
 	pkgdesc = HTML formatter for Cucumber
-	pkgver = 25.0.0
+	pkgver = 25.0.1
 	pkgrel = 1
 	url = https://github.com/cucumber/html-formatter/tree/main/ruby
 	arch = any
@@ -13,8 +13,8 @@ pkgbase = ruby-cucumber-html-formatter
 	depends = ruby
 	depends = ruby-cucumber-messages
 	options = !emptydirs
-	source = git+https://github.com/cucumber/html-formatter.git#tag=v25.0.0
-	sha512sums = 5f149d5e5101e454e0779a8777c02fefa066ec4d114dee0cc4cfc833299b969e394441ac05f98937211ebb85ea844f212de928f8d741e7f7f85e10e6123e6521
-	b2sums = 24dd02eed1b8e296a5332e190780a8baef0ce172754b9f1d3649cc14597f295489cd140f44c42d3ec7dec14c4664427b3911ac0b88967aa6433ba03b3c1992f8
+	source = git+https://github.com/cucumber/html-formatter.git#tag=v25.0.1
+	sha512sums = 386ec6caf693cc2ba439e080bed0180fd6b980b4a841e0c0f33ea09193fb7ec0afad960b6d851a33d83ec9df37b5fe7bc20be1e35434da9ef04d1eb8a18bfaba
+	b2sums = 974ce5b0fa3639637fecbe5fbf77691be889d0e4e91da6fac6c06de7ae407654e1ed6b412b7e3753589e5fc8be362445cffc98d94d82231e95d585db485525f7
 
 pkgname = ruby-cucumber-html-formatter
