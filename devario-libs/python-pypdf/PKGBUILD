@@ -6,7 +6,7 @@
 
 _pyname=pypdf
 pkgname=python-$_pyname
-pkgver=7.3.1
+pkgver=7.4.0
 pkgrel=1
 pkgdesc='Python library for manipulating pages of PDF files'
 arch=(any)
@@ -19,7 +19,7 @@ optdepends=(python-cryptography
             python-pillow)
 _archive="$_pyname-$pkgver"
 source=("$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('f3874d74c2af2584467c1434ea97551413d9b056ee1d53a98e54aa22892186d5')
+sha256sums=('fb7cd277c18cec218b1a2845f2a9980d250075f3a61f250ce199ca9126481f38')
 
 prepare() {
 	cd "$_archive"
