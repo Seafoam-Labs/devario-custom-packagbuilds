@@ -1,6 +1,6 @@
 pkgbase = kpackage
 	pkgdesc = Framework that lets applications manage user installable packages of non-binary assets
-	pkgver = 6.32.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://develop.kde.org/products/frameworks/
 	arch = x86_64
@@ -8,20 +8,20 @@ pkgbase = kpackage
 	license = LGPL-2.0-only
 	license = LGPL-3.0-only
 	makedepends = doxygen
-	makedepends = extra-cmake-modules>=6.32.0
-	makedepends = kdoctools>=6.32.0
+	makedepends = extra-cmake-modules>=6.33.0
+	makedepends = kdoctools>=6.33.0
 	makedepends = qt6-tools
 	depends = libstdc++
 	depends = glibc
-	depends = karchive>=6.32.0
-	depends = kcoreaddons>=6.32.0
-	depends = ki18n>=6.32.0
+	depends = karchive>=6.33.0
+	depends = kcoreaddons>=6.33.0
+	depends = ki18n>=6.33.0
 	depends = qt6-base
-	source = https://download.kde.org/stable/frameworks/6.32/kpackage-6.32.0.tar.xz
-	source = https://download.kde.org/stable/frameworks/6.32/kpackage-6.32.0.tar.xz.sig
+	source = https://download.kde.org/stable/frameworks/6.33/kpackage-6.33.0.tar.xz
+	source = https://download.kde.org/stable/frameworks/6.33/kpackage-6.33.0.tar.xz.sig
 	validpgpkeys = 53E6B47B45CEA3E0D5B7457758D0EE648A48B3BB
 	validpgpkeys = 90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1
-	sha256sums = f3959f4a5956a29ce9bd083410d7df63d4f93a1a4e451cb87c2ccf834995e3ca
+	sha256sums = ccf924749aa2e1a16c003bd04a9739632259d38883e82b52a9d98fe79f13429e
 	sha256sums = SKIP
 
 pkgname = kpackage

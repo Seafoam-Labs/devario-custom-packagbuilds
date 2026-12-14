@@ -3,7 +3,7 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=kbookmarks
-pkgver=6.32.0
+pkgver=6.33.0
 pkgrel=1
 pkgdesc='Support for bookmarks and the XBEL format'
 arch=(x86_64)
@@ -11,17 +11,17 @@ url='https://develop.kde.org/products/frameworks/'
 license=(LGPL-2.0-only LGPL-3.0-only)
 depends=(glibc
          libstdc++
-         'kconfig>=6.32.0'
-         'kcoreaddons>=6.32.0'
-         'kwidgetsaddons>=6.32.0'
+         'kconfig>=6.33.0'
+         'kcoreaddons>=6.33.0'
+         'kwidgetsaddons>=6.33.0'
          'qt6-base>=6.10.0')
 makedepends=('cmake>=3.30'
              doxygen
-             'extra-cmake-modules>=6.32.0'
+             'extra-cmake-modules>=6.33.0'
              qt6-tools)
 groups=(kf6)
 source=(https://download.kde.org/stable/frameworks/${pkgver%.*}/$pkgname-$pkgver.tar.xz{,.sig})
-sha256sums=('a796db0d6f91bd8795ef3319f85f75074d76be315119335c339cf37c1552a472'
+sha256sums=('a1171e9701ca76d3dbaec9423a602b479527f9801391b45fdb2845a8794ffa32'
             'SKIP')
 validpgpkeys=(53E6B47B45CEA3E0D5B7457758D0EE648A48B3BB # David Faure <faure@kde.org>
               90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1 # Nicolas Fella <nicolas.fella@kde.org>

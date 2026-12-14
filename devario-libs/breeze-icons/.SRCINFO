@@ -1,6 +1,6 @@
 pkgbase = breeze-icons
 	pkgdesc = Breeze icon theme
-	pkgver = 6.32.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://develop.kde.org/products/frameworks/
 	arch = x86_64
@@ -8,15 +8,15 @@ pkgbase = breeze-icons
 	license = LGPL-3.0-or-later
 	license = LGPL-2.1-only
 	makedepends = cmake>=3.30
-	makedepends = extra-cmake-modules>=6.32.0
+	makedepends = extra-cmake-modules>=6.33.0
 	makedepends = python-lxml
 	depends = glibc
 	depends = qt6-base>=6.10.0
-	source = https://download.kde.org/stable/frameworks/6.32/breeze-icons-6.32.0.tar.xz
-	source = https://download.kde.org/stable/frameworks/6.32/breeze-icons-6.32.0.tar.xz.sig
+	source = https://download.kde.org/stable/frameworks/6.33/breeze-icons-6.33.0.tar.xz
+	source = https://download.kde.org/stable/frameworks/6.33/breeze-icons-6.33.0.tar.xz.sig
 	validpgpkeys = 53E6B47B45CEA3E0D5B7457758D0EE648A48B3BB
 	validpgpkeys = 90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1
-	sha256sums = 3e14087f180ece104dbf9cb23f2c7140759b9dd7c35d8d9defdfcfdee538628f
+	sha256sums = e1e6d57c1d6c0552c6fff61caff02af857ea46d65c37e9c370b68e6c6dbe15e3
 	sha256sums = SKIP
 
 pkgname = breeze-icons

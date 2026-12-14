@@ -1,6 +1,6 @@
 pkgbase = knewstuff
 	pkgdesc = Support for downloading application assets from the network
-	pkgver = 6.32.0
+	pkgver = 6.33.0
 	pkgrel = 1
 	url = https://develop.kde.org/products/frameworks/
 	arch = x86_64
@@ -8,28 +8,28 @@ pkgbase = knewstuff
 	license = LGPL-2.0-only
 	license = LGPL-3.0-only
 	makedepends = doxygen
-	makedepends = extra-cmake-modules>=6.32.0
+	makedepends = extra-cmake-modules>=6.33.0
 	makedepends = qt6-tools
-	depends = attica>=6.32.0
+	depends = attica>=6.33.0
 	depends = libgcc
 	depends = libstdc++
 	depends = glibc
-	depends = karchive>=6.32.0
+	depends = karchive>=6.33.0
 	depends = kcmutils
-	depends = kconfig>=6.32.0
-	depends = kcoreaddons>=6.32.0
-	depends = ki18n>=6.32.0
+	depends = kconfig>=6.33.0
+	depends = kcoreaddons>=6.33.0
+	depends = ki18n>=6.33.0
 	depends = kirigami
-	depends = kpackage>=6.32.0
-	depends = kwidgetsaddons>=6.32.0
+	depends = kpackage>=6.33.0
+	depends = kwidgetsaddons>=6.33.0
 	depends = qt6-base
 	depends = qt6-declarative
-	depends = syndication>=6.32.0
-	source = https://download.kde.org/stable/frameworks/6.32/knewstuff-6.32.0.tar.xz
-	source = https://download.kde.org/stable/frameworks/6.32/knewstuff-6.32.0.tar.xz.sig
+	depends = syndication>=6.33.0
+	source = https://download.kde.org/stable/frameworks/6.33/knewstuff-6.33.0.tar.xz
+	source = https://download.kde.org/stable/frameworks/6.33/knewstuff-6.33.0.tar.xz.sig
 	validpgpkeys = 53E6B47B45CEA3E0D5B7457758D0EE648A48B3BB
 	validpgpkeys = 90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1
-	sha256sums = 91ee15856bb831d1f4022fb45c8b29b15be6e9330bbc8447fadeee9d6f16ab27
+	sha256sums = 299bd3acf6df557dc4616763f45a34c03f44e4b756eeeed1ea4e23401f110094
 	sha256sums = SKIP
 
 pkgname = knewstuff
