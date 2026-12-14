@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=aws-c-auth
-pkgver=1.0.4
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='C99 library implementation of AWS client-side authentication: standard credentials providers and signing'
 arch=(x86_64)
@@ -18,7 +18,7 @@ depends=(
 )
 makedepends=(cmake)
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('fec009fdf5ec63909a76222c77bff5e8f370616c4a86c0571f69f715e4cf7cdd203ccbe4cf4be18062ef35dd6baad1abc9e9b1889e1dff0a3cae7390fb0472ec')
+b2sums=('8a83b3f20ab92773ef1631f67a46200bb4dcadcf014b1f33b62407befa5b49bdc1222af15ba83598896afec3b48df9ce740e0aec400c919cd8d889e6279feeb4')
 
 build() {
   cd $pkgname-$pkgver
