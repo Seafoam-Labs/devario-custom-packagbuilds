@@ -1,6 +1,6 @@
 pkgbase = cinnamon-desktop
 	pkgdesc = Library with common API for various Cinnamon modules
-	pkgver = 6.8.3
+	pkgver = 6.8.4
 	pkgrel = 1
 	url = https://github.com/linuxmint/cinnamon-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = cinnamon-desktop
 	depends = libx11
 	depends = libxkbfile
 	depends = systemd-libs
-	source = git+https://github.com/linuxmint/cinnamon-desktop.git#tag=6.8.3
-	b2sums = e2a574a9e717bcabb1fc4227d69b281d2f8e28f6f8679cdc1e79367c9aee6bfe89671a3ae88b7bf28532e32e6317d63770dfc0f63421759118bfe64a62c6f855
+	source = git+https://github.com/linuxmint/cinnamon-desktop.git#tag=6.8.4
+	b2sums = 2ab40da93661bed38f6d05012dd5ea68994f9325b9b121de967b310ba1c5e056deb9ffeaa6d7edee15c1237955f97d8a0aef7952a39f7f643fa56c15eafb7f58
 
 pkgname = cinnamon-desktop
