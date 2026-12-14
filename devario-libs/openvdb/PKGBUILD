@@ -1,32 +1,30 @@
 # Maintainer : Sven-Hendrik Haase <svenstaro@archlinux.org>
 pkgname=openvdb
-pkgver=13.1.0
-pkgrel=2
+pkgver=14.0.0
+pkgrel=1
 pkgdesc='A large suite of tools for the efficient storage and manipulation of sparse volumetric data discretized on three-dimensional grids'
 url='https://github.com/AcademySoftwareFoundation/openvdb'
 arch=('x86_64')
 license=('MPL-2.0')
-depends=('boost-libs' 'intel-tbb' 'zlib' 'jemalloc' 'blosc' 'log4cplus' 'imath' 'robin-map' 'libgcc' 'libstdc++' 'glibc')
-makedepends=('boost' 'cmake' 'mesa' 'cppunit' 'glfw-x11' 'glu' 'python'
+depends=('intel-tbb' 'zlib' 'zstd' 'jemalloc' 'imath' 'libgcc' 'libstdc++' 'glibc')
+makedepends=('cmake' 'mesa' 'cppunit' 'glfw-x11' 'glu' 'zstd' 'python'
              'python-numpy' 'ninja' 'nanobind')
 optdepends=('glfw: for tools'
             'glu: for tools'
             'python-numpy: python module')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AcademySoftwareFoundation/openvdb/archive/v${pkgver}.tar.gz")
-sha512sums=('4b6b077a0c661251005e7875c86997ca02a95124d28e647e0bcde0fc004bb40612265d493368cfe1a311966210cb1126fd0cb1897fd09ed3bc631aa3fa806512')
+sha512sums=('d237d36f5dd361c2a8e8ce8c12bde9876e7519b1fada87a3c0424a52a1845a4ef0e0175f84e6c51eb8349ac2dc9b42cf870fa430e809572f8811134717ea6829')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
-
-  local _pyversion=$(python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
 
   cmake \
     -Bbuild \
     -GNinja \
     -DUSE_IMATH_HALF=ON \
-    -DUSE_LOG4CPLUS=ON \
     -DUSE_NANOVDB=ON \
     -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
     -DOPENVDB_BUILD_PYTHON_MODULE=ON \
     -DOPENVDB_BUILD_DOCS=OFF \
     -DOPENVDB_BUILD_UNITTESTS=OFF
@@ -40,7 +38,7 @@ package() {
   DESTDIR="${pkgdir}" ninja install
   # Try to workaround FS#72653 for now
   mkdir -p "${pkgdir}"/usr/share/cmake/Modules/
-  ln -s /usr/lib/cmake/OpenVDB/{OpenVDBUtils,FindOpenVDB,FindBlosc}.cmake "${pkgdir}"/usr/share/cmake/Modules/
+  ln -s /usr/lib/cmake/OpenVDB/{OpenVDBUtils,FindOpenVDB}.cmake "${pkgdir}"/usr/share/cmake/Modules/
 }
 
 # vim:set sw=2 sts=2 et:
