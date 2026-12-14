@@ -1,7 +1,7 @@
 # gtksourceview5 for Shelly
 
 Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/gtksourceview5/-/blob/main/PKGBUILD),
-this recipe builds `5.20.0-2` from the upstream release Git tag with source
+this recipe builds `5.22.1-1` from the upstream release Git tag with source
 checksum verification enabled. It explicitly provides `libgtksourceview-5.so=0-64` and
 checks the installed library's ELF class and SONAME before packaging.
 
@@ -16,8 +16,8 @@ shelly build --review-only --json ./gtksourceview5/PKGBUILD
 shelly build --isolated --check ./gtksourceview5/PKGBUILD
 ```
 
-Bash syntax, generated metadata, and Shelly review passed. A native unprivileged
-Shelly build produced the package successfully. All 26 upstream tests passed using Xvfb and a temporary D-Bus session.
+The check phase runs the upstream Meson test suite under Xvfb and a temporary
+D-Bus session; Shelly reports the per-test results for the release being built.
 See [the dependency build guide](../DEPENDENCY-BUILDS.md) for build ordering,
 repository publication, and the limits of local isolated-build validation.
 

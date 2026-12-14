@@ -1,6 +1,6 @@
 pkgbase = gtksourceview5
 	pkgdesc = A text widget adding syntax highlighting and more to GNOME
-	pkgver = 5.22.0
+	pkgver = 5.22.1
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/gtksourceview
 	arch = x86_64
@@ -27,8 +27,8 @@ pkgbase = gtksourceview5
 	depends = libxml2
 	depends = pango
 	depends = pcre2
-	source = git+https://gitlab.gnome.org/GNOME/gtksourceview.git#tag=5.22.0
-	b2sums = c82a97207d4f23b8685a4bc19593b743510c8c0941add3d8a8724e2be5c65a89b99adc665e02331d225cea689b8dbca4b6cdb36b9985b53a264b69dbf6e3a7c4
+	source = git+https://gitlab.gnome.org/GNOME/gtksourceview.git#tag=5.22.1
+	b2sums = 01d0f5cc10333c9cef79bfe20cdf162e5115a13667e976748917910e995f047ac1630866e022adf9ff12d4c1c4be2588cd82115905736d1fa0820f29cb8beb74
 
 pkgname = gtksourceview5
 	provides = libgtksourceview-5.so=0-64
