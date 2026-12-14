@@ -1,6 +1,7 @@
 {
   "name": "setconf",
-  "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/setconf/-/archive/main/setconf-main.tar.gz",
-  "sha256": "37a64300278cc4e48c9494875b6cdf0227c1ff347b694292dc2c6d3ff2f1e8f2",
-  "bytes": 3080
+  "url": "https://gitlab.archlinux.org/api/v4/projects/archlinux%2Fpackaging%2Fpackages%2Fsetconf/repository/archive.tar.gz?sha=62014a0129f3369b21fcdfcf558eb138b8a6b4fb",
+  "sha256": "0a7d208427997f4ef1dbf99f70c86e01afbba5b586b3972a5f012815d15c92ba",
+  "bytes": 10017,
+  "commit": "62014a0129f3369b21fcdfcf558eb138b8a6b4fb"
 }
