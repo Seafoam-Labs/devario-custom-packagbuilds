@@ -1,5 +1,5 @@
 pkgbase = tree-sitter
-	pkgver = 0.27.2
+	pkgver = 0.27.3
 	pkgrel = 1
 	url = https://github.com/tree-sitter/tree-sitter
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = tree-sitter
 	makedepends = libgcc
 	makedepends = rust>=1.90
 	options = !lto
-	source = git+https://github.com/tree-sitter/tree-sitter.git#commit=v0.27.2
+	source = git+https://github.com/tree-sitter/tree-sitter.git#tag=v0.27.3
 	validpgpkeys = FCC13F47A6900D64239FF13BE67890ADC4227273
-	b2sums = 5be525b6842b2dbf1b532d0ed093ed37e1c5b919f7dc1675df25ff7e082e8bffc078a823fb83705ebad1bea7c5df79eb2e4177eb53cc45d6d9598ec17b13ff91
+	b2sums = 4bec923eee059a27492cacf208dec0afc96b10510917c0e142da03adc4202551d047d07bb6b61ec0c063b59a0a06282584a38e2b13014e8485d5012a936278b3
 
 pkgname = tree-sitter
 	pkgdesc = Incremental parsing library
