@@ -1,6 +1,6 @@
 pkgname=python-tree-sitter-scala
 _srcname=tree-sitter-scala
-pkgver=0.26.14
+pkgver=0.26.15
 pkgrel=1
 pkgdesc='Python bindings for the scala Tree-sitter grammar'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=(glibc 'python>=3.9' 'python-tree-sitter>=0.25' 'python-tree-sitter<0.26
 makedepends=(python-build python-installer python-setuptools python-wheel)
 # The PyPI sdist omits the generated parser headers; use the complete tag archive.
 source=("$pkgname-$pkgver-upstream.tar.gz::https://codeload.github.com/tree-sitter/tree-sitter-scala/tar.gz/refs/tags/v$pkgver")
-sha256sums=('81897c5379fee129b2920372b26b0b880088cbaabb7b8236c9b34fb5a1c81f37')
+sha256sums=('40b2094d65a3e6244c68fbd2ceaac2b1692b76fa022f71d566aabb207b3295fe')
 
 build() {
   cd "$_srcname-$pkgver"
