@@ -1,0 +1,6 @@
+[boost]
+source = "github"
+github = "boostorg/boost"
+prefix = "boost-"
+use_max_tag = true
+exclude_regex = "boost-.*(rc|beta|alpha|pre|_).*"

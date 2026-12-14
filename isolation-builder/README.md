@@ -3,7 +3,8 @@
 All 31 originally requested package names were absent from the live `devario-core`
 package list when checked on 2026-09-29. The original 17 package-base directories
 cover them; `dwz` and `help2man` bring the total to 19 directories and supply
-additional build dependencies for debugedit.
+additional build dependencies for debugedit. Boost has since graduated to
+[devario-core/boost](../devario-core/boost/PKGBUILD), leaving 18 directories.
 The repository query was:
 <https://repo.seafoam-labs.org/api/v1/packages?repository=devario-core>.
 
@@ -21,7 +22,6 @@ including its explicit ABI provisions and SONAME checks.
 | [autoconf](autoconf/PKGBUILD) | `autoconf` |
 | [automake](automake/PKGBUILD) | `automake` |
 | [bison](bison/PKGBUILD) | `bison` |
-| [boost](boost/PKGBUILD) | `boost-libs` |
 | [cpio](cpio/PKGBUILD) | `cpio` |
 | [debugedit](debugedit/PKGBUILD) | `debugedit` |
 | [dwz](dwz/PKGBUILD) | `dwz` |
@@ -40,9 +40,10 @@ including its explicit ABI provisions and SONAME checks.
 
 Split packages share a build: do not build each GCC runtime separately. The GCC
 recipe also produces the other compiler frontends and runtime packages listed in
-its `.SRCINFO`. Boost additionally produces `boost` headers, needed to build
-source-highlight and GDB. Libtool additionally produces `lib32-libltdl`. Upstream
-split builds are preserved so their outputs stay consistent.
+its `.SRCINFO`. The published `devario-core` `boost` and `boost-libs` packages
+supply the headers that source-highlight and GDB need. Libtool additionally
+produces `lib32-libltdl`. Upstream split builds are preserved so their outputs
+stay consistent.
 
 ## Building
 

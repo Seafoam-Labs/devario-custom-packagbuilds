@@ -15,11 +15,6 @@
     "commit": "891a7b237b41cb44109510b25afeb85ffef71b8a"
   },
   {
-    "directory": "boost",
-    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/boost.git",
-    "commit": "91a70ce6db081c4d02212c2b2128b1f10700043b"
-  },
-  {
     "directory": "cpio",
     "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/cpio.git",
     "commit": "a92dcfec3f9c0c8e0dae94dbd5ce8667e28fd072"
