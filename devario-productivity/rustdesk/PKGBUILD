@@ -3,7 +3,7 @@
 # Contributor: Rojikku <RojikkuNoKami at gmail dot com> (rustdesk AUR)
 # Contributor: Tech <technetium1337 at gmail dot com> (rustdesk AUR)
 pkgname=rustdesk
-pkgver=1.5.3
+pkgver=1.5.5
 pkgrel=1
 pkgdesc='Remote desktop application with Flutter UI and hardware codecs'
 arch=('x86_64')
@@ -70,20 +70,20 @@ optdepends=(
 )
 options=('!lto')
 # Source archives omit submodule contents; this pin matches the release's hbb_common gitlink.
-_hbb_commit=fae47e024dd83cef6aaecde0aa7d11731df11649
+_hbb_commit=4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae
 _flutter_bridge=3.22.3
 _flutter_app=3.24.5
 _libwebm_fix=3b630045052e1e4d563207ab9e3be8d137c26067
 source=(
-  "rustdesk-$pkgver.tar.gz::https://github.com/rustdesk/rustdesk/archive/refs/tags/1.5.3.tar.gz"
+  "rustdesk-$pkgver.tar.gz::https://github.com/rustdesk/rustdesk/archive/refs/tags/1.5.5.tar.gz"
   "hbb_common-$_hbb_commit.tar.gz::https://codeload.github.com/rustdesk/hbb_common/tar.gz/$_hbb_commit"
   'libyuv.pc'
   "libwebm-cstdint-$_libwebm_fix.patch::https://github.com/webmproject/libwebm/commit/$_libwebm_fix.patch"
   "flutter-dropdown-$pkgver.patch::https://raw.githubusercontent.com/rustdesk/rustdesk/$pkgver/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff"
   'flutter-rpath.patch'
 )
-sha256sums=('97c63636a1110cb997354df1bf95ca6362abc8fd9875f633ef6d3056cf0cc0ac'
-            '25dde1ec04632a88b91218d362d45e4bbc89c1bfb1fe235b0534d66e249fe2f5'
+sha256sums=('a691af58eedc9b8110335767d7232e6028e15ff2de13294f5ae435e3a11161a1'
+            'b787fdf02a5c8b9254e7c85211e8f3dc3385ea158132d812c46a171efa55460d'
             'c339defc017d160e591cf6572028684eef5fb221a02307cd7a2fe4f853d80d8f'
             'f3800d77ef3d183bc931d9d9ef0e5fe752aec0a3e577ed66f6f4f9ba78b291ee'
             '7663824d8d728990a49e7a43e081fd1269f536a10987b576ba8f0bb766d2c759'
