@@ -1,10 +1,12 @@
 # Local adaptation for Seafoam Labs; based on the Arch Linux yt-dlp-ejs recipe.
-# Arch recipe commit: fdd7499f7f889969f36d887c1223d25d6e2aef64
-# Local change: fetch locked npm dependencies in prepare; bundle offline in the Python build hook.
+# Arch recipe commit: e15b9ed8ee295ad966bfce963e3589203faa856f
+# Local change: fetch locked npm dependencies in prepare; the hatchling hook
+# skips its own installer (EJS_BUILD_SKIP_INSTALL=1) and bundles offline from
+# the node_modules prepared above.
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=yt-dlp-ejs
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1.1
 pkgdesc='External JavaScript for yt-dlp supporting many runtimes'
 arch=(any)
@@ -21,27 +23,18 @@ makedepends=(git
              python-installer)
 checkdepends=(python-pytest)
 source=(git+https://github.com/yt-dlp/ejs#tag=$pkgver)
-sha256sums=('90b1d3285609709ec364fbd97ab3344346f21e1649484bf163a2b5c12f660082')
+sha256sums=('eb6ddc52153b5017106c9e1ec7873e37e22149a87805e2c9f1ce8223cc24ac12')
 
 prepare() {
   cd ejs
   export npm_config_cache="$srcdir/npm-cache"
   npm ci --no-audit --no-fund
-  python - <<'PY' || return
-from pathlib import Path
-path = Path('hatch_build.py')
-text = path.read_text()
-start = text.index('def build_bundle_cmds():')
-end = text.index('\n\nif __name__ == "__main__":', start)
-replacement = 'def build_bundle_cmds():\n    env = os.environ.copy()\n    npm = shutil.which("npm")\n    if npm is None:\n        return None, None, None\n    return "npm (offline)", [[npm, "--offline", "run", "bundle"]], env\n'
-path.write_text(text[:start] + replacement + text[end:])
-PY
 }
 
 build() {
   cd ejs
   export npm_config_cache="$srcdir/npm-cache"
-  export npm_config_offline=true
+  export EJS_BUILD_SKIP_INSTALL=1
   export SETUPTOOLS_SCM_PRETEND_VERSION="$pkgver"
   python -m build --wheel --no-isolation
 }
