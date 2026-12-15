@@ -38,7 +38,7 @@
   {
     "directory": "flex",
     "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/flex.git",
-    "commit": "d81507d185287886cc2d3e8d1fc37dbb0f4bc482"
+    "commit": "bfceb07eff5a22f1bfa40925d3777ccdeca4ea01"
   },
   {
     "directory": "gdb",
