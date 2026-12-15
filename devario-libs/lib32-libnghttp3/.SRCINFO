@@ -1,7 +1,7 @@
 pkgbase = lib32-libnghttp3
 	pkgdesc = HTTP/3 library written in C (32-bit)
 	pkgver = 1.18.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ngtcp2/nghttp3
 	arch = x86_64
 	license = MIT
@@ -10,6 +10,7 @@ pkgbase = lib32-libnghttp3
 	depends = lib32-glibc
 	depends = libnghttp3
 	provides = libnghttp3.so
+	provides = libnghttp3.so=9-32
 	source = git+https://github.com/ngtcp2/nghttp3.git?signed#tag=v1.18.0
 	source = git+https://github.com/ngtcp2/munit.git
 	source = git+https://github.com/ngtcp2/sfparse.git

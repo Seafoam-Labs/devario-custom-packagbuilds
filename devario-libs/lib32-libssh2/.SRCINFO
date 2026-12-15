@@ -1,16 +1,18 @@
 pkgbase = lib32-libssh2
 	pkgdesc = A library implementing the SSH2 protocol as defined by Internet Drafts (32-bit)
 	pkgver = 1.11.1
-	pkgrel = 5
+	pkgrel = 6
 	url = https://www.libssh2.org/
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = git
+	depends = lib32-gcc-libs
 	depends = lib32-glibc
 	depends = lib32-openssl
 	depends = lib32-zlib
 	depends = libssh2
 	provides = libssh2.so
+	provides = libssh2.so=1-32
 	source = git+https://github.com/libssh2/libssh2.git?signed#tag=libssh2-1.11.1
 	source = libssh2-1.11.1-CVE-2025-15661.patch
 	source = libssh2-1.11.1-CVE-2026-55200.patch

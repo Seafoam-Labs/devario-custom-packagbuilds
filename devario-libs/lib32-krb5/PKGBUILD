@@ -7,7 +7,7 @@ pkgname=lib32-${_pkgbasename}
 pkgver=1.22.3
 _pkgvermajor=${pkgver%.*}
 [[ $_pkgvermajor == *.* ]] || _pkgvermajor=$pkgver
-pkgrel=1
+pkgrel=2
 pkgdesc='The Kerberos network authentication system (32-bit)'
 url='https://web.mit.edu/kerberos/'
 arch=('x86_64')
@@ -26,6 +26,7 @@ makedepends=(
 )
 provides=(
   libgssapi_krb5.so
+  'libgssapi_krb5.so=2-32'
   libgssrpc.so
   libk5crypto.so
   libkadm5clnt_mit.so
@@ -34,6 +35,7 @@ provides=(
   libkdb_ldap.so
   libkrad.so
   libkrb5.so
+  'libkrb5.so=3-32'
   libkrb5support.so
   libverto.so
 )
@@ -91,8 +93,16 @@ package() {
    make DESTDIR="${pkgdir}" install
 
    rm -rf "${pkgdir}"/usr/{include,share,bin,sbin}
+   _verify_soname "$pkgdir/usr/lib32/libgssapi_krb5.so" libgssapi_krb5.so.2 || return 1
+   _verify_soname "$pkgdir/usr/lib32/libkrb5.so" libkrb5.so.3 || return 1
    install -d "${pkgdir}/usr/share/licenses"
    ln -s ${_pkgbasename} "${pkgdir}/usr/share/licenses/${pkgname}"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim: ts=2 sw=2 et:

@@ -3,7 +3,7 @@
 
 pkgname=openh264
 pkgver=2.7.0
-pkgrel=1
+pkgrel=2
 # https://github.com/cisco/openh264/blob/v2.7.0/Makefile#L33
 _gtestver=1.15.2
 pkgdesc='H.264 encoder and decoder'
@@ -16,7 +16,7 @@ depends=(
     'libstdc++')
 makedepends=(
     'nasm')
-provides=('libopenh264.so')
+provides=('libopenh264.so' 'libopenh264.so=8-64')
 source=("https://github.com/cisco/openh264/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
         "https://github.com/google/googletest/archive/v${_gtestver}/googletest-${_gtestver}.tar.gz")
 sha256sums=('5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d'
@@ -40,4 +40,11 @@ package() {
     make -C "${pkgname}-${pkgver}" DESTDIR="$pkgdir" PREFIX='/usr' install-shared
     install -D -m755 "${pkgname}-${pkgver}"/h264{dec,enc} -t "${pkgdir}/usr/bin"
     install -D -m644 "${pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    _verify_soname "$pkgdir/usr/lib/libopenh264.so" libopenh264.so.8 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

@@ -1,7 +1,7 @@
 pkgbase = lib32-krb5
 	pkgdesc = The Kerberos network authentication system (32-bit)
 	pkgver = 1.22.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://web.mit.edu/kerberos/
 	arch = x86_64
 	license = custom
@@ -14,6 +14,7 @@ pkgbase = lib32-krb5
 	depends = lib32-openssl
 	depends = krb5
 	provides = libgssapi_krb5.so
+	provides = libgssapi_krb5.so=2-32
 	provides = libgssrpc.so
 	provides = libk5crypto.so
 	provides = libkadm5clnt_mit.so
@@ -22,6 +23,7 @@ pkgbase = lib32-krb5
 	provides = libkdb_ldap.so
 	provides = libkrad.so
 	provides = libkrb5.so
+	provides = libkrb5.so=3-32
 	provides = libkrb5support.so
 	provides = libverto.so
 	options = !emptydirs

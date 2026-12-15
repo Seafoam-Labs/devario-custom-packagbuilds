@@ -155,6 +155,30 @@ PINNED = {
     "libnghttp2": {"libnghttp2.so": "libnghttp2.so=14-64"},
     # The 32-bit provider publishes the ELF32 form beside libnghttp2's 64-bit one.
     "lib32-libnghttp2": {"libnghttp2.so": "libnghttp2.so=14-32"},
+    # The 32-bit providers below publish the ELF32 provisions their lib32 consumers
+    # name, read off the published archives with `readelf -d`.
+    "lib32-krb5": {
+        "libgssapi_krb5.so": "libgssapi_krb5.so=2-32",
+        "libkrb5.so": "libkrb5.so=3-32",
+    },
+    "lib32-libidn2": {"libidn2.so": "libidn2.so=0-32"},
+    "lib32-libnghttp3": {"libnghttp3.so": "libnghttp3.so=9-32"},
+    "lib32-libngtcp2": {
+        "libngtcp2.so": "libngtcp2.so=16-32",
+        "libngtcp2_crypto_gnutls.so": "libngtcp2_crypto_gnutls.so=8-32",
+        "libngtcp2_crypto_ossl.so": "libngtcp2_crypto_ossl.so=0-32",
+    },
+    "lib32-libpsl": {"libpsl.so": "libpsl.so=5-32"},
+    "lib32-libssh2": {"libssh2.so": "libssh2.so=1-32"},
+    "lib32-nettle": {
+        "libnettle.so": "libnettle.so=9-32",
+        "libhogweed.so": "libhogweed.so=7-32",
+    },
+    "lib32-openssl": {
+        "libcrypto.so": "libcrypto.so=3-32",
+        "libssl.so": "libssl.so=3-32",
+    },
+    "lib32-zstd": {"libzstd.so": "libzstd.so=1-32"},
     "libnice": {"libnice.so": "libnice.so=10-64"},
     "libnl": {
         "libnl-3.so": "libnl-3.so=200-64",
@@ -290,6 +314,7 @@ PINNED = {
         "libva-x11.so": "libva-x11.so=2-64",
     },
     "libvpx": {"libvpx.so": "libvpx.so=12-64"},
+    "openh264": {"libopenh264.so": "libopenh264.so=8-64"},
     "openslide": {"libopenslide.so": "libopenslide.so=1-64"},
     "rav1e": {"librav1e.so": "librav1e.so=0.8-64"},
     "vid.stab": {"libvidstab.so": "libvidstab.so=1.2-64"},
@@ -416,12 +441,23 @@ PINNED = {
     "xdp-tools": {"libxdp.so": "libxdp.so=1-64"},
 }
 
-# rtaudio, sdl_image, lib32-libnghttp2 and the libsidplayfp trio live in devario-libs,
-# and graphicsmagick lives in devario-entertainment; the guard follows the recipe, not the group.
+# The lib32 providers, openh264, rtaudio, sdl_image and the libsidplayfp trio live in
+# devario-libs, and graphicsmagick lives in devario-entertainment; the guard follows the
+# recipe, not the group.
 # libcbor, spice and vte3 join the devario-libs set, while xdp-tools and brltty live in
 # devario-utilities.
 GROUP = {
     "lib32-libnghttp2": "devario-libs",
+    "lib32-krb5": "devario-libs",
+    "lib32-libidn2": "devario-libs",
+    "lib32-libnghttp3": "devario-libs",
+    "lib32-libngtcp2": "devario-libs",
+    "lib32-libpsl": "devario-libs",
+    "lib32-libssh2": "devario-libs",
+    "lib32-nettle": "devario-libs",
+    "lib32-openssl": "devario-libs",
+    "lib32-zstd": "devario-libs",
+    "openh264": "devario-libs",
     "rtaudio": "devario-libs",
     "sdl_image": "devario-libs",
     "libexsid": "devario-libs",
@@ -588,18 +624,25 @@ def test_every_pinned_provision_has_a_matching_probe():
 
 
 def test_no_recipe_here_depends_on_an_unpinned_provision_it_can_pin():
-    provided = {bare: pinned for pins in PINNED.values() for bare, pinned in pins.items()}
+    provided = {}
+    for pins in PINNED.values():
+        for bare, pinned in pins.items():
+            bits = pinned.rsplit("-", 1)[1]
+            provided.setdefault((bare, bits), set()).add(pinned)
     for name, recipe in recipes():
-        if name.split("/")[1] in DEPENDS_EXEMPT:
+        pkgbase = name.split("/")[1]
+        if pkgbase in DEPENDS_EXEMPT:
             continue
+        bits = "32" if pkgbase.startswith("lib32-") else "64"
         for dep in arrays(recipe, "depends"):
             base = re.split(r"[=<>]", dep)[0]
             if not base.endswith(".so"):
                 continue
-            if base in provided:
-                assert dep == provided[base], (
-                    f"{name} depends on bare {base}, which is "
-                    f"published as {provided[base]} in this recipe set"
+            allowed = provided.get((base, bits))
+            if allowed:
+                assert dep in allowed, (
+                    f"{name} depends on {dep}, while the pinned forms for {base} are "
+                    f"{', '.join(sorted(allowed))}"
                 )
                 continue
             if "=" in dep:

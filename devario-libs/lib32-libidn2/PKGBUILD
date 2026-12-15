@@ -4,13 +4,13 @@
 
 pkgname=lib32-libidn2
 pkgver=2.3.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Free software implementation of IDNA2008, Punycode and TR46'
 url='https://www.gnu.org/software/libidn/#libidn2'
 arch=('x86_64')
 license=('GPL2' 'LGPL3')
 depends=('lib32-gcc-libs' 'libidn2' 'lib32-glibc' 'lib32-libunistring')
-provides=('libidn2.so')
+provides=('libidn2.so' 'libidn2.so=0-32')
 makedepends=('gtk-doc' 'ruby-ronn-ng')
 source=(https://ftp.gnu.org/gnu/libidn/libidn2-${pkgver}.tar.gz{,.sig})
 sha256sums=('f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a'
@@ -40,6 +40,13 @@ package() {
   cd libidn2-${pkgver}
   make DESTDIR="${pkgdir}" install
   rm -rf "${pkgdir}"/usr/{bin,include,share}
+  _verify_soname "$pkgdir/usr/lib32/libidn2.so" libidn2.so.0 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim: ts=2 sw=2 et:

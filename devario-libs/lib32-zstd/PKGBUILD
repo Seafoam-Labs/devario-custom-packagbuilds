@@ -6,7 +6,7 @@
 _pkgname=zstd
 pkgname=lib32-zstd
 pkgver=1.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Zstandard - Fast real-time compression algorithm (32-bit)'
 url='https://facebook.github.io/zstd/'
 arch=(x86_64)
@@ -24,7 +24,7 @@ makedepends=(
   gtest
   ninja
 )
-provides=(libzstd.so)
+provides=(libzstd.so libzstd.so=1-32)
 source=(https://github.com/facebook/zstd/releases/download/v${pkgver}/zstd-${pkgver}.tar.zst{,.sig})
 sha256sums=('2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a'
             'SKIP')
@@ -71,7 +71,14 @@ package() {
   cd ${_pkgname}-${pkgver}
   DESTDIR="${pkgdir}" cmake --install build
   rm -rf "${pkgdir}"/usr/{share,include,bin}
+  _verify_soname "$pkgdir/usr/lib32/libzstd.so" libzstd.so.1 || return 1
   install -Dm 644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim: ts=2 sw=2 et:

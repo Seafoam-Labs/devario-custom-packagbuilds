@@ -4,14 +4,14 @@ _pkgbasename=openssl
 pkgname=lib32-$_pkgbasename
 epoch=1
 pkgver=3.6.5
-pkgrel=1
+pkgrel=2
 pkgdesc='The Open Source toolkit for Secure Sockets Layer and Transport Layer Security (32-bit)'
 arch=('x86_64')
 url='https://www.openssl.org'
 license=('Apache')
 depends=('lib32-gcc-libs' 'lib32-glibc' "${_pkgbasename}")
 optdepends=('ca-certificates')
-provides=('libcrypto.so' 'libssl.so')
+provides=('libcrypto.so' 'libcrypto.so=3-32' 'libssl.so' 'libssl.so=3-32')
 source=("https://github.com/${_pkgbasename}/${_pkgbasename}/releases/download/${_pkgbasename}-${pkgver}/${_pkgbasename}-${pkgver}.tar.gz"{,.asc}
         'ca-dir.patch')
 sha256sums=('a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98'
@@ -58,4 +58,12 @@ package() {
 	make DESTDIR="$pkgdir" install_sw
 
 	rm -r "$pkgdir"/usr/{include,bin}
+	_verify_soname "$pkgdir/usr/lib32/libcrypto.so" libcrypto.so.3 || return 1
+	_verify_soname "$pkgdir/usr/lib32/libssl.so" libssl.so.3 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

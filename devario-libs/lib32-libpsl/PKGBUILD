@@ -3,14 +3,14 @@
 
 pkgname=lib32-libpsl
 pkgver=0.21.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Public Suffix List library (32-bit)'
 url='https://github.com/rockdaboot/libpsl'
 arch=('x86_64')
 license=('MIT')
 depends=('lib32-gcc-libs' 'libpsl' 'lib32-glibc' 'lib32-libidn2' 'lib32-libunistring')
 makedepends=('git' 'libxslt' 'meson' 'ninja' 'python' 'publicsuffix-list')
-provides=('libpsl.so')
+provides=('libpsl.so' 'libpsl.so=5-32')
 source=(https://github.com/rockdaboot/libpsl/releases/download/${pkgver}/libpsl-${pkgver}.tar.gz)
 sha512sums=('c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5')
 
@@ -42,9 +42,16 @@ check() {
 package() {
   DESTDIR="${pkgdir}" ninja -C build install
   rm -rf "${pkgdir}"/usr/{bin,include,share}
+  _verify_soname "$pkgdir/usr/lib32/libpsl.so" libpsl.so.5 || return 1
 
   install -dm 755 "${pkgdir}"/usr/share/licenses
   ln -s libpsl "${pkgdir}"/usr/share/licenses/lib32-libpsl
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim: ts=2 sw=2 et:

@@ -1,7 +1,7 @@
 pkgbase = openh264
 	pkgdesc = H.264 encoder and decoder
 	pkgver = 2.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.openh264.org/
 	arch = x86_64
 	license = BSD-2-Clause
@@ -10,6 +10,7 @@ pkgbase = openh264
 	depends = libgcc
 	depends = libstdc++
 	provides = libopenh264.so
+	provides = libopenh264.so=8-64
 	source = https://github.com/cisco/openh264/archive/v2.7.0/openh264-2.7.0.tar.gz
 	source = https://github.com/google/googletest/archive/v1.15.2/googletest-1.15.2.tar.gz
 	sha256sums = 5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d
