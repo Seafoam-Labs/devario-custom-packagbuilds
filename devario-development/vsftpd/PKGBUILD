@@ -6,7 +6,7 @@
 
 pkgname=vsftpd
 pkgver=3.0.5
-pkgrel=3
+pkgrel=4
 pkgdesc='Very Secure FTP daemon'
 url='https://security.appspot.com/vsftpd.html'
 arch=('x86_64')
@@ -28,7 +28,7 @@ backup=(
   etc/ftpusers
 )
 source=(
-  https://security.appspot.com/downloads/${pkgname}-${pkgver}.tar.gz{,.asc}
+  https://security.appspot.com/downloads/${pkgname}-${pkgver}.tar.gz
   vsftpd.socket
   vsftpd.service
   vsftpd@.service
@@ -80,9 +80,6 @@ b2sums=('c197a070f7eef8c97ef0adc1ebb883520e7613d67ba0eabb1380b3adaae272f4ef79110
         '3767f264f9ac4b732a2c114bdc35dca48035ce6cc14d3f6248f12db95bb745c4419567d702a4d0e8887bc3908e0bb603a0466fc793eb841513e4d0a03db71651'
         'ef3c97d02798ebb4c7e1f9739ecb20dc49ab5dd110066fa8411fde6d38c0e5cfdc3062f59032994c26f7ca3bcbf4a5ea2a25eee49e7e14fc4c534e0f2e2e0ffa'
         'd2e775d6a984145399a14900b32d0e8f99d900216621b81c1338a05f26daf419a150afb0eef07df92562c4d6e36408f7ff3252b9437ca221e5d63d7a05dca5ed')
-validpgpkeys=(
-  67A2AB4F41F9972C21F6BF667B89011BCAE1CFEA  # Chris Evans <scarybeasts@gmail.com>
-)
 
 prepare() {
   cd ${pkgname}-${pkgver}
