@@ -265,6 +265,7 @@ PINNED = {
     "libdicom": {"libdicom.so": "libdicom.so=1-64"},
     "libdovi": {"libdovi.so": "libdovi.so=3-64"},
     "libexif": {"libexif.so": "libexif.so=12-64"},
+    "libheif": {"libheif.so": "libheif.so=1-64"},
     "libinih": {
         "libinih.so": "libinih.so=0-64",
         "libINIReader.so": "libINIReader.so=0-64",
@@ -317,6 +318,8 @@ PINNED = {
         "libgiomm-2.4.so": "libgiomm-2.4.so=1-64",
     },
     "graphene": {"libgraphene-1.0.so": "libgraphene-1.0.so=0-64"},
+    # The libgirepository split output carries the provision gimp's expanded depend names.
+    "gobject-introspection": {"libgirepository-1.0.so": "libgirepository-1.0.so=1-64"},
     "gssdp": {"libgssdp-1.6.so": "libgssdp-1.6.so=0-64"},
     "gupnp": {"libgupnp-1.6.so": "libgupnp-1.6.so=0-64"},
     "gupnp-igd": {"libgupnp-igd-1.6.so": "libgupnp-igd-1.6.so=0-64"},
@@ -426,6 +429,7 @@ GROUP = {
     "libsidplayfp": "devario-libs",
     "graphicsmagick": "devario-entertainment",
     "libgee": "devario-libs",
+    "libheif": "devario-libs",
     "babl": "devario-libs",
     "gegl": "devario-libs",
     "poppler": "devario-libs",
@@ -448,7 +452,11 @@ GROUP = {
 # the published archive records them; libicuuc.so in particular must not name 78-64 while
 # the tree's icu already declares the 79 provision. Its provision and probe are still
 # guarded; only the consumer-depends check skips it.
-DEPENDS_EXEMPT = {"brltty"}
+# libheif 1.23.7-2 and gobject-introspection 1.86.0-4 (its libgirepository output) likewise
+# pair the versioned provision gimp names while their published archives record bare .so
+# depends such as libaom.so, libgcc_s.so, libffi.so and libglib-2.0.so. Pinning those
+# depends is a separate change, so only the consumer-depends check skips them.
+DEPENDS_EXEMPT = {"brltty", "libheif", "gobject-introspection"}
 
 # The gexiv2 row is served by the folder named after its row, gexiv2-common, because that
 # split base's header output is what the repository database holds a row for.

@@ -1,7 +1,7 @@
 pkgbase = libheif
 	pkgdesc = An HEIF and AVIF file format decoder and encoder
 	pkgver = 1.23.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/strukturag/libheif
 	arch = x86_64
 	license = LGPL-3.0-or-later
@@ -43,6 +43,7 @@ pkgbase = libheif
 	optdepends = rav1e: rav1e encoder
 	optdepends = svt-av1: svt-av1 encoder
 	provides = libheif.so
+	provides = libheif.so=1-64
 	source = git+https://github.com/strukturag/libheif#tag=v1.23.7
 	sha256sums = 05639954accb6829525d59877c064c020f186b18baac9ab2f711fd522c8e1a27
 

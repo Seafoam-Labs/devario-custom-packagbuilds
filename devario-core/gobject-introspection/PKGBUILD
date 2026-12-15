@@ -9,7 +9,7 @@ pkgname=(
   libgirepository
 )
 pkgver=1.86.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Introspection system for GObject-based libraries"
 url="https://gi.readthedocs.io/en/latest/"
 arch=(x86_64)
@@ -124,9 +124,16 @@ package_libgirepository() {
     libffi.so
     libg{lib,object,module}-2.0.so
   )
-  provides=(libgirepository-1.0.so)
+  provides=(libgirepository-1.0.so libgirepository-1.0.so=1-64)
 
   mv libg/* "$pkgdir"
+  _verify_soname "$pkgdir/usr/lib/libgirepository-1.0.so" libgirepository-1.0.so.1 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim:set sw=2 sts=-1 et:
