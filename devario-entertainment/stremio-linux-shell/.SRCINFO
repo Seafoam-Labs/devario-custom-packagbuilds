@@ -1,6 +1,6 @@
 pkgbase = stremio-linux-shell
 	pkgdesc = A native Linux client for Stremio
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/Stremio/stremio-linux-shell
 	arch = x86_64
@@ -22,14 +22,16 @@ pkgbase = stremio-linux-shell
 	depends = nodejs
 	depends = webkitgtk-6.0
 	optdepends = xdg-desktop-portal-impl: background mode, file dialogs and opening links
-	provides = stremio=1.3.0
+	provides = stremio=1.3.1
 	conflicts = stremio
 	options = !lto
-	source = stremio-linux-shell-1.3.0.tar.gz::https://github.com/Stremio/stremio-linux-shell/archive/refs/tags/v1.3.0.tar.gz
+	source = stremio-linux-shell-1.3.1.tar.gz::https://github.com/Stremio/stremio-linux-shell/archive/refs/tags/v1.3.1.tar.gz
+	source = stremio-server-v4.23.0.js::https://dl.strem.io/server/v4.23.0/desktop/server.js
 	source = stremio.sh
 	source = LicenseRef-Stremio
-	sha256sums = 73a9b5b55127da7bc596d4882facde9ff9c3345a25ff67eb31370ab036af85c5
-	sha256sums = 00157a3616030afb0437a25cbb2a389dd5e3690c0ad5216218dfd0d9f02fe11e
-	sha256sums = 5d7aa5ffa4c0a631b100a82e4da72cecb2f8ac808032f277d53ed2d92166208f
+	sha256sums = 59892d2a1446aa4ab5708be2801b6f938e9880a96e60f5239223b637a8ecf1ab
+	sha256sums = 0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8
+	sha256sums = ae67d553fea3a4213fd569dcf4015d694e368083708fd091537e473edffa63e7
+	sha256sums = 82847227879b5a26fa6557a796a072731e15ea37522796929f408a2eb9821ec5
 
 pkgname = stremio-linux-shell

@@ -11,4 +11,6 @@ is not in the release tarball. Redistribution terms are unresolved as of
   https://github.com/Stremio/stremio-linux-shell/issues/100
 
 This package includes server.js unmodified because the shell starts it as the
-streaming server and upstream's release tarball contains it.
+streaming server. Since 1.3.1 the release tarball no longer bundles it: upstream
+fetches the same file from dl.strem.io during the build, and this recipe pins
+that download by checksum.
