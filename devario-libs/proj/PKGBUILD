@@ -5,7 +5,7 @@
 # Contributor: William Rea <sillywilly@gmail.com>
 
 pkgname=proj
-pkgver=9.9.0
+pkgver=9.9.1
 pkgrel=1
 pkgdesc="Cartographic Projections and Coordinate Transformations Library"
 arch=(x86_64)
@@ -14,8 +14,8 @@ license=(MIT)
 depends=(curl libtiff sqlite)
 makedepends=(cmake gmock gtest git)
 changelog=$pkgname.changelog
-source=(git+https://github.com/OSGeo/PROJ#tag=9.9.0)
-sha256sums=('cf1db3c5386638f2b40c8ff1135c6ef49cf80cff6db8e99c26297be1d783e432')
+source=(git+https://github.com/OSGeo/PROJ#tag=9.9.1)
+sha256sums=('94e3a91bdac9363ebf2933e3182fa640b2d193b846e06a959bb4ac4825c9272d')
 
 build() {
   cmake -B build -S PROJ \
