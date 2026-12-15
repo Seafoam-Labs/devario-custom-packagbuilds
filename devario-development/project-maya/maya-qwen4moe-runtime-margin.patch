@@ -1,0 +1,35 @@
+diff -ruN a/src/qwen4moe/q4_dev_backend.cpp b/src/qwen4moe/q4_dev_backend.cpp
+--- a/src/qwen4moe/q4_dev_backend.cpp	2026-12-15 10:20:40.320243909 +0200
++++ b/src/qwen4moe/q4_dev_backend.cpp	2026-12-15 10:21:52.893420417 +0200
+@@ -2222,7 +2222,7 @@
+             fixed += 4 * fitq_scratch_floats(hp, Tc_, (int64_t) k0, &parts_[(size_t) d].di.caps) + 256;
+         }
+         fixed += tc_need(is_head, has_mtp, parts_[(size_t) d].di).bytes();
+-        fixed += (64ull << 20);
++        fixed += (2048ull << 20);  // the runtime's own, as in dev_need (measured)
+         return fixed;
+     }
+ 
+@@ -2265,7 +2265,12 @@
+             n.fixed += 4 * fitq_scratch_floats(hp, Tc_, (int64_t) k0, &pt.di.caps) + 256;
+         }
+         n.fixed += tc_need(pt.has_head, pt.has_mtp, pt.di).bytes();
+-        n.fixed += (64ull << 20);
++        n.fixed += (2048ull << 20);  // the taps, the alignment of every allocation, the runtime's own: measured
++                                     // ~1.4 GiB beside what the plan counts (CUDA 13.5 / driver 621 / RTX 5090,
++                                     // 256K context); 64 MiB left the last big buffers past the device's free
++                                     // memory (q4g_ctx: out of memory before READY). The same margin stands in
++                                     // dev_base_fixed and chunk_from_sizes, so every per-device estimate agrees
++                                     // with this plan.
+         return n;
+     }
+ 
+@@ -4048,7 +4053,7 @@
+                 if ((dis[d].backend == "cuda" || dis[d].backend == "hip") && prefill_ != 0) {
+                     f += q4_dev_tc_budget(m_, T, opt.n_ctx, head, opt.mtp && head).bytes();
+                 }
+-                f += 64ull << 20;
++                f += 2048ull << 20;  // the runtime's own, as in dev_need (measured)
+             }
+             return f;
+         };

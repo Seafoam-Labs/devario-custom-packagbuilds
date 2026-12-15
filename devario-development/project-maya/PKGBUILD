@@ -1,12 +1,15 @@
 # Maya builds its GPU engines for the user's hardware during first-run setup.
 pkgname=project-maya
-pkgver=1.2.0
-pkgrel=2
-_tag=v1.2.0
+pkgver=1.2.16
+pkgrel=1
+_tag=v1.2.16
 pkgdesc='Local LLM inference with GPU-specific engine setup and a browser dashboard'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
-license=('MIT' 'Apache-2.0' 'ISC' 'OFL-1.1')
+# Everything but the Qwen4 engine (src/qwen4moe/ and its tests/tools/docs) is MIT; the engine is under
+# the Project Maya Attribution License 1.0 (MIT plus an attribution notice). Its text installs below and
+# the notice rides in the README's first section, per the licence's condition 2a.
+license=('MIT' 'Apache-2.0' 'ISC' 'OFL-1.1' 'LicenseRef-Maya-Attribution-1.0')
 # Build tools are runtime dependencies: upstream compiles engines in user storage.
 depends=('bash' 'coreutils' 'tar' 'gzip' 'util-linux' 'python>=3.10'
          'python-pip' 'git' 'cmake>=3.24' 'ninja' 'gcc')
@@ -16,20 +19,20 @@ optdepends=('cuda: NVIDIA engine compilation and CUDA libraries'
             'hipblas: AMD BLAS backend'
             'hipblaslt: AMD BLAS tuning'
             'rocm-llvm: AMD GPU compiler')
-source=("$pkgname-$_tag.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.2.0.tar.gz"
+source=("$pkgname-$_tag.tar.gz::https://github.com/mw00/project-maya/archive/refs/tags/v1.2.16.tar.gz"
         'project-maya'
         'README.md'
-        'maya-qwen4moe-gpu-flags-and-arena.patch')
-sha256sums=('a19442b2e8a17499f94f3778683af269b37efff52a4a6768d361885e2128824b'
+        'maya-qwen4moe-runtime-margin.patch')
+sha256sums=('1ed82d6ba9da4fdb0649e42849ac24428b3f574173ce5cb2f5a132a3580e0224'
             'a0eb53fbcaacefef0d6c9f8f8ca30f0034ceb4211c03c2a34db649dbdc25b90a'
-            'aaff37e918206e2f7a9ba75d3d5b1284b8f03b467d144dd6798950d07f2b3097'
-            'd414a9b3e395fd8562defc36356b30033def3131d17b052d701ffaf71550f9d7')
+            'ddb787380eba1e3537d18ee287cecc3f6e4acdaac46b12c6ab02d426f4c7746f'
+            '1604da4ae15b0033b92de7c2099e186d578e43fc185a2b91ed5551cf02fd95da')
 
 prepare() {
   # The launcher unpacks source.tar.gz into writable user storage and compiles the engines there, so the local
   # engine fixes must ride inside the tarball: patch the upstream tree and repack it under the same name.
   [[ -d $pkgname-$pkgver ]] || tar -xzf "$pkgname-$_tag.tar.gz"
-  patch -d "$pkgname-$pkgver" -p1 < "$srcdir/maya-qwen4moe-gpu-flags-and-arena.patch"
+  patch -d "$pkgname-$pkgver" -p1 < "$srcdir/maya-qwen4moe-runtime-margin.patch"
   tar -czf "$pkgname-$_tag.tar.gz" "$pkgname-$pkgver"
 }
 
@@ -51,4 +54,7 @@ package() {
   done
   install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 "$tree/README.md" "$pkgdir/usr/share/doc/$pkgname/UPSTREAM.md"
+  # The Qwen4 engine's own licence (LicenseRef-Maya-Attribution-1.0, see the header).
+  install -Dm644 "$tree/src/qwen4moe/LICENSE" \
+    "$pkgdir/usr/share/licenses/$pkgname/LicenseRef-Maya-Attribution-1.0"
 }
