@@ -1,0 +1,22 @@
+pkgbase = python-executing
+	pkgdesc = Get the currently executing AST node of a frame, and other information
+	pkgver = 2.3.0
+	pkgrel = 1
+	url = https://github.com/alexmojaki/executing
+	arch = any
+	license = MIT
+	checkdepends = ipython
+	checkdepends = python-asttokens
+	checkdepends = python-littleutils
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools-scm
+	makedepends = python-wheel
+	depends = python
+	depends = python-asttokens
+	source = git+https://github.com/alexmojaki/executing.git#tag=v2.3.0
+	b2sums = 2316daa2123cb585b2ffc43b51c9279cb7390ac79c7df5f4dee77aaa2fa420e9f2644b143f6e4f1810871003b934a2535d7125290c22397efc326716bd73f024
+
+pkgname = python-executing
