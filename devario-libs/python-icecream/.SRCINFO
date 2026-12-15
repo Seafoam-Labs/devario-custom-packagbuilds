@@ -1,0 +1,22 @@
+pkgbase = python-icecream
+	pkgdesc = Sweet and creamy print debugging
+	pkgver = 2.3.1
+	pkgrel = 1
+	url = https://github.com/gruns/icecream
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-colorama
+	depends = python-pygments
+	depends = python-executing
+	depends = python-asttokens
+	source = python-icecream::git+https://github.com/gruns/icecream#tag=v2.3.1
+	sha512sums = d563b06f09915174099bbb0211e6428d695c9a3f8775ff8f6c6e0702999fea94eb8fa5b13f90592d7e25344b0ff48f9ec2cd3a3c36c263b970f152b0219d1476
+	b2sums = dd480df2b15b7b103331d987b2767e506fe506796637b6af4165d12f908f5a086b3b6ff8996701920b4dcb3553bfd9ae8521e3d00d55a80d503f86cc2b01c6e7
+
+pkgname = python-icecream
