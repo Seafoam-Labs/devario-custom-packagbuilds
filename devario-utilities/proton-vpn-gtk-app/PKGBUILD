@@ -3,7 +3,7 @@
 # Contributor: Ali Molaei <ali dot molaei at protonmail dot com>
 
 pkgname=proton-vpn-gtk-app
-pkgver=4.20.0
+pkgver=4.22.0
 pkgrel=1
 pkgdesc="ProtonVPN GTK app, Maintained by Community"
 arch=(any)
@@ -36,7 +36,7 @@ makedepends=(
   python-wheel
 )
 source=(
-  "git+https://github.com/ProtonVPN/proton-vpn-gtk-app.git#tag=v4.20.0"
+  "git+https://github.com/ProtonVPN/proton-vpn-gtk-app.git#tag=v4.22.0"
   0001-fix-sni-and-dbusmenu-typing.patch
 )
 sha256sums=('SKIP'
