@@ -1,0 +1,23 @@
+pkgbase = python-coverage
+	pkgdesc = A tool for measuring code coverage of Python programs
+	pkgver = 7.18.0
+	pkgrel = 1
+	url = https://coverage.readthedocs.io/en/latest/
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = python-pytest
+	makedepends = python-pytest-xdist
+	makedepends = python-flaky
+	makedepends = python-hypothesis
+	depends = glibc
+	depends = python
+	source = git+https://github.com/nedbat/coveragepy.git#tag=7.18.0
+	sha512sums = c14c64760446a4d55937bb7fcab6fa874c05a03c88661e3ddc151884ed8f3f130a31b5e2b97d5833e5888e88922f9833b71aadd1a2231132ace3118d2a48e1dc
+	b2sums = c4a013b409a9bc154874a1505de5513c7920b5207d05457ef059f923fddf225da724782d26f5f15d93bf125bab9e2868421c7895930b02fd8f13796371ec1a1b
+
+pkgname = python-coverage
