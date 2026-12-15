@@ -52,10 +52,12 @@ pkgbase = ladybird
 	source = hb-fc-whole-archive.patch
 	source = gcc-build.patch
 	source = respect-packager-flags.patch
+	source = static-build-rust-tests.patch
 	sha256sums = fe2d1c893593586ebbc50053af790830daad82b532128fff7871a48762f0e40c
 	sha256sums = 2a238fa46d9ce4fd7cd4b1088ed63dcdd030b3ccb21c4ed97c61c84564423f03
 	sha256sums = e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268
 	sha256sums = 4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d
 	sha256sums = 4cb511d3b92b2f8d30f1c27b2dd76d8d52bcc3bc70927e5ebd36eb95c09e47e9
+	sha256sums = db272d0d644862175e6cc39b6bc4399f893152648f8a5feb93f184321c7dd76b
 
 pkgname = ladybird
