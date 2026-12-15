@@ -1,0 +1,25 @@
+pkgbase = python-jedi
+	pkgdesc = Awesome autocompletion for python
+	pkgver = 0.20.2
+	pkgrel = 1
+	url = https://github.com/davidhalter/jedi
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = python-sphinx
+	makedepends = python-sphinx_rtd_theme
+	depends = python
+	depends = python-parso
+	source = git+https://github.com/davidhalter/jedi.git#tag=v0.20.2
+	source = git+https://github.com/davidhalter/typeshed.git
+	source = git+https://github.com/davidhalter/django-stubs.git
+	sha256sums = bdf5c5b05d3729f1f2e93a2744a2808207e3ac2df1fe89cf5b4e68c7669ddd88
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = python-jedi
