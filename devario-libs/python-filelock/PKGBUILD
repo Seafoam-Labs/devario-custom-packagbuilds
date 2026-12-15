@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=python-filelock
-pkgver=4.6.0
+pkgver=4.6.1
 pkgrel=1
 pkgdesc="A platform-independent file lock"
 arch=('any')
@@ -16,7 +16,10 @@ makedepends=(
   'python-hatch-vcs>=0.5'
   'python-hatchling>=1.29'
   'python-installer'
-  'python-sbom>=0.1.2'
+  # filelock 4.6.1 builds with the python_sbom_backend:hatchling backend; it
+  # wraps hatchling and embeds the SBOM through python-sbom at build time
+  'python-sbom>=0.6'
+  'python-sbom-backend>=0.1'
 )
 source=("git+$url.git#tag=$pkgver")
 b2sums=('SKIP')

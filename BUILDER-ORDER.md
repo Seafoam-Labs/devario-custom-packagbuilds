@@ -1123,7 +1123,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `python-pooch` | [devario-libs/python-pooch](devario-libs/python-pooch/PKGBUILD) | — |
 | `python-pyudev` | [devario-libs/python-pyudev](devario-libs/python-pyudev/PKGBUILD) | — |
 | `python-sphinx-argparse` | [devario-development/python-sphinx-argparse](devario-development/python-sphinx-argparse/PKGBUILD) | — |
-| `python-sphinx-autodoc-typehints` | [devario-development/python-sphinx-autodoc-typehints](devario-development/python-sphinx-autodoc-typehints/PKGBUILD) | — |
+| `python-sphinx-autodoc-typehints` | [devario-libs/python-sphinx-autodoc-typehints](devario-libs/python-sphinx-autodoc-typehints/PKGBUILD) | — |
 | `python-sphinx-basic-ng` | [devario-development/python-sphinx-basic-ng](devario-development/python-sphinx-basic-ng/PKGBUILD) | — |
 | `python-sphinx-copybutton` | [devario-development/python-sphinx-copybutton](devario-development/python-sphinx-copybutton/PKGBUILD) | — |
 | `python-sphinx-inline-tabs` | [devario-development/python-sphinx-inline-tabs](devario-development/python-sphinx-inline-tabs/PKGBUILD) | — |

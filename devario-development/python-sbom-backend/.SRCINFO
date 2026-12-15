@@ -1,0 +1,16 @@
+pkgbase = python-sbom-backend
+	pkgdesc = Add a software bill of materials to wheels built with your existing Python build backend
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/tox-dev/python-sbom
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-uv-build>=0.13
+	makedepends = python-installer
+	depends = python
+	source = python_sbom_backend-0.1.1.tar.gz::https://files.pythonhosted.org/packages/26/6c/794735b6d6026328600ac697b27d9a49ac7b7682f01d1169e5b562d3e863/python_sbom_backend-0.1.1.tar.gz
+	sha512sums = e01272376354e73216d56add0191c7f6a43b2181ceeeb24e322b018f700e7185606dbe6299fb606116d3cb5bef044e7e2e85382170a79be327ad57a847fa8cc4
+	b2sums = 06f33523c87f5c51c98e66603a524ee04fefcf5de9f6a9c396cdfe5965374e9d06d2da6f1c9b97eca6ad93682f01a5f173a3c539618a21430fbc5fbe8d4394b9
+
+pkgname = python-sbom-backend

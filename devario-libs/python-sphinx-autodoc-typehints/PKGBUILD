@@ -3,7 +3,7 @@
 # Contributor: Daniel M. Capella <polyzen@archlinux.org>
 
 pkgname=python-sphinx-autodoc-typehints
-pkgver=3.17.11
+pkgver=3.17.12
 pkgrel=1
 pkgdesc='Type hints support for the Sphinx autodoc extension'
 arch=(any)
@@ -22,7 +22,10 @@ makedepends=(
   python-hatch-vcs
   python-hatchling
   python-installer
-  'python-sbom>=0.1.2'
+  # sphinx-autodoc-typehints 3.17.12 builds with the python_sbom_backend:hatchling
+  # backend; it wraps hatchling and embeds the SBOM through python-sbom at build time
+  'python-sbom>=0.6'
+  'python-sbom-backend>=0.1'
 )
 checkdepends=(
   python-pytest
@@ -30,8 +33,8 @@ checkdepends=(
   python-typing_extensions
 )
 source=("$pkgname::git+$url.git#tag=$pkgver")
-sha512sums=('cb2ea8c9afd6234b35ae1eb14f027d135fa46f843be7b0ddf3fa51e29fd0b039c64d7cfe7eebd750546024c78de6e980de2b48ec853aeac6bab6a2ec309c6e87')
-b2sums=('ac1e4f77a0051128e294a9fc490ef08153a8fa40fb11ce9a26f77148de768da02b9feff87fa4e3507914cadc302fd16c2e39bff68a6dd9bf37cbaad8d82bd07a')
+sha512sums=('bf7473223cf0a733b8f0af6aa5f542260eb51e52a7ce8e334d1fd34075df331272ce85181f56d03ba4deae4211f71b66863ce16f95742df8b5ebe71997da9a92')
+b2sums=('b5637320703a3a681533148c70da1ddea38215889d2fad43d0abb060fbd2d8767a949ebb65a4814ea633179fc3b123df1f771130f426a841d338db338ba21f63')
 
 build() {
   cd "$pkgname"

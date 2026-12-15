@@ -1,6 +1,6 @@
 pkgbase = python-tox
 	pkgdesc = Python virtualenv management and testing tool
-	pkgver = 4.68.4
+	pkgver = 4.69.1
 	pkgrel = 1
 	url = https://tox.readthedocs.io
 	arch = any
@@ -12,7 +12,8 @@ pkgbase = python-tox
 	makedepends = python-hatch-vcs>=0.5
 	makedepends = python-hatchling>=1.29
 	makedepends = python-installer
-	makedepends = python-sbom>=0.1.2
+	makedepends = python-sbom>=0.6
+	makedepends = python-sbom-backend>=0.1
 	depends = python>=3.11
 	depends = python-cachetools>=7.0.3
 	depends = python-colorama>=0.4.6
@@ -20,7 +21,7 @@ pkgbase = python-tox
 	depends = python-packaging>=26
 	depends = python-platformdirs>=4.9.4
 	depends = python-pluggy>=1.6
-	depends = python-pyproject-api>=1.10
+	depends = python-pyproject-api>=1.12
 	depends = python-python-discovery>=1.9
 	depends = python-tomli-w>=1.2
 	depends = python-typing_extensions>=4.15
@@ -28,7 +29,7 @@ pkgbase = python-tox
 	optdepends = python-pytest: for pytest plugin to test tox and its plugins
 	optdepends = python-pytest-mock: for pytest plugin to test tox and its plugins
 	optdepends = python-re-assert: for pytest plugin to test tox and its plugins
-	source = git+https://github.com/tox-dev/tox.git#tag=4.68.4
-	sha512sums = c2e3437f2864a69d13ef2e4caa5dc7eb57741d25cfac16e33234f0c801e9f4d9ba8e271f4d12853509bf4344a1643fc289c3d244a4ebf7cd76edf9a7eb31ed89
+	source = git+https://github.com/tox-dev/tox.git#tag=4.69.1
+	sha512sums = d3dba4c5ca6a0537717244ed1b98c6dc097dc0b5615bbfc757010e541aae0cafd4ae82475655f38e1a4b7e07cbe9fb8b950a19a2b467994945694c9e8517cbdd
 
 pkgname = python-tox

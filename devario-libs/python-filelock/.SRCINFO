@@ -1,6 +1,6 @@
 pkgbase = python-filelock
 	pkgdesc = A platform-independent file lock
-	pkgver = 4.6.0
+	pkgver = 4.6.1
 	pkgrel = 1
 	url = https://github.com/tox-dev/filelock
 	arch = any
@@ -11,9 +11,10 @@ pkgbase = python-filelock
 	makedepends = python-hatch-vcs>=0.5
 	makedepends = python-hatchling>=1.29
 	makedepends = python-installer
-	makedepends = python-sbom>=0.1.2
+	makedepends = python-sbom>=0.6
+	makedepends = python-sbom-backend>=0.1
 	depends = python>=3.11
-	source = git+https://github.com/tox-dev/filelock.git#tag=4.6.0
+	source = git+https://github.com/tox-dev/filelock.git#tag=4.6.1
 	b2sums = SKIP
 
 pkgname = python-filelock

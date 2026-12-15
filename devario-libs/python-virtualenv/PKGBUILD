@@ -8,14 +8,14 @@
 _build_docs=0
 
 pkgname=python-virtualenv
-pkgver=21.18.0
+pkgver=21.18.1
 pkgrel=1
 pkgdesc='Virtual Python Environment builder'
 arch=(any)
 url='https://virtualenv.pypa.io'
 license=(MIT)
 depends=(
-  'python>=3.9'
+  'python>=3.10'
   'python-distlib>=0.4.3'
   'python-distlib<1'
   'python-filelock>=3.24.2'
@@ -23,7 +23,7 @@ depends=(
   'python-packaging>=26.3'
   'python-platformdirs>=4.4'
   'python-platformdirs<5'
-  'python-python-discovery>=1.6.1'
+  'python-python-discovery>=1.9.2'
   'python-typing_extensions>=4.16'
 )
 makedepends=(
@@ -33,7 +33,11 @@ makedepends=(
   'python-hatchling>=1.28'
   'python-hatch-fancy-pypi-readme>=25.1'
   'python-hatch-vcs>=0.5'
-  'python-sbom>=0.1.2'
+  # virtualenv 21.18.1 builds with the python_sbom_backend:hatchling backend;
+  # it wraps hatchling and embeds the SBOM through python-sbom at build time,
+  # using the tasks.sbom_content provider from the source tree
+  'python-sbom>=0.6'
+  'python-sbom-backend>=0.1'
   python-wheel
 )
 if (( _build_docs )); then
@@ -52,7 +56,7 @@ replaces=(virtualenv)
 conflicts=(virtualenv)
 options=(!makeflags)
 source=(
-  "$pkgname::git+https://github.com/pypa/virtualenv#tag=21.18.0"
+  "$pkgname::git+https://github.com/pypa/virtualenv#tag=21.18.1"
   no-llm-crap.patch
 )
 sha512sums=('SKIP'

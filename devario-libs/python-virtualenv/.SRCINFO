@@ -1,6 +1,6 @@
 pkgbase = python-virtualenv
 	pkgdesc = Virtual Python Environment builder
-	pkgver = 21.18.0
+	pkgver = 21.18.1
 	pkgrel = 1
 	url = https://virtualenv.pypa.io
 	arch = any
@@ -11,9 +11,10 @@ pkgbase = python-virtualenv
 	makedepends = python-hatchling>=1.28
 	makedepends = python-hatch-fancy-pypi-readme>=25.1
 	makedepends = python-hatch-vcs>=0.5
-	makedepends = python-sbom>=0.1.2
+	makedepends = python-sbom>=0.6
+	makedepends = python-sbom-backend>=0.1
 	makedepends = python-wheel
-	depends = python>=3.9
+	depends = python>=3.10
 	depends = python-distlib>=0.4.3
 	depends = python-distlib<1
 	depends = python-filelock>=3.24.2
@@ -21,12 +22,12 @@ pkgbase = python-virtualenv
 	depends = python-packaging>=26.3
 	depends = python-platformdirs>=4.4
 	depends = python-platformdirs<5
-	depends = python-python-discovery>=1.6.1
+	depends = python-python-discovery>=1.9.2
 	depends = python-typing_extensions>=4.16
 	conflicts = virtualenv
 	replaces = virtualenv
 	options = !makeflags
-	source = python-virtualenv::git+https://github.com/pypa/virtualenv#tag=21.18.0
+	source = python-virtualenv::git+https://github.com/pypa/virtualenv#tag=21.18.1
 	source = no-llm-crap.patch
 	sha512sums = SKIP
 	sha512sums = 9d198995dabe340d905d63d8bd372980223033155956c522479537f26a93c83149b0a323e81abf8de0e31decd6e1f6063aae3be1f5200f872901d81acefa063e

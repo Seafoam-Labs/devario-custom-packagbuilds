@@ -4,7 +4,7 @@
 
 _name=playwright-python
 pkgname=python-playwright
-pkgver=1.64.1
+pkgver=1.66.0
 pkgrel=1
 pkgdesc='A Python library to automate Chromium, Firefox and WebKit browsers with a single API'
 arch=(any)
@@ -13,10 +13,8 @@ license=(Apache-2.0)
 depends=(nodejs
          python
          python-greenlet
-         python-pyee
          sh)
 makedepends=(git
-             npm
              python-auditwheel
              python-build
              python-installer
@@ -33,16 +31,27 @@ checkdepends=(python-autobahn
               python-requests)
 source=(git+https://github.com/microsoft/$_name#tag=v$pkgver
         https://registry.npmjs.org/playwright-core/-/playwright-core-$pkgver.tgz)
-sha256sums=('a375c7e33314a432bafd63c3efb59a51823d6587fcb233036bb5eaa646ced6c0'
-            '3af03703c967c95037454f2283f709d53ce804a4776d4219d319f5bbcc2a0185')
+sha256sums=('7d4aaaf81e6c3a0111ef3a07dc83d005a524e5731bbf649d37747d56b4c060ee'
+            '48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890')
 
 prepare() {
-  zip -qr playwright-$pkgver-linux.zip package
-
   cd $_name
-  sed -e 's|==.*\"|"|' -i pyproject.toml # Drop dependency version constraints
-  sed -e "s|driver_version = \".*\"|driver_version = \"$pkgver\"|" -i setup.py
-  install -Dm644 "$srcdir"/playwright-$pkgver-linux.zip -t driver
+
+  # The build checks build-system.requires against the installed packages and
+  # the == pins name versions the repositories do not carry; drop the pins so
+  # the published setuptools, setuptools-scm, wheel and auditwheel satisfy them
+  sed -i '/^requires = /s/==[^",]*//g' pyproject.toml
+
+  # Since 1.66 setup.py looks for the driver bundle at
+  # driver/playwright-<commit>-linux.zip, where <commit> is the microsoft/playwright
+  # commit pinned in DRIVER_VERSION, and builds it from a .upstream/ checkout
+  # with npm. The playwright-core npm tarball is already fetched as a source
+  # here; pack it into the expected bundle instead. The bundle carries no
+  # Node.js binary: package() links the system node in its place.
+  local driver_commit
+  read -r driver_commit < DRIVER_VERSION
+  mkdir -p driver
+  (cd "$srcdir" && zip -qr "$srcdir/$_name/driver/playwright-$driver_commit-linux.zip" package)
 }
 
 build() {
@@ -62,7 +71,6 @@ package() {
   cd $_name
   python -m installer --destdir="$pkgdir" dist/*.whl
 
-# Replace bundled node with system one
-  rm "$pkgdir"/usr/lib/python*/site-packages/playwright/driver/node
+  # The driver bundle carries no Node.js binary; link the system one in
   ln -s /usr/bin/node -t "$pkgdir"/usr/lib/python*/site-packages/playwright/driver/
 }

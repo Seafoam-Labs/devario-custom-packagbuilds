@@ -1,7 +1,7 @@
 # Maintainer: George Rawlinson <grawlinson@archlinux.org>
 
 pkgname=python-python-discovery
-pkgver=1.9.13
+pkgver=1.9.14
 pkgrel=1
 pkgdesc='Python interpreter discovery'
 arch=(any)
@@ -20,11 +20,14 @@ makedepends=(
   python-installer
   python-hatchling
   python-hatch-vcs
-  # the [hatch] extra is satisfied by python-hatchling above
-  'python-sbom>=0.1.2'
+  # python-discovery 1.9.14 builds with the python_sbom_backend:hatchling
+  # backend; it wraps hatchling and embeds the SBOM through python-sbom at
+  # build time
+  'python-sbom>=0.6'
+  'python-sbom-backend>=0.1'
 )
 source=(
-  "$pkgname::git+https://github.com/tox-dev/python-discovery#tag=1.9.13"
+  "$pkgname::git+https://github.com/tox-dev/python-discovery#tag=1.9.14"
   no-vermin.patch
 )
 sha512sums=('SKIP'

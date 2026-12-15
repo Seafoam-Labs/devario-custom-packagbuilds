@@ -1,6 +1,6 @@
 pkgbase = python-playwright
 	pkgdesc = A Python library to automate Chromium, Firefox and WebKit browsers with a single API
-	pkgver = 1.64.1
+	pkgver = 1.66.0
 	pkgrel = 1
 	url = https://github.com/microsoft/playwright-python
 	arch = any
@@ -15,7 +15,6 @@ pkgbase = python-playwright
 	checkdepends = python-pytest-playwright
 	checkdepends = python-requests
 	makedepends = git
-	makedepends = npm
 	makedepends = python-auditwheel
 	makedepends = python-build
 	makedepends = python-installer
@@ -25,11 +24,10 @@ pkgbase = python-playwright
 	depends = nodejs
 	depends = python
 	depends = python-greenlet
-	depends = python-pyee
 	depends = sh
-	source = git+https://github.com/microsoft/playwright-python#tag=v1.64.1
-	source = https://registry.npmjs.org/playwright-core/-/playwright-core-1.64.1.tgz
-	sha256sums = a375c7e33314a432bafd63c3efb59a51823d6587fcb233036bb5eaa646ced6c0
-	sha256sums = 3af03703c967c95037454f2283f709d53ce804a4776d4219d319f5bbcc2a0185
+	source = git+https://github.com/microsoft/playwright-python#tag=v1.66.0
+	source = https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz
+	sha256sums = 7d4aaaf81e6c3a0111ef3a07dc83d005a524e5731bbf649d37747d56b4c060ee
+	sha256sums = 48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890
 
 pkgname = python-playwright

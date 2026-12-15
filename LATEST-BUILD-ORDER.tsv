@@ -1009,7 +1009,7 @@ stage	package	change	version	recipe_directory	bootstrap
 12	python-pooch	Added recipe	1.9.0-1	devario-libs/python-pooch	—
 12	python-pyudev	Added recipe	0.24.4-1	devario-libs/python-pyudev	—
 12	python-sphinx-argparse	Added recipe	0.6.1-1	devario-development/python-sphinx-argparse	—
-12	python-sphinx-autodoc-typehints	Added recipe	3.13.9-1	devario-development/python-sphinx-autodoc-typehints	—
+12	python-sphinx-autodoc-typehints	Added recipe	3.13.9-1	devario-libs/python-sphinx-autodoc-typehints	—
 12	python-sphinx-basic-ng	Added recipe	1.0.0b2-4	devario-development/python-sphinx-basic-ng	—
 12	python-sphinx-copybutton	Added recipe	0.5.2-5	devario-development/python-sphinx-copybutton	—
 12	python-sphinx-inline-tabs	Added recipe	2023.04.21-5	devario-development/python-sphinx-inline-tabs	—

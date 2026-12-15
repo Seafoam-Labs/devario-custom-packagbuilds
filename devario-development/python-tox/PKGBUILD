@@ -6,7 +6,7 @@
 
 pkgname=python-tox
 _name="${pkgname#python-}"
-pkgver=4.68.4
+pkgver=4.69.1
 pkgrel=1
 pkgdesc='Python virtualenv management and testing tool'
 arch=('any')
@@ -21,7 +21,7 @@ depends=(
   'python-packaging>=26'
   'python-platformdirs>=4.9.4'
   'python-pluggy>=1.6'
-  'python-pyproject-api>=1.10'
+  'python-pyproject-api>=1.12'
   'python-python-discovery>=1.9'
   'python-tomli-w>=1.2'
   # Required by upstream when Python < 3.13.
@@ -38,7 +38,10 @@ makedepends=(
   'python-hatch-vcs>=0.5'
   'python-hatchling>=1.29'
   'python-installer'
-  'python-sbom>=0.1.2'
+  # tox 4.69.1 builds with the python_sbom_backend:hatchling backend; it
+  # wraps hatchling and embeds the SBOM through python-sbom at build time
+  'python-sbom>=0.6'
+  'python-sbom-backend>=0.1'
 )
 optdepends=(
   'python-pytest: for pytest plugin to test tox and its plugins'
@@ -46,7 +49,7 @@ optdepends=(
   'python-re-assert: for pytest plugin to test tox and its plugins'
 )
 source=("git+$_url.git#tag=$pkgver")
-sha512sums=('c2e3437f2864a69d13ef2e4caa5dc7eb57741d25cfac16e33234f0c801e9f4d9ba8e271f4d12853509bf4344a1643fc289c3d244a4ebf7cd76edf9a7eb31ed89')
+sha512sums=('d3dba4c5ca6a0537717244ed1b98c6dc097dc0b5615bbfc757010e541aae0cafd4ae82475655f38e1a4b7e07cbe9fb8b950a19a2b467994945694c9e8517cbdd')
 
 build() {
   cd $_name
