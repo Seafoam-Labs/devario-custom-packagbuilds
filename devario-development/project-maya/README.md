@@ -2,8 +2,8 @@
 
 Qwen4 engine by Peasant Smith / Project Maya - <https://github.com/mw00/project-maya>
 
-This package ships upstream version 1.2.16 at tag
-`v1.2.16`, its source, bundled Python wheels,
+This package ships upstream version 1.2.18 at tag
+`v1.2.18`, its source, bundled Python wheels,
 and the `project-maya` launcher (`setup-maya` is an alias).
 It is a source/setup package: GPU engines are compiled by upstream's setup for
 your hardware on first use, not while building this package. Model weights are
@@ -52,8 +52,10 @@ Stop Maya before upgrading. Removing the package leaves user data intact.
 
 ## Local engine patch
 
-This package carries `maya-qwen4moe-runtime-margin.patch` against upstream v1.2.16, applied to the source
-tarball in `prepare()` (the launcher unpacks it into the writable tree and compiles there):
+This package carries `maya-qwen4moe-runtime-margin.patch`, written against the
+memory-plan margin sites of upstream v1.2.16 and applied unchanged to the shipped
+v1.2.18 source tarball in `prepare()` (the launcher unpacks it into the writable
+tree and compiles there):
 
 - The memory plan's runtime margin grows from 64 MiB to 2 GiB, covering the driver overhead measured beside the
   plan's allocations (~1.4 GiB on CUDA 13.5 / driver 621 / RTX 5090 at a 256K context). The same margin stands
@@ -70,4 +72,4 @@ rebuilds the engine when the source hash changes. `MAYA_Q4_GPU_VRAM_MIB` still c
 if you want one, but the out-of-the-box start no longer needs it.
 
 Upstream source and instructions:
-<https://github.com/mw00/project-maya/tree/v1.2.16>.
+<https://github.com/mw00/project-maya/tree/v1.2.18>.
