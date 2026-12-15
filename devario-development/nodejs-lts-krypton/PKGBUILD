@@ -9,7 +9,7 @@
 # Contributor: TIanyi Cui <tianyicui@gmail.com>
 
 pkgname=nodejs-lts-krypton
-pkgver=24.23.0
+pkgver=24.24.0
 pkgrel=1
 pkgdesc='Evented I/O for V8 javascript ("Active LTS" release: Krypton)'
 arch=(x86_64)
@@ -45,9 +45,9 @@ provides=(
 )
 conflicts=(nodejs)
 source=(
-  "git+https://github.com/nodejs/node.git#tag=v24.23.0"
+  "git+https://github.com/nodejs/node.git#tag=v24.24.0"
 )
-b2sums=('517a12c506278d13775965d8661bae200d549fb5fdf619bc3170c52cff756948a6959af99bdd5ab20d69aa96c2e42329ebb0fd1a363dfcfffceb5a5e92ea7823')
+b2sums=('7343e9bed30740cf1d1a363b13beac4778cafaa3bfc8fe3014b970f18b200ec14140c291d559fe89e9606d1c2c8aa4711702763571a56ec07119669a5bdad237')
 validpgpkeys=(
   8FCCA13FEF1D0C2E91008E09770F7A9A5AE15600 # Michaël Zasso (Targos) <targos@protonmail.com>
   890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4 # RafaelGSS <rafael.nunu@hotmail.com>
