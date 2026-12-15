@@ -6,7 +6,7 @@
 
 pkgname=discord
 _pkgname=Discord
-pkgver=1.0.161
+pkgver=1.0.175
 pkgrel=1
 epoch=1
 pkgdesc="All-in-one voice and text chat for gamers"
@@ -20,9 +20,9 @@ optdepends=('libpulse: PulseAudio support'
 source=("https://dl.discordapp.net/apps/linux/$pkgver/$pkgname-$pkgver.tar.gz"
         "LICENSE-$pkgver.html::https://discordapp.com/terms"
         "OSS-LICENSES-$pkgver.html::https://discordapp.com/licenses")
-sha512sums=('df72f5b80f35eed108030c41d7d77b3f01e0527dd99fb66861d6d2708d7090d453456ffda365b9589560169e86a6100786c74629948f53988ef9bc49555fc265'
-            'ccac245853274ccbade133f2f16dfbb5963e00921e26f60d4ca4c86eb77f10a03bb6a94f8861cbbb4f6ec1dd35356634e77ed1460754d8813b1f982a5ee590e0'
-            'bb0e8d9da235406b0cad2e4ae3be45f33f2b64e41a67b183d27119d5011bd7cbe9d4599f15a96ac10215cb4f5265b9b5935168d1cd22600c09584da5be5cf236')
+sha512sums=('0af945aa522a033c883185436651e2458c42f966c0b91fd26f00e8c73f6ab782b5f525fb821c694180dac6eef692db46d8fdf1d7f51faf19c551b71f14f70ad5'
+            'b43b3647a7272505d77d4e40d6948e668da01f323e7962422b04ece852832589a456a1e3c2ee75407d8209b5fd6f7ecc1842826d094e11b4e2eca5d10fdc0c98'
+            '34c1a4b4110350b0638471568e7cd7cea4022614d48d98550637cbb1e61335b84c2993403927c874a06d9324be5ad8ef9c8e711cc97c8ec23580f628803926ed')
 
 # Skip license hashes as they are unstable (discord#2)
 # Since "updpkgsums"/"pkgctl version upgrade" overwrite the checksum array with
@@ -35,7 +35,11 @@ sha512sums[2]='SKIP'
 package() {
   cd $_pkgname
 
-  install -Dm755 $pkgname "$pkgdir"/usr/bin/$pkgname
+  # The launcher expects launcher.conf next to its resolved executable path
+  install -Dm755 $pkgname "$pkgdir"/usr/share/$pkgname/$pkgname
+  install -Dm644 launcher.conf "$pkgdir"/usr/share/$pkgname/launcher.conf
+  install -d "$pkgdir"/usr/bin
+  ln -s /usr/share/$pkgname/$pkgname "$pkgdir"/usr/bin/$pkgname
   install -Dm755 updater_bootstrap "$pkgdir"/usr/share/$pkgname/updater_bootstrap
   install -Dm644 $pkgname.desktop "$pkgdir"/usr/share/applications/$pkgname.desktop
   install -Dm644 $pkgname.png "$pkgdir"/usr/share/icons/hicolor/256x256/apps/$pkgname.png

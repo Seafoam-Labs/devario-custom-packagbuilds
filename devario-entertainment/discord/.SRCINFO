@@ -1,6 +1,6 @@
 pkgbase = discord
 	pkgdesc = All-in-one voice and text chat for gamers
-	pkgver = 1.0.161
+	pkgver = 1.0.175
 	pkgrel = 1
 	epoch = 1
 	url = https://discord.com
@@ -15,10 +15,10 @@ pkgbase = discord
 	optdepends = libpulse: PulseAudio support
 	optdepends = libappindicator-gtk3: Systray indicator support
 	optdepends = xdg-utils: For opening URLs and files
-	source = https://dl.discordapp.net/apps/linux/1.0.161/discord-1.0.161.tar.gz
-	source = LICENSE-1.0.161.html::https://discordapp.com/terms
-	source = OSS-LICENSES-1.0.161.html::https://discordapp.com/licenses
-	sha512sums = df72f5b80f35eed108030c41d7d77b3f01e0527dd99fb66861d6d2708d7090d453456ffda365b9589560169e86a6100786c74629948f53988ef9bc49555fc265
+	source = https://dl.discordapp.net/apps/linux/1.0.175/discord-1.0.175.tar.gz
+	source = LICENSE-1.0.175.html::https://discordapp.com/terms
+	source = OSS-LICENSES-1.0.175.html::https://discordapp.com/licenses
+	sha512sums = 0af945aa522a033c883185436651e2458c42f966c0b91fd26f00e8c73f6ab782b5f525fb821c694180dac6eef692db46d8fdf1d7f51faf19c551b71f14f70ad5
 	sha512sums = SKIP
 	sha512sums = SKIP
 

@@ -101,7 +101,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `zip` | Added recipe | [devario-development/zip](devario-development/zip/PKGBUILD) | — |
 | `gpu-screen-recorder` | Added recipe | [devario-entertainment/gpu-screen-recorder](devario-entertainment/gpu-screen-recorder/PKGBUILD) | — |
 | `potrace` | Added recipe | [devario-entertainment/potrace](devario-entertainment/potrace/PKGBUILD) | — |
-| `discord` | Added recipe | [devario-gaming/discord](devario-gaming/discord/PKGBUILD) | — |
+| `discord` | Added recipe | [devario-entertainment/discord](devario-entertainment/discord/PKGBUILD) | — |
 | `fluxer-canary-bin` | Added recipe | [devario-gaming/fluxer-canary-bin](devario-gaming/fluxer-canary-bin/PKGBUILD) | — |
 | `gamemode` | Added recipe | [devario-gaming/gamemode](devario-gaming/gamemode/PKGBUILD) | — |
 | `pkcs11-helper` | Added recipe | [devario-libs/pkcs11-helper](devario-libs/pkcs11-helper/PKGBUILD) | — |

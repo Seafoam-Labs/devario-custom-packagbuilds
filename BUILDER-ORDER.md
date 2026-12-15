@@ -62,7 +62,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `cudnn` | [devario-libs/cudnn](devario-libs/cudnn/PKGBUILD) | — |
 | `cxxopts` | [devario-development/cxxopts](devario-development/cxxopts/PKGBUILD) | — |
 | `directx-headers` | [devario-libs/directx-headers](devario-libs/directx-headers/PKGBUILD) | — |
-| `discord` | [devario-gaming/discord](devario-gaming/discord/PKGBUILD) | — |
+| `discord` | [devario-entertainment/discord](devario-entertainment/discord/PKGBUILD) | — |
 | `djvulibre` | [devario-libs/djvulibre](devario-libs/djvulibre/PKGBUILD) | — |
 | `dlpack` | [devario-libs/dlpack](devario-libs/dlpack/PKGBUILD) | — |
 | `docbook-dsssl` | [devario-utilities/docbook-dsssl](devario-utilities/docbook-dsssl/PKGBUILD) | — |

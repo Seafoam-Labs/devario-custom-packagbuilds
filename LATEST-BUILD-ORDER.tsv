@@ -33,7 +33,7 @@ stage	package	change	version	recipe_directory	bootstrap
 01	cudnn	Added recipe	9.27.0.42-1	devario-libs/cudnn	—
 01	cxxopts	Added recipe	3.3.1-1	devario-development/cxxopts	—
 01	directx-headers	Added recipe	1.619.5-1	devario-libs/directx-headers	—
-01	discord	Added recipe	1.0.161-1	devario-gaming/discord	—
+01	discord	Added recipe	1.0.161-1	devario-entertainment/discord	—
 01	djvulibre	Added recipe	3.5.30.1-1	devario-libs/djvulibre	—
 01	dlpack	Added recipe	1.3-1	devario-libs/dlpack	—
 01	docbook-dsssl	Added recipe	1.79-10	devario-utilities/docbook-dsssl	—

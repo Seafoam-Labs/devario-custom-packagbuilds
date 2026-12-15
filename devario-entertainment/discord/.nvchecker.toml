@@ -1,0 +1,4 @@
+[discord]
+source = "jq"
+url = "https://discord.com/api/updates/stable?platform=linux"
+filter = '.name'
