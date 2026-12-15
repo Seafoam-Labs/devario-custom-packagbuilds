@@ -1,6 +1,6 @@
 pkgbase = dart-bootstrap
 	pkgdesc = The dart programming language SDK (bootstrap seed)
-	pkgver = 3.14.3
+	pkgver = 3.14.4
 	pkgrel = 1
 	url = https://dart.dev/
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = dart-bootstrap
 	options = !strip
 	options = !debug
 	options = !lto
-	source = https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.3/sdk/dartsdk-linux-x64-release.zip
-	sha256sums = 648ebde962aab334099dcb5f9bbbce7c58e7b89a343ae8b28290c9723bfabe02
+	source = https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.4/sdk/dartsdk-linux-x64-release.zip
+	sha256sums = 182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070
 
 pkgname = dart-bootstrap
