@@ -1,6 +1,6 @@
 pkgbase = athas
 	pkgdesc = Lightweight code editor with Git, a terminal and AI agents
-	pkgver = 0.21.2
+	pkgver = 0.21.3
 	pkgrel = 1
 	url = https://athas.dev
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = athas
 	options = !debug
 	options = !lto
 	options = !strip
-	source = athas-0.21.2.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v0.21.2.tar.gz
-	sha256sums = cfd2bc4d40fe5ae571e831b0a1f5555d95f584a18ef177e5d1ac17eaae1aec25
+	source = athas-0.21.3.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v0.21.3.tar.gz
+	sha256sums = a6d2897a4fb2eb785ea775b929816034f1c94a2d8f3781d6e21a5a38d1fc1849
 
 pkgname = athas

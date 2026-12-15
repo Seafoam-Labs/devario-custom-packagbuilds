@@ -1,5 +1,5 @@
 pkgname=athas
-pkgver=0.21.2
+pkgver=0.21.3
 pkgrel=1
 pkgdesc='Lightweight code editor with Git, a terminal and AI agents'
 url='https://athas.dev'
@@ -47,8 +47,8 @@ optdepends=(
 # (profile.release) is unaffected. `!strip`: upstream's release profile
 # keeps the symbol table (strip = "debuginfo") so crash reports name frames.
 options=('!debug' '!lto' '!strip')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v0.21.2.tar.gz")
-sha256sums=('cfd2bc4d40fe5ae571e831b0a1f5555d95f584a18ef177e5d1ac17eaae1aec25')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v0.21.3.tar.gz")
+sha256sums=('a6d2897a4fb2eb785ea775b929816034f1c94a2d8f3781d6e21a5a38d1fc1849')
 
 _srcenv() {
   cd "$srcdir/$pkgname-$pkgver"
