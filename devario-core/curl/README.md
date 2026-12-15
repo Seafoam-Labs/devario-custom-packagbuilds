@@ -1,7 +1,7 @@
 # curl for Shelly
 
 Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/curl/-/blob/main/PKGBUILD),
-this recipe builds `curl 8.23.0-2` with explicit `libcurl.so=4-64` and
+this recipe builds `curl 8.24.0-1` with explicit `libcurl.so=4-64` and
 bare `libcurl.so` provisions. The packaging function checks the installed
 library's ELF64 class and SONAME before accepting the declared ABI.
 
