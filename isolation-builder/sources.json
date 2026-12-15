@@ -36,11 +36,6 @@
     "commit": "6018258ff15e848b084e622eb26c6b8deae715fc"
   },
   {
-    "directory": "flex",
-    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/flex.git",
-    "commit": "bfceb07eff5a22f1bfa40925d3777ccdeca4ea01"
-  },
-  {
     "directory": "gdb",
     "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/gdb.git",
     "commit": "faf9d09a63294fec3bc46c0d131e8b5645074cab"

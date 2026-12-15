@@ -3,8 +3,9 @@
 All 31 originally requested package names were absent from the live `devario-core`
 package list when checked on 2026-09-29. The original 17 package-base directories
 cover them; `dwz` and `help2man` bring the total to 19 directories and supply
-additional build dependencies for debugedit. Boost has since graduated to
-[devario-core/boost](../devario-core/boost/PKGBUILD), leaving 18 directories.
+additional build dependencies for debugedit. Boost and flex have since
+graduated to [devario-core/boost](../devario-core/boost/PKGBUILD) and
+[devario-core/flex](../devario-core/flex/PKGBUILD), leaving 17 directories.
 The repository query was:
 <https://repo.seafoam-labs.org/api/v1/packages?repository=devario-core>.
 
@@ -26,7 +27,6 @@ including its explicit ABI provisions and SONAME checks.
 | [debugedit](debugedit/PKGBUILD) | `debugedit` |
 | [dwz](dwz/PKGBUILD) | `dwz` |
 | [fakeroot](fakeroot/PKGBUILD) | `fakeroot` |
-| [flex](flex/PKGBUILD) | `flex` |
 | [gcc](gcc/PKGBUILD) | `gcc`, `gcc-libs`, `libasan`, `libatomic`, `libgcc`, `libgfortran`, `libgomp`, `libhwasan`, `liblsan`, `libobjc`, `libquadmath`, `libstdc++`, `libtsan`, `libubsan` |
 | [gdb](gdb/PKGBUILD) | `gdb`, `gdb-common` |
 | [gettext](gettext/PKGBUILD) | `gettext` |
