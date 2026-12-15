@@ -1,0 +1,30 @@
+pkgbase = python-pycurl
+	pkgdesc = A Python 3.x interface to libcurl
+	pkgver = 7.49.1
+	pkgrel = 1
+	url = https://github.com/pycurl/pycurl
+	arch = x86_64
+	license = LGPL-2.1-only
+	license = MIT
+	checkdepends = python-flaky
+	checkdepends = python-flask
+	checkdepends = python-numpy
+	checkdepends = python-paramiko
+	checkdepends = python-pytest
+	checkdepends = python-pytest-run-parallel
+	checkdepends = python-pytest-timeout
+	checkdepends = python-websockets
+	checkdepends = vsftpd
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = curl
+	depends = glibc
+	depends = openssl
+	depends = python
+	source = git+https://github.com/pycurl/pycurl.git#tag=v7.49.1
+	sha512sums = cf96264940be6e0e3f09061794fe43a2fbbadd57a4dfa334a3adfe5745ce4bc0fb14568e290bc2bcfaebdecf7c123b607010c3cc278b22f69e8f35141bd95365
+
+pkgname = python-pycurl
