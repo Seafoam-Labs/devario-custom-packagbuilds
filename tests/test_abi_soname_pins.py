@@ -152,6 +152,9 @@ PINNED = {
         "libipq.so": "libipq.so=0-64",
         "libxtables.so": "libxtables.so=12-64",
     },
+    "libnghttp2": {"libnghttp2.so": "libnghttp2.so=14-64"},
+    # The 32-bit provider publishes the ELF32 form beside libnghttp2's 64-bit one.
+    "lib32-libnghttp2": {"libnghttp2.so": "libnghttp2.so=14-32"},
     "libnice": {"libnice.so": "libnice.so=10-64"},
     "libnl": {
         "libnl-3.so": "libnl-3.so=200-64",
@@ -410,11 +413,12 @@ PINNED = {
     "xdp-tools": {"libxdp.so": "libxdp.so=1-64"},
 }
 
-# rtaudio, sdl_image and the libsidplayfp trio live in devario-libs, and
-# graphicsmagick lives in devario-entertainment; the guard follows the recipe, not the group.
+# rtaudio, sdl_image, lib32-libnghttp2 and the libsidplayfp trio live in devario-libs,
+# and graphicsmagick lives in devario-entertainment; the guard follows the recipe, not the group.
 # libcbor, spice and vte3 join the devario-libs set, while xdp-tools and brltty live in
 # devario-utilities.
 GROUP = {
+    "lib32-libnghttp2": "devario-libs",
     "rtaudio": "devario-libs",
     "sdl_image": "devario-libs",
     "libexsid": "devario-libs",
