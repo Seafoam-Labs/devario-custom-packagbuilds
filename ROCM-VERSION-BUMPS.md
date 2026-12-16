@@ -15,7 +15,7 @@ stack's open publication gaps are tracked), [KDE-VERSION-BUMPS.md](KDE-VERSION-B
 
 The stack is the `rocm*`, `hip*`, `roc*`, `hsa*`, `miopen*`, `rccl*`,
 `composable*`, `migraphx*` and `python-tensile*` recipes across `devario-core`,
-`devario-libs` and `devario-development` (currently 37 recipe folders: 11 in
+`devario-libs` and `devario-development` (currently 36 recipe folders: 10 in
 `devario-core`, 24 in `devario-libs`, 2 in `devario-development`). Published names
 outnumber folders because three recipes are split pkgbases:
 
@@ -30,12 +30,6 @@ outnumber folders because three recipes are split pkgbases:
   `rocm-hip-runtime`, `rocm-opencl-sdk`, `rocm-language-runtime`, `rocm-ml-sdk`
   and `rocm-ml-libraries` — that consumers install as meta packages. Read each
   recipe's `pkgname=()` array for the exact outputs; treat the pkgbase as one unit.
-
-`rocm-language-runtime` exists twice: as the empty stub recipe in `devario-core`
-and as an output of `rocm-hip-sdk` in `devario-development`. Both publish the same
-package name; the stub keeps a provider in `devario-core` independent of the SDK
-split. A wave that touches either must retire one provider or keep both at the
-same version — two providers at different versions is the failure shape to avoid.
 
 `roc-toolkit` (`devario-libs`) shares the name prefix and is not part of the stack:
 it is the audio streaming toolkit. Every scoping command below excludes it.
@@ -111,9 +105,9 @@ curl -s "https://api.github.com/repos/ROCm/rocm-libraries/releases/tags/$release
 The wave is the set of members below the target version; members already at the target
 drop out of the pending set and can publish ahead of the rest. Decide explicitly for
 packages that do not move mechanically: local `rocmlir` and the consumers that pin it
-(`migraphx`, `miopen-hip`), `hiprt` (own stream), `rocm-toolchain` (usually static),
-and the duplicate `rocm-language-runtime` providers. Read Arch's target recipe and
-the local READMEs before committing to a plan for them.
+(`migraphx`, `miopen-hip`), `hiprt` (own stream), and `rocm-toolchain` (usually
+static). Read Arch's target recipe and the local READMEs before committing to a plan
+for them.
 
 A library output can have a recipe here and still be unpublished; the published
 `rocm-hip-sdk` meta package then depends on names nothing provides, its worker plan
@@ -170,8 +164,6 @@ there (update this list when a workaround is dropped or replaced):
 - `hipblaslt`: the retained patch set, `HIPBLASLT_ENABLE_ROCROLLER=OFF`, and the
   minimal concrete RDNA3/RDNA4 target list.
 - `hip-runtime`: both outputs; `cuda` stays in `makedepends` for the NVIDIA output.
-- `rocm-language-runtime`: the `devario-core` stub stays empty; if both providers
-  remain, keep its version aligned with the `rocm-hip-sdk` twin.
 - `DEVARIO-UPSTREAM.json`: refresh it when a recipe is re-synced from a new Arch
   snapshot.
 
@@ -244,7 +236,7 @@ Reference tiers for the current graph; recompute after recipe edits. Names are
 | 1 | `rocm-cmake` (c) |
 | 2 | `rocm-llvm` (c), `hipblas-common` (l), `rocprofiler-register` (c) |
 | 3 | `hipify-clang` (c), `hsa-rocr` (c) |
-| 4 | `rocm-language-runtime` (c), `rocm-opencl-runtime` (l), `rocm-smi-lib` (c), `rocminfo` (c) |
+| 4 | `rocm-opencl-runtime` (l), `rocm-smi-lib` (c), `rocminfo` (c) |
 | 5 | `hip-runtime` (c) |
 | 6 | `composable-kernel` (l), `hiprt` (l), `rccl` (c), `rocfft` (l), `rocmlir` (l), `rocprim` (l), `rocrand` (l), `roctracer` (l) |
 | 7 | `hipcub` (l), `hipfft` (l), `hiprand` (l), `rocblas` (l), `rocthrust` (l) |
@@ -381,9 +373,7 @@ additions:
 
 - Split pkgbases travel as their folder; the upload enqueues per output, so publish all
   outputs of `rocm-llvm`, `hip-runtime` and `rocm-hip-sdk` together.
-- Uploading `rocm-hip-sdk` also publishes the `devario-development`
-  `rocm-language-runtime` output; keep it aligned with the `devario-core` stub or
-  retire one provider.
+- Uploading `rocm-hip-sdk` also publishes its `rocm-language-runtime` output.
 - Gate: upload tier N+1 only after tier N has built, published and had its metadata
   refreshed, because the next tier's dependencies resolve against the published
   repositories.
@@ -393,8 +383,6 @@ additions:
 - Published versions: the three-repository sweep from §1, or
   `GET /api/v1/packages?repository=…&name=…` for one package. Build download links from
   each row's `downloadUrl`, not from `architecture`.
-- If both `rocm-language-runtime` providers are kept, confirm both repositories show
-  the same version.
 - The wave is closed when the SDK meta packages' depends all resolve: re-check the
   [DEPENDENCY-BUILDS.md](DEPENDENCY-BUILDS.md) rows the wave was meant to close, and
   retry the worker plan that started it.
