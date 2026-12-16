@@ -1,6 +1,6 @@
 pkgbase = aws-c-auth
 	pkgdesc = C99 library implementation of AWS client-side authentication: standard credentials providers and signing
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/awslabs/aws-c-auth
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = aws-c-auth
 	depends = aws-c-io
 	depends = aws-c-sdkutils
 	depends = glibc
-	source = https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.2.0.tar.gz
-	b2sums = 8a83b3f20ab92773ef1631f67a46200bb4dcadcf014b1f33b62407befa5b49bdc1222af15ba83598896afec3b48df9ce740e0aec400c919cd8d889e6279feeb4
+	source = https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.2.1.tar.gz
+	b2sums = fe8528fe53e046663714e176b74bf24c6e93149ec6f55e9bed8a8d3b4c63ceb7e02077087b02040a3039f2e6ef649b4bfc56ae39bf7407402ef6ead0e788dddf
 
 pkgname = aws-c-auth
