@@ -1,6 +1,6 @@
 pkgbase = figcraft
 	pkgdesc = Design and prototype user interfaces
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/storytold/figcraft
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = figcraft
 	optdepends = mesa: Vulkan drivers for GPU rendering
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
 	optdepends = fontconfig: system font discovery
-	source = https://github.com/storytold/figcraft/archive/refs/tags/v0.20.0.tar.gz
+	source = https://github.com/storytold/figcraft/archive/refs/tags/v0.21.0.tar.gz
 	source = craft-fonts-37827adc41fd165f9a9234ac40f94dbad353aa69.tar.gz::https://github.com/storytold/craft-fonts/archive/37827adc41fd165f9a9234ac40f94dbad353aa69.tar.gz
-	sha256sums = 2bb36bcc17080dc6a7bf6f1a252cdbcdb8a992960bd022157566f10d62d35585
+	sha256sums = 1a83289567de6ec860426f3020d9d572a42180b6744894024b0dc6466a112527
 	sha256sums = 64c213260ee643c99edb1300ff047a2a00b270d7efef4aa943fec78641fdfef0
 
 pkgname = figcraft
