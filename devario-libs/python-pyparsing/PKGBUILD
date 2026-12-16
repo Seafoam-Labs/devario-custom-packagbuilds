@@ -6,8 +6,8 @@
 # Contributor: Michael Krauss <hippodriver@gmx.net>
 
 pkgname=python-pyparsing
-pkgver=3.3.3
-pkgrel=2
+pkgver=3.3.4
+pkgrel=1
 pkgdesc='General parsing module for Python'
 arch=(any)
 url='https://github.com/pyparsing/pyparsing/'
@@ -21,9 +21,9 @@ makedepends=(
 )
 optdepends=('python-railroad-diagrams: for generating Railroad Diagrams'
             'python-jinja: for generating Railroad Diagrams')
-source=("$pkgname::git+https://github.com/pyparsing/pyparsing.git#tag=$pkgver")
-sha512sums=('610b424be434bf784431116840a3b24db0a3a92721cdd4517304f702f472dd62252bb0852a2abc58141e7c46f8d8d722aa909fdc149d40b8d575d09402504402')
-b2sums=('847fe91e37d8fcf7debfe8b3088b2c43f1395262fd3d9df682ff02f6c442260055509cc41e2a23e582febe8bf8053b6af2ec007b38c0378410f89130c1c215d0')
+source=("$pkgname::git+https://github.com/pyparsing/pyparsing.git#tag=3.3.4")
+sha512sums=('6826f575db437318ad71ea38d0d47db25feeb969b4d9edaeae013a5168f8c983b82a9bf001ff57b39880c37e4797f53e30da6ba0bce70dc48b2e4fe1889e7aca')
+b2sums=('468d3a2f7ca90a5edcf21462cd2705e8d091d4bfd3e91235b61acbdfce5883abf7fa99ccb9c02fd09db3d8ac2bb4a213a9919d523866a802b0ad915c64b87976')
 
 build() {
   cd "$pkgname"
