@@ -127,6 +127,9 @@ build() {
   ./mach jsshell-bench web-tooling-benchmark
 
   llvm-profdata merge -o merged.profdata ./*.profraw
+
+  stat -c "Profile data found (%s bytes)" merged.profdata
+  test -s merged.profdata
 }
 
 package() {
