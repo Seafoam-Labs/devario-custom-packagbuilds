@@ -1,6 +1,6 @@
 pkgbase = python-dbusmock
 	pkgdesc = Mock D-Bus objects for tests
-	pkgver = 0.38.2
+	pkgver = 0.39.0
 	pkgrel = 1
 	url = https://github.com/martinpitt/python-dbusmock
 	arch = any
@@ -15,8 +15,8 @@ pkgbase = python-dbusmock
 	depends = python
 	depends = python-dbus
 	depends = python-gobject
-	source = git+https://github.com/martinpitt/python-dbusmock#tag=0.38.2
+	source = git+https://github.com/martinpitt/python-dbusmock#tag=0.39.0
 	validpgpkeys = 3DB46B55EFA59D40E6232148D14EF15DAFE11347
-	b2sums = a42242b80260d60d7c6a6714a90d3bffb1de8254e87026a8d7ddd6672c17df87d65e9669f887a288153d0abdff586e3f3597751afd77ea6690c217ada6ce72cd
+	b2sums = 2a8b64dd21959db81f0c37670ff47931060e6bc5b3604ed254859c78609bfae56d45acc7a5c53b9ae4035f6bbe34eefbed49a4638d69609df6629d4d9191fc8c
 
 pkgname = python-dbusmock
