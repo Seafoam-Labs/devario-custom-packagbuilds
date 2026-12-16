@@ -2,7 +2,7 @@
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 
 pkgname=goverlay
-pkgver=2.0
+pkgver=2.1
 _pkgver=${pkgver//_/-}
 pkgrel=1
 pkgdesc="A GUI to help manage Vulkan/OpenGL overlays"
@@ -17,7 +17,7 @@ optdepends=('mesa-utils: OpenGL preview'
             'vkbasalt: Configure vkBasalt'
             'git: Clone reshade repository')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_pkgver}.tar.gz")
-sha256sums=('a087e6f13cc4adca765467c11ece2370e886667aba347ba19e172cae6a76302c')
+sha256sums=('539f3716e52325616fe629d4a8af6e1a8525fab73819cb2f86351719c18f50db')
 
 build() {
 	cd "${pkgname}-${_pkgver}"
