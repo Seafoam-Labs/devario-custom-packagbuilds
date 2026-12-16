@@ -1,0 +1,4 @@
+[js140-pgo-data]
+source = "regex"
+url = "https://archive.mozilla.org/pub/firefox/releases/"
+regex = '/releases/(140(?:\.\d+)*)esr/'

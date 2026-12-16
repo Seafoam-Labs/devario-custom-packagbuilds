@@ -2,7 +2,7 @@
 
 pkgname=js140
 pkgver=140.17.0
-pkgrel=1
+pkgrel=2
 pkgdesc="JavaScript interpreter and libraries - Version 140"
 url="https://spidermonkey.dev/"
 arch=(x86_64)
@@ -18,6 +18,7 @@ depends=(
 makedepends=(
   cbindgen
   clang
+  js140-pgo-data
   lld
   llvm
   python
@@ -81,7 +82,7 @@ prepare() {
     patch -Np1 < "../$src"
   done
 
-  cat >../mozconfig <<END
+  cat >.mozconfig <<END
 ac_add_options --enable-application=js
 mk_add_options MOZ_OBJDIR=${PWD@Q}/obj
 
@@ -105,6 +106,11 @@ ac_add_options --enable-readline
 ac_add_options --enable-shared-js
 ac_add_options --enable-tests
 ac_add_options --with-intl-api
+
+# PGO
+ac_add_options --enable-lto=cross
+ac_add_options --enable-profile-use=cross
+ac_add_options --with-pgo-profile-path=/usr/lib/pgo-data/js140/merged.profdata
 END
 }
 
@@ -120,62 +126,13 @@ build() {
   CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
   CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
 
-  # Do 3-tier PGO
-  echo "Building instrumented JS..."
-  cat >.mozconfig ../mozconfig - <<END
-ac_add_options --enable-profile-generate=cross
-END
-  ./mach build --priority normal
-
-  echo "Profiling instrumented JS..."
-  (
-    local js="$PWD/obj/dist/bin/js"
-    export LLVM_PROFILE_FILE="$PWD/js-%p-%m.profraw"
-
-    cd js/src/octane
-    "$js" run.js
-
-    cd ../../../third_party/webkit/PerformanceTests/ARES-6
-    "$js" cli.js
-
-    cd ../SunSpider/sunspider-0.9.1
-    "$js" sunspider-standalone-driver.js
-  )
-
-  llvm-profdata merge -o merged.profdata *.profraw
-
-  stat -c "Profile data found (%s bytes)" merged.profdata
-  test -s merged.profdata
-
-  echo "Removing instrumented JS..."
-  ./mach clobber objdir
-
-  echo "Building optimized JS..."
-  cat >.mozconfig ../mozconfig - <<END
-ac_add_options --enable-lto=cross
-ac_add_options --enable-profile-use=cross
-ac_add_options --with-pgo-profile-path=${PWD@Q}/merged.profdata
-END
   ./mach build --priority normal
 }
 
 check() {
-  local jstests_extra_args=(
-    --format=none
-    --exclude-random
-    --wpt=disabled
-  ) jittest_extra_args=(
-    --format=none
-    --timeout 300
-  ) jittest_test_args=(
-    basic
-  )
-
-  cd firefox-$pkgver/obj
-  make -C js/src check-jstests check-jit-test \
-    JSTESTS_EXTRA_ARGS="${jstests_extra_args[*]}" \
-    JITTEST_EXTRA_ARGS="${jittest_extra_args[*]}" \
-    JITTEST_TEST_ARGS="${jittest_test_args[*]}"
+  cd firefox-$pkgver
+  ./mach jstests -- -j$(nproc) --timeout 300 --exclude-random --wpt=disabled
+  ./mach jit-test -- -j$(nproc) --timeout 300 basic
 }
 
 package() {
