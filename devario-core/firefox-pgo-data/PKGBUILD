@@ -171,10 +171,53 @@ build() {
   ./mach build --priority normal
 
   ./mach package
+
+  # profileserver.py and build/pgo/index.html hardcode ports 8888/8000/8001;
+  # pick free ports so builds sharing a network namespace do not collide.
+  python3 - <<'PY'
+import socket
+from pathlib import Path
+
+
+sockets = []
+for _ in range(3):
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    sockets.append(sock)
+port, sp3_port, js3_port = (sock.getsockname()[1] for sock in sockets)
+for sock in sockets:
+    sock.close()
+for name, replacements in {
+    "build/pgo/profileserver.py": [
+        ("PORT = 8888", f"PORT = {port}"),
+        ("port=8000,", f"port={sp3_port},"),
+        ("port=8001,", f"port={js3_port},"),
+        ("on port 8000", f"on port {sp3_port}"),
+        ("on port 8001", f"on port {js3_port}"),
+    ],
+    "build/pgo/index.html": [
+        ("http://localhost:8000/", f"http://localhost:{sp3_port}/"),
+        ("http://localhost:8001/", f"http://localhost:{js3_port}/"),
+    ],
+}.items():
+    path = Path(name)
+    text = path.read_text()
+    for old, new in replacements:
+        assert old in text, f"{old!r} missing from {name}"
+        text = text.replace(old, new)
+    path.write_text(text)
+PY
+
   LLVM_PROFDATA=llvm-profdata JARLOG_FILE="$PWD/jarlog" \
     dbus-run-session \
     xvfb-run -s "-screen 0 1920x1080x24 -nolisten local" \
     ./mach python build/pgo/profileserver.py
+
+  stat -c "Profile data found (%s bytes)" merged.profdata
+  test -s merged.profdata
+
+  stat -c "Jar log found (%s bytes)" jarlog
+  test -s jarlog
 }
 
 package() {
