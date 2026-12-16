@@ -1,6 +1,6 @@
 # Maintainer: Devario packaging team
 pkgname=zendnn
-pkgver=6.0.1.git1f399a7
+pkgver=6.1.4.git4467269
 pkgrel=1
 pkgdesc='AMD ZenDNN inference library with its pinned private math dependencies'
 arch=(x86_64)
@@ -9,14 +9,16 @@ license=(Apache-2.0 BSD-3-Clause MIT)
 depends=(glibc libgcc libstdc++ libgomp libatomic)
 makedepends=(cmake gcc make python)
 options=(!buildflags !lto staticlibs)
-# Match the revision selected by GGML 0.26.0, rather than an unrelated release.
-_commit=1f399a75cc0993778374a51bea49b64a57879595
-_aocldlp=b3db7f5800aca3ba3ce5bdfab10f557c5b896e5a
+# Match the revision selected by GGML 1.3.0 (zendnn-2026-WW46), rather than an
+# unrelated release.
+_commit=446726984d243e6c5b1055e811d446245e2388a1
+_aocldlp=8c746244b76efe1626f57a01f7517e8bcc408610
+_aocutils=621b256db4524239016b5bcfb8eb236d03bd2901
 _libxsmm=eedaa03d49a1dffe6048711598bc5a4da5a86008
 source=(
   "ZenDNN-$_commit.tar.gz::https://codeload.github.com/amd/ZenDNN/tar.gz/$_commit"
   "aocl-dlp-$_aocldlp.tar.gz::https://codeload.github.com/amd/aocl-dlp/tar.gz/$_aocldlp"
-  'aocl-utils-5.3.tar.gz::https://codeload.github.com/amd/aocl-utils/tar.gz/5.3'
+  "aocl-utils-$_aocutils.tar.gz::https://codeload.github.com/amd/aocl-utils/tar.gz/$_aocutils"
   'oneDNN-3.12.tar.gz::https://codeload.github.com/oneapi-src/oneDNN/tar.gz/v3.12'
   "libxsmm-$_libxsmm.tar.gz::https://codeload.github.com/libxsmm/libxsmm/tar.gz/$_libxsmm"
   'json-3.12.0.tar.gz::https://codeload.github.com/nlohmann/json/tar.gz/v3.12.0'
@@ -25,13 +27,13 @@ source=(
 )
 
 sha256sums=(
-  '8f8d10918db0613153e2df17e9e1396e80fc873aae1ba102d73e4fd1d720076a'
-  '6dd38c5d0f9d356626bd66e95b1ca936cc45ac68d866c9f1d2864b2dabe1d797'
-  '0e29afbbda3b81528380d2dbf7dae1ed6825d8c69e0abfcce53cc6cf90430e69'
+  '9cb777cd0f184cdfa594cc5c73a561e75b513d17634423ba2eace3b9d70c2f40'
+  '32e6fe2953e8107a23104a5dddb2bd07d5f16bf790b92ce9638262eaaec327a9'
+  'da942676165afa21b62f94314c77bf4e72f2e7b22d34fb88a0a41cbe81c7b723'
   'efa94db6e8395daaef8e307a48e9527bbaab58a64b44e5d59a3662b4b155099d'
   '3b33f68dfaab8343a79ef3da2ab7ab6f4eb65a6205d64d49b05c2772eee65e42'
   '4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187'
-  '21b5402fc0a1b99ea4ea76f023d53c8348f81252759de54e059f3e1b92674afa'
+  'a6d6a466454632083ceeda0e6cc805b4b2a25730f894cbdcafbe7ba90d553ce9'
   'eac0b2f1b70b2700233e7d61a8afb39eb2544a142464862f87005120fc1265b0'
 )
 
@@ -59,7 +61,7 @@ build() {
     -DZENDNNL_LIB_BUILD_ARCHIVE=OFF \
     -DZENDNNL_LIB_BUILD_SHARED=ON \
     -DZENDNNL_LOCAL_AOCLDLP=ON -DAOCLDLP_ROOT_DIR="$srcdir/aocl-dlp-$_aocldlp" \
-    -DZENDNNL_LOCAL_AOCLUTILS=ON -DAOCLUTILS_ROOT_DIR="$srcdir/aocl-utils-5.3" \
+    -DZENDNNL_LOCAL_AOCLUTILS=ON -DAOCLUTILS_ROOT_DIR="$srcdir/aocl-utils-$_aocutils" \
     -DZENDNNL_LOCAL_ONEDNN=ON -DONEDNN_ROOT_DIR="$srcdir/oneDNN-3.12" \
     -DZENDNNL_LOCAL_LIBXSMM=ON -DLIBXSMM_ROOT_DIR="$srcdir/libxsmm-$_libxsmm" \
     -DZENDNNL_LOCAL_JSON=ON -DJSON_ROOT_DIR="$srcdir/json-3.12.0"
@@ -84,7 +86,8 @@ PY
   install -Dm644 "$srcdir/zendnn.conf" "$pkgdir/etc/ld.so.conf.d/zendnn.conf"
   install -Dm644 "ZenDNN-$_commit/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/ZenDNN"
   install -Dm644 "aocl-dlp-$_aocldlp/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/AOCL-DLP"
-  install -Dm644 aocl-utils-5.3/LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/AOCL-Utils"
+  install -Dm644 "aocl-utils-$_aocutils/License.txt" "$pkgdir/usr/share/licenses/$pkgname/AOCL-Utils"
+  install -Dm644 "aocl-utils-$_aocutils/NOTICES.txt" "$pkgdir/usr/share/licenses/$pkgname/AOCL-Utils-notices"
   install -Dm644 oneDNN-3.12/LICENSE "$pkgdir/usr/share/licenses/$pkgname/oneDNN"
   install -Dm644 "libxsmm-$_libxsmm/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LIBXSMM"
   install -Dm644 json-3.12.0/LICENSE.MIT "$pkgdir/usr/share/licenses/$pkgname/nlohmann-json"
