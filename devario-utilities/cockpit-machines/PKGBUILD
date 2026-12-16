@@ -1,7 +1,7 @@
 # Maintainer: Massimiliano Torromeo <massimiliano.torromeo@gmail.com>
 
 pkgname=cockpit-machines
-pkgver=361
+pkgver=362
 pkgrel=1
 pkgdesc='Cockpit UI for virtual machines'
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=(
   "virt-viewer: open graphical display of virtual machines"
 )
 source=("https://github.com/cockpit-project/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.xz")
-sha256sums=('635c576fd357552de21b61fcfc35bfa1b8d935ca68aa4dc5c7c11ef5e02343b1')
+sha256sums=('409ce3970e050fa650f5c590096e57e6b9b7a2142b7aead1b1c4e75f25e754cc')
 
 package() {
   cd $pkgname

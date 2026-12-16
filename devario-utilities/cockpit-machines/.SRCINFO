@@ -1,6 +1,6 @@
 pkgbase = cockpit-machines
 	pkgdesc = Cockpit UI for virtual machines
-	pkgver = 361
+	pkgver = 362
 	pkgrel = 1
 	url = https://github.com/cockpit-project/cockpit-machines
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = cockpit-machines
 	depends = libvirt-dbus
 	optdepends = virt-install: create new virtual machines
 	optdepends = virt-viewer: open graphical display of virtual machines
-	source = https://github.com/cockpit-project/cockpit-machines/releases/download/361/cockpit-machines-361.tar.xz
-	sha256sums = 635c576fd357552de21b61fcfc35bfa1b8d935ca68aa4dc5c7c11ef5e02343b1
+	source = https://github.com/cockpit-project/cockpit-machines/releases/download/362/cockpit-machines-362.tar.xz
+	sha256sums = 409ce3970e050fa650f5c590096e57e6b9b7a2142b7aead1b1c4e75f25e754cc
 
 pkgname = cockpit-machines
