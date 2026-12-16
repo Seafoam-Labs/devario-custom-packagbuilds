@@ -1,6 +1,6 @@
 pkgbase = zed
 	pkgdesc = A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter
-	pkgver = 1.32.0
+	pkgver = 1.33.0
 	pkgrel = 1
 	url = https://zed.dev
 	arch = x86_64
@@ -37,8 +37,8 @@ pkgbase = zed
 	depends = zstd
 	optdepends = org.freedesktop.secrets: to keep you logged into your Zed account
 	replaces = zed-editor
-	source = https://github.com/zed-industries/zed/archive/refs/tags/v1.32.0.tar.gz
-	sha256sums = e011acdfa4f10180e0b06c5de4e10da30da773d58d13dc27a8da97e723935bcb
+	source = https://github.com/zed-industries/zed/archive/refs/tags/v1.33.0.tar.gz
+	sha256sums = ce3522660aeee131f145e4da616b207390ea8ac8b3eea63cd8622112408fc2fa
 
 pkgname = zed
 	depends = alsa-lib
