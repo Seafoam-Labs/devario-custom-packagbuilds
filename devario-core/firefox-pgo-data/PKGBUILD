@@ -1,0 +1,185 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Contributor: Ionut Biru <ibiru@archlinux.org>
+# Contributor: Jakub Schmidtke <sjakub@gmail.com>
+
+pkgname=firefox-pgo-data
+pkgver=162.0.1
+pkgrel=1
+pkgdesc="PGO profile used to build Firefox"
+url="https://www.firefox.com/"
+arch=(x86_64)
+license=(MPL-2.0)
+makedepends=(
+  alsa-lib
+  at-spi2-core
+  bash
+  cairo
+  cbindgen
+  clang
+  dbus
+  diffutils
+  ffmpeg
+  fontconfig
+  freetype2
+  gdk-pixbuf2
+  glib2
+  glibc
+  gtk3
+  hicolor-icon-theme
+  imake
+  jack
+  libgcc
+  libpulse
+  libstdc++
+  libx11
+  libxcb
+  libxcomposite
+  libxdamage
+  libxext
+  libxfixes
+  libxrandr
+  libxss
+  libxt
+  lld
+  llvm
+  mesa
+  mime-types
+  nasm
+  nodejs
+  nspr
+  nss
+  onnxruntime
+  pango
+  python
+  rust
+  ttf-font
+  unzip
+  wasi-compiler-rt
+  wasi-libc
+  wasi-libc++
+  wasi-libc++abi
+  xorg-server-xvfb
+  yasm
+  zip
+)
+options=(
+  !lto
+  !makeflags
+)
+source=(
+  https://archive.mozilla.org/pub/firefox/releases/$pkgver/source/firefox-$pkgver.source.tar.xz{,.asc}
+
+  # Make different channels installable in parallel
+  0001-Install-under-remoting-name.patch
+
+  # Fix SIGILL on CPUs without SSE4.1
+  0002-Update-aho-corasick-to-1.1.5.patch
+)
+validpgpkeys=(
+  # Mozilla Software Releases <release@mozilla.com>
+  # https://blog.mozilla.org/security/2026-08-10/updated-gpg-key-for-signing-firefox-and-thunderbird-releases/
+  14F26682D0916CDD81E37B6D61B7B526D98F0353
+)
+sha256sums=('7fd0dd43adb05edd1bb2b323d5779739fda959b65031ce55d5ddb388a108c76f'
+            'SKIP'
+            'a5e7f4f7636bddf797d607e561e4e1fa5427ed9810e2b226009d299d739b5081'
+            'e0be7edaca0a3595b6cdfab7299960f529531c09e52dd434bc3c4fd8d7eeb593')
+b2sums=('e0e69197b7eddb1196d31a578cffbe688301135240d148e50d938af3148a8019eded91240b189e92284fd12d88f847d53033365f06a1bebb62650bb69b6d4e60'
+        'SKIP'
+        '0328c5b03023ba3b8263aac601c92d817db98e89f81b3984e9fd90cfffcdf12611d2595acaa7232298971e6240135e8eabe0fe09da7562d1b7f5c7d3c222ff38'
+        'de6a1a09974ada8513b3e0567803c09c02fa02ba2c22cba06f1df724e7a316c8c23ca9cb96b54e55721e129751bb53e6d4d57cc79c517d8fd6636090069d45ca')
+
+# The upstream Google API key is registered to Arch Linux and Google's API terms
+# bind a key to the entity that accepted them, so this recipe builds keyless.
+# See GOOGLE-API-KEYS.md for the Devario registration follow-up.
+
+prepare() {
+  mkdir mozbuild
+  cd firefox-$pkgver
+
+  local src
+  for src in "${source[@]}"; do
+    src="${src%%::*}"
+    src="${src##*/}"
+    src="${src%.zst}"
+    [[ $src = *.patch ]] || continue
+    echo "Applying patch $src..."
+    patch -Np1 < "../$src"
+  done
+
+  cat >.mozconfig <<END
+ac_add_options --enable-application=browser
+mk_add_options MOZ_OBJDIR=${PWD@Q}/obj
+
+ac_add_options --prefix=/usr
+ac_add_options --enable-release
+ac_add_options --enable-hardening
+ac_add_options --enable-optimize
+ac_add_options --enable-rust-simd
+ac_add_options --enable-linker=lld
+ac_add_options --disable-install-strip
+ac_add_options --disable-bootstrap
+ac_add_options --with-wasi-sysroot=/usr/share/wasi-sysroot
+
+# Branding
+ac_add_options --enable-official-branding
+ac_add_options --enable-update-channel=release
+# Devario's own distributor identity, not Arch's (see GOOGLE-API-KEYS.md)
+ac_add_options --with-distribution-id=com.devario
+ac_add_options --with-unsigned-addon-scopes=app,system
+ac_add_options --allow-addon-sideload
+export MOZILLA_OFFICIAL=1
+export MOZ_APP_REMOTINGNAME=$pkgname
+
+# Keys: none, this build is keyless (see GOOGLE-API-KEYS.md)
+
+# System libraries
+ac_add_options --with-system-nspr
+ac_add_options --with-system-nss
+
+# Features
+ac_add_options --enable-alsa
+ac_add_options --enable-jack
+ac_add_options --enable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-tests
+
+# PGO
+ac_add_options --enable-profile-generate=cross
+END
+}
+
+build() {
+  cd firefox-$pkgver
+
+  export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=pip
+  export MOZBUILD_STATE_PATH="$srcdir/mozbuild"
+  export MOZ_BUILD_DATE="$(date -u${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH} +%Y%m%d%H%M%S)"
+  export MOZ_NOSPAM=1
+
+  # malloc_usable_size is used in various parts of the codebase
+  CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+  CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+
+  # Breaks compilation since https://bugzilla.mozilla.org/show_bug.cgi?id=1896066
+  CFLAGS="${CFLAGS/-fexceptions/}"
+  CXXFLAGS="${CXXFLAGS/-fexceptions/}"
+
+  # LTO needs more open files
+  ulimit -n 4096
+
+  ./mach build --priority normal
+
+  ./mach package
+  LLVM_PROFDATA=llvm-profdata JARLOG_FILE="$PWD/jarlog" \
+    dbus-run-session \
+    xvfb-run -s "-screen 0 1920x1080x24 -nolisten local" \
+    ./mach python build/pgo/profileserver.py
+}
+
+package() {
+  cd firefox-$pkgver
+  install -Dm644 merged.profdata jarlog -t "$pkgdir/usr/lib/pgo-data/firefox"
+}
+
+# vim:set sw=2 sts=-1 et:
