@@ -3,14 +3,17 @@
 # Adapted for Devario from the upstream AUR source recipe.
 
 pkgname=fresh-editor
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc='A lightweight, fast terminal-based text editor with LSP support and TypeScript plugins'
 url='https://getfresh.dev/'
 license=('GPL-3.0-or-later')
 arch=('x86_64')
 depends=('gcc-libs' 'glibc')
-makedepends=('cargo' 'clang')
+# `rust-wasm`: the `web` feature's build script compiles fresh-highlight-wasm
+# for wasm32-unknown-unknown, whose std libraries the `rust` package does not
+# ship.
+makedepends=('cargo' 'clang' 'rust-wasm')
 provides=('fresh-editor')
 conflicts=('fresh-editor-bin')
 # `!lto`: makepkg's default `lto` option adds -flto=auto to CFLAGS, so clang
@@ -20,7 +23,7 @@ conflicts=('fresh-editor-bin')
 # version coupling; Rust's own LTO (profile.release) is unaffected.
 options=('!debug' '!lto')
 source=("fresh-editor-${pkgver}-source.tar.gz::https://github.com/sinelaw/fresh/releases/download/v${pkgver}/fresh-editor-${pkgver}-source.tar.gz")
-sha256sums=('7390718794b6561db7c7b6b13fae195049f794888a0e84795e29975492b2a8ee')
+sha256sums=('e5d0934e43990498dab78ce6059bdda5edb0d8f3cf6cb3aee6043c160f8aea2d')
 
 prepare() {
   cd "fresh-$pkgver"
