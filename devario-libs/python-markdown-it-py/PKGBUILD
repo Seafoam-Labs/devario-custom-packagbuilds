@@ -3,7 +3,7 @@
 
 _pkgname=markdown-it-py
 pkgname=python-$_pkgname
-pkgver=4.3.0
+pkgver=4.4.0
 pkgrel=1
 pkgdesc='Python port of markdown-it. Markdown parsing, done right!'
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=('python-mdit_py_plugins: core plugins'
             'python-linkify-it-py: linkify extension')
 makedepends=('python-build' 'python-flit-core' 'python-installer')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('af62aa19c8fe8aa116feffd4d65132bcceb7c1e50125677a84df55a16b600d26307621ce28c7b57ba444122fa778b141f8ec37ae6bec9a870f46ed0df28a8b4a')
+sha512sums=('fddc194d39ecd53128f15b1b93868f1afe2208e418a2d20d63931b3c06c44511d037eee08b397a78ef11a3c85ebb1415f2d40b837ddc370e44735bcb27346319')
 
 build() {
   cd $_pkgname-$pkgver
