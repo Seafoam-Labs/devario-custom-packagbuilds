@@ -1,7 +1,7 @@
 pkgbase = mypy
 	pkgdesc = Optional static typing for Python (PEP484)
-	pkgver = 2.4.0
-	pkgrel = 2
+	pkgver = 2.5.0
+	pkgrel = 1
 	url = http://www.mypy-lang.org/
 	arch = any
 	license = MIT
@@ -20,9 +20,9 @@ pkgbase = mypy
 	optdepends = python-pip: for installing missing types
 	optdepends = python-psutil: for dmypy
 	optdepends = python-setuptools: for mypyc
-	source = mypy-2.4.0.tar.gz::https://github.com/python/mypy/archive/v2.4.0.tar.gz
+	source = mypy-2.5.0.tar.gz::https://github.com/python/mypy/archive/refs/tags/v2.5.0.tar.gz
 	source = mypy-exclude-tests.patch
-	b2sums = b23ec1360600fca97db89b790b77fd13bdc235bb88161fe265f573b3ee7ec3f3a484bc49b1f025685f0038e8532b8c9d9671f0e8f449d874d4ab4d1f31fa56b8
+	b2sums = 2f4e49d04977fab1ba26cd567a1050310c624b13fcb014387aba993a80ee030788f0ef7db3ac742bd4de309bc9cd76f5ec67ef825563198518d91f766e7e7686
 	b2sums = 83b6d12dac919b917ba13c6a5b6da6e4cd6dc517f85b4f8e81d793d9c0e871af5a48708c4a5a54c45c7be89c5ed394b2f77007be89420fea4a1f3ca1efb04c0d
 
 pkgname = mypy
