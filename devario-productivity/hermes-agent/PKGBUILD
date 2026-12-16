@@ -14,8 +14,8 @@
 # AUR's, unchanged.
 pkgbase=hermes-agent
 pkgname=(hermes-agent hermes-agent-desktop)
-_pkgver_tag=v1.0.4
-_commit=3158e0779add50282a6fa69e16e4eb2a26a9a623
+_pkgver_tag=v1.0.5
+_commit=e84079c39520fd83a678a41cbeaab2c01dc4c114
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches the app's stamp)
 _libname=hermes-agent-desktop      # fixed desktop resource dir, referenced by the launcher
@@ -31,7 +31,7 @@ _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix
 # Devario's Electron runtime: the major upstream locks, or a newer one;
 # prepare() points the launcher and its test at it and refuses an older one.
 _electron=electron44
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')                     # @pnpm/exe.linux-x64 is x86_64-only; add the arm64 pins with Electron's arm64 runtime before enabling aarch64
@@ -65,7 +65,7 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('58ea134a2a8805555c71f23abbcd95693c4d84e007138a14f2894c5c24d64b5a'
+sha256sums=('78d0b3ecbf9544f6f485beb9208b51224d8f3a97680c87d8245e4cc5baed1c96'
             'db079e95aec3eb91febb896a59afd7f4d10fe2227a13c371e8771906f46e0362'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '67a67935038e0aa88842d110fb4a5bc8dd29fe12c62cb063450464a5d31062d2'
@@ -244,7 +244,7 @@ prepare() {
   # one: the package ran on electron42 while upstream locked 40.x. The
   # opposite direction is not safe: an app written against a newer major may
   # call APIs this runtime lacks, so stop instead of shipping that build.
-  # v1.0.4's pnpm-lock.yaml still pins Electron 44.10.2 (apps/desktop
+  # v1.0.5's pnpm-lock.yaml still pins Electron 44.10.2 (apps/desktop
   # devDependencies), the same major _electron provides, so the runtime stays
   # electron44; prepare() below still stops a newer locked major.
   local locked_electron system_electron
