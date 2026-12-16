@@ -1,11 +1,11 @@
 # Python tqdm for Devario
 
-Builds `python-tqdm` 4.70.1-2 as an architecture-independent package. It
+Builds `python-tqdm` 4.70.2-1 as an architecture-independent package. It
 contains the Python module, `tqdm` command, Bash completion, man page, and
 license. The local Meson recipe requires this package.
 
 Adapted from [Arch packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/python-tqdm/-/blob/main/PKGBUILD),
-using the [PyPI source release](https://pypi.org/project/tqdm/4.70.1/#files)
+using the [PyPI source release](https://pypi.org/project/tqdm/4.70.2/#files)
 and its published SHA-256 checksum. Wheel builds use the declared build
 dependencies with `--no-isolation`, without downloading build tools.
 
