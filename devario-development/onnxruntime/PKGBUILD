@@ -11,9 +11,9 @@ pkgname=(
   "python-${pkgbase}-cuda"
   "python-${pkgbase}-rocm"
 )
-pkgver=1.29.0
+pkgver=1.32.0
 _pkgdesc='Cross-platform, high performance scoring engine for ML models'
-pkgrel=5
+pkgrel=1
 arch=('x86_64')
 url='https://github.com/microsoft/onnxruntime'
 license=('MIT')
@@ -21,7 +21,7 @@ license=('MIT')
 _pydepends=('python-numpy' 'python-psutil' 'python-py-cpuinfo' 'python-sympy'
             'python-scipy' 'python-pillow' 'python-flatbuffers'
             'python-protobuf' 'python-packaging')
-depends=('cpuinfo' 'protobuf' 'glibc' 'libgcc' 'libstdc++')
+depends=('protobuf' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('git' 'cmake' 'ninja' 'boost' 'pybind11' 'nlohmann-json' 'chrono-date' 'cxxopts'
              'protobuf' 'microsoft-gsl' 'eigen' 'dlpack' 'safeint'
              'python-setuptools' 'python-installer' 'python-wheel' 'python-build' 'onednn'
@@ -43,8 +43,10 @@ _abseil_ver=20260817.0
 _tensorboard_ver=373eb09e4c5d2b3cc2493f0949dc4be6b6a45e81
 _re2_ver=2024-07-02
 _flatbuffers_ver=23.5.26
-_cutlass_ver=4.4.2
-_onnx_ver=1.22.0
+_cutlass_ver=4.7.0
+_onnx_ver=1.23.2
+_pytorch_cpuinfo_ver=66ee79c038d70dad9f08705b2c9b3e58f6d8f512
+_deep_gemm_ver=559d79fb6994a58b8a15b4b93bf13ccc16edf247
 source=("git+https://github.com/microsoft/onnxruntime#tag=v${pkgver}"
         "${pkgbase}-abseil-cpp-${_abseil_ver}.tar.gz::https://github.com/abseil/abseil-cpp/archive/refs/tags/${_abseil_ver}.tar.gz"
         "${pkgbase}-tensorboard-${_tensorboard_ver}.tar.gz::https://github.com/tensorflow/tensorboard/archive/${_tensorboard_ver}.tar.gz"
@@ -52,30 +54,30 @@ source=("git+https://github.com/microsoft/onnxruntime#tag=v${pkgver}"
         "${pkgbase}-flatbuffers-${_flatbuffers_ver}.tar.gz::https://github.com/google/flatbuffers/archive/refs/tags/v${_flatbuffers_ver}.tar.gz"
         "${pkgbase}-cutlass-${_cutlass_ver}.tar.gz::https://github.com/NVIDIA/cutlass/archive/refs/tags/v${_cutlass_ver}.tar.gz"
         "${pkgbase}-onnx-${_onnx_ver}.tar.gz::https://github.com/onnx/onnx/archive/refs/tags/v${_onnx_ver}.tar.gz"
+        "${pkgbase}-pytorch_cpuinfo-${_pytorch_cpuinfo_ver}.tar.gz::https://github.com/pytorch/cpuinfo/archive/${_pytorch_cpuinfo_ver}.tar.gz"
+        "${pkgbase}-deep_gemm-${_deep_gemm_ver}.tar.gz::https://github.com/deepseek-ai/DeepGEMM/archive/${_deep_gemm_ver}.tar.gz"
         "${pkgbase}-install-orttraining-files.patch"
         "${pkgbase}-system-dnnl.patch"
         "${pkgbase}-system-flatbuffers.patch"
         "${pkgbase}-remove-pkg_resources.patch"
         fix-thrust-api.patch
         use-system-boost-mp11.patch
-        onnxruntime-cutlass-4.4.2.patch
-        onnxruntime-cuda-softmax-stream.patch
         onnxruntime-drop-sharded-moe.patch)
-b2sums=('8fdc31605d139480199860fc303a537bf67635bf60eb1d40e850b0270b422b070855cf416e9ca774889b9fba0c52fa40ad6fde0bdaf074013e2aaba89b53e054'
+b2sums=('d29342db0f92123314293f750df72786a0aafbf897752cb4e6b3ae1514aea615bc71076dc895ddf2a692fc2894a0ae500a14adb6a77ea7381733c8b55c1e5879'
         '90a2dba1f88ef2ba16fe7f8ea19b5ae8895edb52b241baba987f246b9c5ef12b9012ee6c085aa89f4b86d1809b5ee74fc43aa846a9b075d4fb0b97ac2d3bbcd2'
         'eb527f92bfce897a0dba4757ebe6be11020e172b9b219aec5089645a37f9b0e5bd7a977222b20db193c11d834f6dd46a09ca3633039a4f6a84528d9b0ecce057'
         '86b915dc0b8e68b35fd0ed20bedd5e9c5781826442f332d115166a9a70f34b7e9b4ef60206264035b82652230d42a3c6aa2b91a774fca3b1e415ce65ace2ae96'
         '147425e7c018072f4ae4cdb3e034a4f434362d88d5e27b09375965993c279acfbed36064014c8f4fbe3fb81175ac0aa9b07629675e2c7ad33d59a9c85f2c3bb8'
-        'd542daa5a809b1dc8cca81319b9b45437ad9965aba4d6b4fbf7a6d6477f241f0b9aa94045834977dcd16924ed88cde2c2da5795affb02290cb2247de25f0ec3e'
-        '2d7c040511bd5bd4bb186c420b561b443a86be0fd38e7c2ffd3e7cfc4794c34ffb283ee0012326608abe0aadba65297c80af372ed09a6429182485d3b2dfddba'
+        '3335680d401e98d9e23a8608898e5207990b4d9e585f71f6539af3ce753f02748d44747a2a33d71a25e8c74a1e18d8311ae8657494292ae20b0567b5dada652d'
+        '4d271bb03470e2b925fe6b68b3f0a333bb276dfcdcf74e04646f2af83534c7736b593bc6dbea0a542beb69854e57bc425f628e81c2c99edc9549ab0a4ed9123f'
+        '7a17d1c33de7cb47a6e5883d593a642f6e47ad1c94e825f54cd750f4fd13fcd0dce21e8fea1466632c2063ebd38ee690155035017e9d482b2cb45aad0fe6191d'
+        'a047148115147becb701400ad786e988828e88400e351f4648aa557a57e537be5c5fe0843b348eb8a444855a1f58cba33aa0d7c303b9a0cd83ef569bb5c55961'
         'af5a5524dd9b5fe0052d2d0da232de7f219d4abffb37a7a321145b428d06fcb2901ab4e76b6754440146c223fc761bcbdfeee230167d33aa4434b82a1ebad5c0'
         '619775050c51633a5431fd7ed433097241a399b6c183eeef1753b9e6eca0f741237840fc6e6268073f51b4b5744a7578266cc38901eefd004170840271a5359c'
         '207f020f310a7b447b4dc2fac74819f80099f088fdad6e42d67d0f01aa35bb5b9475bd006d9bec318127ae2db3d7ae3df33382fa16339d936c1dfb3832010837'
         'dfa9e70fdcd0f2c2fafec7f1961e66fa9661a03b8dba08c7d2329d018d8ebd4481337c0ddc6de393d7f4a032bd6011ccfad28d89aa0142ce9e01ead0bafcf079'
         '51464285b869d8c1f1703206297ead97c601ff786695c3fd24606be2eb608a1a5afe34d04d7285e22d9f6a91112a86f6fe94f8706203c31d5b9a94972202f564'
         '2f63abb217ef0f63d2f5d9985be217ad1e3b581a75ed3396b8c986b6004ce94fd116a8b5aa4f0bcfc62637004881950027bbbc57c5ccaec3bdbb7a2b529a113c'
-        'dce07bc1fd5b69bd34396dcebccb022d4ae73278dbe6def23006c5ef7ce690dd7af370dcd5efbbdc9a28c7871cc2b7755d44e5171973fc0219aa80f0900962ff'
-        '40cbcec058f8198c0462139eb5c4bfa251f9c58e9215fc3ce3124796717a36e13cf4197d8ee6f34e2b2b51549649d70a7c3b9214bc3504bfcb2dff043bce1510'
         '0e8bb447e6e9dcfa29b47986fc6e7585c4c1320ecdf9e3e9a3a6acb628a6892f0ae9b3d6d523e984380cb0365572aa7839ae682ba327e534d9bdc3dc896e9251')
 
 _valid_sm() {
@@ -108,16 +110,16 @@ prepare() {
   # Remove pkg_resources use
   patch -p1 -i "${srcdir}/${pkgbase}-remove-pkg_resources.patch"
 
-  # Fix CUDA training-op build against the new SoftMaxComputeHelper signature
-  # (cudaStream_t instead of onnxruntime::Stream*); see upstream commit
-  # 879f65911a8 which updated softmax.cc but not the orttraining loss kernels.
-  patch -p1 -i "${srcdir}/${pkgbase}-cuda-softmax-stream.patch"
-
   # Drop the distributed ShardedMoE CUDA op. v1.27.0's MoE refactor removed
   # contrib_ops/cuda/moe/ft_moe/moe_kernel.h (kernels moved to
   # contrib_ops/cuda/llm/moe_gemm/) but left sharded_moe.{h,cc} #including it,
   # breaking the build whenever NCCL is enabled. See upstream issue.
   patch -p1 -i "${srcdir}/${pkgbase}-drop-sharded-moe.patch"
+
+  # microsoft-gsl 5.x uses SameMajorVersion, so onnxruntime's request for 4.0
+  # rejects it and silently falls back to FetchContent (impossible offline).
+  sed -i 's/FIND_PACKAGE_ARGS 4.0 NAMES Microsoft.GSL/FIND_PACKAGE_ARGS 5.0 REQUIRED NAMES Microsoft.GSL/' \
+    cmake/external/onnxruntime_external_deps.cmake
 
   # Fix abseil member alias template parse/instantiation errors with the
   # CUDA 13.3 host front-end and recent GCC. Hoists IfRRef<...>::AddPtr<...>
@@ -132,9 +134,10 @@ prepare() {
   # directly via FetchContent, so the binary cutlass-headers package cannot
   # satisfy it; we provide the pinned cutlass source instead. The PATCH_COMMAND
   # onnxruntime would normally run is skipped when FETCHCONTENT_SOURCE_DIR is
-  # set, so apply onnxruntime's cutlass 4.4.2 patch here.
+  # set, so apply onnxruntime's cutlass patch from its own tree here.
   cd "${srcdir}/cutlass-${_cutlass_ver}"
-  patch -p1 -i "${srcdir}/${pkgbase}-cutlass-${_cutlass_ver}.patch"
+  patch -p1 --ignore-whitespace -i \
+    "${srcdir}/${pkgbase}/cmake/patches/cutlass/cutlass_${_cutlass_ver}.patch"
 
   # Build onnx from the pinned source (cmake/deps.txt v${_onnx_ver}) instead of
   # the system onnx package. onnx ships no generated onnx.pb.h; that ABI is
@@ -145,6 +148,13 @@ prepare() {
   # PATCH_COMMAND, so apply onnxruntime's onnx patch here.
   cd "${srcdir}/onnx-${_onnx_ver}"
   patch -p1 -i "${srcdir}/${pkgbase}/cmake/patches/onnx/onnx.patch"
+
+  # Since v1.32.0 the pytorch cpuinfo fork is always vendored.
+  # As with cutlass/onnx, apply upstream's PATCH_COMMAND here.
+  cd "${srcdir}/cpuinfo-${_pytorch_cpuinfo_ver}"
+  patch -p1 -i "${srcdir}/${pkgbase}/cmake/patches/cpuinfo/fix_missing_sysfs_fallback.patch"
+  patch -p1 --binary --ignore-whitespace -i \
+    "${srcdir}/${pkgbase}/cmake/patches/cpuinfo/enable_deinit_refcounting.patch"
 
   cd "${srcdir}"
   cp -r "${pkgbase}" "${pkgbase}-cpu"
@@ -187,6 +197,8 @@ build() {
     -DFETCHCONTENT_SOURCE_DIR_FLATBUFFERS="$srcdir/flatbuffers-${_flatbuffers_ver}"
     -DFETCHCONTENT_SOURCE_DIR_CUTLASS="$srcdir/cutlass-${_cutlass_ver}"
     -DFETCHCONTENT_SOURCE_DIR_ONNX="$srcdir/onnx-${_onnx_ver}"
+    -DFETCHCONTENT_SOURCE_DIR_PYTORCH_CPUINFO="$srcdir/cpuinfo-${_pytorch_cpuinfo_ver}"
+    -DFETCHCONTENT_SOURCE_DIR_DEEP_GEMM="$srcdir/DeepGEMM-${_deep_gemm_ver}"
     -DONNX_CUSTOM_PROTOC_EXECUTABLE=/usr/bin/protoc
     -DCMAKE_CXX_STANDARD=20)
 
@@ -203,7 +215,7 @@ build() {
   export CUDAFLAGS+=" -Xcompiler -Wno-error=template-body"
   local _cmake_cuda_args=("${_cmake_args[@]}"
     -DCMAKE_CUDA_ARCHITECTURES="$(_valid_sm)"
-    -DCMAKE_CUDA_FLAGS="-Xcompiler -Wno-template-body -Xcompiler=-march=x86-64-v3,-mtune=generic"
+    -DCMAKE_CUDA_FLAGS="-Xcompiler -Wno-template-body -include cstdint -Xcompiler=-march=x86-64-v3,-mtune=generic"
     -DCMAKE_CUDA_STANDARD_REQUIRED=ON
     -DCMAKE_CXX_STANDARD_REQUIRED=ON
     # WARNING: too many threads will eat all your RAM

@@ -1,12 +1,19 @@
-ONNX Runtime packaging notes (2026-10-11)
+ONNX Runtime packaging notes (2026-12-16)
 
-The current recipe is ONNX Runtime 1.29.0, package release 5. Devario builds
+The current recipe is ONNX Runtime 1.32.0, package release 1. Devario builds
 one CPU, one CUDA, and one ROCm/MIGraphX variant. Each produces a native
 library package and a Python package, for six outputs from three builds:
 
 - `onnxruntime-cpu` and `python-onnxruntime-cpu`.
 - `onnxruntime-cuda` and `python-onnxruntime-cuda`.
 - `onnxruntime-rocm` and `python-onnxruntime-rocm`.
+
+Since ONNX Runtime 1.32.0 the recipe also vendors pytorch's cpuinfo fork and
+DeepGEMM alongside abseil, tensorboard, re2, flatbuffers, cutlass 4.7.0, and
+onnx 1.23.2. Upstream's cutlass and cpuinfo patches are applied from the
+onnxruntime tree; the separate cutlass 4.4.2 and CUDA softmax stream patches
+used for 1.29.0 are no longer needed. The system `cpuinfo` runtime dependency
+is gone because the fork is built into the library.
 
 All variants explicitly target the `x86-64-v3` CPU baseline, including CUDA
 host compilation through NVCC. That baseline already includes AVX2 and FMA,
@@ -85,7 +92,7 @@ The archives retain Arch's CPU flags, GPU targets, dependencies, and package
 metadata. This stopgap does not incorporate the custom v3 baseline, four CUDA
 targets, or `opt` replacement metadata described above. Existing `opt` repository
 entries are preserved and need a separate migration decision. Keep the imported
-release at `1.29.0-3`; the native `1.29.0-5` supersedes it when rebuilt. Clients
+release at `1.29.0-3`; the native `1.32.0-1` supersedes it when rebuilt. Clients
 already running a newer package will not automatically downgrade.
 
 Run these commands on the Remora host, from this checkout. The example uses

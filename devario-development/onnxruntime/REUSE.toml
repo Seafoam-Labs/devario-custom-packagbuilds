@@ -29,13 +29,7 @@ path = [
     "onnxruntime-system-flatbuffers.patch",
     "onnxruntime-remove-pkg_resources.patch",
     "use-system-boost-mp11.patch",
-    "onnxruntime-cuda-softmax-stream.patch",
     "onnxruntime-drop-sharded-moe.patch",
 ]
 SPDX-FileCopyrightText = "onnxruntime contributors"
 SPDX-License-Identifier = "MIT"
-
-[[annotations]]
-path = ["onnxruntime-cutlass-4.4.2.patch"]
-SPDX-FileCopyrightText = "NVIDIA CUTLASS contributors"
-SPDX-License-Identifier = "BSD-3-Clause"
