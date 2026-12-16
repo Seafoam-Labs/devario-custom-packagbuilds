@@ -2,20 +2,20 @@
 # Devario: CPU, CUDA, Vulkan, ZenDNN and OpenVINO backends.
 pkgbase=ggml
 pkgname=(ggml ggml-cuda ggml-vulkan ggml-zendnn ggml-openvino)
-pkgver=1.2.0
-pkgrel=2
+pkgver=1.3.0
+pkgrel=1
 pkgdesc='Tensor library for machine learning'
 arch=(x86_64)
 url=https://github.com/ggml-org/ggml
 license=(MIT)
 depends=(glibc libgcc libstdc++)
 makedepends=('cmake>=3.18' git ninja cuda nccl shaderc spirv-headers
-             vulkan-headers vulkan-icd-loader 'zendnn=6.0.1.git1f399a7' openvino
+             vulkan-headers vulkan-icd-loader 'zendnn=6.1.4.git4467269' openvino
              onetbb ocl-icd opencl-headers opencl-clhpp)
 # Each CPU backend selects its own ISA; do not inherit host-native flags.
 options=(!buildflags !lto)
-source=(git+https://github.com/ggml-org/ggml.git#tag=v1.2.0)
-b2sums=('94028a4bfd2ddee9e21bc4da19252b96a5fb285d46fdb921578743aad21ec8a9f2cdbf3076d1eaeddee73479efd8179969ba7aaf336c1bc879de6b22fe353d75')
+source=(git+https://github.com/ggml-org/ggml.git#tag=v1.3.0)
+b2sums=('dab9dab16b038bff1c4e0ed1e600cf920a0f09779903482034468526c0a5c3a19e818c3262738477b3156773c7549d0d3f07e931cfb41072d3e9628783847518')
 
 build() {
   # Check before compiling the expensive CUDA/Vulkan backends.
@@ -94,7 +94,8 @@ package_ggml-vulkan() {
 
 package_ggml-zendnn() {
   pkgdesc+=' (ZenDNN backend)'
-  depends+=("ggml=$pkgver-$pkgrel" libgomp 'zendnn=6.0.1.git1f399a7')
+  # Exact pin: the backend ABI tracks the ZenDNN revision ggml's CMake selects.
+  depends+=("ggml=$pkgver-$pkgrel" libgomp 'zendnn=6.1.4.git4467269')
   _package_backend zendnn
 }
 
