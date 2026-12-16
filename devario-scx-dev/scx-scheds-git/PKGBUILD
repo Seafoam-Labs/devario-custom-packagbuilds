@@ -8,7 +8,7 @@ _mode=release-dist
 
 pkgname=scx-scheds-git
 _gitname=scx
-pkgver=1.1.5.devario.10.r25.g6b887ce94
+pkgver=1.1.5.devario.10.r27.g706698153
 pkgrel=1
 pkgdesc='sched_ext schedulers and tools'
 url='https://github.com/sched-ext/scx'
@@ -35,19 +35,19 @@ source=("git+https://github.com/Seafoam-Labs/scx")
 sha256sums=('SKIP')
 
 _backports=(
-98513a0be7bfe782badd5435f06fefcab5e77768 # scx_flow: bump to 5.3.5
-85530e10a0dfe87e1e86a2ce946c28c24ea3a337 # scx_flow: bump to 5.3.9
-7b5077baa915d3129da96f1cae7806bd77629b07 # scx_cake: docs: keep the nightly research and state records
-4ec99769f5a97c30d9667f5aefe1a4a2559d310d # scx_cake: bench: check the call depth the older verifiers allow
-9560dffbd3c19ac0da43e24a8903660a09774604 # scx_cake: detect hybrid core tiers from kernel classes and cpu_capacity
-1d6af545f89e5c8da29c247e7c5ebc2675b8254c # scx_cake: Calibrate adaptive handoff and exclude IRQ-hot cores from homes (v1.4.5)
-4ca5333c0e2a07edf2fd0e941e611fdcbdc6070c # scx_flow: bump to 5.3.10
-aa08ed025b27454afb7f422665d1daff28963df4 # scx_flow: bump to 5.3.11
-ea8e801f6a7cc929b682839dc7a54caa19c4a709 # scx_flow: bump to 5.3.12
-aa6aa552049b3e204d128e5428dd568d6e8767d6 # scx_cake: Replace IRQ sink polling with event-driven BPF detection (v1.4.6)
-7359ed1d3c3ea211e16f6597bd59537f031981ec # scx_flow: bump to 5.3.13
-8531e5fbca6cd002eef859cd4cc0ceb2197f5cc4 # scx_cake: Recalibrate handoff window and preserve short-burst locality (v1.4.7)
-15d6cb2378a0b4c5f347c99ac35ab44f5e7ebe64 # scx_flow: bump to 5.3.16
+0e731c6eebb536e152bf6707ca7a6c0636b71017 # scx_flow: bump to 5.3.5
+c6316b0de0dc8c333bd1cf0760bc2f664dedb37f # scx_flow: bump to 5.3.9
+3801c926648eaf05e4fb93c6bfa2dc20b3c26c51 # scx_cake: docs: keep the nightly research and state records
+009f919f47c27a4f9d787ae5e59adeb7ff74c465 # scx_cake: bench: check the call depth the older verifiers allow
+bb9e045bf323b99f4f92754d589a5288ee26a8ef # scx_cake: detect hybrid core tiers from kernel classes and cpu_capacity
+df52a46766b8a8eeb5545e6ba762523bce1e58b2 # scx_cake: Calibrate adaptive handoff and exclude IRQ-hot cores from homes (v1.4.5)
+808f760b003dffed637e81285a9daf537b1adcae # scx_flow: bump to 5.3.10
+0d79154ac94c25c39f9cf06d55ac7c9013752f1b # scx_flow: bump to 5.3.11
+a55b4ad01a330d8bfe0ec15151918e471425b100 # scx_flow: bump to 5.3.12
+d84695e6b1c030744e4befbbd4cdcb9aec867dbb # scx_cake: Replace IRQ sink polling with event-driven BPF detection (v1.4.6)
+c6ad11c7c4468c5321b912fd55d774bb9e5266d5 # scx_flow: bump to 5.3.13
+35e5cbcbfd1437c2cfadfc6d5c2cbaafc96280d3 # scx_cake: Recalibrate handoff window and preserve short-burst locality (v1.4.7)
+e8207e1708424993a558d4c05cc16739fb83db63 # scx_flow: bump to 5.3.16
 )
 
 _reverts=(
