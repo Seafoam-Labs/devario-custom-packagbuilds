@@ -1,5 +1,5 @@
 pkgname=paseo
-pkgver=0.21.5
+pkgver=0.21.6
 pkgrel=1
 pkgdesc='Desktop workspace for coding agents with a bundled Paseo server and CLI'
 arch=('x86_64')
@@ -53,10 +53,10 @@ conflicts=('paseo-desktop')
 # Preserve the bundled Electron runtime and native Node modules.
 options=('!strip' '!debug')
 source=(
-  "paseo-$pkgver.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.21.5.tar.gz"
+  "paseo-$pkgver.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.21.6.tar.gz"
   'paseo.desktop'
 )
-sha256sums=('e71ac463c5b3bff4ec92505382b10d771c3d06380c3b685bed5f1056f3c5b10f'
+sha256sums=('d6b17af3ca35fd10eead89992a519b64523f45c3ca4bbd205ef8a49722c5cd49'
             '51b1379df3825ad02a50d4f96541bee5d3d3ec53b705fb7dcce85be1838a144b')
 
 _build_environment() {
