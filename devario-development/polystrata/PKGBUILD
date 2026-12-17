@@ -1,14 +1,14 @@
 # Local recipe for Devario, packaged from the AUR polystrata recipe; see
 # DEVARIO-UPSTREAM.json. Local changes: pinned to the newer upstream tag
-# v0.2.20-poly.15, the AUR's polystrata.install is dropped — its first-run
+# v0.2.20-poly.16, the AUR's polystrata.install is dropped — its first-run
 # notes live in README.md instead — and the launcher refuses an existing
 # directory it did not create instead of running that directory's setup.sh.
 # Maintainer: bencevarga <bence@varga.bio>
 
 # Upstream tag; pkgver cannot contain a hyphen, so the tag's - becomes .
-_tag=v0.2.20-poly.15
+_tag=v0.2.20-poly.16
 pkgname=polystrata
-pkgver=0.2.20.poly.15
+pkgver=0.2.20.poly.16
 pkgrel=1
 pkgdesc='Run large AI models on your own PC: Qwen3.8-Flash-Next, GLM 5.3 Flash, DeepSeek V4 Flash and more, on NVIDIA or AMD GPUs'
 arch=('any')
@@ -24,9 +24,9 @@ optdepends=(
 	'cuda: NVIDIA GPU engine (upstream builds with CUDA 13.0; nvcc is found on PATH or in /opt/cuda*)'
 	'rocm-hip-sdk: AMD GPU engine through a system ROCm 7 in /opt/rocm (otherwise ROCm is downloaded into the venv on first start)'
 )
-source=("https://github.com/simplexai-labs/PolyStrata/archive/refs/tags/v0.2.20-poly.15.tar.gz"
+source=("https://github.com/simplexai-labs/PolyStrata/archive/refs/tags/v0.2.20-poly.16.tar.gz"
         'polystrata.sh')
-sha256sums=('65ba698d99dc407f79189db2af5cde2878db5a8bde715c6a51f954d6b26b0800'
+sha256sums=('ce2ec18dddfc0a6de8d6602dd9611b7ddd84de0148c0f23f189ba93deab7fad5'
             '50ab9f4b54f83a3526521e05fc44875b690a337923f8a040d763db5dde291ed1')
 
 # The release asset is the Windows engine; on Linux upstream installs by
