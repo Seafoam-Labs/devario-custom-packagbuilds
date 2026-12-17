@@ -4,7 +4,7 @@
 # Contributor: Richard Bradfield <bradfier@fstab.me>
 
 pkgname=github-cli
-pkgver=2.107.0
+pkgver=2.108.0
 pkgrel=1
 pkgdesc="The GitHub CLI"
 arch=("x86_64")
@@ -18,7 +18,7 @@ optdepends=("git: To interact with repositories"
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "0001-Add-build-flag-for-no-telemetry.patch")
-sha256sums=('ad3c9d7e9c307940753d0c7121563e33e5c1f7d5912f3a6cdba97c2cbce9b2b6'
+sha256sums=('930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99'
             'de9feac12138fc81a974a13b55758e0f2d966843f0a01e8fa47cbc4126e68828')
 
 prepare() {

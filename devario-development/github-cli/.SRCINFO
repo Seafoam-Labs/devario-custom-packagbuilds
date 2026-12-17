@@ -1,6 +1,6 @@
 pkgbase = github-cli
 	pkgdesc = The GitHub CLI
-	pkgver = 2.107.0
+	pkgver = 2.108.0
 	pkgrel = 1
 	url = https://github.com/cli/cli
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = github-cli
 	optdepends = git: To interact with repositories
 	optdepends = org.freedesktop.secrets: Store credentials in system keyring
 	options = !lto
-	source = github-cli-2.107.0.tar.gz::https://github.com/cli/cli/archive/refs/tags/v2.107.0.tar.gz
+	source = github-cli-2.108.0.tar.gz::https://github.com/cli/cli/archive/refs/tags/v2.108.0.tar.gz
 	source = 0001-Add-build-flag-for-no-telemetry.patch
-	sha256sums = ad3c9d7e9c307940753d0c7121563e33e5c1f7d5912f3a6cdba97c2cbce9b2b6
+	sha256sums = 930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99
 	sha256sums = de9feac12138fc81a974a13b55758e0f2d966843f0a01e8fa47cbc4126e68828
 
 pkgname = github-cli
