@@ -1,6 +1,6 @@
 --- a/Tests/CMakeLists.txt
 +++ b/Tests/CMakeLists.txt
-@@ -52,9 +52,10 @@
+@@ -62,12 +62,13 @@
      endif()
  
      # The unit tests of the RequestServer crate run the service in-process, and so link the C++ libraries that it
@@ -8,8 +8,11 @@
 +    # calls into. A test binary has no sanitizer runtime for libraries that are built with one, and the build script
 +    # locates those libraries by their shared-library file name, which a static build does not produce.
      set(rust_test_exclusions)
+     # The MediaServer crate's tests of the C++ it calls into link the libraries of this directory. They are left out
+     # when the directory is empty.
+     set(rust_test_cpp_library_directory "")
 -    if (ENABLE_ADDRESS_SANITIZER OR ENABLE_MEMORY_SANITIZER OR ENABLE_THREAD_SANITIZER OR ENABLE_UNDEFINED_SANITIZER)
 +    if (ENABLE_ADDRESS_SANITIZER OR ENABLE_MEMORY_SANITIZER OR ENABLE_THREAD_SANITIZER OR ENABLE_UNDEFINED_SANITIZER OR NOT BUILD_SHARED_LIBS)
          list(APPEND rust_test_exclusions --exclude requestserver_service)
-     endif()
- 
+     elseif (TARGET LibMediaCodecs)
+         set(rust_test_cpp_library_directory "${CMAKE_BINARY_DIR}")

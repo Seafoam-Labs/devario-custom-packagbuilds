@@ -4,7 +4,7 @@
 # Contributor: Brian <brain@derelict.garden>
 
 pkgname=ladybird
-pkgver=2026.50.2
+pkgver=2026.51.0
 pkgrel=1
 epoch=1
 pkgdesc='Independent web browser with its own rendering engine'
@@ -28,12 +28,12 @@ optdepends=(
 )
 options=('!lto' '!debug' '!staticlibs' '!emptydirs')
 
-_commit='d43b0f6e43e4be440db2fd6a34e4b9d38c64eaf4' # commit of the signed release tag
+_commit='1f642808437bbb82640466cda88e9be609b08755' # commit of the signed release tag
 _vcpkg_url='https://github.com/microsoft/vcpkg.git'
 # Pinned to the release's vcpkg.json:builtin-baseline, and prepare() checks that
 # it still is. A stale pin leaves the ports tree and the version database
 # disagreeing, so vcpkg cannot resolve the ports this release asks for.
-_vcpkg_commit='944dee83774536dd280cf459f41989584b9ef86a' # vcpkg.json:builtin-baseline
+_vcpkg_commit='50148a28eff131ab790ec49383ac5d27ebb2ea59' # vcpkg.json:builtin-baseline
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
   "git+${_vcpkg_url}#commit=${_vcpkg_commit}"
@@ -46,12 +46,12 @@ source=(
 # `git archive --format=tar <commit>` with no prefix. It has to move whenever
 # _vcpkg_commit does; the baseline check in prepare() cannot see this one, and a stale
 # value stops the build as SourceChecksumMismatch without naming the source.
-sha256sums=('fe2d1c893593586ebbc50053af790830daad82b532128fff7871a48762f0e40c'
-            '2a238fa46d9ce4fd7cd4b1088ed63dcdd030b3ccb21c4ed97c61c84564423f03'
+sha256sums=('dba46c5a63adb241e23e9888d4346e2af9c8a555b3f1ab6c5a8234ae3407b762'
+            'bb2e4d149c88c9d046050a663f755f090103d3b16e57844c1546f6d4feac4bbb'
             'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
             '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
             '4cb511d3b92b2f8d30f1c27b2dd76d8d52bcc3bc70927e5ebd36eb95c09e47e9'
-            'db272d0d644862175e6cc39b6bc4399f893152648f8a5feb93f184321c7dd76b')
+            'aeef30ade7ce32ba885f799765dee5e4b9f47dbbb5c0eb5640885c1be366c1b8')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
