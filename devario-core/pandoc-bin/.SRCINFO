@@ -1,19 +1,19 @@
 pkgbase = pandoc-bin
 	pkgdesc = Universal document converter (official upstream binary)
-	pkgver = 3.14
+	pkgver = 3.15
 	pkgrel = 1
 	url = https://pandoc.org
 	arch = x86_64
 	license = GPL-2.0-or-later
 	depends = glibc
 	depends = zlib
-	provides = pandoc=3.14
-	provides = pandoc-cli=3.14
+	provides = pandoc=3.15
+	provides = pandoc-cli=3.15
 	conflicts = pandoc
 	conflicts = pandoc-cli
 	options = !strip
 	options = !debug
-	source = https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
-	sha256sums = c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8
+	source = https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz
+	sha256sums = b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac
 
 pkgname = pandoc-bin
