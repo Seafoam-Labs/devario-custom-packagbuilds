@@ -1,16 +1,37 @@
+_tuxedo_cc_service() {
+  # Service setup is optional in build roots without systemd's tools.
+  if ! command -v systemctl >/dev/null 2>&1; then
+    printf 'tuxedo-control-center: skipping systemctl %s; systemctl is unavailable\n' "$*" >&2
+    return 0
+  fi
+
+  # A root has no running init to act on the request, so report the failure
+  # instead of aborting package setup.
+  if ! systemctl "$@"; then
+    printf 'tuxedo-control-center: could not systemctl %s; retry it on the target system\n' "$*" >&2
+  fi
+  return 0
+}
+
+# tccd and power-profiles-daemon fight over the same CPU governor/EPP and fan
+# controls on TUXEDO hardware. PPD is D-Bus activatable, so only a mask stops
+# desktop queries from restarting it; unmasking restores its prior state.
 post_install() {
-  systemctl daemon-reload
-  systemctl enable --now tccd
-  systemctl enable tccd-sleep
+  _tuxedo_cc_service daemon-reload
+  _tuxedo_cc_service enable --now tccd
+  _tuxedo_cc_service enable tccd-sleep
+  _tuxedo_cc_service mask --now power-profiles-daemon.service
 }
 
 post_upgrade() {
-  systemctl daemon-reload
-  systemctl try-restart tccd
+  _tuxedo_cc_service daemon-reload
+  _tuxedo_cc_service try-restart tccd
+  _tuxedo_cc_service mask --now power-profiles-daemon.service
 }
 
 pre_remove() {
   # Stopping an active sleep helper can start tccd again.
-  systemctl disable --now tccd-sleep
-  systemctl disable --now tccd
+  _tuxedo_cc_service disable --now tccd-sleep
+  _tuxedo_cc_service disable --now tccd
+  _tuxedo_cc_service unmask power-profiles-daemon.service
 }
