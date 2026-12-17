@@ -1,11 +1,11 @@
 # jxrlib
 
 Imported whole from Arch at `1.4.7-1` (provenance in `DEVARIO-UPSTREAM.json`),
-then bumped to the upstream `1.4.9` tag. The git tag `1.4.9` resolves to
-`10c24b9360740ed83097319629d69bb8579b7656`; the stored `sha256sums` entry is
+then bumped to the upstream `1.4.10` tag. The stored `sha256sums` entry is
 regenerated from the actual source bytes by `shelly build --updpkgsums` during
-validation. For reference, tag `1.4.7` resolved to
-`0e9a58411bc876a2737963c54748cfc40744a326`, and
+validation. For reference, tag `1.4.9` resolved to
+`10c24b9360740ed83097319629d69bb8579b7656` and tag `1.4.7` resolved to
+`0e9a58411bc876a2737963c54748cfc40744a326`; for tag `1.4.7`,
 `shelly build --updpkgsums` reproduced Arch's source checksum
 `3786acfb9f99c57adc310a94e999f1044ae205d4d9555917383d55c05c2e02fa`.
 
@@ -21,7 +21,8 @@ Deviations from the upstream recipe:
     during `make install`, so python is needed at the package stage and must
     be a makedepend for clean build roots.
   - `.nvchecker.toml` drops `prefix = "v"`: upstream tags are bare versions
-    (`1.4.7`, `1.4.9`, not `v1.4.7`), so the prefixed checker matches nothing.
+    (`1.4.7`, `1.4.9`, `1.4.10`, not `v1.4.7`), so the prefixed checker matches
+    nothing.
 
 Validation: the recipe's own `prepare`/`build`/`package` ran on the host
 against the `1.4.7` tag; with the verbatim sed the installed `libjxr.pc`
