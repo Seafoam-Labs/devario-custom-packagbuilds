@@ -1,7 +1,7 @@
 # Based on the Arch Linux recipe by George Rawlinson and Alexander Hirsch.
 # abidw and abidiff are built and released together by libabigail.
 pkgname=libabigail
-pkgver=3.0
+pkgver=3.1
 pkgrel=1
 pkgdesc='ABI analysis library and tools, including abidw and abidiff'
 arch=('x86_64')
@@ -24,7 +24,7 @@ makedepends=('python-sphinx')
 checkdepends=('python')
 provides=("abidw=$pkgver" "abidiff=$pkgver" 'libabigail.so')
 source=("https://sourceware.org/pub/libabigail/$pkgname-$pkgver.tar.xz")
-sha512sums=('4803ada641d4becbff2f2578e1f874794af5295c7c780cfa4d4d96cddb59320625320c667e9ce2ccd4f9675d42ac4721305d4a3bd034862f34bb35dd4f9ff48c')
+sha512sums=('9f174f32ff24792359a77491f946058db921006cae2851998f4dd33adc5c8d550ad29577fe7bad71d891d6437d88e1af667df68b2f946aab340892a53d57c8c0')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
