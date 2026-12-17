@@ -1,6 +1,6 @@
 pkgbase = rustup
 	pkgdesc = The Rust toolchain installer
-	pkgver = 1.29.3
+	pkgver = 1.29.4
 	pkgrel = 1
 	url = https://github.com/rust-lang/rustup.rs
 	install = post.install
@@ -32,10 +32,10 @@ pkgbase = rustup
 	conflicts = rustfmt
 	replaces = cargo-tree
 	options = !lto
-	source = rustup-1.29.3.tar.gz::https://github.com/rust-lang/rustup.rs/archive/1.29.3.tar.gz
+	source = rustup-1.29.4.tar.gz::https://github.com/rust-lang/rustup.rs/archive/refs/tags/1.29.4.tar.gz
 	source = rustup-profile.sh
 	source = rustup-profile.fish
-	sha512sums = e7c31c3f4a63af556ff5b738d4f2c4cb0e3d1560544cb703ad8cc01c63409ee4406137b273142a065bbf6e8c9dc079c6aa445adce1e95bc0090dce8a9f2fb137
+	sha512sums = 811b30ce852624a02373101c5bc20f2b08ec4386dd256749bb6335b9026ed7110ce00dcb0b8ccdca3cce68b15022498cbe504791a3d50a431e87a0786d39e28e
 	sha512sums = 18d5b4ab9a032cb43fd0b59fb553a878068981534e549935c5ff4a12dc2f74849ce36367eb59e670d674a19a7d4bc0056d0694d7f87ede187416c2ffcbb20355
 	sha512sums = 01477110cc630b2fbd60b45e53d5fddea1b96d56c7dd318c9dcd0fcb3401778df0f2ffaeda09ed57c3d09723e7e7b9080028ccde7ebd7774c7098e6fc7900669
 
