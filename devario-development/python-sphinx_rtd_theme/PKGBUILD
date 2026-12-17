@@ -6,7 +6,7 @@
 
 pkgname=python-sphinx_rtd_theme
 _name=${pkgname/python-/}
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc='Read the Docs theme for Sphinx'
 arch=('any')
@@ -15,8 +15,8 @@ license=('MIT')
 depends=('python' 'python-sphinx' 'python-sphinxcontrib-jquery')
 makedepends=('git' 'python-setuptools-scm' 'python-build' 'python-installer' 'python-wheel')
 source=("git+$url.git#tag=$pkgver")
-sha256sums=('97d7bcabab5420a354191f2ab7834251f781700cdd5273ed205df4b69f20f0f6')
-b2sums=('0879136e81c6b1b547ec3d80906a1baecd3bf903e8816384f6ca52fc6093276f41e517f0fe8fa23c572155cc1b8654974aa24a1e95473c9ebce5e5a20cae31ca')
+sha256sums=('9ab352bcdacdce0aa3dd007529f0a49968be66b59341eb0e28969e810855df9f')
+b2sums=('93deecd7e895fd8f22c832041ae08ba9be175a73ec2896dd3375769f16f5728d9bff9f0b394d73c5ecab686c4666a0e5552594dac9f88262f7d97c37d913b6b5')
 
 prepare() {
   cd $_name
