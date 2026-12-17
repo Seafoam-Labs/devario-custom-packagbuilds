@@ -1,5 +1,5 @@
 pkgbase = php
-	pkgver = 8.6.0
+	pkgver = 8.6.1
 	pkgrel = 1
 	url = https://www.php.net/
 	arch = x86_64
@@ -28,8 +28,8 @@ pkgbase = php
 	makedepends = oniguruma
 	makedepends = libtiff
 	options = !lto
-	source = https://php.net/distributions/php-8.6.0.tar.xz
-	source = https://php.net/distributions/php-8.6.0.tar.xz.asc
+	source = https://php.net/distributions/php-8.6.1.tar.xz
+	source = https://php.net/distributions/php-8.6.1.tar.xz.asc
 	source = apache.patch
 	source = apache.conf
 	source = php-fpm.patch
@@ -38,7 +38,7 @@ pkgbase = php
 	validpgpkeys = D95C03BC702BE9515344AE3374E44BC9067701A5
 	validpgpkeys = 016895DE9A475111D537A6E69134FF30BC5A99B5
 	validpgpkeys = 5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E
-	sha256sums = 5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087
+	sha256sums = 0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd
 	sha256sums = SKIP
 	sha256sums = 74d33ad3e9fa2f0aaf6ceeddd59ec78d35e66673db74b1053cc3e6105478ba8a
 	sha256sums = 4a2add00d93fa991ccdf6356090264c1059c79935642afff6e8d4a2107fa037e
@@ -55,7 +55,7 @@ pkgname = php
 	depends = argon2
 	depends = oniguruma
 	provides = php-interpreter=8.6
-	provides = php-intl=8.6.0
+	provides = php-intl=8.6.1
 	conflicts = php-intl
 	replaces = php-intl
 	backup = etc/php/php.ini
