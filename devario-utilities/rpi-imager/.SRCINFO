@@ -7,6 +7,7 @@ pkgbase = rpi-imager
 	license = Apache-2.0
 	license = BSD-2-Clause
 	license = MIT
+	makedepends = abseil-cpp
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = patch

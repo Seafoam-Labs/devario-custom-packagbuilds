@@ -32,7 +32,7 @@ depends=(
   zlib
   zstd
 )
-makedepends=(cmake ninja patch pkgconf qt6-tools)
+makedepends=(abseil-cpp cmake ninja patch pkgconf qt6-tools)
 optdepends=(
   'networkmanager: import saved Wi-Fi credentials'
   'qt6-wayland: native Wayland support'
