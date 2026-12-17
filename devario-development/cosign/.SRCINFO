@@ -1,17 +1,17 @@
 pkgbase = cosign
 	pkgdesc = Container Signing with support for ephemeral keys and Sigstore signing
-	pkgver = 3.1.6
+	pkgver = 3.1.7
 	pkgrel = 1
 	url = https://github.com/sigstore/cosign
 	arch = x86_64
 	license = Apache-2.0
 	checkdepends = go-tools
-	makedepends = go>=1.27.0
+	makedepends = go>=1.27.3
 	makedepends = git
 	depends = glibc
 	options = !lto
-	source = git+https://github.com/sigstore/cosign.git#tag=v3.1.6
-	sha512sums = 368f4deb8a785d6eee60a156c75936cbd050424d001f599a14ba87cbcce72f617c76abf60d87708d0cc7431a9d10803519596481c839bfca8a39d025867834ff
-	b2sums = 44e5f0ed37fa257cbca6273d8167e2d3287376f97efa0146df2003ee82bea137dc6bcd613ed1ea33b41535b03400cf20ea4414063d45bdcc86f88349621a7796
+	source = git+https://github.com/sigstore/cosign.git#tag=v3.1.7
+	sha512sums = e33695ad05e053ca894abf9bd968d51b056952792159ca31bdded303b39c7370cc8b37f66c22f95bea942a633fd180f7d9e342934c0eeeafe374a8a3954ff370
+	b2sums = 8f80eced3b3a24a344914b03d951939ce13fd2e15e0c62b62574af6a2562ceeddbdfcd12239aedfd87c74155e4f35fba64b2335268eb73e60fd2392f300ab811
 
 pkgname = cosign
