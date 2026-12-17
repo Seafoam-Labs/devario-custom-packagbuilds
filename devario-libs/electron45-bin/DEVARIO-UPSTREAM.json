@@ -1,0 +1,28 @@
+{
+  "name": "electron45-bin",
+  "input_kind": "prebuilt-release",
+  "url": "https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=electron45-bin&id=84c7ca7d75c03ebf4f39047faaa8fd299bdf2d0c",
+  "sha256": "fdddfe505b8404c22d2ef759c441dd452c4e7735f8d1235a0eadcf41ad105cdb",
+  "bytes": 2872,
+  "commit": "84c7ca7d75c03ebf4f39047faaa8fd299bdf2d0c",
+  "retrieved_on": "2026-12-17",
+  "local_adaptation": true,
+  "note": "Reference only for the layout; the packaged payloads are the upstream Electron release archives, and the launcher is byte-identical to extra/electron44's electron-launcher.sh. Arch's extra has no electron45 package yet, so the AUR recipe is the only -bin reference.",
+  "upstream_source": {
+    "url": "https://github.com/electron/electron/releases/download/v45.8.1/electron-v45.8.1-linux-x64.zip",
+    "sha256": "d481723fa62485b11f9fb475f8d22b4d5646f39a500d4b4767f105c98140ed97",
+    "bytes": 124249652,
+    "retrieved_on": "2026-12-17",
+    "note": "Checksum and size verified against the downloaded v45.8.1 archive and upstream's SHASUMS256.txt; the AUR recipe's sha256sums_x86_64 match.",
+    "links": [
+      "https://github.com/electron/electron/releases/download/v45.8.1/chromedriver-v45.8.1-linux-x64.zip"
+    ]
+  },
+  "local_adaptations": [
+    "Split the runtime and chromedriver into two outputs; drop the 132 MB chromedriver.debug blob and the generated buildflags header.",
+    "Reuse Arch's electron-launcher.sh (flags.conf handling, ELECTRON_IS_DEV, ELECTRON_FORCE_IS_PACKAGED) instead of the AUR launcher, so the file set matches the electron4x source recipes.",
+    "Dependency set re-derived from the shipped ELF files: readelf NEEDED plus the dlopened libpulse and libpci; the libraries Arch links dynamically (brotli, c-ares, libevent, libffi, minizip, opus, zlib, freetype, harfbuzz, libxml2) are static in the upstream payload.",
+    "provides=('electron45=<pkgver>') and conflicts=('electron45') keep a future devario-libs/electron45 source recipe and this provider of /usr/lib/electron45 apart, so applications depend on electron45 either way.",
+    "x86_64 only; the linux-arm64 archives exist upstream if aarch64 is enabled later."
+  ]
+}
