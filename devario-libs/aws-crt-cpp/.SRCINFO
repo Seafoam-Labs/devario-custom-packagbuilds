@@ -1,6 +1,6 @@
 pkgbase = aws-crt-cpp
 	pkgdesc = C++ wrapper around the aws-c-* libraries. Provides Cross-Platform Transport Protocols and SSL/TLS implementations for C++.
-	pkgver = 0.44.8
+	pkgver = 0.44.9
 	pkgrel = 1
 	url = https://github.com/awslabs/aws-crt-cpp
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = aws-crt-cpp
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	source = https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.8.tar.gz
-	b2sums = ce3a3cbdc2e484cf982c7c960ef6121354a7689471d493331b286f0526d49d26aa27f3fac8547751a009dde73ac305de95ac485039a6da6e22a12cc9c6ad7050
+	source = https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.9.tar.gz
+	b2sums = 2bcc1bdab7d8c0220107bbe1725e3b257e078af9242a6ac2d8bc7fec07c9880a98cb68aafd56b3d6cab805a31f3c6efa87a8edef75b7c98edc84239d525d1d52
 
 pkgname = aws-crt-cpp
