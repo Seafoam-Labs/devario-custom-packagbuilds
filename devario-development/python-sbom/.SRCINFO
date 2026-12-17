@@ -1,6 +1,6 @@
 pkgbase = python-sbom
 	pkgdesc = SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/tox-dev/python-sbom
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = python-sbom
 	optdepends = python-hatchling: hatch build hook
 	optdepends = python-pdm-backend: pdm build hook
 	optdepends = python-setuptools: setuptools build hook
-	source = python-sbom::git+https://github.com/tox-dev/python-sbom.git#tag=0.6.0
+	source = python-sbom::git+https://github.com/tox-dev/python-sbom.git#tag=0.7.0
 	sha512sums = SKIP
 	b2sums = SKIP
 
