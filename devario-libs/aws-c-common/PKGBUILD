@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=aws-c-common
-pkgver=1.0.7
+pkgver=1.0.8
 pkgrel=1
 pkgdesc='Core c99 package for AWS SDK for C. Includes cross-platform primitives, configuration, data structures, and error handling'
 arch=(x86_64)
@@ -11,7 +11,7 @@ license=(Apache-2.0)
 depends=(glibc)
 makedepends=(cmake)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ba77547aba0da9b4ed3d652cccab79cfd40fa7a6fa031f63f02e927b55567269')
+sha256sums=('b7942da05040ff10d14eabda68af03dfa75f20b483a88a58a06a8c0267fbcecb')
 
 build() {
   cd $pkgname-$pkgver
