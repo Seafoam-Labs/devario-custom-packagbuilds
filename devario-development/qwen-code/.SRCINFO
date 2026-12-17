@@ -1,15 +1,15 @@
 pkgbase = qwen-code
 	pkgdesc = Qwen Code: AI coding agent CLI for the terminal (Qwen3-Coder), forked from Gemini CLI
-	pkgver = 0.30.3
+	pkgver = 0.30.5
 	pkgrel = 1
 	url = https://github.com/QwenLM/qwen-code
 	arch = any
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs>=22
-	noextract = qwen-code-0.30.3.tgz
+	noextract = qwen-code-0.30.5.tgz
 	options = !strip
-	source = https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.30.3.tgz
-	sha256sums = 14cdea2ea143dcc7d2057f190e167aeb1a6cbc132796d76195f0234f0679d821
+	source = https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.30.5.tgz
+	sha256sums = bc9b843baf2e6cac1e44dd4d2e4c36e496f2056d9626b4977454ede5193f227d
 
 pkgname = qwen-code
