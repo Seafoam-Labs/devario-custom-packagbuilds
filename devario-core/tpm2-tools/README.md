@@ -20,4 +20,4 @@ dependencies and simulator support.
 Validation: Bash syntax, makepkg and Shelly metadata, Shelly review, source
 checksums, and upstream Git-tag signature passed. Compilation and the TPM
 unit/integration tests have not been run. See the
-[dependency build guide](../../DEPENDENCY-BUILDS.md) for commands and key import.
+[dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for commands and key import.

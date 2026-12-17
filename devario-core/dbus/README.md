@@ -21,5 +21,5 @@ shelly build --isolated --check ./dbus/PKGBUILD
 
 Source verification and a native Shelly build succeeded: 26 tests passed and
 two were skipped. All three split archives were produced. See
-[the dependency build guide](../DEPENDENCY-BUILDS.md) for isolated-build limits
+[the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for isolated-build limits
 and publishing the updated ABI provision.

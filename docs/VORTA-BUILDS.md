@@ -13,14 +13,14 @@ dependencies in the configured Devario repositories are available.
 
 | Stage | Package output | Recipe |
 | --- | --- | --- |
-| 1 | `python-pkgconfig` | [devario-libs/python-pkgconfig](devario-libs/python-pkgconfig/PKGBUILD) |
-| 1 | `python-pyqt6-sip` | [devario-libs/python-pyqt6-sip](devario-libs/python-pyqt6-sip/PKGBUILD) |
-| 1 | `python-jeepney` | [devario-libs/python-jeepney](devario-libs/python-jeepney/PKGBUILD) |
-| 1 | `python-peewee` | [devario-libs/python-peewee](devario-libs/python-peewee/PKGBUILD) |
-| 2 | `borg` | [devario-utilities/borg](devario-utilities/borg/PKGBUILD) |
-| 2 | `python-pyqt6` | [devario-libs/pyqt6](devario-libs/pyqt6/PKGBUILD) |
-| 2 | `python-secretstorage` | [devario-libs/python-secretstorage](devario-libs/python-secretstorage/PKGBUILD) |
-| 3 | `vorta` | [devario-utilities/vorta](devario-utilities/vorta/PKGBUILD) |
+| 1 | `python-pkgconfig` | [devario-libs/python-pkgconfig](../devario-libs/python-pkgconfig/PKGBUILD) |
+| 1 | `python-pyqt6-sip` | [devario-libs/python-pyqt6-sip](../devario-libs/python-pyqt6-sip/PKGBUILD) |
+| 1 | `python-jeepney` | [devario-libs/python-jeepney](../devario-libs/python-jeepney/PKGBUILD) |
+| 1 | `python-peewee` | [devario-libs/python-peewee](../devario-libs/python-peewee/PKGBUILD) |
+| 2 | `borg` | [devario-utilities/borg](../devario-utilities/borg/PKGBUILD) |
+| 2 | `python-pyqt6` | [devario-libs/pyqt6](../devario-libs/pyqt6/PKGBUILD) |
+| 2 | `python-secretstorage` | [devario-libs/python-secretstorage](../devario-libs/python-secretstorage/PKGBUILD) |
+| 3 | `vorta` | [devario-utilities/vorta](../devario-utilities/vorta/PKGBUILD) |
 
 For example, start from the repository root with:
 

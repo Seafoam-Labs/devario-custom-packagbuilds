@@ -170,7 +170,7 @@ depends+=(${_system_libs[@]})
 # bind a key to the entity that accepted them, so this recipe builds keyless.
 # OAuth2 credentials are not baked in either: upstream dropped them in Chromium 89
 # and use-oauth2-client-switches-as-default.patch moves them to runtime switches.
-# See GOOGLE-API-KEYS.md for the Devario registration follow-up.
+# See docs/GOOGLE-API-KEYS.md for the Devario registration follow-up.
 
 prepare() {
   # rustup install nightly

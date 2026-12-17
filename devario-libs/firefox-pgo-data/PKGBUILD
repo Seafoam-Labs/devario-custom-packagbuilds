@@ -91,7 +91,7 @@ b2sums=('e0e69197b7eddb1196d31a578cffbe688301135240d148e50d938af3148a8019eded912
 
 # The upstream Google API key is registered to Arch Linux and Google's API terms
 # bind a key to the entity that accepted them, so this recipe builds keyless.
-# See GOOGLE-API-KEYS.md for the Devario registration follow-up.
+# See docs/GOOGLE-API-KEYS.md for the Devario registration follow-up.
 
 prepare() {
   mkdir mozbuild
@@ -124,14 +124,14 @@ ac_add_options --with-wasi-sysroot=/usr/share/wasi-sysroot
 # Branding
 ac_add_options --enable-official-branding
 ac_add_options --enable-update-channel=release
-# Devario's own distributor identity, not Arch's (see GOOGLE-API-KEYS.md)
+# Devario's own distributor identity, not Arch's (see docs/GOOGLE-API-KEYS.md)
 ac_add_options --with-distribution-id=com.devario
 ac_add_options --with-unsigned-addon-scopes=app,system
 ac_add_options --allow-addon-sideload
 export MOZILLA_OFFICIAL=1
 export MOZ_APP_REMOTINGNAME=$pkgname
 
-# Keys: none, this build is keyless (see GOOGLE-API-KEYS.md)
+# Keys: none, this build is keyless (see docs/GOOGLE-API-KEYS.md)
 
 # System libraries
 ac_add_options --with-system-nspr

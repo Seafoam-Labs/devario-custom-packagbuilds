@@ -19,4 +19,4 @@ review, and application of all three upstream fixes passed. Preparation on
 this host then stops at the missing `autoconf-archive` macros. A complete build
 has not been run. Arch's disabled test suite remains disabled; verify an NBD
 client/server connection and live-image boot separately on a capable worker.
-See the [dependency build guide](../../DEPENDENCY-BUILDS.md) for commands.
+See the [dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for commands.

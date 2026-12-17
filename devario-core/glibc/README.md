@@ -13,5 +13,5 @@ shelly build --isolated --check ./glibc/PKGBUILD
 
 Bash syntax, generated metadata, and bundled source checksums were validated.
 Remote source checksums/signatures, full builds, and upstream tests have not been
-run. See [the multilib guide](../MULTILIB-BUILDS.md) for bootstrap requirements,
+run. See [the multilib guide](../../docs/MULTILIB-BUILDS.md) for bootstrap requirements,
 build order, signing-key handling, and the isolated-root toolchain probe.

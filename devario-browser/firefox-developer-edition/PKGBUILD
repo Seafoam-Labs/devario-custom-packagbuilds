@@ -60,7 +60,7 @@ options=(!strip)
 _remoting=firefox-dev
 # Mozilla's official build is keyed with Google API keys registered to Mozilla
 # itself, which the payload ships embedded in browser/omni.ja. Unkeying it would
-# mean editing the payload, unlike the keyless source build in GOOGLE-API-KEYS.md.
+# mean editing the payload, unlike the keyless source build in docs/GOOGLE-API-KEYS.md.
 source=(
   https://archive.mozilla.org/pub/devedition/releases/$pkgver/linux-x86_64/en-US/firefox-$pkgver.tar.xz{,.asc}
   $pkgname-symbolic.svg

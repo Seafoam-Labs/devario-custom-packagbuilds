@@ -35,7 +35,7 @@ shelly build --review-only --json ./devario-core/zig/PKGBUILD
 shelly build --isolated --check ./devario-core/zig/PKGBUILD
 ```
 
-See [the dependency build guide](../../DEPENDENCY-BUILDS.md) for worker setup.
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for worker setup.
 
 ## Validation
 

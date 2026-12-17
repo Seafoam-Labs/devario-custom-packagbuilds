@@ -21,4 +21,4 @@ review, compilation and package creation passed. Local validation supplied
 `glib-mkenums` from temporary GLib development tools without installing host
 packages. The built library's GIR typelib loads through Python/PyGObject.
 Upstream unit tests are not part of this bootstrap profile. Full isolated
-worker validation remains pending. See [the build guide](../../DEPENDENCY-BUILDS.md).
+worker validation remains pending. See [the build guide](../../docs/DEPENDENCY-BUILDS.md).

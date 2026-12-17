@@ -15,7 +15,7 @@ no findings. A full isolated compiler-rt rebuild was not run for this backport.
 Builds both native and 32-bit compiler runtime libraries. The worker needs `lib32-gcc-libs`, supplied by the existing GCC split-package recipe, and its matching `lib32-glibc`. Upstream packaging has no `check()` hook.
 
 The [glibc recipe](../glibc/PKGBUILD) now supplies `glibc` and `lib32-glibc`
-together. Follow the [multilib build guide](../MULTILIB-BUILDS.md) to populate
+together. Follow the [multilib build guide](../../docs/MULTILIB-BUILDS.md) to populate
 the isolated root, then run `bash check-multilib.sh` inside that root to check
 32-bit C/C++ compilation, linking, and execution before building compiler-rt.
 
@@ -39,4 +39,4 @@ shelly build --review-only --json ./compiler-rt21/PKGBUILD
 shelly build --isolated --check ./compiler-rt21/PKGBUILD
 ```
 
-Bash syntax, generated metadata, source checksums, applicable signatures, and source preparation were validated. makepkg and Shelly metadata agree. See [the Zig build guide](../ZIG-BUILDS.md) for build order, bootstrap dependencies, review findings, and the exact limits of local build validation.
+Bash syntax, generated metadata, source checksums, applicable signatures, and source preparation were validated. makepkg and Shelly metadata agree. See [the Zig build guide](../../docs/ZIG-BUILDS.md) for build order, bootstrap dependencies, review findings, and the exact limits of local build validation.

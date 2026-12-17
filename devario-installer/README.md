@@ -80,7 +80,7 @@ adjustments. The OS repository can also build its own copies using
 assembler consumes completed packages. The two sets of recipes do not
 automatically synchronize.
 
-See [dependency build notes](../DEPENDENCY-BUILDS.md) for prerequisites and
+See [dependency build notes](../docs/DEPENDENCY-BUILDS.md) for prerequisites and
 validation limitations. Shared [provenance](../devario-core/iso-packages-upstream.json)
 and [validation records](../devario-core/iso-packages-validation.json) cover both
 the runtime recipes and these OS packages.

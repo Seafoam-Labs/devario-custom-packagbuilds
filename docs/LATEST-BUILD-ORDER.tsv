@@ -292,7 +292,7 @@ stage	package	change	version	recipe_directory	bootstrap
 01	soundtouch	Added recipe	2.4.1-1	devario-libs/soundtouch	—
 01	spice-protocol	Added recipe	0.14.5-1	devario-libs/spice-protocol	—
 01	spirv-llvm-translator	Added recipe	23.1.2-1	devario-development/spirv-llvm-translator	—
-01	starship	Added recipe	1.26.0-1	devario-core/starship	—
+01	starship	Added recipe	1.26.0-1	devario-utilities/starship	—
 01	suitesparse	Added recipe	7.14.1-1	devario-libs/suitesparse	—
 01	suitesparse-graphblas	Added recipe	7.14.1-1	devario-libs/suitesparse	—
 01	swig	Metadata only	4.5.1-1	devario-development/swig	—
@@ -437,7 +437,7 @@ stage	package	change	version	recipe_directory	bootstrap
 02	level-zero-headers	Added recipe	1.32.0-1	devario-development/level-zero	—
 02	level-zero-loader	Added recipe	1.32.0-1	devario-development/level-zero	—
 02	lib32-acl	Added recipe	2.4.0-1	devario-libs/lib32-acl	—
-02	lib32-cmocka	Added recipe	2.0.2-1	devario-development/lib32-cmocka	—
+02	lib32-cmocka	Added recipe	2.0.2-1	devario-libs/lib32-cmocka	—
 02	lib32-directx-headers	Added recipe	1.619.5-1	devario-libs/lib32-directx-headers	—
 02	lib32-libasyncns	Added recipe	0.8+r3+g68cd5af-3	devario-libs/lib32-libasyncns	—
 02	lib32-libgcrypt	Added recipe	1.12.4-1	devario-libs/lib32-libgcrypt	—
@@ -1229,7 +1229,7 @@ stage	package	change	version	recipe_directory	bootstrap
 19	qemu-user-static-binfmt	Added recipe	11.1.2-2	devario-utilities/qemu	—
 19	qemu-vhost-user-gpu	Added recipe	11.1.2-2	devario-utilities/qemu	—
 19	qemu-vmsr-helper	Added recipe	11.1.2-2	devario-utilities/qemu	—
-19	wine	Added recipe	11.19-1	devario-gaming/wine	—
+19	wine	Added recipe	11.19-1	devario-core/wine	—
 19	wine-cachyos-opt	Added recipe	10.0.20260425-1	devario-gaming/wine-cachyos-opt	—
 19	zbar	Added recipe	0.23.93-7	devario-libs/zbar	—
 20	goverlay	Added recipe	1.9.3-1	devario-gaming/goverlay	—

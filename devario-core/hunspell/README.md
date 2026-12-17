@@ -14,6 +14,6 @@ shelly build --isolated --check ./hunspell/PKGBUILD
 
 Bash syntax, generated metadata, and Shelly review passed. A native unprivileged
 Shelly build produced the package successfully. All 145 upstream tests passed.
-See [the dependency build guide](../DEPENDENCY-BUILDS.md) for build ordering,
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for build ordering,
 repository publication, and the limits of local isolated-build validation.
 

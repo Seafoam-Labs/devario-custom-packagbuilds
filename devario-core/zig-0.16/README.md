@@ -1,7 +1,7 @@
 # Zig 0.16 for Shelly
 
 The prerequisite recipes and build order are documented in
-[the Zig build guide](../../ZIG-BUILDS.md).
+[the Zig build guide](../../docs/ZIG-BUILDS.md).
 
 This recipe builds `zig-0.16 0.16.0-1` for x86_64 from the
 [official release source](https://ziglang.org/download/0.16.0/release-notes.html),
@@ -45,7 +45,7 @@ unversioned `zig` package, which now builds Zig 0.17; install one compiler at a
 time. There is no automatic replacement of all `zig` versions. The final Zig compiler targets baseline x86_64, Linux 6.6+, and glibc 2.40+,
 matching Arch's recipe. C/C++ compilation flags still come from the worker.
 
-See [the dependency build guide](../../DEPENDENCY-BUILDS.md) for worker repository
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for worker repository
 setup. Enable repositories providing the versioned LLVM packages and
 `lib32-glibc` before building.
 

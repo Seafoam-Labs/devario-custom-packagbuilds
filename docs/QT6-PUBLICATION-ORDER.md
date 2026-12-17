@@ -2,7 +2,7 @@
 
 Order to build and publish the `qt6-*` family on a new Qt release. Derived from the
 `depends` plus `makedepends` of the 33 recipes in this tree (see
-[AGENTS.md](AGENTS.md) for the `.SRCINFO` rules).
+[AGENTS.md](../AGENTS.md) for the `.SRCINFO` rules).
 
 Qt dependencies in this family are `>=`, so a module needs its dependencies published
 **at the new version** before it can build. Qt only promises backwards binary

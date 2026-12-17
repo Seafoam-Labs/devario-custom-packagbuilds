@@ -56,5 +56,5 @@ shelly build --isolated --check ./devario-core/kmod/PKGBUILD
   needs an interactive sudo password. Run the isolated command above on the
   worker before publishing.
 
-See [the dependency build guide](../../DEPENDENCY-BUILDS.md) for build ordering
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for build ordering
 and publishing the updated ABI provision.

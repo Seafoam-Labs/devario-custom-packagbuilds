@@ -9,10 +9,10 @@ publishing these providers before changing the dependent recipes.
 
 | Recipe | Rebuild release | Provision required by the reported failure |
 | --- | --- | --- |
-| [lib32-alsa-lib](devario-libs/lib32-alsa-lib/PKGBUILD) | `1.2.16.1-2` | `libasound.so=2-32` |
-| [lib32-brotli](devario-libs/lib32-brotli/PKGBUILD) | `1.2.0-3` | `libbrotlidec.so=1-32` |
-| [lib32-icu](devario-libs/lib32-icu/PKGBUILD) | `78.3-2` | `libicuuc.so=78-32` |
-| [lib32-opus](devario-libs/lib32-opus/PKGBUILD) | `1.6.1-2` | `libopus.so=0-32` |
+| [lib32-alsa-lib](../devario-libs/lib32-alsa-lib/PKGBUILD) | `1.2.16.1-2` | `libasound.so=2-32` |
+| [lib32-brotli](../devario-libs/lib32-brotli/PKGBUILD) | `1.2.0-3` | `libbrotlidec.so=1-32` |
+| [lib32-icu](../devario-libs/lib32-icu/PKGBUILD) | `78.3-2` | `libicuuc.so=78-32` |
+| [lib32-opus](../devario-libs/lib32-opus/PKGBUILD) | `1.6.1-2` | `libopus.so=0-32` |
 
 All four recipes retain bare library provisions and now explicitly advertise
 their versioned 32-bit ABIs. This includes ALSA topology, Brotli common/encoder,
@@ -63,9 +63,9 @@ audio/Brotli/ICU batch above.
 
 | Recipe | Rebuild release | Explicit provision | Gated consumers |
 | --- | --- | --- | --- |
-| [lib32-freetype2](devario-libs/lib32-freetype2/PKGBUILD) | `2.15.0-2` | `libfreetype.so=6-32` | `lib32-fontconfig` |
-| [lib32-dbus](devario-libs/lib32-dbus/PKGBUILD) | `1.16.2-2` | `libdbus-1.so=3-32` | `lib32-libpipewire`, `lib32-pipewire` splits |
-| [lib32-systemd](devario-libs/lib32-systemd/PKGBUILD) | `262.2-2` | `libsystemd.so=0-32`, `libudev.so=1-32` | `lib32-libpipewire`, `lib32-pipewire` splits |
+| [lib32-freetype2](../devario-libs/lib32-freetype2/PKGBUILD) | `2.15.0-2` | `libfreetype.so=6-32` | `lib32-fontconfig` |
+| [lib32-dbus](../devario-libs/lib32-dbus/PKGBUILD) | `1.16.2-2` | `libdbus-1.so=3-32` | `lib32-libpipewire`, `lib32-pipewire` splits |
+| [lib32-systemd](../devario-libs/lib32-systemd/PKGBUILD) | `262.2-2` | `libsystemd.so=0-32`, `libudev.so=1-32` | `lib32-libpipewire`, `lib32-pipewire` splits |
 
 All three values are the SONAMEs the published archives carry, read with
 `readelf -d` on the downloaded packages (`libfreetype.so.6`, `libdbus-1.so.3`,
@@ -108,9 +108,9 @@ linker support, and a compiler that can use them.
 | Recipe | Version | Packages needed here |
 | --- | --- | --- |
 | linux-api-headers, published in devario-core (no local recipe) | `7.2-1` | Linux userspace API headers |
-| [glibc](devario-core/glibc/PKGBUILD) | `2.44+r50+g1848099f063e-1` | `glibc`, `lib32-glibc`; also produces `glibc-locales` |
-| [binutils](devario-core/binutils/PKGBUILD) | `2.47-4` | assembler, linker and binary utilities |
-| [gcc](devario-core/gcc/PKGBUILD) (existing) | `16.2.1+r23+gd564253eb6c8-3` | `gcc`, `lib32-gcc-libs` and the native runtime packages |
+| [glibc](../devario-core/glibc/PKGBUILD) | `2.44+r50+g1848099f063e-1` | `glibc`, `lib32-glibc`; also produces `glibc-locales` |
+| [binutils](../devario-core/binutils/PKGBUILD) | `2.47-4` | assembler, linker and binary utilities |
+| [gcc](../devario-core/gcc/PKGBUILD) (existing) | `16.2.1+r23+gd564253eb6c8-3` | `gcc`, `lib32-gcc-libs` and the native runtime packages |
 
 `lib32-gcc-libs` is already an output of the GCC split recipe. Build that recipe
 as a whole: `package_gcc()` stages files used by the other packaging functions.
@@ -161,7 +161,7 @@ bash check-multilib.sh
 bash check-multilib.sh clang clang++
 ```
 
-The script lives at [compiler-rt21/check-multilib.sh](devario-core/compiler-rt21/check-multilib.sh).
+The script lives at [compiler-rt21/check-multilib.sh](../devario-core/compiler-rt21/check-multilib.sh).
 It compiles and links 32-bit C and C++ programs, verifies ELF32, then exercises
 pthreads, C++ exceptions, and the dynamic loader. A failure means the root's
 toolchain is still incomplete or inconsistent. Passing is a prerequisite, not

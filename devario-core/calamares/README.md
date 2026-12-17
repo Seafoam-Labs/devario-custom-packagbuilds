@@ -6,7 +6,7 @@ output. It has been compiled with the Devario toolchain and libraries. The
 `iso/`, `tools/`, `tests/` and `scripts/` paths below refer to the OS repository.
 Copy this entire package directory, including `verify-isa.py`, to the worker;
 no OS checkout is required to build the package. See
-[the worker build guide](../../DEPENDENCY-BUILDS.md).
+[the worker build guide](../../docs/DEPENDENCY-BUILDS.md).
 
 Devario builds Calamares 3.4.3 with its Wayland runtime patch and a focused Qt
 presentation patch. Installation jobs remain configured in

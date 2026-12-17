@@ -18,6 +18,6 @@ shelly build --isolated --check ./gtksourceview5/PKGBUILD
 
 The check phase runs the upstream Meson test suite under Xvfb and a temporary
 D-Bus session; Shelly reports the per-test results for the release being built.
-See [the dependency build guide](../DEPENDENCY-BUILDS.md) for build ordering,
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for build ordering,
 repository publication, and the limits of local isolated-build validation.
 

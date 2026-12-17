@@ -21,4 +21,4 @@ shelly build --review-only --json ./cmake/PKGBUILD
 shelly build --isolated --check ./cmake/PKGBUILD
 ```
 
-Bash syntax, generated metadata, source checksums, applicable signatures, and source preparation were validated. makepkg and Shelly metadata agree. See [the Zig build guide](../ZIG-BUILDS.md) for build order, bootstrap dependencies, review findings, and the exact limits of local build validation.
+Bash syntax, generated metadata, source checksums, applicable signatures, and source preparation were validated. makepkg and Shelly metadata agree. See [the Zig build guide](../../docs/ZIG-BUILDS.md) for build order, bootstrap dependencies, review findings, and the exact limits of local build validation.

@@ -14,7 +14,7 @@ is retained for consumers that use an unversioned requirement.
 On 2026-10-02, repository metadata still lacked runtime packages
 `libmalcontent` and `xdg-dbus-proxy`, plus build tools `gtk-doc`,
 `python-pyparsing`, and `xmlto`. See the repository's
-[dependency build guide](../../DEPENDENCY-BUILDS.md) for worker commands.
+[dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for worker commands.
 
 Validation: Bash syntax, makepkg and Shelly metadata, Shelly review, all source
 checksums, and the upstream Git-tag signature passed. A full build has not

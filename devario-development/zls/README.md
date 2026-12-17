@@ -32,7 +32,7 @@ shelly build --review-only --json ./devario-development/zls/PKGBUILD
 shelly build --isolated --check ./devario-development/zls/PKGBUILD
 ```
 
-See [the Zig build guide](../../ZIG-BUILDS.md) and the matching compiler's
+See [the Zig build guide](../../docs/ZIG-BUILDS.md) and the matching compiler's
 README for prerequisites and worker setup.
 
 ## Validation

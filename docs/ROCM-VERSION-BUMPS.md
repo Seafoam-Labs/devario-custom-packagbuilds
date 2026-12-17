@@ -9,7 +9,7 @@ the wave ships; this file stays.
 Related: [DEPENDENCY-BUILDS.md](DEPENDENCY-BUILDS.md) (the plan mechanics, and where the
 stack's open publication gaps are tracked), [KDE-VERSION-BUMPS.md](KDE-VERSION-BUMPS.md)
 (the same wave pattern, and the bulk-upload intake rules this doc leans on),
-[AGENTS.md](AGENTS.md) (`.SRCINFO`, checksums, isolated builds, archive hygiene).
+[AGENTS.md](../AGENTS.md) (`.SRCINFO`, checksums, isolated builds, archive hygiene).
 
 ## The stack
 

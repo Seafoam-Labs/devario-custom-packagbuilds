@@ -28,7 +28,7 @@ their commands do not need a `shelly` wrapper.
 
 `Replace` removes the default hook search directories. The administrator
 directory comes last, preserving filename overrides and `/dev/null` masks.
-The [Devario boot recipe](devario-installer/devario-boot/PKGBUILD) uses these
+The [Devario boot recipe](../devario-installer/devario-boot/PKGBUILD) uses these
 masks for superseded kernel/initramfs hooks. The ISO builder generates the
 same order with paths inside its isolated target root.
 
@@ -36,9 +36,9 @@ same order with paths inside its isolated target root.
 
 | Recipe | Release | Correction |
 | --- | --- | --- |
-| [Neovim](devario-development/neovim/PKGBUILD) | 0.12.5-2 | Install `nvimdoc.hook` and its helper under RLPM; update `Exec` to the native helper path. |
-| [Texinfo](isolation-builder/texinfo/PKGBUILD) | 7.3-2 | Install both documentation-index hooks under RLPM. |
-| [TeX Live collections](devario-utilities/texlive-texmf/PKGBUILD) | 2026.1-3 | Keep collection metadata installation, hook targets, and helper reads together under `/var/lib/texmf/devario/installedpkgs`. |
+| [Neovim](../devario-development/neovim/PKGBUILD) | 0.12.5-2 | Install `nvimdoc.hook` and its helper under RLPM; update `Exec` to the native helper path. |
+| [Texinfo](../isolation-builder/texinfo/PKGBUILD) | 7.3-2 | Install both documentation-index hooks under RLPM. |
+| [TeX Live collections](../devario-utilities/texlive-texmf/PKGBUILD) | 2026.1-3 | Keep collection metadata installation, hook targets, and helper reads together under `/var/lib/texmf/devario/installedpkgs`. |
 
 The changed local-file checksums, release numbers, and `.SRCINFO` files are
 updated. Rebuild the TeX Live collection outputs together so their shared
@@ -52,7 +52,7 @@ as the text to replace in its upstream Makefile. Its staged package was verified
 to install `/usr/share/rlpm/hooks/rebuild-detector.hook`.
 
 An Arch import that ships hooks follows the same rule rather than Arch's path:
-[luarocks](devario-development/luarocks/PKGBUILD) installs its five
+[luarocks](../devario-development/luarocks/PKGBUILD) installs its five
 `luarocks-make-manifest` hooks under `/usr/share/rlpm/hooks`, not
 `usr/share/libalpm/hooks`, because `HookDirMode = Replace` leaves the installed
 system reading only the RLPM directory. The move also keeps them out of the

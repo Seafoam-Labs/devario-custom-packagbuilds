@@ -14,6 +14,6 @@ shelly build --isolated --check ./numactl/PKGBUILD
 
 Bash syntax, generated metadata, and Shelly review passed. A native unprivileged
 Shelly build produced the package successfully. Six tests passed and three were skipped by the upstream suite.
-See [the dependency build guide](../DEPENDENCY-BUILDS.md) for build ordering,
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for build ordering,
 repository publication, and the limits of local isolated-build validation.
 

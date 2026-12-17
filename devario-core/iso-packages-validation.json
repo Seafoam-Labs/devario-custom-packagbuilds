@@ -230,7 +230,7 @@
       ]
     },
     "missingRuntime": {},
-    "scope": "Historical audit of the previous two-repository ISO profile; see JSONSCHEMA-BUILDS.md for current core-only changes.",
+    "scope": "Historical audit of the previous two-repository ISO profile; see docs/JSONSCHEMA-BUILDS.md for current core-only changes.",
     "selectedCount": 637
   },
   "recipes": {
@@ -244,7 +244,7 @@
       "syntax": "passed"
     },
     "ckbcomp": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "d86ca3ae00616397e63bcfdfbf118bd701c3a58316c424005ae3a93ebad5c65a",
       "recipeDirectory": "devario-installer/ckbcomp",
@@ -253,7 +253,7 @@
       "syntax": "passed"
     },
     "composefs": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "59b75bd680466691fd14c7ef82be6104305042de943ba09904b7bcbeac18d06d",
       "recipeDirectory": "devario-core/composefs",
@@ -307,7 +307,7 @@
       "tests": "Full devario-os scripts/validate.sh passed using the hash-locked validation environment; 10 integration packaging/migration tests passed. Aqueous 1.0.5-2 .SRCINFO matches Shelly-generated metadata. No installed-system migration or ISO boot acceptance was performed."
     },
     "ding-libs": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "743d90eb6fa7a45bae6dfd9dbfb2b4de7bc33ed64bb2d0d5668ae503588e906d",
       "recipeDirectory": "devario-core/ding-libs",
@@ -316,7 +316,7 @@
       "syntax": "passed"
     },
     "gssproxy": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "34ae467ba5f915fb887aa49ad1b0a6a31806315d791cc794ba2d4b0542d06dbb",
       "recipeDirectory": "devario-core/gssproxy",
@@ -325,7 +325,7 @@
       "syntax": "passed"
     },
     "inter-font": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "9d93e9225c010e58fd9b23437f980e6a7d134b4766b870723fe0ba9f30d699e1",
       "recipeDirectory": "devario-core/inter-font",
@@ -334,7 +334,7 @@
       "syntax": "passed"
     },
     "libmalcontent": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "030d7b4e5b801bd73fb3b5643062a70483cdd2d754ae01fc6c9632c95f85e91b",
       "recipeDirectory": "devario-core/libmalcontent",
@@ -343,7 +343,7 @@
       "syntax": "passed"
     },
     "rpcbind": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "d7378429257b917412b2417e1c5d73862b42ca1c42a20af4f44789fb40bdd29d",
       "recipeDirectory": "devario-core/rpcbind",
@@ -352,7 +352,7 @@
       "syntax": "passed"
     },
     "seafoam-keyring": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "39101da8925a6d3fbbbcbffc85e1187d42d4846b24730abb16b21741e4c9c24e",
       "recipeDirectory": "devario-installer/seafoam-keyring",
@@ -361,7 +361,7 @@
       "syntax": "passed"
     },
     "xdg-dbus-proxy": {
-      "localBuild": "passed; see DEPENDENCY-BUILDS.md for test limitations",
+      "localBuild": "passed; see docs/DEPENDENCY-BUILDS.md for test limitations",
       "metadata": "makepkg and Shelly agree",
       "pkgbuildSha256": "7238a9bae56fa651be3e29f61d0b5c0df0647ce4bc7be8a20265cb4aa5b2216a",
       "recipeDirectory": "devario-core/xdg-dbus-proxy",

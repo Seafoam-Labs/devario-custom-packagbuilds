@@ -20,6 +20,6 @@ shelly build --isolated --check ./enchant/PKGBUILD
 
 Bash syntax, generated metadata, and Shelly review passed. A native unprivileged
 Shelly build produced the package successfully. Both library test groups and all four program test groups passed.
-See [the dependency build guide](../DEPENDENCY-BUILDS.md) for build ordering,
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for build ordering,
 repository publication, and the limits of local isolated-build validation.
 

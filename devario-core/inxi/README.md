@@ -14,4 +14,4 @@ The CLI and manual are installed with the original permissions.
 Validation: source checksum, Bash syntax, makepkg and Shelly metadata, Shelly
 review, Perl syntax check, and a local makepkg package build passed. The staged
 command runs with `--version`. An isolated worker build has not been run.
-See the [dependency build guide](../../DEPENDENCY-BUILDS.md) for commands.
+See the [dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for commands.

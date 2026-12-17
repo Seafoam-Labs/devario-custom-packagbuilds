@@ -18,4 +18,4 @@ drop. Note the PyPI URL is a per-upload content-hash directory that must be read
 from the release metadata; re-read it on every bump, a stale hash path silently
 points at an older upload.
 
-See [build order](../../JSONSCHEMA-BUILDS.md).
+See [build order](../../docs/JSONSCHEMA-BUILDS.md).

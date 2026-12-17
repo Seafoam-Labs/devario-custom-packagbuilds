@@ -89,7 +89,7 @@ For the libfido2/libudev bootstrap cycle, use the standalone
 If its own isolated root cannot be provisioned, build it once on a working host
 without `--isolated`, publish the package, and refresh the worker repository.
 Then build the full [systemd recipe](../devario-core/systemd/PKGBUILD) in isolation. See the
-[ABI build guide](../ABI-BUILDS.md#libfido2-and-bpf-build-root-providers) for build
+[ABI build guide](../docs/ABI-BUILDS.md#libfido2-and-bpf-build-root-providers) for build
 order and validation.
 
 ## Validation

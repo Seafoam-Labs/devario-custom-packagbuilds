@@ -62,7 +62,7 @@ build() {
   # --disable-tests: configure's test-tool block (enabled by default)
   # hard-requires expect, socat, ss and gawk at configure time, not only in
   # check(). expect is not packaged in this feed and the isolated build roots
-  # do not run the test suite anyway (see ABI-BUILDS.md). Revisit together
+  # do not run the test suite anyway (see docs/ABI-BUILDS.md). Revisit together
   # with packaging expect/softhsm if test coverage is wanted.
 }
 

@@ -7,7 +7,7 @@ lists, checksums, job ids) belongs in a temporary plan doc that is deleted when 
 wave ships; this file stays.
 
 Related: [QT6-PUBLICATION-ORDER.md](QT6-PUBLICATION-ORDER.md) (the same gating pattern
-for the Qt6 family KDE builds against), [AGENTS.md](AGENTS.md) (`.SRCINFO`, checksums,
+for the Qt6 family KDE builds against), [AGENTS.md](../AGENTS.md) (`.SRCINFO`, checksums,
 isolated builds, archive hygiene).
 
 ## Release streams

@@ -22,4 +22,4 @@ validation. The ABI helper accepted the installed host library and rejected a
 wrong SONAME. Shelly review completed without findings.
 A full package build and upstream test run have not been performed.
 
-See [the ABI build guide](../ABI-BUILDS.md) for build order and publication.
+See [the ABI build guide](../../docs/ABI-BUILDS.md) for build order and publication.

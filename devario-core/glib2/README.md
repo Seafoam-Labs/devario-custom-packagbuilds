@@ -55,5 +55,5 @@ Use a build path without the substring `valid`: upstream's markup
 test checks that substring in the entire fixture filename to decide whether XML
 should be valid. The standard isolated path `/build/work/...` avoids this issue.
 
-See [the dependency build guide](../../DEPENDENCY-BUILDS.md) for build ordering,
+See [the dependency build guide](../../docs/DEPENDENCY-BUILDS.md) for build ordering,
 isolated-build limits, and publishing the updated ABI provision.

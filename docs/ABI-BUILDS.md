@@ -10,8 +10,8 @@ with only bare library provisions, so neither satisfies those requirements.
 
 | Recipe | Required release | Explicit provision |
 | --- | --- | --- |
-| [libtiff](devario-core/libtiff/PKGBUILD) | `4.7.2-2` | `libtiff.so=6-64`, `libtiffxx.so=6-64` |
-| [libxml2](devario-core/libxml2/PKGBUILD) | `2.15.4-2` | `libxml2.so=16-64` |
+| [libtiff](../devario-core/libtiff/PKGBUILD) | `4.7.2-2` | `libtiff.so=6-64`, `libtiffxx.so=6-64` |
+| [libxml2](../devario-core/libxml2/PKGBUILD) | `2.15.4-2` | `libxml2.so=16-64` |
 
 The new libtiff recipe retains the sources, checksums, signed-tag verification,
 and signing keys from the [official Arch recipe](https://gitlab.archlinux.org/archlinux/packaging/packages/libtiff/-/commit/9661343dd63b9f1ddad74dde22f3137183dad258).
@@ -49,19 +49,19 @@ library for ELF64 and the corresponding SONAME, failing if it does not match.
 
 | Recipe | Package version | Required provision |
 | --- | --- | --- |
-| [curl](devario-core/curl/PKGBUILD) | `8.22.0-2` | `libcurl.so=4-64` |
-| [gpgme](devario-core/gpgme/PKGBUILD) | `2.2.0-2` | `libgpgme.so=45-64` |
-| [libarchive](devario-core/libarchive/PKGBUILD) | `3.8.9-2` | `libarchive.so=13-64` |
-| [openssl](devario-core/openssl/PKGBUILD) | `3.6.4-3` | `libcrypto.so=3-64`, `libssl.so=3-64` |
-| [libgit2](devario-core/libgit2/PKGBUILD) | `1:1.9.7-2` | `libgit2.so=1.9-64` |
-| [libssh2](devario-core/libssh2/PKGBUILD) | `1.11.1-8` | `libssh2.so=1-64` |
-| [sqlite](devario-core/sqlite/PKGBUILD) | `3.53.4-2` | `libsqlite3.so=0-64` |
-| [xz](devario-core/xz/PKGBUILD) | `5.8.4-2` | `liblzma.so=5-64` |
-| [mpfr](devario-core/mpfr/PKGBUILD) | `4.2.2-2` | `libmpfr.so=6-64` |
-| [ncurses](devario-core/ncurses/PKGBUILD) | `6.6-3` | `libncursesw.so=6-64` |
-| [readline](devario-core/readline/PKGBUILD) | `8.3.6-2` | `libreadline.so=8-64` |
-| [xxhash](devario-core/xxhash/PKGBUILD) | `0.8.4-2` | `libxxhash.so=0-64` |
-| [zstd](devario-core/zstd/PKGBUILD) | `1.5.7-6` | `libzstd.so=1-64` |
+| [curl](../devario-core/curl/PKGBUILD) | `8.22.0-2` | `libcurl.so=4-64` |
+| [gpgme](../devario-core/gpgme/PKGBUILD) | `2.2.0-2` | `libgpgme.so=45-64` |
+| [libarchive](../devario-core/libarchive/PKGBUILD) | `3.8.9-2` | `libarchive.so=13-64` |
+| [openssl](../devario-core/openssl/PKGBUILD) | `3.6.4-3` | `libcrypto.so=3-64`, `libssl.so=3-64` |
+| [libgit2](../devario-core/libgit2/PKGBUILD) | `1:1.9.7-2` | `libgit2.so=1.9-64` |
+| [libssh2](../devario-core/libssh2/PKGBUILD) | `1.11.1-8` | `libssh2.so=1-64` |
+| [sqlite](../devario-core/sqlite/PKGBUILD) | `3.53.4-2` | `libsqlite3.so=0-64` |
+| [xz](../devario-core/xz/PKGBUILD) | `5.8.4-2` | `liblzma.so=5-64` |
+| [mpfr](../devario-core/mpfr/PKGBUILD) | `4.2.2-2` | `libmpfr.so=6-64` |
+| [ncurses](../devario-core/ncurses/PKGBUILD) | `6.6-3` | `libncursesw.so=6-64` |
+| [readline](../devario-core/readline/PKGBUILD) | `8.3.6-2` | `libreadline.so=8-64` |
+| [xxhash](../devario-core/xxhash/PKGBUILD) | `0.8.4-2` | `libxxhash.so=0-64` |
+| [zstd](../devario-core/zstd/PKGBUILD) | `1.5.7-6` | `libzstd.so=1-64` |
 
 The recipes also retain the bare library provides. OpenSSL continues to provide
 `libcrypto.so`, `libcrypto.so=3-64`, `libssl.so`, and `libssl.so=3-64`. Curl also builds Arch's
@@ -186,7 +186,7 @@ not repair that binary incompatibility.
 
 The x86_64 Rust recipe now explicitly requires `rust-bootstrap=1:1.98.0`
 instead of the generic `rust` build dependency. The existing
-[rust-bootstrap recipe](devario-core/rust-bootstrap/PKGBUILD) packages official
+[rust-bootstrap recipe](../devario-core/rust-bootstrap/PKGBUILD) packages official
 Rust binaries and conflicts with the repository `rust` package, so the isolated
 root must select the bootstrap package as its compiler. Other supported
 architectures retain their system Rust build dependency.
@@ -285,9 +285,9 @@ tests passed. Full Rust, LLVM, and cross-toolchain builds remain untested.
 
 | Recipe | Output package | Version | Explicit ABI provisions |
 | --- | --- | --- | --- |
-| [Avahi](devario-core/avahi/PKGBUILD) | `avahi` | `1:0.9rc5-2` | `libavahi-client.so=3-64`, `libavahi-common.so=3-64`, `libavahi-glib.so=1-64` |
-| [systemd](devario-core/systemd/PKGBUILD) | `systemd-libs` | `262-6` | `libsystemd.so=0-64`, `libudev.so=1-64` |
-| [OSTree](devario-core/ostree/PKGBUILD) | `ostree` | `2026.4-2` | `libostree-1.so=1-64` |
+| [Avahi](../devario-core/avahi/PKGBUILD) | `avahi` | `1:0.9rc5-2` | `libavahi-client.so=3-64`, `libavahi-common.so=3-64`, `libavahi-glib.so=1-64` |
+| [systemd](../devario-core/systemd/PKGBUILD) | `systemd-libs` | `262-6` | `libsystemd.so=0-64`, `libudev.so=1-64` |
+| [OSTree](../devario-core/ostree/PKGBUILD) | `ostree` | `2026.4-2` | `libostree-1.so=1-64` |
 
 These recipes retain the upstream Arch package layout, dependencies, patches,
 source checksums, and systemd signed-tag verification. Original packaging:
@@ -361,7 +361,7 @@ change does not establish that the full build will succeed.
 ## libfido2 and BPF build-root providers
 
 Systemd release `262-6` adds `libudev.so=1-64` to `systemd-libs` for libfido2.
-[Binutils](devario-core/binutils/PKGBUILD) release `2.47-7` provides
+[Binutils](../devario-core/binutils/PKGBUILD) release `2.47-7` provides
 `libsframe.so=3-64` for BPF. Both retain bare library provisions and verify the
 packaged ELF64 SONAME before publishing. Rebuild and publish the providers and
 refresh the worker repository; existing package metadata will not change just
@@ -378,7 +378,7 @@ paths or establish that the header package caused the provisioning failure.
 
 Systemd itself build-depends on libfido2 and BPF. To break the libfido2/libudev
 cycle, build and publish the standalone
-[systemd-libs bootstrap](devario-core/systemd-libs/PKGBUILD) first. It
+[systemd-libs bootstrap](../devario-core/systemd-libs/PKGBUILD) first. It
 produces `systemd-libs-262-5.1` with both versioned ABI provisions without declaring
 systemd, libfido2, PAM, or BPF as recipe dependencies. The published `262-1`
 package was checked on 2026-10-01 and had only the bare library provisions.
@@ -437,7 +437,7 @@ and isolated provisioning remain unverified.
 
 ## TPM2 provider for the Devario kernel build root
 
-[tpm2-tss](devario-core/tpm2-tss/PKGBUILD) release `4.2.0-3` supplies the
+[tpm2-tss](../devario-core/tpm2-tss/PKGBUILD) release `4.2.0-3` supplies the
 versioned library provisions required by the existing `tpm2-tools` package:
 
 | Library | Explicit provision |
@@ -465,7 +465,7 @@ keys, and the upstream unit/integration test configuration.
 
 The `swtpm` test dependency also requires `libseccomp.so=2-64`. Devario's
 published `libseccomp-2.6.0-1` had only the bare provision when checked on
-2026-10-01. The new [libseccomp recipe](devario-core/libseccomp/PKGBUILD),
+2026-10-01. The new [libseccomp recipe](../devario-core/libseccomp/PKGBUILD),
 release `2.6.0-2`, retains the bare name and adds the exact ABI provision,
 verified against the packaged ELF64 `libseccomp.so.2` SONAME. It keeps Arch's
 Python split package, signed source tag, source checksums, strict-aliasing
@@ -521,20 +521,20 @@ isolated provisioning and the subsequent systemd build remain unverified.
 
 | Recipe | Explicit provision |
 | --- | --- |
-| [liburing](devario-core/liburing/PKGBUILD) | `liburing.so=2-64` |
-| [libxcrypt](devario-core/libxcrypt/PKGBUILD) | `libcrypt.so=2-64` in `libxcrypt`; ABI 1 in `libxcrypt-compat` |
-| [PCRE2](devario-core/pcre2/PKGBUILD) | `libpcre2-8.so=0-64` |
-| [ICU 78.3](devario-core/icu/PKGBUILD) | `libicui18n.so=78-64`, `libicuuc.so=78-64` |
-| [Kerberos](devario-core/krb5/PKGBUILD) | `libgssapi_krb5.so=2-64` |
-| [libxml2](devario-core/libxml2/PKGBUILD) | `libxml2.so=16-64` |
-| [LZ4](devario-core/lz4/PKGBUILD) | `liblz4.so=1-64` |
-| [PAM](devario-core/pam/PKGBUILD) | `libpam.so=0-64` |
+| [liburing](../devario-core/liburing/PKGBUILD) | `liburing.so=2-64` |
+| [libxcrypt](../devario-core/libxcrypt/PKGBUILD) | `libcrypt.so=2-64` in `libxcrypt`; ABI 1 in `libxcrypt-compat` |
+| [PCRE2](../devario-core/pcre2/PKGBUILD) | `libpcre2-8.so=0-64` |
+| [ICU 78.3](../devario-core/icu/PKGBUILD) | `libicui18n.so=78-64`, `libicuuc.so=78-64` |
+| [Kerberos](../devario-core/krb5/PKGBUILD) | `libgssapi_krb5.so=2-64` |
+| [libxml2](../devario-core/libxml2/PKGBUILD) | `libxml2.so=16-64` |
+| [LZ4](../devario-core/lz4/PKGBUILD) | `liblz4.so=1-64` |
+| [PAM](../devario-core/pam/PKGBUILD) | `libpam.so=0-64` |
 
 The existing systemd recipe already supplies `libsystemd.so=0-64` from
 `systemd-libs`. Its continued appearance in the worker error means a resolvable
 built provider is still needed in that worker's repository.
 
-The new [PostgreSQL recipe](devario-core/postgresql/PKGBUILD) produces
+The new [PostgreSQL recipe](../devario-core/postgresql/PKGBUILD) produces
 `postgresql`, `postgresql-libs`, and `postgresql-docs` at version 18.6, satisfying
 `postgresql-libs>=18.6`. That error can also be a consequence of the existing
 libraries package having unresolved Kerberos/LZ4 dependencies. The split recipe
@@ -583,10 +583,10 @@ provisioning or replace the upstream test suite.
 
 | Recipe | Output package | Version | Explicit ABI provisions |
 | --- | --- | --- | --- |
-| [aom](devario-core/aom/PKGBUILD) | `aom` | `3.15.1-2` | `libaom.so=3-64` |
-| [libwebp](devario-core/libwebp/PKGBUILD) | `libwebp` | `1.6.0-3` | `libsharpyuv.so=0-64`, `libwebp.so=7-64`, `libwebpdecoder.so=3-64`, `libwebpdemux.so=2-64`, `libwebpmux.so=3-64` |
-| [x264](devario-core/x264/PKGBUILD) | `x264` | `3:0.165.r3222.b35605a-3` | `libx264.so=165-64` |
-| [x265](devario-core/x265/PKGBUILD) | `x265` | `4.3-2` | `libx265.so=217-64` |
+| [aom](../devario-core/aom/PKGBUILD) | `aom` | `3.15.1-2` | `libaom.so=3-64` |
+| [libwebp](../devario-core/libwebp/PKGBUILD) | `libwebp` | `1.6.0-3` | `libsharpyuv.so=0-64`, `libwebp.so=7-64`, `libwebpdecoder.so=3-64`, `libwebpdemux.so=2-64`, `libwebpmux.so=3-64` |
+| [x264](../devario-core/x264/PKGBUILD) | `x264` | `3:0.165.r3222.b35605a-3` | `libx264.so=165-64` |
+| [x265](../devario-core/x265/PKGBUILD) | `x265` | `4.3-2` | `libx265.so=217-64` |
 
 Harfbuzz build-depends on `chafa`, which requires `libheif`, whose Arch metadata
 requires all eight provisions above. The published copies of these four packages
@@ -643,11 +643,11 @@ Their versioned shared-library requirements are supplied by these recipes:
 
 | Recipe | Output package | Version | Required provision |
 | --- | --- | --- | --- |
-| [libevent](devario-core/libevent/PKGBUILD) | `libevent` | `2.1.13-4` | `libevent_core-2.1.so=7-64` |
-| [libidn2](devario-core/libidn2/PKGBUILD) | `libidn2` | `2.3.8-2` | `libidn2.so=0-64` |
-| [util-linux](devario-core/util-linux/PKGBUILD) | `util-linux-libs` | `2.42.4-3` | `libuuid.so=1-64` |
-| [libpsl](devario-core/libpsl/PKGBUILD) | `libpsl` | `0.21.5-3` | `libpsl.so=5-64` |
-| [nettle](devario-core/nettle/PKGBUILD) | `nettle` | `4.0-2` | `libnettle.so=9-64` |
+| [libevent](../devario-core/libevent/PKGBUILD) | `libevent` | `2.1.13-4` | `libevent_core-2.1.so=7-64` |
+| [libidn2](../devario-core/libidn2/PKGBUILD) | `libidn2` | `2.3.8-2` | `libidn2.so=0-64` |
+| [util-linux](../devario-core/util-linux/PKGBUILD) | `util-linux-libs` | `2.42.4-3` | `libuuid.so=1-64` |
+| [libpsl](../devario-core/libpsl/PKGBUILD) | `libpsl` | `0.21.5-3` | `libpsl.so=5-64` |
+| [nettle](../devario-core/nettle/PKGBUILD) | `nettle` | `4.0-2` | `libnettle.so=9-64` |
 
 Libevent and util-linux retain their existing package splits and gain explicit
 ABI provisions. Libidn2, libpsl, and nettle are new recipes adapted from the
@@ -686,10 +686,10 @@ names and add the exact provisions required by `jdk-openjdk`:
 
 | Recipe | New version | Required provision |
 | --- | --- | --- |
-| [freetype2](devario-core/freetype2/PKGBUILD) | `2.14.3-2` | `libfreetype.so=6-64` |
-| [harfbuzz](devario-core/harfbuzz/PKGBUILD) | `14.5.1-2` | `libharfbuzz.so=0-64` |
-| [libjpeg-turbo](devario-core/libjpeg-turbo/PKGBUILD) | `3.2.0-3` | `libjpeg.so=8-64` |
-| [lcms2](devario-core/lcms2/PKGBUILD) | `2.19.1-2` | `liblcms2.so=2-64` |
+| [freetype2](../devario-core/freetype2/PKGBUILD) | `2.14.3-2` | `libfreetype.so=6-64` |
+| [harfbuzz](../devario-core/harfbuzz/PKGBUILD) | `14.5.1-2` | `libharfbuzz.so=0-64` |
+| [libjpeg-turbo](../devario-core/libjpeg-turbo/PKGBUILD) | `3.2.0-3` | `libjpeg.so=8-64` |
+| [lcms2](../devario-core/lcms2/PKGBUILD) | `2.19.1-2` | `liblcms2.so=2-64` |
 
 HarfBuzz also adds `=0-64` to its existing subset, GObject, raster, vector,
 Cairo, and ICU library provisions; libjpeg-turbo adds `libturbojpeg.so=0-64`.
@@ -785,13 +785,13 @@ carries, read with `readelf -d` on the downloaded package rather than derived fr
 
 | Recipe | Required release | Explicit provision | Gated qemu outputs |
 | --- | --- | --- | --- |
-| [spice](devario-libs/spice/PKGBUILD) | `0.16.0-5` | `libspice-server.so=1-64` | `qemu-audio-spice`, `qemu-chardev-spice`, `qemu-hw-display-qxl`, `qemu-ui-spice-core` |
-| [xdp-tools](devario-utilities/xdp-tools/PKGBUILD) | `1.6.3-3` | `libxdp.so=1-64` (the `libxdp` output) | every `qemu-system-*` |
-| [libcbor](devario-libs/libcbor/PKGBUILD) | `0.14.0-2` | `libcbor.so=0.14-64` | `qemu-system-x86` |
-| [gtk3](devario-core/gtk3/PKGBUILD) | `1:3.24.52-4` | `libgtk-3.so=0-64`, `libgdk-3.so=0-64`, `libgailutil-3.so=0-64` | `qemu-ui-gtk` |
-| [gdk-pixbuf2](devario-core/gdk-pixbuf2/PKGBUILD) | `2.44.8-4` | `libgdk_pixbuf-2.0.so=0-64` | `qemu-ui-gtk` |
-| [vte3](devario-libs/vte3/PKGBUILD) | `0.84.2-4` | `libvte-2.91.so=0-64`, `libvte-2.91-gtk4.so=0-64` | `qemu-ui-gtk` |
-| [brltty](devario-utilities/brltty/PKGBUILD) | `6.9.1-4` | `libbrlapi.so=0.8-64` | `qemu-chardev-baum` |
+| [spice](../devario-libs/spice/PKGBUILD) | `0.16.0-5` | `libspice-server.so=1-64` | `qemu-audio-spice`, `qemu-chardev-spice`, `qemu-hw-display-qxl`, `qemu-ui-spice-core` |
+| [xdp-tools](../devario-utilities/xdp-tools/PKGBUILD) | `1.6.3-3` | `libxdp.so=1-64` (the `libxdp` output) | every `qemu-system-*` |
+| [libcbor](../devario-libs/libcbor/PKGBUILD) | `0.14.0-2` | `libcbor.so=0.14-64` | `qemu-system-x86` |
+| [gtk3](../devario-core/gtk3/PKGBUILD) | `1:3.24.52-4` | `libgtk-3.so=0-64`, `libgdk-3.so=0-64`, `libgailutil-3.so=0-64` | `qemu-ui-gtk` |
+| [gdk-pixbuf2](../devario-core/gdk-pixbuf2/PKGBUILD) | `2.44.8-4` | `libgdk_pixbuf-2.0.so=0-64` | `qemu-ui-gtk` |
+| [vte3](../devario-libs/vte3/PKGBUILD) | `0.84.2-4` | `libvte-2.91.so=0-64`, `libvte-2.91-gtk4.so=0-64` | `qemu-ui-gtk` |
+| [brltty](../devario-utilities/brltty/PKGBUILD) | `6.9.1-4` | `libbrlapi.so=0.8-64` | `qemu-chardev-baum` |
 
 `qemu` itself names all eight pinned forms now, which is what its published archives record,
 so nothing about the running `qemu 11.1.4-1` changes: no rebuild is needed, only the seven
@@ -802,8 +802,8 @@ ship each bumped base's siblings with it: `libxdp` beside `xdp-tools`, `gtk3-dem
 beside `vte3`, `gdk-pixbuf2-docs`, and brltty's six udev, dracut and language-binding outputs.
 
 Two consumers already pinning from this tree follow the same staging as babl before gegl:
-[gegl](devario-libs/gegl/PKGBUILD) `0.4.72-5` names `libgdk_pixbuf-2.0.so=0-64` and
-[gspell](devario-libs/gspell/PKGBUILD) `1.14.6-2` names `libgtk-3.so=0-64`, and the `libxdp`
+[gegl](../devario-libs/gegl/PKGBUILD) `0.4.72-5` names `libgdk_pixbuf-2.0.so=0-64` and
+[gspell](../devario-libs/gspell/PKGBUILD) `1.14.6-2` names `libgtk-3.so=0-64`, and the `libxdp`
 output's own base pins `libpcap.so=1-64` in the same pass. Because every recipe keeps the bare
 provision too, the consumers that still name the unversioned form — `gimp`, `gparted`, `emacs`,
 `libfido2`, `spice-gtk` — stay installable and can be pinned as each of them is next rebuilt.
@@ -853,8 +853,8 @@ providers declare the pinned form beside the bare one, behind an ELF64/SONAME pr
 
 | Recipe | Required release | Explicit provision | Gated consumers |
 | --- | --- | --- | --- |
-| [jasper](devario-core/jasper/PKGBUILD) | `4.2.9-3` | `libjasper.so=7-64` | `gegl` |
-| [poppler](devario-libs/poppler/PKGBUILD) | `26.11.0-2` | `libpoppler-glib.so=8-64` (the `poppler-glib` output) | `gegl`, `gimp` |
+| [jasper](../devario-core/jasper/PKGBUILD) | `4.2.9-3` | `libjasper.so=7-64` | `gegl` |
+| [poppler](../devario-libs/poppler/PKGBUILD) | `26.11.0-2` | `libpoppler-glib.so=8-64` (the `poppler-glib` output) | `gegl`, `gimp` |
 
 Both versions are the SONAMEs the published archives carry, read with `readelf -d` on the
 downloaded packages (`libjasper.so.7`, `libpoppler-glib.so.8`). Only the glib output gains a
@@ -904,8 +904,8 @@ bare provision does not satisfy a versioned depend.
 
 | Recipe | Required release | Explicit provision | Gated consumers |
 | --- | --- | --- | --- |
-| [tdb](devario-libs/tdb/PKGBUILD) | `1.4.15-3` | `libtdb.so=1-64` | `samba`, `ldb`, `smbclient` |
-| [tevent](devario-libs/tevent/PKGBUILD) | `1:0.17.4-2` | `libtevent.so=0-64` | `samba`, `ldb`, `smbclient` |
+| [tdb](../devario-libs/tdb/PKGBUILD) | `1.4.15-3` | `libtdb.so=1-64` | `samba`, `ldb`, `smbclient` |
+| [tevent](../devario-libs/tevent/PKGBUILD) | `1:0.17.4-2` | `libtevent.so=0-64` | `samba`, `ldb`, `smbclient` |
 
 Both values are the SONAMEs the published archives carry, read with `readelf -d` on the
 downloaded packages (`libtdb.so.1`, `libtevent.so.0`). Each recipe declares the pinned form
@@ -945,7 +945,7 @@ not satisfy a versioned depend.
 
 | Recipe | Required release | Explicit provision | Gated consumers |
 | --- | --- | --- | --- |
-| [polkit](devario-core/polkit/PKGBUILD) | `128-2` | `libpolkit-agent-1.so=0-64`, `libpolkit-gobject-1.so=0-64` | `udisks2`, `udisks2-btrfs`, `udisks2-lvm2`, `pcsclite` |
+| [polkit](../devario-core/polkit/PKGBUILD) | `128-2` | `libpolkit-agent-1.so=0-64`, `libpolkit-gobject-1.so=0-64` | `udisks2`, `udisks2-btrfs`, `udisks2-lvm2`, `pcsclite` |
 
 Both values are the SONAMEs the published archive carries, read with `readelf -d` on the
 downloaded package (`libpolkit-agent-1.so.0`, `libpolkit-gobject-1.so.0`). The recipe

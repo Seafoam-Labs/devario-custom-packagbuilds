@@ -14,7 +14,7 @@ Use `shelly build --sync-deps --check` to also run upstream unit tests with
 Qt's offscreen platform and a temporary D-Bus session.
 
 First build and publish the dependency recipes in
-[VORTA-BUILDS.md](../../VORTA-BUILDS.md), refreshing the worker's repository
+[VORTA-BUILDS.md](../../docs/VORTA-BUILDS.md), refreshing the worker's repository
 databases between stages. This checkout includes the four missing direct
 dependencies and their three missing supporting dependencies. Vorta cannot
 build until their package outputs are available in the worker's repositories.

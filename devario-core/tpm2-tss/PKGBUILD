@@ -27,7 +27,7 @@ makedepends=(
   # The --enable-integration block of configure hard-requires the `ss` tool,
   # a TPM simulator binary and uthash.h during build(), not only in check().
   # Shelly's isolated roots do not provision checkdepends, so these must be
-  # makedepends. See ABI-BUILDS.md and the libdicom recipe for precedent.
+  # makedepends. See docs/ABI-BUILDS.md and the libdicom recipe for precedent.
   iproute2
   swtpm
   uthash

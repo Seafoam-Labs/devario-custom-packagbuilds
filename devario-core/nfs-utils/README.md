@@ -19,7 +19,7 @@ directory modes remain 0700 and the state file remains 0644.
 
 The repository databases inspected on 2026-10-02 lack runtime packages
 `rpcbind` and `gssproxy`, and build dependency `rpcsvc-proto`. Supply those
-before building. See the [dependency build guide](../../DEPENDENCY-BUILDS.md)
+before building. See the [dependency build guide](../../docs/DEPENDENCY-BUILDS.md)
 for worker commands and public-key import instructions.
 
 Validation: Bash syntax, makepkg and Shelly metadata, Shelly review, source
