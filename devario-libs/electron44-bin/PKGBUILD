@@ -11,7 +11,7 @@
 # switching an application between the two packages needs no recipe change.
 
 _major=44
-_subver=13.0
+_subver=13.1
 _runtime=electron${_major}
 _ghurl='https://github.com/electron/electron'
 pkgbase=electron44-bin
@@ -68,8 +68,8 @@ source_x86_64=("electron44-chromedriver-${pkgver}-x86_64.zip::${_ghurl}/releases
 noextract=("electron44-chromedriver-${pkgver}-x86_64.zip"
            "${_runtime}-${pkgver}-x86_64.zip")
 sha256sums=('13fcf26193f4417fd5dfbc82a3f24e5c7a1cce82f729f6a73f1b1d3a7b580b34')
-sha256sums_x86_64=('216854e102a94ba0bb8bad5df6d57a14141cb70337be4c8797316eda8ca82ba4'
-            'a47aeab2a1073f082026743aaf76741d58f54a112151217ae1cd7ac23c9eff44')
+sha256sums_x86_64=('1baa0c238b3cdfe1073f7a52145bdb3b6c6bcb233ad7212a31c088b29173e7d8'
+            '1d60e1375d8cc5d388cb7a7bda243f2e63ba2b083dfe14a32bb1de30c31007f5')
 
 prepare() {
   sed "s/@ELECTRON@/${_runtime}/" "${srcdir}/electron-launcher.sh" > "${srcdir}/${_runtime}.sh"
