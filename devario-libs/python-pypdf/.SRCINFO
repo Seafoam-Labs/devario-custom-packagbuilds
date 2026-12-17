@@ -1,6 +1,6 @@
 pkgbase = python-pypdf
 	pkgdesc = Python library for manipulating pages of PDF files
-	pkgver = 7.4.0
+	pkgver = 7.4.1
 	pkgrel = 1
 	url = https://github.com/py-pdf/pypdf
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-pypdf
 	depends = python
 	optdepends = python-cryptography
 	optdepends = python-pillow
-	source = https://github.com/py-pdf/pypdf/archive/refs/tags/7.4.0.tar.gz
-	sha256sums = fb7cd277c18cec218b1a2845f2a9980d250075f3a61f250ce199ca9126481f38
+	source = https://github.com/py-pdf/pypdf/archive/refs/tags/7.4.1.tar.gz
+	sha256sums = 07cff58a2fc019f0233ab6e3cd3c2d4d681857e8e7236a539e9d8b311004fa4a
 
 pkgname = python-pypdf
