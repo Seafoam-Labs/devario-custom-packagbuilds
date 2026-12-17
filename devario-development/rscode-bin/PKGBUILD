@@ -2,8 +2,8 @@
 
 pkgname=rscode-bin
 _pkgname=rscode
-pkgver=1.151.0.1
-pkgrel=2
+pkgver=1.151.0.3
+pkgrel=1
 pkgdesc="Visual Studio Code rebuilt in Rust and GPUI, without Electron (binary release)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rokartur/rscode"
@@ -40,8 +40,8 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/RSCode-${pkgver}-linux-x64.rpm")
 source_aarch64=("${url}/releases/download/v${pkgver}/RSCode-${pkgver}-linux-arm64.rpm")
-sha256sums_x86_64=('59b888c436fbad0fc39292bcd182592a07b307a6b3d71292d4e58b5a7e6d5971')
-sha256sums_aarch64=('78c89359dc278326f20572062e02e1c0eb7af438b80a84e5983c9a2b27cc6563')
+sha256sums_x86_64=('e2b67cff5c1078bf0dc7c9d256eec7fd4fe937a83b2a000523c835987b5d4c4b')
+sha256sums_aarch64=('cb9590790285ae5baea09a8c377f771c981da601773550974e228258ec0d8150')
 
 prepare() {
   # Updates come from pacman: drop the feed so the app does not offer its own
