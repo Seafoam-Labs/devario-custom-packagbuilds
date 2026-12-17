@@ -8,7 +8,7 @@
 pkgbase=lib32-curl
 pkgname=(lib32-curl lib32-libcurl-compat lib32-libcurl-gnutls)
 pkgver=8.24.0
-pkgrel=1
+pkgrel=2
 pkgdesc='command line tool and library for transferring data with URLs (32-bit)'
 arch=('x86_64')
 url='https://curl.se/'
@@ -151,6 +151,9 @@ package_lib32-curl() {
   make -C lib DESTDIR="${pkgdir}" install
   make DESTDIR="${pkgdir}" install-pkgconfigDATA
 
+  # Match makepkg's default !libtool cleanup in Shelly's native builder.
+  rm "${pkgdir}/usr/lib32/libcurl.la"
+
   # license
   install -d "${pkgdir}/usr/share/licenses"
   ln -s curl "${pkgdir}/usr/share/licenses/${pkgname}"
@@ -178,7 +181,7 @@ package_lib32-libcurl-compat() {
   make -C lib DESTDIR="${pkgdir}" install
 
   mv "${pkgdir}"/usr/lib32/libcurl{,-compat}.so.4.8.0
-  rm "${pkgdir}"/usr/lib32/libcurl.{a,so}*
+  rm "${pkgdir}"/usr/lib32/libcurl.{a,la,so}*
   for version in 3 4.0.0 4.1.0 4.2.0 4.3.0 4.4.0 4.5.0 4.6.0 4.7.0; do
     ln -s libcurl-compat.so.4.8.0 "${pkgdir}"/usr/lib32/libcurl.so.${version}
     ln -s libcurl-compat.so.4.8.0 "${pkgdir}"/usr/lib32/libcurl-compat.so.${version}
@@ -212,7 +215,7 @@ package_lib32-libcurl-gnutls() {
   make -C lib DESTDIR="${pkgdir}" install
 
   mv "${pkgdir}"/usr/lib32/libcurl{,-gnutls}.so.4.8.0
-  rm "${pkgdir}"/usr/lib32/libcurl.{a,so}*
+  rm "${pkgdir}"/usr/lib32/libcurl.{a,la,so}*
   ln -s libcurl-gnutls.so.4 "${pkgdir}"/usr/lib32/libcurl-gnutls.so
   for version in 3 4 4.0.0 4.1.0 4.2.0 4.3.0 4.4.0 4.5.0 4.6.0 4.7.0; do
     ln -s libcurl-gnutls.so.4.8.0 "${pkgdir}"/usr/lib32/libcurl-gnutls.so.${version}
