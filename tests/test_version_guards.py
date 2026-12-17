@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Exercise the vercmp-free version guards in build-time check() functions."""
+"""Exercise the vercmp-free version guards in build-time functions."""
 
 import re
 import subprocess
@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEM_LIBS = Path("/usr/share/containers/container-libs.version")
 HERMES = ROOT / "devario-productivity/hermes-agent/PKGBUILD"
+RSCODE = ROOT / "devario-development/rscode/PKGBUILD"
 
 
 def bash(code, *args, cwd=None):
@@ -99,3 +100,31 @@ def test_guard_trips_only_when_pin_is_newer(pin, minimum, trips):
     assert result.stderr == ""
     if trips:
         assert "raise _uvmin" in result.stdout
+
+
+# The rscode Rust guard must order versions numerically, not lexicographically.
+@pytest.mark.parametrize(
+    ("rustver", "trips"),
+    [
+        ("1.100.0", False),  # equal minimum is allowed
+        ("1.101.0", False),
+        ("1.99.0", True),
+        ("1.9.0", True),  # 9 < 100 numerically, though lexically newer
+        ("1.100.1", False),
+        ("2.0.0", False),
+    ],
+)
+def test_rscode_guard_trips_only_when_toolchain_is_older(rustver, trips):
+    match = re.search(
+        r'^  if \[ "\$\(printf.*?^  fi$',
+        RSCODE.read_text(encoding="utf-8"),
+        re.MULTILINE | re.DOTALL,
+    )
+    assert match is not None, "rust guard not found in rscode PKGBUILD"
+    code = "_rustver=$1; _rustc=$1; guard() {\n" + match.group(0) + "\n}; guard"
+    result = bash(code, rustver)
+    assert result.returncode == (1 if trips else 0), result.stdout + result.stderr
+    if trips:
+        assert "needs Rust >= 1.100.0" in result.stderr
+    else:
+        assert result.stderr == ""

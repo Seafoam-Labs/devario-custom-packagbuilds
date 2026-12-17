@@ -117,9 +117,12 @@ _setup_env() {
 prepare() {
   _setup_env
 
-  local _rustc
+  local _rustc _rustver
   _rustc=$(cd "${srcdir}/rscode/native" && rustc --version | cut -d' ' -f2)
-  if (( $(vercmp "${_rustc%%-*}" 1.100.0) < 0 )); then
+  _rustver=${_rustc%%-*}
+  # sort -V replaces vercmp, which Shelly does not ship: trip only when the
+  # toolchain is strictly older than 1.100.0.
+  if [ "$(printf '%s\n%s\n' "${_rustver}" 1.100.0 | sort -V | tail -n1)" != "${_rustver}" ]; then
     echo "rscode needs Rust >= 1.100.0, found ${_rustc}" >&2
     return 1
   fi
