@@ -4,8 +4,8 @@
 # Contributor: Martin Sandsmark <martin.sandsmark@kde.org>
 
 pkgname=movit
-pkgver=1.7.2
-pkgrel=2
+pkgver=1.7.3
+pkgrel=1
 pkgdesc="The modern video toolkit"
 arch=('x86_64')
 url="https://movit.sesse.net/"
@@ -20,15 +20,15 @@ depends=(
 )
 makedepends=(
   'gtest'
-  'sdl2'
+  'sdl3'
 )
 checkdepends=('xorg-server-xvfb')
 source=(
   "https://movit.sesse.net/$pkgname-$pkgver.tar.gz"
   "$pkgname-use-system-gtest.patch"
 )
-b2sums=('aca6aa9df52e99b9ce3472a6d7e9d7983624d1da4afad69e222294843be50631d96f07fa2f180d4085046d3ad31a21a4eefd71e65873cef2e0508e349b5fc309'
-        '41ac1518909287c74940429ac2a5ced160fb3315b805988097a4ab152bbd56f780297b721e1501b4434a4d6c963bac6d5ebe0b7e3d48186ff5b326803fe6d254')
+b2sums=('82b5c2365c6289c827d4e32965b28c0dda9c2498cc1cbf204c2f6a1b45589da5b46488bcd03a788bcd04a019b3539b15d7d1996e50ab2ddd2862b34759545f23'
+            'f9bfcdb042167d974a02267a0e14f41a62ef8e65937bffed4e2eb9ce917434cd17581c83a25cab3b1a4034d72e0e982a46611802eb8cc3c3b7352c95dc965d08')
 
 prepare() {
   cd $pkgname-$pkgver
