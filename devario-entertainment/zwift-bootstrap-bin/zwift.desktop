@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: 0BSD
+# SPDX-FileCopyrightText: Devario maintainers
+[Desktop Entry]
+Type=Application
+Name=Zwift
+Comment=Update and start Zwift with Wine
+Exec=zwift-start
+Icon=zwift-bootstrap
+Terminal=false
+Categories=Game;Sports;
+StartupWMClass=zwiftapp.exe
+Actions=InstallUpdate;
+
+[Desktop Action InstallUpdate]
+Name=Install/Update Zwift
+Exec=zwift-bootstrap install --window

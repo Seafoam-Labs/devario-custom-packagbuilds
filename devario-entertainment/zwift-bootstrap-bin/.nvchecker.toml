@@ -1,0 +1,5 @@
+[zwift-bootstrap-bin]
+source = 'github'
+github = 'bpauli/zwift-bootstrap'
+use_max_tag = true
+prefix = 'v'

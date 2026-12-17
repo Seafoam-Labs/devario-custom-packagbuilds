@@ -1,0 +1,47 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+# SPDX-FileCopyrightText: Devario maintainers
+#
+# Install or update the game files, then start Zwift. Used by zwift.desktop.
+# The Wine prefix is provisioned on first start, so no manual wineboot or
+# winecfg step is needed. The install/update/launch flow follows upstream's
+# contrib/zwift-start (Apache-2.0 OR MIT).
+
+set -u
+
+: "${WINEPREFIX:=${XDG_DATA_HOME:-$HOME/.local/share}/zwift-wine}"
+export WINEPREFIX
+
+if [ ! -f "$WINEPREFIX/system.reg" ]; then
+    # wine-gecko and wine-mono are packaged, so wineboot runs without prompts.
+    if ! wineboot -i ||
+        ! wine reg add 'HKCU\Software\Wine' /v Version /t REG_SZ /d win10 /f; then
+        notify-send -a Zwift 'Zwift setup failed' \
+            "Could not create the Wine prefix at $WINEPREFIX."
+        exit 1
+    fi
+fi
+
+# Intel's Vulkan driver only exposes H.264 decode (video routes) with this.
+if [ -z "${ANV_VIDEO_DECODE:-}" ]; then
+    for _vendor in /sys/class/drm/card*/device/vendor; do
+        _id=''
+        read -r _id < "$_vendor" 2>/dev/null || continue
+        if [ "$_id" = '0x8086' ]; then
+            export ANV_VIDEO_DECODE=1
+            break
+        fi
+    done
+fi
+
+# `install`, not `update`: `update` refuses an empty install dir. On an
+# existing install, `install` updates it. Exit code 130: the user cancelled
+# in the progress window.
+_rc=0
+zwift-bootstrap install --window || _rc=$?
+case $_rc in
+    0) ;;
+    130) exit 0 ;;
+    *) notify-send -a Zwift 'Zwift update failed' 'Starting the installed version.' ;;
+esac
+exec zwift-bootstrap launch "$@"

@@ -1,21 +1,30 @@
 # Target: Ryzen 9 9950X3D (Zen 5) and GeForce RTX 5090 (sm_120).
 pkgname=basalt-native
-pkgver=0.4.1
+pkgver=0.8.0
 pkgrel=1
-pkgdesc='Local Qwen inference engine optimized for Zen 5 and NVIDIA Blackwell'
+pkgdesc='Local MoE inference engine optimized for Zen 5 and NVIDIA Blackwell'
 arch=('x86_64')
 url='https://github.com/jesdga95/basalt'
 license=('MIT' 'OFL-1.1')
-depends=('glibc' 'libgcc' 'libstdc++' 'cuda>=13.4' 'nvidia-utils'
-         'python>=3.10' 'python-jinja' 'python-markupsafe' 'python-regex'
-         'python-pillow' 'python-psutil' 'python-pypdf')
+# 0.8.0: cudart is linked statically; cuBLAS/cuBLASLt load on first use from the toolkit
+# (libcublas.so.13), so the CUDA package stays a runtime dependency. nvcc >= 13.0 (the release
+# archives' CUDA_VERSION) is the configure floor. The server runs on system python3 >= 3.12:
+# with no <root>/.venv, python_interpreter() falls back to PATH (src/platform/system.cpp).
+# numpy/yaml/tqdm moved from checkdepends to depends: the server and gguf-py import them.
+depends=('glibc' 'libgcc' 'libstdc++' 'cuda>=13.0' 'nvidia-utils'
+         'python>=3.12' 'python-jinja' 'python-markupsafe' 'python-regex'
+         'python-pillow' 'python-psutil' 'python-pypdf'
+         'python-numpy' 'python-yaml' 'python-tqdm')
 makedepends=('cmake>=3.24' 'ninja' 'gcc>=14')
-checkdepends=('python-numpy' 'python-yaml' 'python-tqdm')
+# 0.8.0 runs the server tests with pytest; the unittest discover of <= 0.4.x no longer
+# collects them. uv.lock's test group also names safetensors, but only tools/quality_suite
+# imports it, which check() does not run (and no standard package provides it).
+checkdepends=('python-pytest' 'python-pytest-xdist')
 provides=("basalt=$pkgver")
 conflicts=('basalt' 'basalt-git')
 options=('!lto')
 source=("basalt-$pkgver.tar.gz::https://codeload.github.com/jesdga95/basalt/tar.gz/refs/tags/v$pkgver")
-sha256sums=('d30db0b40f34ed130fd27d9b0cef11ec6bcb890edb755b4b616f7431216f0679')
+sha256sums=('efcfdbdc8ce9bd59d93c1d3f9619c2d4af4f9621b66d009af56def74680f6799')
 
 # 0.3.2 dropped the build-time source path (BASALT_SOURCE_DIR). install_root() is now the directory
 # above the executable's own, resolved through /proc/self/exe, and the start refuses to load weights
@@ -33,13 +42,15 @@ prepare() {
     return 1
   }
 
-  # basalt-bench and basalt-probe must drive the installed engine, not the build tree.
+  # basalt-bench must drive the installed engine, not the build tree. 0.8.0 moved these compile
+  # definitions from CMakeLists.txt into cmake/programs.cmake (same strings). basalt-probe was
+  # removed upstream (announced 0.7.3); basalt-device now ships to bin/ beside the bench.
   sed -i \
     -e 's|BASALT_BENCH_ENGINE="$<TARGET_FILE:basalt>"|BASALT_BENCH_ENGINE="/usr/lib/basalt/bin/basalt"|g' \
-    -e 's|BASALT_BENCH_DEVICE="$<TARGET_FILE:basalt-device>"|BASALT_BENCH_DEVICE="/usr/bin/basalt-device"|' \
+    -e 's|BASALT_BENCH_DEVICE="$<TARGET_FILE:basalt-device>"|BASALT_BENCH_DEVICE="/usr/lib/basalt/bin/basalt-device"|' \
     -e 's|BASALT_BENCH_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/data/bench"|BASALT_BENCH_FIXTURES="/usr/lib/basalt/data/bench"|g' \
     -e 's|BASALT_BENCH_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"|BASALT_BENCH_SOURCE_DIR="/usr/lib/basalt"|' \
-    CMakeLists.txt
+    cmake/programs.cmake
 
   # The global -march=znver5 leaves AVX-512 on in the "AVX2" TUs (-mavx2 does not disable it), and
   # GCC 16 then rounds the NVFP4 row kernels' float epilogue differently from ggml's AVX2 vec_dot:
@@ -47,22 +58,29 @@ prepare() {
   sed -i 's|set(_isa_avx2_flags "-mavx2;-mfma;-mf16c")|set(_isa_avx2_flags "-mavx2;-mfma;-mf16c;-mno-avx512f")|' CMakeLists.txt
 
   # ggml's nearest_int needs a separately rounded multiply before its magic-number
-  # addition. FMA contraction changes Q8_K codes at rounding boundaries.
-  cat >> CMakeLists.txt <<'EOF'
+  # addition. FMA contraction changes Q8_K codes at rounding boundaries. Upstream sets
+  # -ffp-contract=off globally only on Arm64 (cmake/arm64.cmake); x86 still needs it per-source.
+  cat >> CMakeLists.txt <<'PATCH'
 
 set_property(SOURCE src/kernels/cpu/ggml/ggml_quants.c APPEND PROPERTY
              COMPILE_OPTIONS -ffp-contract=off)
-EOF
+PATCH
 
   # An archive has no Git metadata; do not stamp the packaging repository's HEAD.
   # Mark the release as modified because its runtime paths have been patched.
-  # d3b7574296 is the commit v0.4.1 points at.
-  cat > cmake/git_stamp.cmake <<'EOF'
-file(WRITE "${OUT}" "#define BASALT_BENCH_GIT \"d3b7574296\"\n#define BASALT_BENCH_DIRTY 1\n")
-EOF
+  # bb70ebecd4 is the commit v0.8.0 points at. Since 0.8.0 the stamp also feeds the
+  # engine's INFO commit= line (serve_shared), not only the bench.
+  cat > cmake/git_stamp.cmake <<'PATCH'
+file(WRITE "${OUT}" "#define BASALT_BENCH_GIT \"bb70ebecd4\"\n#define BASALT_BENCH_DIRTY 1\n")
+PATCH
 }
 
 build() {
+  # BASALT_PYTHON_ENV=OFF: the python_env target would run `uv sync --locked` (downloading uv
+  # itself when absent) and build a source-tree .venv with absolute paths that cannot be packaged.
+  # The server falls back to the system python3, whose packages depends() names.
+  # BASALT_MODELS defaults to all (Flash-Next/Qwen4, DeepSeek-V4.1, ERNIE-5.5, ...); narrow it
+  # with -DBASALT_MODELS="qwen4exp;deepseek41;ernie55" to cut most of the DeepSeek compile time.
   cmake -S "$srcdir/basalt-$pkgver" -B "$srcdir/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
@@ -78,6 +96,7 @@ build() {
     -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS}" \
     -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
     -DCMAKE_INSTALL_RPATH=/opt/cuda/lib64 \
+    -DBASALT_PYTHON_ENV=OFF \
     -DBUILD_TESTING=ON
   cmake --build "$srcdir/build"
 }
@@ -86,7 +105,7 @@ check() {
   # CPU tests use synthetic fixtures; model packs and a working GPU are optional.
   ctest --test-dir "$srcdir/build" -L cpu --output-on-failure
   cd "$srcdir/basalt-$pkgver"
-  PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s serve/tests -t .
+  PYTHONDONTWRITEBYTECODE=1 python -m pytest serve/tests -q
 }
 
 package() {
@@ -96,16 +115,13 @@ package() {
 
   # The engine resolves data/, serve/ and an optional .venv against the directory above the real
   # executable, so the binaries live in the private root; /proc/self/exe resolves the symlink and
-  # install_root() comes out as /usr/lib/basalt.
+  # install_root() comes out as /usr/lib/basalt. 0.8.0 ships all four programs to <source>/bin
+  # (basalt_ship_to_bin), including basalt-device, which the bench now expects beside it.
   local binary file
-  for binary in basalt basalt-bench basalt-probe basalt-vision; do
+  for binary in basalt basalt-bench basalt-vision basalt-device; do
     install -m755 "bin/$binary" "$pkgdir$_root/bin/$binary"
     ln -s "$_root/bin/$binary" "$pkgdir/usr/bin/$binary"
   done
-
-  # basalt-device is named only by basalt-bench's compile-time BASALT_BENCH_DEVICE and reads no
-  # runtime tree, so it stays a plain /usr/bin executable.
-  install -m755 "$srcdir/build/basalt-device" "$pkgdir/usr/bin/basalt-device"
 
   # Keep the server's private imports, web UI, expert profiles and bench fixtures together.
   cp -r serve data "$pkgdir$_root/"

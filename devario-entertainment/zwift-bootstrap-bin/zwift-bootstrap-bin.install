@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: 0BSD
+# SPDX-FileCopyrightText: Devario maintainers
+#
+# The Bluetooth LE helper needs cap_net_admin to request a fast connection
+# interval; without it sensors still work but connect slowly. Applied at
+# install time because unprivileged builds cannot store capabilities in the
+# archive. Do not install this package with --noscriptlet.
+
+post_install() {
+  if /usr/bin/setcap cap_net_admin+ep usr/bin/zwift-bootstrap-ble; then
+    /usr/bin/setcap -v cap_net_admin+ep usr/bin/zwift-bootstrap-ble || return 1
+  else
+    printf '%s\n' 'zwift-bootstrap: setcap failed; Bluetooth LE sensors connect at their preferred interval (slow). Fix with: sudo setcap cap_net_admin+ep /usr/bin/zwift-bootstrap-ble' >&2
+  fi
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  /usr/bin/setcap -r usr/bin/zwift-bootstrap-ble 2>/dev/null || :
+}

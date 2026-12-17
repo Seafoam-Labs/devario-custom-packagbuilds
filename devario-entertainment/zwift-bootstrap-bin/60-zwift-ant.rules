@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: 0BSD
+# SPDX-FileCopyrightText: Devario maintainers
+#
+# Dynastream ANT+ USB sticks (ANT USBStick2 and compatibles): give the
+# logged-in user access to the serial device without group membership.
+# zwift-bootstrap bridges the game's ANT+ traffic through that device.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0fcf", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0fcf", TAG+="uaccess"

@@ -1,0 +1,22 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".SRCINFO",
+    ".nvchecker.toml",
+    "DEVARIO-UPSTREAM.json",
+    "PKGBUILD",
+]
+SPDX-FileCopyrightText = "AUR contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "60-zwift-ant.rules",
+    "README.md",
+    "zwift-bootstrap-bin.install",
+    "zwift-start",
+    "zwift.desktop",
+]
+SPDX-FileCopyrightText = "Devario maintainers"
+SPDX-License-Identifier = "0BSD"

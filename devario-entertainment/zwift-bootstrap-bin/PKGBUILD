@@ -1,0 +1,67 @@
+# Adapted for Devario from the AUR zwift-bootstrap-bin recipe; see
+# DEVARIO-UPSTREAM.json. Local changes: hard runtime dependencies for Wine,
+# the login window and H.264 video routes; a zwift-start wrapper that
+# provisions the Wine prefix on first start; install-time capabilities for
+# the Bluetooth LE helper; and a udev rule for ANT+ sticks.
+# Maintainer: Burkhard Pauli <burkhard at pauli dot tech>
+
+pkgname=zwift-bootstrap-bin
+pkgver=0.7.1
+pkgrel=1
+pkgdesc='Unofficial native Linux launcher for Zwift that installs, updates and starts the game with Wine'
+arch=('x86_64')
+url='https://github.com/bpauli/zwift-bootstrap'
+license=('Apache-2.0 OR MIT')
+depends=(
+  'dbus'
+  'gcc-libs'
+  'glibc'
+  'gst-libav'
+  'gst-plugins-bad'
+  'gtk3'
+  'hicolor-icon-theme'
+  'libcap'
+  'libnotify'
+  'webkit2gtk-4.1'
+  'wine'
+  'wine-gecko'
+  'wine-mono'
+)
+optdepends=(
+  'bluez: Bluetooth LE sensors and trainers'
+  'vulkan-radeon: H.264 video decode for video routes on AMD GPUs'
+  'vulkan-intel: H.264 video decode for video routes on Intel GPUs'
+  'nvidia-utils: H.264 video decode for video routes on NVIDIA GPUs'
+  'gamemode: game performance tuning'
+  'mangohud: Vulkan/OpenGL overlay'
+)
+provides=('zwift-bootstrap')
+conflicts=('zwift-bootstrap')
+install=zwift-bootstrap-bin.install
+options=('!strip')
+source=("$url/releases/download/v$pkgver/zwift-bootstrap_${pkgver}_linux_amd64.tar.gz"
+        'zwift-start'
+        'zwift.desktop'
+        '60-zwift-ant.rules')
+sha512sums=('34e0753f3f9866b18c36e695491d1a0f4bd6bd7bb6364aecec97f0a1318105ac45884683617b289866203761dce8695185acec78efb6a053425e08906b324625'
+            '73a02d1edd832102f0b67e726c528dff74d8c485df2171dd0a05b4a52a13471ba7b64e3ee39521c377dc44bdcb11503286a91eefaba5eee893d3a7aef87b2477'
+            '93d01f3947a7f8572cf89e28b2cdf0f340a71df7a007b7bb3784bb24236604732c6e4f71f504a2a23c48118539aabeb57dc6cce14e428b6b65309c22aa6ae01a'
+            '22d95666d627d3e58a027781b86f6f4800db73f40f757e32b767bea4f97083898b26d7cff8c0d067d515fafd9a8e21909d28b8a5fd90c93cf679e39f7f4d2a0a')
+b2sums=('c9ad55f0d330d3e7c89fc8f08abc07b1293653370df77f1cdeb2379ccdc71dc1e4fe8966274e784a5b527ad6577faaa73dcacc0307be287d3c555afc3bfa7b87'
+            '757e34b68b00f50ea91c491b34db79d9fcd552fd4290ffb69d34b4ef63616e7a5a289b387f397c2a60bbaf58d4a5ce4213bb747c0647d4656cb622e3f9cd3717'
+            '1b425bde24747939b23044d73bd7475b3c478e0f75732857b4008d9d5f8ba1a9f29e8c8903384ec4fae7be80ee694ced6ba41d2131c5805b240159b698fdcb9c'
+            '65ec288dd481d3c2189e4f5fd12d3aa291cc9a60b970151f9427e7d08aa6cb64dc368486047fdd3ad1d00e3688b8e484ad3da9c213af8f93df5082125c1f8ba4')
+
+package() {
+  install -Dm755 zwift-bootstrap "$pkgdir/usr/bin/zwift-bootstrap"
+  install -Dm755 zwift-bootstrap-ble "$pkgdir/usr/bin/zwift-bootstrap-ble"
+  install -Dm755 zwift-bootstrap-login "$pkgdir/usr/bin/zwift-bootstrap-login"
+  install -Dm755 "$srcdir/zwift-start" "$pkgdir/usr/bin/zwift-start"
+  install -Dm644 "$srcdir/zwift.desktop" "$pkgdir/usr/share/applications/zwift.desktop"
+  install -Dm644 contrib/zwift.png "$pkgdir/usr/share/icons/hicolor/192x192/apps/zwift-bootstrap.png"
+  install -Dm644 "$srcdir/60-zwift-ant.rules" "$pkgdir/usr/lib/udev/rules.d/60-zwift-ant.rules"
+  install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+}
+
+# vim: ts=2 sw=2 et:

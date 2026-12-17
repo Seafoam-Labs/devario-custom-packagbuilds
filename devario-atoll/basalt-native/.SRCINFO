@@ -1,34 +1,36 @@
 pkgbase = basalt-native
-	pkgdesc = Local Qwen inference engine optimized for Zen 5 and NVIDIA Blackwell
-	pkgver = 0.4.1
+	pkgdesc = Local MoE inference engine optimized for Zen 5 and NVIDIA Blackwell
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/jesdga95/basalt
 	arch = x86_64
 	license = MIT
 	license = OFL-1.1
-	checkdepends = python-numpy
-	checkdepends = python-yaml
-	checkdepends = python-tqdm
+	checkdepends = python-pytest
+	checkdepends = python-pytest-xdist
 	makedepends = cmake>=3.24
 	makedepends = ninja
 	makedepends = gcc>=14
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	depends = cuda>=13.4
+	depends = cuda>=13.0
 	depends = nvidia-utils
-	depends = python>=3.10
+	depends = python>=3.12
 	depends = python-jinja
 	depends = python-markupsafe
 	depends = python-regex
 	depends = python-pillow
 	depends = python-psutil
 	depends = python-pypdf
-	provides = basalt=0.4.1
+	depends = python-numpy
+	depends = python-yaml
+	depends = python-tqdm
+	provides = basalt=0.8.0
 	conflicts = basalt
 	conflicts = basalt-git
 	options = !lto
-	source = basalt-0.4.1.tar.gz::https://codeload.github.com/jesdga95/basalt/tar.gz/refs/tags/v0.4.1
-	sha256sums = d30db0b40f34ed130fd27d9b0cef11ec6bcb890edb755b4b616f7431216f0679
+	source = basalt-0.8.0.tar.gz::https://codeload.github.com/jesdga95/basalt/tar.gz/refs/tags/v0.8.0
+	sha256sums = efcfdbdc8ce9bd59d93c1d3f9619c2d4af4f9621b66d009af56def74680f6799
 
 pkgname = basalt-native
