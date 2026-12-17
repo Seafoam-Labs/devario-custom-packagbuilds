@@ -2,7 +2,7 @@
 # Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
 
 pkgname=opencode
-pkgver=2.5.1
+pkgver=2.6.2
 pkgrel=1
 pkgdesc='The open source coding agent'
 arch=('x86_64')
@@ -39,7 +39,9 @@ prepare() {
 
 build() {
   cd "$srcdir/$pkgname/packages/cli"
-  OPENCODE_VERSION="$pkgver" OPENCODE_TARGET="${_target#opencode-}" bun run ./script/build.ts --skip-install
+  # The embedded web UI needs the desktop app's Rust/wasm toolchain; this is a CLI-only package.
+  OPENCODE_VERSION="$pkgver" OPENCODE_TARGET="${_target#opencode-}" \
+    bun run ./script/build.ts --skip-install --skip-web-ui
 
   # Generate these before packaging so a failed command cannot be hidden by a pipe.
   local binary="dist/${_target/opencode/cli}/bin/opencode"
@@ -50,7 +52,7 @@ build() {
 check() {
   cd "$srcdir/$pkgname/packages/cli"
   local binary="dist/${_target/opencode/cli}/bin/opencode"
-  [[ $("$binary" --version) == "$pkgver" ]]
+  "$binary" --version | grep -Fxq "opencode v$pkgver"
   test -s "$srcdir/opencode.bash"
   test -s "$srcdir/opencode.zsh"
 }
