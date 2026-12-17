@@ -6,8 +6,8 @@ Each stage below lists every package by name, with its build recipe and bootstra
 
 ## Follow this sequence
 
-1. Start with a working Devario builder and the published dependency packages recorded in `repository-snapshot.json`. This is an expansion of that repository, not a build from an empty system.
-2. Read `bootstrap-order.txt`. Make the required seed packages available to the isolated builder before starting each flagged group. An installed host tool alone does not satisfy a dependency inside an isolated root.
+1. Start with a working Devario builder and the published dependency packages recorded in the saved repository snapshot (`repository-snapshot.json`, not retained in this repository). This is an expansion of that repository, not a build from an empty system.
+2. Check the seed requirements: the `Cycle GNNN` labels in the stage tables and the [Bootstrap requirements](#bootstrap-requirements) section cover all 25 seed groups. The companion `bootstrap-order.txt` is not retained in this repository (see [Files to use](#files-to-use)). Make the required seed packages available to the isolated builder before starting each flagged group. An installed host tool alone does not satisfy a dependency inside an isolated root.
 3. Build **stage 01**, then **02**, continuing through **28**. Independent groups within a stage may run in parallel in separate roots. The group numbers preserve the earlier manifest identifiers; follow stage order in this plan.
 4. Publish completed dependency packages to the builder repository and refresh its metadata before provisioning dependent groups. For a cyclic group, retain its working seeds until all replacement packages have been built and the group can be published together.
 5. Use `--no-check` for this queue. Build split recipes once and publish their outputs; install only compatible alternatives in each root. Test-only and optional dependency expansions are separate.
@@ -18,7 +18,7 @@ If a bootstrap group cannot be provisioned, stop that group and its dependents. 
 
 **1330 package outputs from 909 recipes.** Every package is listed individually below. Rows sharing a recipe are split outputs: **build that recipe once**, then publish its outputs. The scope remains 897 new recipes plus 12 reused existing recipes.
 
-Work through stages 01–28. Publish dependencies and refresh the builder repository before the next stage. Independent groups within a stage can build in parallel. A bootstrap label means the group needs seed packages before it can build; see `bootstrap-order.txt`.
+Work through stages 01–28. Publish dependencies and refresh the builder repository before the next stage. Independent groups within a stage can build in parallel. A bootstrap label means the group needs seed packages before it can build; see [Bootstrap requirements](#bootstrap-requirements).
 
 Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#stage-04) · [05](#stage-05) · [06](#stage-06) · [07](#stage-07) · [08](#stage-08) · [09](#stage-09) · [10](#stage-10) · [11](#stage-11) · [12](#stage-12) · [13](#stage-13) · [14](#stage-14) · [15](#stage-15) · [16](#stage-16) · [17](#stage-17) · [18](#stage-18) · [19](#stage-19) · [20](#stage-20) · [21](#stage-21) · [22](#stage-22) · [23](#stage-23) · [24](#stage-24) · [25](#stage-25) · [26](#stage-26) · [27](#stage-27) · [28](#stage-28)
 
