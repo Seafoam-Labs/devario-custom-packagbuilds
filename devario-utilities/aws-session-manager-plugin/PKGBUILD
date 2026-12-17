@@ -6,7 +6,7 @@
 # and install under /usr rather than /usr/local.
 
 pkgname=aws-session-manager-plugin
-pkgver=1.2.896.0
+pkgver=1.2.936.0
 pkgrel=1
 pkgdesc='Session Manager plugin for the AWS CLI'
 arch=('x86_64')
@@ -22,7 +22,7 @@ _srcdir="session-manager-plugin-$pkgver"
 _import='github.com/aws/session-manager-plugin'
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('c44bcbd15736a63d513cc1c1d967f67641bd43bd9bc59f22f4c0e4af222b2afa')
+sha256sums=('f0e677bc0d84e049dfe0c278964b48c22d3246e3e80984a5eca933ccb148f227')
 
 prepare() {
   cd "$_srcdir"
