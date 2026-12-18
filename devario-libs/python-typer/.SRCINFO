@@ -1,6 +1,6 @@
 pkgbase = python-typer
 	pkgdesc = Build great CLIs. Easy to code. Based on Python type hints
-	pkgver = 0.29.4
+	pkgver = 0.29.5
 	pkgrel = 1
 	url = https://typer.tiangolo.com/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-typer
 	depends = python-rich>=13.8.0
 	depends = python-shellingham>=1.3.0
 	depends = python-annotated-doc>=0.0.2
-	source = python-typer-0.29.4.tar.gz::https://github.com/tiangolo/typer/archive/refs/tags/0.29.4.tar.gz
-	sha512sums = b05c0fa1aac0f775aa8d1fac986dbeb5ec6e5a47c08d7f1362a5cdd1c8d7fb647c779febc73d0735e96ed55e9d64a11f4ba0d79bb561cdb6632f5bb081527ebb
+	source = python-typer-0.29.5.tar.gz::https://github.com/tiangolo/typer/archive/refs/tags/0.29.5.tar.gz
+	sha512sums = 7f995a7344d28b2a1231551f93ed8ccf44b7aea6fb33d19750a859d8d140927258df880a47dc9b9aadf85872a31d19c759b188e68b1ef7b9d00f60c7c2004ae0
 
 pkgname = python-typer
