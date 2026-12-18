@@ -1,6 +1,6 @@
 pkgbase = faugus-launcher
 	pkgdesc = A simple and lightweight app for running Windows games using UMU-Launcher
-	pkgver = 2.6.5
+	pkgver = 2.6.6
 	pkgrel = 1
 	url = https://github.com/Faugus/faugus-launcher
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = faugus-launcher
 	depends = libmanette
 	provides = faugus-launcher
 	conflicts = faugus-launcher
-	source = https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.6.5.tar.gz
-	sha256sums = 6f594c98f23f95166a8c1bb3c28be7908fa414daa4b2727ff05563407a1548a9
+	source = https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.6.6.tar.gz
+	sha256sums = f8bc864a54d52475def62419d6dc7509c0808d32a936878852dc0c44d2f7d939
 
 pkgname = faugus-launcher
