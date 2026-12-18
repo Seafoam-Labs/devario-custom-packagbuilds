@@ -1,6 +1,6 @@
 pkgbase = python-docutils
 	pkgdesc = Set of tools for processing plaintext docs into formats such as HTML, XML, or LaTeX
-	pkgver = 0.23.1
+	pkgver = 0.23.2
 	pkgrel = 1
 	epoch = 1
 	url = http://docutils.sourceforge.net
@@ -14,7 +14,7 @@ pkgbase = python-docutils
 	optdepends = python-myst-parser: to parse input in "Markdown" (CommonMark) format
 	optdepends = python-pillow: for some image manipulation operations
 	optdepends = python-pygments: for syntax highlighting of code directives and roles
-	source = https://files.pythonhosted.org/packages/source/d/docutils/docutils-0.23.1.tar.gz
-	b2sums = b55fa0f9452bbb03dac00ecc6182e799a97cde7ef8cd7bf1e3d23899a4b6cc7e1173f0f8b5054457714d797be42031dc2d05564660f585b86e6abebe25cabeb8
+	source = https://files.pythonhosted.org/packages/source/d/docutils/docutils-0.23.2.tar.gz
+	b2sums = da9faccc8dcc86ce1b0a3836ab85a300dc148ca23b3d5dac6f6b9ee70f7e0186b2aba0253f0326c39f74dd614fbbb6b83191b9b9f8a06248794f7ecb10357236
 
 pkgname = python-docutils
