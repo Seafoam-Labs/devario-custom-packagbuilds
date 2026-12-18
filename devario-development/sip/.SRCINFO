@@ -1,6 +1,6 @@
 pkgbase = sip
 	pkgdesc = A tool that makes it easy to create Python bindings for C and C++ libraries
-	pkgver = 6.17.3
+	pkgver = 6.17.4
 	pkgrel = 1
 	url = https://www.riverbankcomputing.com/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = sip
 	depends = python>=3.10
 	depends = python-packaging>=24.2
 	depends = python-setuptools>=75.8.1
-	source = git+https://github.com/Python-SIP/sip#tag=6.17.3
-	sha256sums = 08fcd9270cc9b75e60d89d2ff03beb5edd963d8457642b7fd98e1f7239d23cc3
+	source = git+https://github.com/Python-SIP/sip#tag=6.17.4
+	sha256sums = 471e57b317a12ebdfd02bfa3b3cb279a6bc220c2063239fe0442c50fbe730bdc
 
 pkgname = sip
