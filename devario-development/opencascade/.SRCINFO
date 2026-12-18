@@ -1,7 +1,7 @@
 pkgbase = opencascade
 	pkgdesc = SDK intended for development of applications dealing with 3D CAD data
-	pkgver = 7.9.3
-	pkgrel = 5
+	pkgver = 8.0.2
+	pkgrel = 1
 	epoch = 1
 	url = https://www.opencascade.org
 	arch = x86_64
@@ -24,14 +24,14 @@ pkgbase = opencascade
 	depends = tcl
 	depends = tk
 	depends = vtk
-	source = opencascade::git+https://github.com/Open-Cascade-SAS/OCCT.git#tag=V7_9_3
+	source = opencascade::git+https://github.com/Open-Cascade-SAS/OCCT.git#tag=V8_0_2
 	source = vtk-9.7-x11-macros.patch
 	source = opencascade.sh
-	sha512sums = 8f87d0ecf7fe448ebd85cf2f6dce900f168e45ee0af30e6d03029c7a53a565307a958c5032c7d563a973c7410612f077b36dfbece89c165ea34eabccce2ca707
-	sha512sums = b3d43c364ac4a3fbaeb19772351ba776c087163f694610cc5356ab3d4fc645242d4d5dacb310bc2759dc4fdf0001a89ce75c2633bfe1ad73e952c7e9c24e01f0
+	sha512sums = ee928d2bd5a9a1c74fd64f8012f9142b539d0d363df91be263c01a3ac8cf6ad42df48a2eb866148f1312300a0e7733a2f4d13b5f8a53fc9737ff7e8c30d493b6
+	sha512sums = 50efc22d44e8abdbb97649949837c35320e5040a2eae1f72bc65e77dc307dbae5734d96cdf294ac27a015a12657c54efa7b8e385b4213290e75a3adfb1eb28bf
 	sha512sums = a7516028e55fd303dc1cfb61b75c9cb209d431d854b4d1c58f9c19df8ecee9d79da5c8745676c68a2de0980652de4c4d1c5a927c25db1e5146fb1f1f43c5906b
-	b2sums = b3cc0346e56f460f89b691ec568a23a0025281f94cf7c2085f817a864dddb3005f47ffc2086dd6992f552522b85b6e48190d54e265e72d765353cfe84bbe921e
-	b2sums = b80c5bd1085efcc49f73ee93385f74cdbe00afa77beda1b928ab2b09e232ce779f69aac76aab1490c43597bf03eaaf02401ef3ba504930e92caf18d82285753d
+	b2sums = 670dc63a909c181212e8f486d14727e5599a8da19c6cb6e0ac3d0cf38bf115c49e3e6d858029481a8311008b5e5e447afd29769f2e6e241637afcd159ed65067
+	b2sums = f350e26dee0bd00570db60beb0d64be76cea3d05a4e7e086f1dd6a2af12bc43407c49e555dec2450d46f6ca14d92ace237ad91f7b21fd2938d71bc37079c0302
 	b2sums = da9db038ed2348d2d7736505eda2f40fe52c836bcedb74d9f369cc53f7d40a330bd87d6aedd773863745cd46e4dbe5876acda2d2d60177f00d5db9cae4f1f102
 
 pkgname = opencascade

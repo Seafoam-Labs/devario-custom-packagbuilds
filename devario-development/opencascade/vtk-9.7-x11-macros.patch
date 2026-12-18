@@ -1,7 +1,7 @@
-diff --git a/src/IVtkDraw/IVtkDraw_Interactor.cxx b/src/IVtkDraw/IVtkDraw_Interactor.cxx
-index c2e7aaba..8a412580 100644
---- a/src/IVtkDraw/IVtkDraw_Interactor.cxx
-+++ b/src/IVtkDraw/IVtkDraw_Interactor.cxx
+diff --git a/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.cxx b/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.cxx
+index a4e4a4c9..1bb22402 100644
+--- a/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.cxx
++++ b/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.cxx
 @@ -19,6 +19,14 @@
    #include <vtkWin32RenderWindowInteractor.h>
    #include <vtkWin32OpenGLRenderWindow.h>
@@ -27,10 +27,10 @@ index c2e7aaba..8a412580 100644
  #endif
  #include <vtkActor.h>
  #include <vtkActorCollection.h>
-diff --git a/src/IVtkDraw/IVtkDraw_Interactor.hxx b/src/IVtkDraw/IVtkDraw_Interactor.hxx
-index 565990b7..ae7f53c3 100644
---- a/src/IVtkDraw/IVtkDraw_Interactor.hxx
-+++ b/src/IVtkDraw/IVtkDraw_Interactor.hxx
+diff --git a/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.hxx b/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.hxx
+index 80c93cfb..05dff645 100644
+--- a/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.hxx
++++ b/src/Draw/TKIVtkDraw/IVtkDraw/IVtkDraw_Interactor.hxx
 @@ -20,6 +20,12 @@
  #include <Standard_Macro.hxx>
  #include <Standard_Transient.hxx>
