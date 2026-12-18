@@ -1,6 +1,6 @@
 pkgbase = python-pymediainfo
 	pkgdesc = A Python wrapper around the MediaInfo library
-	pkgver = 7.0.1
+	pkgver = 8.0.0
 	pkgrel = 1
 	url = https://github.com/sbraz/pymediainfo/
 	arch = any
@@ -16,8 +16,8 @@ pkgbase = python-pymediainfo
 	depends = libmediainfo
 	depends = python
 	depends = python-importlib-metadata
-	source = pymediainfo-7.0.1.tar.gz::https://github.com/sbraz/pymediainfo//archive/refs/tags/v7.0.1.tar.gz
-	sha512sums = 040de008bc0836d7008bdc15fca28479f3e82d6745c528fc644aa134c051d56b8569976d4aa858bf6d2c552da6d540a15040c4237bbdd8a6ba622827fca6f97b
-	b2sums = db2622a8e1b013bdd4a44cb27499a56e39bcd20ea97007a784668231df47b00e07a5b8d3dc35066581328025c49852a5123ac0a71d26899aa1cadcc4279abad6
+	source = pymediainfo-8.0.0.tar.gz::https://github.com/sbraz/pymediainfo//archive/refs/tags/v8.0.0.tar.gz
+	sha512sums = 219aba7625389fe68cbbabe1c3c9dc8af4e1821b0e0427a6d3db377593edd78349163d2693d043b41837bf1da2e18ebcfde8ae040653df1a7cf97502e838131b
+	b2sums = aaf3e181d1e6b2a9f197489bfb2a5075dada0aed4b08245690f2c67f051663864b4f43bbc3b3fccc25aee5149ccb7cf179aee576c0501d3511a88486d4ed8de0
 
 pkgname = python-pymediainfo
