@@ -4,7 +4,7 @@
 
 pkgname=signal-desktop
 _pkgname=Signal-Desktop
-pkgver=8.38.0
+pkgver=8.39.1
 pkgrel=1
 pkgdesc="Signal Private Messenger for Linux"
 license=('AGPL-3.0-only')
@@ -57,10 +57,10 @@ source=(
   "signal.desktop"
   "${pkgname}.sh"
 )
-sha256sums=('29390109faae1f8b4c7a20220e0f1879b79d7559f12d70701285965d751deffc'
+sha256sums=('5a535436d7630068cb4afc5ec574e3970be9820a90c75b2275804a56752443a7'
             'bf388df4b5bbcab5559ebbf220ed4748ed21b057f24b5ff46684e3fe6e88ccce'
             '37701c610829ea3d0ae984b468ef83870fb75358396feb85b5f13f69cdbf1e68')
-b2sums=('62554867d02d96a9573754fad5384b0887dc3b22530040c938cbd0449aab59d7ec61e51ee1819825355c1c754d9d0c5a670859cd77fa7492a0f7f0cce3b0ec32'
+b2sums=('90da8dc9dcac187537aa191f620cb11e0dd919652478564808496da2896a79853b4bd7094313df24809ce77d49efe737aed5a4c344d2d54c60618083350fdd8b'
             'ffb8f7bab4fd84aacf13e7b6d2835daf449b6650b4b3fa723456792ba7fb6cae352928fea11cb030510d558ce30036ff5a1513444f067b94c7fff0158b4f2265'
             '3b52b3e8530652472560fbc83f709cd1377210098c81b84cb9b14a985fbfcb349897843bb995cb772de31568517e038b497277b2fddca18b4a6dba5315d1a7c1')
 
@@ -82,7 +82,7 @@ prepare() {
     "aarch64") electron_arch="arm64" ;;
     *) electron_arch="x64" ;;
   esac
-  node scripts/prepare_linux_build.mjs deb "${electron_arch}"
+  node scripts/prepare_linux_build.mts deb "${electron_arch}"
 
   # Install dependencies for signal-desktop
   pnpm install --frozen-lockfile
@@ -123,7 +123,7 @@ package() {
   # move the polkit actions into the correct place. See also
   # https://github.com/signalapp/Signal-Desktop/blob/v8.30.0/patches/app-builder-lib.patch#L155-L181
   install -d "${pkgdir}/usr/share/polkit-1/actions"
-  for _policy in enable-backups view-aep plaintext-export; do
+  for _policy in enable-backups view-aep plaintext-export link-device; do
     mv "${pkgdir}/usr/lib/${pkgname}/resources/org.signalapp.${_policy}.policy" \
       "${pkgdir}/usr/share/polkit-1/actions/org.signalapp.${pkgname}.${_policy}.policy"
     chmod 644 "${pkgdir}/usr/share/polkit-1/actions/org.signalapp.${pkgname}.${_policy}.policy"
