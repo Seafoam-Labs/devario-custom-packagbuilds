@@ -1,7 +1,7 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=python-pyqt5-sip
-pkgver=12.20.1
+pkgver=12.20.2
 pkgrel=1
 arch=(x86_64)
 pkgdesc='The sip module support for PyQt5'
@@ -14,7 +14,7 @@ makedepends=(python-build
              python-setuptools
              python-wheel)
 source=(https://pypi.python.org/packages/source/P/PyQt5-sip/pyqt5_sip-$pkgver.tar.gz)
-sha256sums=('b94f0c7cf8f6335adb90aab1981756c94e1250854dbcc209271ba8c058c4ddbb')
+sha256sums=('c62db22bf7ef3a82e196f01276e103523128b3ebbd5c8240811cb4bc4d609aee')
 
 build() {
   cd pyqt5_sip-$pkgver
