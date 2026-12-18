@@ -1,6 +1,6 @@
 pkgbase = rscode-bin
 	pkgdesc = Visual Studio Code rebuilt in Rust and GPUI, without Electron (binary release)
-	pkgver = 1.151.0.3
+	pkgver = 1.151.0.4
 	pkgrel = 1
 	url = https://github.com/rokartur/rscode
 	arch = x86_64
@@ -29,13 +29,13 @@ pkgbase = rscode-bin
 	optdepends = libsecret: keyring access from the bundled Bun runtime
 	optdepends = pipewire: accessibility signal sounds (pw-play)
 	optdepends = libpulse: accessibility signal sounds (paplay)
-	provides = rscode=1.151.0.3
+	provides = rscode=1.151.0.4
 	conflicts = rscode
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/rokartur/rscode/releases/download/v1.151.0.3/RSCode-1.151.0.3-linux-x64.rpm
-	sha256sums_x86_64 = e2b67cff5c1078bf0dc7c9d256eec7fd4fe937a83b2a000523c835987b5d4c4b
-	source_aarch64 = https://github.com/rokartur/rscode/releases/download/v1.151.0.3/RSCode-1.151.0.3-linux-arm64.rpm
-	sha256sums_aarch64 = cb9590790285ae5baea09a8c377f771c981da601773550974e228258ec0d8150
+	source_x86_64 = https://github.com/rokartur/rscode/releases/download/v1.151.0.4/RSCode-1.151.0.4-linux-x64.rpm
+	sha256sums_x86_64 = 96c5663fb0301ee45fa52101a926eb66b6a87bf7f9c79db2c53fb6e4d7188cce
+	source_aarch64 = https://github.com/rokartur/rscode/releases/download/v1.151.0.4/RSCode-1.151.0.4-linux-arm64.rpm
+	sha256sums_aarch64 = 3610095ba4f6d31f6d80580da7ef30382a65bb17a5e35ef421aae502d595ea60
 
 pkgname = rscode-bin
