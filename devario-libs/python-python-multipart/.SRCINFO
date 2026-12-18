@@ -1,6 +1,6 @@
 pkgbase = python-python-multipart
 	pkgdesc = streaming multipart parser for Python
-	pkgver = 0.0.34
+	pkgver = 0.0.37
 	pkgrel = 1
 	url = https://multipart.fastapiexpert.com
 	arch = any
@@ -10,8 +10,9 @@ pkgbase = python-python-multipart
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-hatchling
+	makedepends = python-uv-dynamic-versioning
 	depends = python
-	source = python-python-multipart-0.0.34.tar.gz::https://github.com/kludex/python-multipart/archive/0.0.34.tar.gz
-	sha512sums = 5cf83f77f3dc26c387f63239870b2a97f8169592aabf288fcb6a95abe9333f1e6da6d1ae1c5c0fd094a13af240ff6e56bf4a5712e8b118f96aa3b17b66fbea90
+	source = python-python-multipart-0.0.37.tar.gz::https://github.com/kludex/python-multipart/archive/0.0.37.tar.gz
+	sha512sums = d549af750c7c799d88a5d3b62bca5fa9f4b744b43b6d326e4cf0df1b1e91953c33b17d752b96935f881c1d9b668df461336c8c7a307970928176402cfc7d5c4a
 
 pkgname = python-python-multipart
