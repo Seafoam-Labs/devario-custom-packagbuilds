@@ -14,7 +14,7 @@
 # recipe change.
 
 _major=45
-_subver=8.1
+_subver=8.2
 _runtime=electron${_major}
 _ghurl='https://github.com/electron/electron'
 pkgbase=electron45-bin
@@ -71,8 +71,8 @@ source_x86_64=("electron45-chromedriver-${pkgver}-x86_64.zip::${_ghurl}/releases
 noextract=("electron45-chromedriver-${pkgver}-x86_64.zip"
            "${_runtime}-${pkgver}-x86_64.zip")
 sha256sums=('13fcf26193f4417fd5dfbc82a3f24e5c7a1cce82f729f6a73f1b1d3a7b580b34')
-sha256sums_x86_64=('ade5cd6fee4a5831765eb163c64a12bd8d78aa8c915d734db7571379323d3d2e'
-                   'd481723fa62485b11f9fb475f8d22b4d5646f39a500d4b4767f105c98140ed97')
+sha256sums_x86_64=('5dc9874950d708649de10188755c1e2dcf8d0876fefa0f1d381e5fd5dbdb327c'
+            'fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3')
 
 prepare() {
   sed "s/@ELECTRON@/${_runtime}/" "${srcdir}/electron-launcher.sh" > "${srcdir}/${_runtime}.sh"
