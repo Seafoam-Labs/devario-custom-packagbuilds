@@ -8,7 +8,7 @@ pkgver=8.39.1
 pkgrel=1
 pkgdesc="Signal Private Messenger for Linux"
 license=('AGPL-3.0-only')
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url="https://signal.org"
 install="${pkgname}.install"
 depends=(
@@ -77,12 +77,7 @@ prepare() {
   # Install dependencies for sticker-creator
   pnpm install --dir sticker-creator
 
-  # Configure electron-builder's Linux target for the current Arch architecture.
-  case "${CARCH}" in
-    "aarch64") electron_arch="arm64" ;;
-    *) electron_arch="x64" ;;
-  esac
-  node scripts/prepare_linux_build.mts deb "${electron_arch}"
+  node scripts/prepare_linux_build.mts deb x64
 
   # Install dependencies for signal-desktop
   pnpm install --frozen-lockfile
@@ -103,12 +98,7 @@ package() {
 
   install -d "${pkgdir}/usr/"{lib,bin}
 
-  case "${CARCH}" in
-    "aarch64") folder="linux-arm64-unpacked" ;;
-    *) folder="linux-unpacked" ;;
-  esac
-
-  cp -a release/${folder} "${pkgdir}/usr/lib/${pkgname}"
+  cp -a release/linux-unpacked "${pkgdir}/usr/lib/${pkgname}"
   # Launcher
   install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
 
