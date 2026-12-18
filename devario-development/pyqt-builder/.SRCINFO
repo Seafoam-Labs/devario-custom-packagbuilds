@@ -1,6 +1,6 @@
 pkgbase = pyqt-builder
 	pkgdesc = The PEP 517 compliant PyQt build system
-	pkgver = 1.21.0
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://pypi.org/project/PyQt-builder/
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = pyqt-builder
 	depends = python-packaging
 	depends = sip>=6.7
 	depends = sip<7
-	source = git+https://github.com/Python-PyQt/PyQt-builder#tag=1.21.0
-	sha256sums = dc7313df539136631ce7bf96394e9a75e1c1016f0ccb8d7c922d3baf8c079b07
+	source = git+https://github.com/Python-PyQt/PyQt-builder#tag=1.22.0
+	sha256sums = 28800f0bda2cc21b08fac90ebc6334ae720d1311a4573ca22184822ff769b71d
 
 pkgname = pyqt-builder
