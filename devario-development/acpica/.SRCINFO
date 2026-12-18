@@ -1,6 +1,6 @@
 pkgbase = acpica
 	pkgdesc = ACPI tools, including Intel ACPI Source Language compiler
-	pkgver = 20260930
+	pkgver = 20261217
 	pkgrel = 1
 	url = https://acpica.org
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = acpica
 	conflicts = iasl
 	replaces = iasl
 	options = !makeflags
-	source = https://github.com/open-acpica/acpica/releases/download/20260930/acpica-unix-20260930.tar.gz
-	sha256sums = aa18901b92e30749be0edc3081c8d550c61fce4fa37546fc6a65d367a4ae71a5
+	source = https://github.com/open-acpica/acpica/releases/download/20261217/acpica-unix-20261217.tar.gz
+	sha256sums = 4befda42e8b2bcce932b144727bf9f77228b49ca5329bf24d5f271966fb7bac2
 
 pkgname = acpica
