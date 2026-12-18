@@ -29,7 +29,9 @@ path = [
     "anari-1.1-light-extensions.patch",
     "anari-pre-1.1-sdk-detection.patch",
     "fmt-12.2.patch",
+    "occt-8.patch",
     "openvdb-13.patch",
+    "openvdb-14.patch",
 ]
 SPDX-FileCopyrightText = "vtk contributors"
 SPDX-License-Identifier = "BSD-3-Clause"
