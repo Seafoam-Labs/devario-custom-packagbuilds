@@ -1,0 +1,65 @@
+# Maintainer: George Rawlinson <grawlinson@archlinux.org>
+
+pkgname=python-dunamai
+pkgver=1.26.5
+pkgrel=1
+pkgdesc='A library for producing dynamic version strings, derived from VCS tags'
+arch=('any')
+url='https://github.com/mtkennerly/dunamai'
+license=('MIT')
+depends=(
+  'python'
+  'python-packaging'
+)
+makedepends=(
+  'git'
+  'python-build'
+  'python-installer'
+  'python-poetry-core'
+)
+checkdepends=('python-pytest' 'python-setuptools')
+source=("$pkgname::git+$url#tag=v$pkgver")
+sha512sums=('d2518d6cd549e98537ac4e70ef30759aaa90b2ef0906d2eece2c80b8b415e4cf92f6f013f790808b256450fcf92ec7c1451242d6fa2f466d9820232059d990d3')
+b2sums=('4a77ea4e00c0b267a1874424422356f3a3655fc115a629aaeb304152dde1931ee8d8159fa05e7cb2d2a6631e7d50122f1875b4c265c29b04593385e3faf20f87')
+
+build() {
+  cd "$pkgname"
+
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname"
+
+  # temporary install so that:
+  # * pkg_resources can pick up the package
+  # * the required binary can be added to $PATH
+  python -m installer --destdir="$(pwd)/tmp" dist/*.whl
+  local site_packages=$(python -c "import site; print(site.getsitepackages()[0])")
+  export PATH="$(pwd)/tmp/usr/bin:$PATH"
+  export PYTHONPATH="$(pwd)/tmp/$site_packages"
+
+  # skip tests that require messing with global git config
+  local deselected=(
+    tests/integration/test_dunamai.py::test__version__from_git__with_annotated_tags
+    tests/integration/test_dunamai.py::test__version__from_git__with_lightweight_tags
+    tests/integration/test_dunamai.py::test__version__from_git__with_mixed_tags
+    tests/integration/test_dunamai.py::test__version__from_git__with_nonchronological_commits
+    tests/integration/test_dunamai.py::test__version__from_git__gitflow
+    tests/integration/test_dunamai.py::test__version__from_git__exclude_decoration
+    tests/integration/test_dunamai.py::test__version__from_git__broken_ref
+    tests/integration/test_dunamai.py::test__version__from_git__trace_env_var
+    tests/integration/test_dunamai.py::test__version__from_git__initial_commit_empty_and_tagged
+  )
+
+  pytest -v ${deselected[@]/#/--deselect }
+}
+
+package() {
+  cd "$pkgname"
+
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  # license
+  install -vDm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+}
