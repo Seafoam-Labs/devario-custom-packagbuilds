@@ -123,6 +123,9 @@ printf '%s\n' "$user ALL=(ALL) NOPASSWD: /usr/bin/shelly, /usr/sbin/shelly" \
 chmod 0440 /etc/sudoers.d/devario-builder
 install -d -m 0755 /build /out
 chown "$uid:$gid" /build /out
+# Mirror the host lane's logind-provided runtime directory; shelly exports
+# XDG_RUNTIME_DIR=/run/user/<uid> to build subprocesses.
+install -d -m 0700 -o "$uid" -g "$gid" "/run/user/$uid"
 """
 
 EPILOG = """\
