@@ -3,5 +3,5 @@
   "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/pnpm/-/archive/b0f0f6f5/pnpm-b0f0f6f5.tar.gz",
   "sha256": "e287bfd4bc32c7030d21323cf4b380434d52f40bd53694d4a8d90d2e0f042e13",
   "bytes": 5504,
-  "note": "Re-import at Arch's upgpkg: 12.28.0-1 (b0f0f6f5); this recipe tracks 12.29.0, ahead of Arch. pnpm 12 is the Rust pnpm-cli; the previous recipe's pnpm11/ Node build with the upstream-binary bootstrap packaged the legacy 11.x line and is replaced by Arch's cargo build. Local adaptations: mold is dropped from makedepends and the RUSTFLAGS mold linker flag is removed because mold is not in the Devario repositories; everything else follows Arch, including the npm catalog step that generates cas-loader.mjs.inc and the pnpm.sh/pnpm.fish global-bin PATH files."
+  "note": "Re-import at Arch's upgpkg: 12.28.0-1 (b0f0f6f5); this recipe tracks 12.30.1, one release ahead of Arch's 12.29.0. pnpm 12 is the Rust pnpm-cli; the previous recipe's pnpm11/ Node build with the upstream-binary bootstrap packaged the legacy 11.x line and is replaced by Arch's cargo build. Local adaptations: mold is dropped from makedepends and the RUSTFLAGS mold linker flag is removed because mold is not in the Devario repositories; everything else follows Arch, including the npm catalog step that generates cas-loader.mjs.inc and the pnpm.sh/pnpm.fish global-bin PATH files."
 }
