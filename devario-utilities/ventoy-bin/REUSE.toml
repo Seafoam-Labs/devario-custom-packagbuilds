@@ -1,0 +1,28 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".SRCINFO",
+    ".nvchecker.toml",
+    "DEVARIO-UPSTREAM.json",
+    "PKGBUILD",
+    "ventoy",
+    "ventoygui",
+    "ventoyweb",
+    "ventoyplugson",
+    "ventoy-persistent",
+    "ventoy-extend-persistent",
+    "ventoy.install",
+    "ventoy.desktop",
+    "Ventoy2Disk.gtk3.desktop",
+    "Ventoy2Disk.qt5.desktop",
+]
+SPDX-FileCopyrightText = "AUR contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "sanitize.patch",
+]
+SPDX-FileCopyrightText = "DuckSoft"
+SPDX-License-Identifier = "GPL-3.0-or-later"
