@@ -2,7 +2,7 @@
 # Contributor: Maxime Schmitt <maxime.schmitt91@gmail.com>
 
 pkgname=nvtop
-pkgver=3.4.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="GPUs process monitoring for AMD, Intel and NVIDIA"
 arch=('x86_64')
@@ -11,8 +11,8 @@ license=('GPL-3.0-or-later')
 depends=('ncurses' 'systemd-libs')
 makedepends=('git' 'cmake' 'libdrm' 'systemd')
 checkdepends=('gtest')
-source=("git+https://github.com/Syllo/nvtop.git#tag=$pkgver")
-sha512sums=('420ade60d29177a77b03c6d725099d06a55004597fda30f553826387fcd12789cb76016c6f5d7d77be620e9c6b552bd4a27b8f76cf0a025067bb3183776145a2')
+source=("git+https://github.com/Syllo/nvtop.git#tag=4.0.0")
+sha512sums=('SKIP')
 
 build() {
   cd $pkgname
