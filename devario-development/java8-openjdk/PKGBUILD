@@ -14,7 +14,7 @@ pkgname=(
 
 _majorver=8
 _minorver=522
-_updatever=03
+_updatever=04
 pkgver=${_majorver}.${_minorver}.u${_updatever}
 pkgrel=1
 arch=('x86_64')
@@ -45,7 +45,7 @@ options=(
 source=(
   https://github.com/openjdk/jdk${_majorver}u/archive/refs/tags/jdk${_majorver}u${_minorver}-b${_updatever}.tar.gz
 )
-b2sums=('85d92ffc280981ca73da2e1f1826187cd3484c2ef9b0c5be736d4c86e9dd8818486bb2f73dc3b59a919ad7be252a74395531c8ac6cbf3091af7123405416afd2')
+b2sums=('4ab6fae9357d2ae413071ce0f05d5534badbde867e1186b1203d1a3818123514db8b5208e6b5c6676767c131b2ee6dc6d403b9c0a93fcb3db2570bacf2c2f6e0')
 
 case "${CARCH}" in
   'x86_64'  ) _JARCH=amd64   ; _DOC_ARCH=x86_64  ;;

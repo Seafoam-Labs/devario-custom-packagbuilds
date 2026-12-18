@@ -1,5 +1,5 @@
 pkgbase = java8-openjdk
-	pkgver = 8.522.u03
+	pkgver = 8.522.u04
 	pkgrel = 1
 	url = https://openjdk.java.net/
 	arch = x86_64
@@ -19,8 +19,8 @@ pkgbase = java8-openjdk
 	makedepends = zip
 	optdepends = gvfs: open links e.g. hyperlinks
 	options = !lto
-	source = https://github.com/openjdk/jdk8u/archive/refs/tags/jdk8u522-b03.tar.gz
-	b2sums = 85d92ffc280981ca73da2e1f1826187cd3484c2ef9b0c5be736d4c86e9dd8818486bb2f73dc3b59a919ad7be252a74395531c8ac6cbf3091af7123405416afd2
+	source = https://github.com/openjdk/jdk8u/archive/refs/tags/jdk8u522-b04.tar.gz
+	b2sums = 4ab6fae9357d2ae413071ce0f05d5534badbde867e1186b1203d1a3818123514db8b5208e6b5c6676767c131b2ee6dc6d403b9c0a93fcb3db2570bacf2c2f6e0
 
 pkgname = jre8-openjdk-headless
 	pkgdesc = OpenJDK Java 8 headless runtime environment
@@ -37,7 +37,7 @@ pkgname = jre8-openjdk-headless
 pkgname = jre8-openjdk
 	pkgdesc = OpenJDK Java 8 full runtime environment
 	install = install_jre8-openjdk.sh
-	depends = jre8-openjdk-headless=8.522.u03-1
+	depends = jre8-openjdk-headless=8.522.u04-1
 	depends = giflib
 	depends = hicolor-icon-theme
 	depends = xdg-utils
@@ -52,7 +52,7 @@ pkgname = jre8-openjdk
 pkgname = jdk8-openjdk
 	pkgdesc = OpenJDK Java 8 development kit
 	install = install_jdk8-openjdk.sh
-	depends = jre8-openjdk=8.522.u03-1
+	depends = jre8-openjdk=8.522.u04-1
 	depends = java-environment-common
 	provides = java-environment=8
 	provides = java-environment-openjdk=8
