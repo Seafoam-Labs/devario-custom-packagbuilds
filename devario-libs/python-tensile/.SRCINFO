@@ -1,6 +1,6 @@
 pkgbase = python-tensile
 	pkgdesc = benchmark-driven backend libraries for general matrix-matrix multiplications
-	pkgver = 10.0
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/Tensile/en/latest/
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = python-tensile
 	depends = python-msgpack
 	depends = python-pyaml
 	depends = python-joblib
-	source = rocm-libraries::git+https://github.com/ROCm/rocm-libraries.git#tag=therock-10.0
-	sha256sums = bc3cc5a8f4bba70d2f7f9cb6582210a16244bfbf353cebc667db05bb756b5b20
+	source = rocm-libraries::git+https://github.com/ROCm/rocm-libraries.git#tag=therock-10.2
+	sha256sums = SKIP
 
 pkgname = python-tensile
