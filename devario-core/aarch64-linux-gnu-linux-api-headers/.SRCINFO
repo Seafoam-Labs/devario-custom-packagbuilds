@@ -1,16 +1,16 @@
 pkgbase = aarch64-linux-gnu-linux-api-headers
 	pkgdesc = Kernel headers sanitized for use in userspace (aarch64-linux-gnu)
-	pkgver = 7.3.9
+	pkgver = 7.3.10
 	pkgrel = 1
 	url = https://www.kernel.org
 	arch = any
 	license = GPL2
 	makedepends = rsync
-	source = https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.9.tar.xz
-	source = https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.9.tar.sign
+	source = https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.10.tar.xz
+	source = https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.10.tar.sign
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
-	sha256sums = 0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae
+	sha256sums = 42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1
 	sha256sums = SKIP
 
 pkgname = aarch64-linux-gnu-linux-api-headers
