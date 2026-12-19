@@ -2,9 +2,9 @@
 # Contributor: Daniele Basso <d dot bass 05 at proton dot me>
 
 pkgname=bun
-pkgver=1.4.5
+pkgver=1.5.0
 # From https://github.com/oven-sh/bun/blob/main/scripts/build/deps/webkit.ts#L6
-_webkitver=d6375c72affe0f70222cdcb45012b10f0bf3a9d5
+_webkitver=98ba5155977261a0fdb17431816ab17b7fff031b
 pkgrel=1
 pkgdesc="Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one"
 arch=(x86_64 aarch64)
@@ -48,11 +48,11 @@ source_x86_64=(
 source_aarch64=(
   "$pkgname-bootstrap-aarch64-$pkgver.zip::https://github.com/oven-sh/bun/releases/download/bun-v$pkgver/bun-linux-aarch64.zip"
 )
-b2sums=('c54b2e51d61ae980d7af5e36fc602bc53797331723658f30adc6d267d22549c1562a7188e1ff2547da56984ab8ebe72059fe1b40b9a91f008ee2fcb3e6d1f02b'
-            '071af31d4d1e01a039890dbc562a4a0d7e789562e451c41aabd38eda7eab0ec5adbb5a50b431ce4f8abf9dfaae5bb45c5986318088b8ac5c41b5f924997b2817'
+b2sums=('9d34fb9c2b6a3a80e11970e7131e637c133f9a563936c4ccbb1e0efa250d2fbfa26bf9b68ac380456b50d1ae3e1d4f687700022cbe3cb852ff4e229be9edadce'
+            'cd6a850cb8bd717bf1841c8127ca06260c769d2972c70340634fd1fc3d6b66903eaade4a30fa8711114340b4e43a6c9607118e812a2f2cca07ccd423cb24420a'
             'f7b41bee31d26968154501ad62d8fdc157cac9e0f895035ba9a1ddd30caa2beb83b5cf80f6a0e52dcc1acac874fb07ef7974761764929e6e782866f1aacf35c2')
-b2sums_x86_64=('dafc0070794d184f5c4cc94e3202981d1854513018449361e54e26df234822bfde1f23d133b7f9d14c3526684d8bbc3691154bf384e0f580ae640d3266a62205')
-b2sums_aarch64=('37bc2ba58ed1e4abbe43c0302a0e6fd709bd3d080595d73f03499eb0e30cc6eca8150c30d14f4ba54a6d90334799c5b78a0e8460f676683940def5068a13054a')
+b2sums_x86_64=('39ca7ec0f6c92abb033adcd748fff56da1d79992db5a8556c075d4a4ff1a448812a6111e13381eb786068e76666d1ca364fa989aba886ff1af63c4b83cf1c06f')
+b2sums_aarch64=('cf40306c2e9f99d5674941db2a70782998e9cf8112b5e6d695842b1625ba99c7c6bc46dcdee9258dc6387ffdedd8a44d865c0dfe457a5c361c4ab47634f374ab')
 
 prepare() {
   # Fix UB in JSC typed array int32 conversion that causes wrong values
@@ -61,16 +61,12 @@ prepare() {
 
   cd $pkgname
 
-  grep -q "WEBKIT_VERSION = \"$_webkitver\"" scripts/build/deps/webkit.ts \
+  grep -q "WEBKIT_VERSION = \"autobuild-$_webkitver\"" scripts/build/deps/webkit.ts \
     || (echo "WebKit version mismatch"; exit 1)
 
   # Fix compatibility with older CPUs; see
   # https://gitlab.archlinux.org/archlinux/packaging/packages/bun/-/merge_requests/4.
   sed -i 's/-march=nehalem/-march=x86-64/' scripts/build/flags.ts
-
-  # libspng unconditionally compiles its SSE4.1 defilter paths, which fails to
-  # build against the x86-64 baseline set above. Drop down to the SSE2 paths.
-  sed -i 's/SPNG_SSE: 4/SPNG_SSE: 1/' scripts/build/deps/libspng.ts
 
   # Place the WebKit checkout where bun's build system expects local WebKit sources
   # See also https://bun.sh/docs/project/contributing#building-webkit-locally-+-debug-mode-of-jsc
