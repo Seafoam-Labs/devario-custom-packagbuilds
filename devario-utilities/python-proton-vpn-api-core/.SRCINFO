@@ -1,6 +1,6 @@
 pkgbase = python-proton-vpn-api-core
 	pkgdesc = The proton-vpn-core-api acts as a facade to the other Proton VPN components, exposing a uniform API to the available Proton VPN services.
-	pkgver = 6.2.0
+	pkgver = 7.0.0
 	pkgrel = 1
 	url = https://github.com/ProtonVPN/python-proton-vpn-api-core
 	arch = x86_64
@@ -36,10 +36,10 @@ pkgbase = python-proton-vpn-api-core
 	replaces = python-proton-vpn-local-agent
 	replaces = python-proton-vpn-network-manager
 	options = !lto
-	source = git+https://github.com/ProtonVPN/python-proton-vpn-api-core.git#tag=v6.2.0
+	source = git+https://github.com/ProtonVPN/python-proton-vpn-api-core.git#tag=v7.0.0
 	source = protun::git+https://github.com/ProtonVPN/protun.git#commit=12e7755a112f59b7b843da79290b3de25febf653
 	source = fix-protun-dbus-startup-race.patch
-	sha256sums = 114dc81e734e6af13da919c419b8f66b8fc955634d2d4b13bfc4d26fe04c6095
+	sha256sums = d0ac883d09ee6b851ce5956e10f4058f3cf6d2a6a4ee046c79013f19a3c2aee0
 	sha256sums = 3f90b4967711c9750042b5621695ed91c374fab92d5e8fa2100645862a47f66b
 	sha256sums = 36b89eacb44d3e4a63522db312ce8a138b1b80234b862566a59c2b6f8e2a0a7d
 
