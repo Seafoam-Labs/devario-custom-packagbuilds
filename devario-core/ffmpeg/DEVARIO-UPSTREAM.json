@@ -1,6 +1,6 @@
 {
   "name": "ffmpeg",
   "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/archive/main/ffmpeg-main.tar.gz",
-  "sha256": "a7b53e079ccc4169e90b5764e182ea5da11cdca2fda2dd791b4bf1620fdf066b",
-  "bytes": 17498
+  "sha256": "482283dce1d67aec338d44ddcd62fedc69d51649e8fcd061a652731bfdc6fe04",
+  "bytes": 17871
 }
