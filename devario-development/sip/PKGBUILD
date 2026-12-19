@@ -2,7 +2,7 @@
 
 pkgname=sip
 pkgver=6.17.4
-pkgrel=1
+pkgrel=2
 arch=(any)
 pkgdesc='A tool that makes it easy to create Python bindings for C and C++ libraries'
 url='https://www.riverbankcomputing.com/'
@@ -16,8 +16,15 @@ makedepends=(git
              'python-setuptools>=77'
              'python-setuptools-scm>=8'
              python-wheel)
-source=(git+https://github.com/Python-SIP/sip#tag=6.17.4)
-sha256sums=('471e57b317a12ebdfd02bfa3b3cb279a6bc220c2063239fe0442c50fbe730bdc')
+source=(git+https://github.com/Python-SIP/sip#tag=6.17.4
+        "0001-Skip-Factory-result-cleanup-for-non-public-destructors.patch")
+sha256sums=('471e57b317a12ebdfd02bfa3b3cb279a6bc220c2063239fe0442c50fbe730bdc'
+            '5d33761171449964fcc1aab233d7dd00e65a0746ae0c64f6096b9ad53eb9587e')
+
+prepare() {
+  cd $pkgname
+  patch -Np1 -i ../0001-Skip-Factory-result-cleanup-for-non-public-destructors.patch
+}
 
 build() {
   cd $pkgname

@@ -1,0 +1,48 @@
+From 99ffd40a995c8917df62f97695ed751d95d380dc Mon Sep 17 00:00:00 2001
+From: Scott Talbert <swt@techie.net>
+Date: Sat, 19 Dec 2026 01:09:16 +0000
+Subject: [PATCH] Skip /Factory/ result cleanup for non-public destructors
+
+SIP 6.17.4 added cleanup for sipConvertFromNewType() failures, but the
+generated delete is invalid for classes with protected or private
+destructors. Leave it out for those classes.
+
+Fixes: https://github.com/Python-SIP/sip/issues/126
+
+---
+ sipbuild/generator/outputs/code/snippets.py | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+--- a/sipbuild/generator/outputs/code/snippets.py
++++ b/sipbuild/generator/outputs/code/snippets.py
+@@ -3479,14 +3479,24 @@
+ 
+         if is_new_instance or overload.factory:
+             owner = '(PyObject *)sipOwner' if has_owner and overload.factory else result_owner
+-            delete = f'sipFree({sip_res})' if spec.c_bindings else f'delete {sip_res}'
++            if spec.c_bindings:
++                delete = f'sipFree({sip_res})'
++            elif (result.type is ArgumentType.CLASS
++                    and result.definition.dtor is not None
++                    and result.definition.dtor is not AccessSpecifier.PUBLIC):
++                delete = None
++            else:
++                delete = f'delete {sip_res}'
+ 
+             sf.write(
+ f'''            sipResObj = sipConvertFromNewType({sip_res}, {result_type_ref}, {owner});
+             if (!sipResObj)
+             {{
+-                {delete};
+-                return SIP_NULLPTR;
++''')
++            if delete:
++                sf.write(f'                {delete};\n')
++            sf.write(
++f'''                return SIP_NULLPTR;
+             }}
+ ''')
+ 
+-- 
+2.52.0
+
