@@ -1,6 +1,6 @@
 pkgbase = gamescope
 	pkgdesc = SteamOS session compositing window manager
-	pkgver = 3.17.2
+	pkgver = 3.17.3
 	pkgrel = 1
 	url = https://github.com/ValveSoftware/gamescope
 	arch = x86_64
@@ -51,7 +51,7 @@ pkgbase = gamescope
 	depends = xcb-util-errors
 	depends = xcb-util-wm
 	depends = xorg-server-xwayland
-	source = git+https://github.com/ValveSoftware/gamescope.git#tag=3.17.2
+	source = git+https://github.com/ValveSoftware/gamescope.git#tag=3.17.3
 	source = git+https://gitlab.freedesktop.org/emersion/libdisplay-info.git
 	source = git+https://gitlab.freedesktop.org/matte-schwartz/libliftoff.git
 	source = git+https://github.com/ValveSoftware/openvr.git
@@ -59,7 +59,7 @@ pkgbase = gamescope
 	source = git+https://github.com/KhronosGroup/SPIRV-Headers.git
 	source = git+https://github.com/Joshua-Ashton/vkroots.git
 	source = git+https://gitlab.freedesktop.org/wlroots/wlroots.git
-	b2sums = d0975409de84035f70431bf59263b6284273221e179e6d92ac000c3b645296d9948650d1a64a8cd549c8d67b12c3d8be505959e6a892a1b94176fd54620c33d9
+	b2sums = 80c4490c3d5908647c30930e31a8bd20720e7ba123c990bbb81b2f46f5a5172c720facf34aeac4cd256452e31a68e00b23fba3ce9b930a26440f94bdd94672b0
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = SKIP
