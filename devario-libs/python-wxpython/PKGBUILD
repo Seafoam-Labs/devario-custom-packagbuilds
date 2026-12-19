@@ -4,7 +4,7 @@
 
 pkgname=python-wxpython
 _pkgname=wxPython
-pkgver=4.2.5
+pkgver=4.4.0
 _pkgver="${pkgver%.*}"
 _post="${pkgver##*.}"
 pkgrel=1
@@ -17,15 +17,21 @@ depends=('wxwidgets-gtk3' 'python')
 optdepends=('python-pypubsub: Alternative to the deprecated wx.lib.pubsub API')
 makedepends=('mesa' 'glu' 'webkit2gtk-4.1' 'python-requests' 'python-setuptools' 'python-attrdict' 'sip' 'doxygen' 'waf' 'cython')
 checkdepends=('xorg-server-xvfb' 'python-pytest-forked' 'python-numpy')
-source=("https://files.pythonhosted.org/packages/source/w/wxPython/wxpython-$pkgver.tar.gz")
-sha512sums=('a094faab4f901e46c6a771168160b0e3fec336e937507fedab97a0645df55671af046e673344a37d3d6997fadcb83c5490a673c2475c200841ef9eb12bc19763')
+source=("https://files.pythonhosted.org/packages/source/w/wxPython/wxpython-$pkgver.tar.gz"
+        "0001-Fix-building-with-Doxygen-newer-than-1.9.1.patch")
+sha512sums=('4f50bbcadf5bee006760b23da928a28e9f4a3ca1d9def02ba0584ca1b2c405413b71fe2a23afa107028c79da039d6256f26bf80b968446d3564340311f10e8e9'
+            '6ad90b94ef32eeeda2aa93840de3fd920bef31113f3c08d99d2829f9f23198abb10453aeab0235b599350649ac741a595e34566ad9e4fc0580fcbc9aeb4d4d97')
+
+prepare() {
+  cd wxpython-$pkgver
+  patch -Np1 -i ../0001-Fix-building-with-Doxygen-newer-than-1.9.1.patch
+}
 
 build() {
   cd wxpython-$pkgver
 
-#  rm -r sip/{cpp,gen}/* # Recreate sip files with current wxWidgets - broken with doxygen 1.9.7 https://github.com/wxWidgets/Phoenix/issues/2414
   SIP=/usr/bin/sip DOXYGEN=/usr/bin/doxygen WAF=/usr/bin/waf \
-  python build.py --nodoc sip build --use_syswx --release
+  python build_wxpy.py --nodoc build --use_syswx --release
 }
 
 check() {
@@ -38,7 +44,7 @@ check() {
 package() {
   cd wxpython-$pkgver
 
-  python build.py install --destdir="$pkgdir"
+  python build_wxpy.py install --destdir="$pkgdir"
 
   install -Dm 644 LICENSE.txt "$pkgdir"/usr/share/licenses/$pkgname/LICENSE.txt
   find "$pkgdir/usr/lib" -type f | xargs chmod 644

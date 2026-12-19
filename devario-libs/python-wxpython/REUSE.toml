@@ -20,3 +20,8 @@ path = [
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = ["0001-Fix-building-with-Doxygen-newer-than-1.9.1.patch"]
+SPDX-FileCopyrightText = "wxPython contributors"
+SPDX-License-Identifier = "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
