@@ -13,7 +13,7 @@ _langs=(afr amh ara asm aze aze_cyrl bel ben bod bos bre bul cat ceb ces
     tel tgk tgl tha tir ton tur uig ukr urd uzb uzb_cyrl vie yid yor)
 
 pkgname=tesseract
-pkgver=5.5.5
+pkgver=5.5.6
 pkgrel=1
 pkgdesc='An OCR program'
 arch=(x86_64)
@@ -36,7 +36,7 @@ done
 # Shelly keeps bare .so provisions, so declare the SONAME alongside it.
 provides=(libtesseract.so 'libtesseract.so=5-64')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79')
+sha256sums=('0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd')
 
 build() {
   cd "$srcdir"/$pkgname-$pkgver
