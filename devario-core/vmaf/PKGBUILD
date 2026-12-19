@@ -2,7 +2,7 @@
 
 pkgname=vmaf
 pkgver=3.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Perceptual video quality assessment algorithm based on multi-method fusion'
 arch=('x86_64')
 url='https://github.com/Netflix/vmaf/'
@@ -11,10 +11,10 @@ depends=(
     'glibc'
     'libgcc'
     'libstdc++')
+# vim provides xxd, which Meson uses to embed libvmaf's built-in models.
 makedepends=(
     'meson'
-    'nasm')
-checkdepends=(
+    'nasm'
     'vim')
 source=("https://github.com/Netflix/vmaf/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
 sha256sums=('5df7386911bc15fd1ca783132528748d219768ae4fc5f8e0b61184f041648092')
@@ -30,6 +30,8 @@ check() {
 
 package() {
     meson install -C build --destdir "$pkgdir"
+    # Meson silently drops the built-in models when xxd is unavailable.
+    LC_ALL=C readelf -Ws "${pkgdir}/usr/lib/libvmaf.so.3" | grep -Fq src_vmaf_v0_6_1_json || return 1
     install -D -m644 "${pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
     cp -dr --no-preserve='ownership' "${pkgname}-${pkgver}/model" "${pkgdir}/usr/share"
 }

@@ -1,13 +1,13 @@
 pkgbase = vmaf
 	pkgdesc = Perceptual video quality assessment algorithm based on multi-method fusion
 	pkgver = 3.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Netflix/vmaf/
 	arch = x86_64
 	license = BSD-2-Clause-Patent
-	checkdepends = vim
 	makedepends = meson
 	makedepends = nasm
+	makedepends = vim
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
