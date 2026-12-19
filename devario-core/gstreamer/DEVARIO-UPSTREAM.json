@@ -1,6 +1,6 @@
 {
   "name": "gstreamer",
   "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer/-/archive/main/gstreamer-main.tar.gz",
-  "sha256": "8c4146358866ac11690c9188363a476d9f6c365e52abb1b60b5f423f9af3d172",
-  "bytes": 31340
+  "sha256": "452a0e3a051e0a7b75779736976b3532a10522fef00df557a3b6810344fb3b89",
+  "bytes": 27749
 }

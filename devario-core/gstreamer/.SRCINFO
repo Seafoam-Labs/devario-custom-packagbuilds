@@ -1,6 +1,6 @@
 pkgbase = gstreamer
 	pkgdesc = Multimedia graph framework
-	pkgver = 1.28.8
+	pkgver = 1.28.10
 	pkgrel = 2
 	url = https://gstreamer.freedesktop.org/
 	arch = x86_64
@@ -171,17 +171,15 @@ pkgbase = gstreamer
 	makedepends = zlib
 	makedepends = zvbi
 	makedepends = zxing-cpp
-	source = git+https://gitlab.freedesktop.org/gstreamer/gstreamer.git?signed#tag=1.28.8
-	source = https://gstreamer.freedesktop.org/src/gstreamer-docs/gstreamer-docs-1.28.8.tar.xz
-	source = https://gstreamer.freedesktop.org/src/gstreamer-docs/gstreamer-docs-1.28.8.tar.xz.asc
+	source = git+https://gitlab.freedesktop.org/gstreamer/gstreamer.git?signed#tag=1.28.10
+	source = https://gstreamer.freedesktop.org/src/gstreamer-docs/gstreamer-docs-1.28.10.tar.xz
+	source = https://gstreamer.freedesktop.org/src/gstreamer-docs/gstreamer-docs-1.28.10.tar.xz.asc
 	source = 0001-HACK-meson-Disable-broken-tests.patch
-	source = 0002-faac-support-faac-2.0-faac_-API.patch
 	validpgpkeys = D637032E45B8C6585B9456565D2EEE6F6F349D7C
-	b2sums = 5d87b91fa47558c9107314113e63e4ffaec1b708e7e1e17bd5b9eee85006a187578441be7cf7634d724fbebbaf9c26f99b9e93efad05e681f864a3974a140556
-	b2sums = 0e9b8dde82c36141ad8640540de53c6f5f9b62563e7dcc117a6cfe9b1754923cb6504f93e136550dafd5a49db6c903ce70d6021f2990c2d1d6af86fdd2b06902
+	b2sums = c8d33de7c40943877a65714523fb4dbf2dc16e6e5d953450e8dded9d60d4bcdfc44ea0aaa8de43e70b71f4f3adc3da50bd1b2e1fb6d645981fd78cca5e891e50
+	b2sums = 25ce4e3a0f78a257c7d9c8a107044ab3d6860b813b95e801d054afa567eb9b7723aac8edda980856bb7b0f537b24cb5b5381733ee3f83c4432e32d033f621d91
 	b2sums = SKIP
-	b2sums = 30f18e98863644c66ed39e54caaedb17a96e3294e5e260b01cd93c6373d120079af9bd92512b25b09f9228e880a2b032da4374a4a85062642dcaf070112408cd
-	b2sums = 4e425222d8fd1fc3c49750ad4920433e3b298698e96e714fb9d6f887ac62509f2b187a131fa31da53dcedd2a150ca59d3bd7d7519b7df91a0cff90c65094edbc
+	b2sums = df25383dc8c77f8b4b31e634001abd1438d88eb9cc42c55473ce8b6461db506e234ffd4905a00fe3c434a0ce63e187ccb38d37ed7808bd7be3c3e4c02f426b8c
 	makedepends_x86_64 = svt-hevc
 
 pkgname = gstreamer
@@ -198,8 +196,8 @@ pkgname = gstreamer
 
 pkgname = gst-plugins-bad-libs
 	pkgdesc = Multimedia graph framework - bad
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libdrm
@@ -223,7 +221,7 @@ pkgname = gst-plugins-bad-libs
 
 pkgname = gst-plugins-base-libs
 	pkgdesc = Multimedia graph framework - base
-	depends = gstreamer=1.28.8-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = graphene
@@ -245,8 +243,8 @@ pkgname = gst-plugins-base-libs
 
 pkgname = gst-plugins-base
 	pkgdesc = Multimedia graph framework - base plugins
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = alsa-lib
 	depends = cairo
 	depends = cdparanoia
@@ -261,8 +259,8 @@ pkgname = gst-plugins-base
 
 pkgname = gst-plugins-good
 	pkgdesc = Multimedia graph framework - good plugins
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = aalib
 	depends = bzip2
 	depends = cairo
@@ -305,9 +303,9 @@ pkgname = gst-plugins-good
 
 pkgname = gst-plugins-bad
 	pkgdesc = Multimedia graph framework - bad plugins
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = aom
 	depends = bzip2
 	depends = cairo
@@ -387,8 +385,8 @@ pkgname = gst-plugins-bad
 
 pkgname = gst-plugins-ugly
 	pkgdesc = Multimedia graph framework - ugly plugins
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = a52dec
 	depends = glib2
 	depends = glibc
@@ -399,18 +397,18 @@ pkgname = gst-plugins-ugly
 
 pkgname = gst-libav
 	pkgdesc = Multimedia graph framework - libav plugin
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = ffmpeg
 	depends = glib2
 	depends = glibc
-	provides = gst-ffmpeg=1.28.8-2
+	provides = gst-ffmpeg=1.28.10-2
 
 pkgname = gst-plugin-gtk
 	pkgdesc = Multimedia graph framework - gtk plugin
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = cairo
 	depends = glib2
 	depends = glibc
@@ -419,9 +417,9 @@ pkgname = gst-plugin-gtk
 
 pkgname = gst-plugin-hip
 	pkgdesc = Multimedia graph framework - hip plugin and library
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libdrm
@@ -435,9 +433,9 @@ pkgname = gst-plugin-hip
 
 pkgname = gst-plugin-msdk
 	pkgdesc = Multimedia graph framework - msdk plugin
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libdrm
@@ -447,17 +445,17 @@ pkgname = gst-plugin-msdk
 
 pkgname = gst-plugin-onnx
 	pkgdesc = Multimedia graph framework - onnx plugin
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = onnxruntime
 
 pkgname = gst-plugin-opencv
 	pkgdesc = Multimedia graph framework - opencv plugin and library
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libgcc
@@ -466,8 +464,8 @@ pkgname = gst-plugin-opencv
 
 pkgname = gst-plugin-qml6
 	pkgdesc = Multimedia graph framework - qml6 plugin
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libgcc
@@ -478,8 +476,8 @@ pkgname = gst-plugin-qml6
 
 pkgname = gst-plugin-qmlgl
 	pkgdesc = Multimedia graph framework - qmlgl plugin
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libgcc
@@ -492,9 +490,9 @@ pkgname = gst-plugin-qmlgl
 
 pkgname = gst-plugin-qsv
 	pkgdesc = Multimedia graph framework - qsv plugin
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libgcc
@@ -505,18 +503,18 @@ pkgname = gst-plugin-qsv
 pkgname = gst-plugin-svthevcenc
 	pkgdesc = Multimedia graph framework - svthevcenc plugin
 	arch = x86_64
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = svt-hevc
 
 pkgname = gst-plugin-va
 	pkgdesc = Multimedia graph framework - va plugin
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libgudev
@@ -525,8 +523,8 @@ pkgname = gst-plugin-va
 
 pkgname = gst-plugin-wpe2
 	pkgdesc = Multimedia graph framework - wpe2 plugin
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = libgcc
@@ -537,8 +535,8 @@ pkgname = gst-plugin-wpe2
 
 pkgname = gst-devtools-libs
 	pkgdesc = Multimedia graph framework - development and debugging libraries
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = json-glib
@@ -547,11 +545,11 @@ pkgname = gst-devtools-libs
 
 pkgname = gst-devtools
 	pkgdesc = Multimedia graph framework - development and debugging tools
-	depends = gst-devtools-libs=1.28.8-2
-	depends = gst-plugins-bad-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gst-rtsp-server=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-devtools-libs=1.28.10-2
+	depends = gst-plugins-bad-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gst-rtsp-server=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = cairo
 	depends = glib2
 	depends = glibc
@@ -567,8 +565,8 @@ pkgname = gst-devtools
 
 pkgname = gst-rtsp-server
 	pkgdesc = Multimedia graph framework - rtsp server
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = orc
@@ -576,10 +574,10 @@ pkgname = gst-rtsp-server
 
 pkgname = gst-editing-services
 	pkgdesc = Multimedia graph framework - editing services
-	depends = gst-devtools-libs=1.28.8-2
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gst-python=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-devtools-libs=1.28.10-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gst-python=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = json-glib
@@ -592,8 +590,8 @@ pkgname = gst-editing-services
 
 pkgname = gst-python
 	pkgdesc = Multimedia graph framework - python plugin
-	depends = gst-plugins-base-libs=1.28.8-2
-	depends = gstreamer=1.28.8-2
+	depends = gst-plugins-base-libs=1.28.10-2
+	depends = gstreamer=1.28.10-2
 	depends = glib2
 	depends = glibc
 	depends = python
