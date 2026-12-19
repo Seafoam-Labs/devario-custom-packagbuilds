@@ -2,7 +2,7 @@
 # Maintainer: Bert Peters <bertptrs@archlinux.org>
 
 pkgname=ruby-cucumber-gherkin
-pkgver=43.1.1
+pkgver=43.1.2
 pkgrel=1
 pkgdesc="Gherkin for Ruby"
 arch=(any)
@@ -22,10 +22,10 @@ checkdepends=(
 )
 options=(!emptydirs)
 source=(
-  "git+https://github.com/cucumber/gherkin.git#tag=v43.1.1"
+  "git+https://github.com/cucumber/gherkin.git#tag=v43.1.2"
 )
-sha512sums=('502215f09780fff99194f436d809b87cb7c708aac400aaa5d78c0402a34f181b3714f6f972c89380cd57cc2612a3a7bc35f3790381cd3ccec2b5c55bd38230e7')
-b2sums=('b2f553b05a64e789140b64883c49c3dff1941f57fa33160bf378915056bc962351a419467183d63dea90c3bf8cc408a42e91e767448331fdc0591b4e490baf05')
+sha512sums=('b1dbaeb31e54379f0a7cf36c69a6595d19f58b3938829c6da69e1160621834703bff5b0ddb9c65e6b586d09bd5ad2274abcb7226ae416dd5cd0fd19f4ab9653f')
+b2sums=('2492d0b96989ad71878fa692d7f98b438ee629fd369ccf3d862ad6bd1af45ce83bf41926c6f6d2f68decb167214b30dd3f6e4d903ae74efa77018fa1dfdf85f7')
 
 prepare() {
   cd gherkin
