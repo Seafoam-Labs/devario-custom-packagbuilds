@@ -1,7 +1,7 @@
 pkgbase = webrtc-audio-processing
 	pkgdesc = AudioProcessing library based on Google's implementation of WebRTC
 	pkgver = 2.1
-	pkgrel = 9
+	pkgrel = 10
 	url = https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/
 	arch = x86_64
 	license = BSD-3-Clause
@@ -12,6 +12,7 @@ pkgbase = webrtc-audio-processing
 	depends = libstdc++
 	depends = glibc
 	provides = libwebrtc-audio-processing-2.so
+	provides = libwebrtc-audio-processing-2.so=1-64
 	source = git+https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing.git?signed#tag=v2.1
 	source = 0001-Fix-build-with-abseil-cpp-202508.patch
 	validpgpkeys = 52DFA7B8BAC74687C8A88EF48165E3D1987E2132

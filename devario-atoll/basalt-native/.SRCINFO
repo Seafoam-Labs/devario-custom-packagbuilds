@@ -1,7 +1,7 @@
 pkgbase = basalt-native
 	pkgdesc = Local MoE inference engine optimized for Zen 5 and NVIDIA Blackwell
-	pkgver = 0.8.0
-	pkgrel = 1
+	pkgver = 0.9.0
+	pkgrel = 2
 	url = https://github.com/jesdga95/basalt
 	arch = x86_64
 	license = MIT
@@ -26,11 +26,11 @@ pkgbase = basalt-native
 	depends = python-numpy
 	depends = python-yaml
 	depends = python-tqdm
-	provides = basalt=0.8.0
+	provides = basalt=0.9.0
 	conflicts = basalt
 	conflicts = basalt-git
 	options = !lto
-	source = basalt-0.8.0.tar.gz::https://codeload.github.com/jesdga95/basalt/tar.gz/refs/tags/v0.8.0
-	sha256sums = efcfdbdc8ce9bd59d93c1d3f9619c2d4af4f9621b66d009af56def74680f6799
+	source = basalt-0.9.0.tar.gz::https://codeload.github.com/jesdga95/basalt/tar.gz/refs/tags/v0.9.0
+	sha256sums = f4e063a2297a0a53051f456966b6353409496c1eb0dc5b8528dbcbb797a4757a
 
 pkgname = basalt-native

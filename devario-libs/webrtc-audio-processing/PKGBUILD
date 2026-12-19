@@ -2,7 +2,7 @@
 
 pkgname=webrtc-audio-processing
 pkgver=2.1
-pkgrel=9
+pkgrel=10
 pkgdesc="AudioProcessing library based on Google's implementation of WebRTC"
 url="https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/"
 arch=(x86_64)
@@ -19,6 +19,7 @@ makedepends=(
 )
 provides=(
   libwebrtc-audio-processing-2.so
+  libwebrtc-audio-processing-2.so=1-64
 )
 source=(
   "git+https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing.git?signed#tag=v$pkgver"
@@ -60,6 +61,14 @@ package() {
   meson install -C build --destdir "$pkgdir"
   install -Dm644 webrtc-audio-processing/COPYING \
     -t "$pkgdir/usr/share/licenses/$pkgname"
+
+  _verify_soname "$pkgdir/usr/lib/libwebrtc-audio-processing-2.so" libwebrtc-audio-processing-2.so.1 || return 1
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }
 
 # vim:set sw=2 sts=-1 et:

@@ -1,7 +1,7 @@
 # Target: Ryzen 9 9950X3D (Zen 5) and GeForce RTX 5090 (sm_120).
 pkgname=basalt-native
-pkgver=0.8.0
-pkgrel=1
+pkgver=0.9.0
+pkgrel=2
 pkgdesc='Local MoE inference engine optimized for Zen 5 and NVIDIA Blackwell'
 arch=('x86_64')
 url='https://github.com/jesdga95/basalt'
@@ -24,7 +24,7 @@ provides=("basalt=$pkgver")
 conflicts=('basalt' 'basalt-git')
 options=('!lto')
 source=("basalt-$pkgver.tar.gz::https://codeload.github.com/jesdga95/basalt/tar.gz/refs/tags/v$pkgver")
-sha256sums=('efcfdbdc8ce9bd59d93c1d3f9619c2d4af4f9621b66d009af56def74680f6799')
+sha256sums=('f4e063a2297a0a53051f456966b6353409496c1eb0dc5b8528dbcbb797a4757a')
 
 # 0.3.2 dropped the build-time source path (BASALT_SOURCE_DIR). install_root() is now the directory
 # above the executable's own, resolved through /proc/self/exe, and the start refuses to load weights
@@ -57,21 +57,16 @@ prepare() {
   # nvfp4_cpu_rows_test's bitwise identity fails. Narrow the rung as upstream did for VNNI-INT8 (#323).
   sed -i 's|set(_isa_avx2_flags "-mavx2;-mfma;-mf16c")|set(_isa_avx2_flags "-mavx2;-mfma;-mf16c;-mno-avx512f")|' CMakeLists.txt
 
-  # ggml's nearest_int needs a separately rounded multiply before its magic-number
-  # addition. FMA contraction changes Q8_K codes at rounding boundaries. Upstream sets
-  # -ffp-contract=off globally only on Arm64 (cmake/arm64.cmake); x86 still needs it per-source.
-  cat >> CMakeLists.txt <<'PATCH'
-
-set_property(SOURCE src/kernels/cpu/ggml/ggml_quants.c APPEND PROPERTY
-             COMPILE_OPTIONS -ffp-contract=off)
-PATCH
+  # No -ffp-contract=off patch: upstream carries it on the ggml_quants target since 0.9.0
+  # (#2853, cmake/cpu_prefill_libs.cmake), the same nearest_int/Q8_K rounding fix this
+  # recipe appended per-source through 0.8.0.
 
   # An archive has no Git metadata; do not stamp the packaging repository's HEAD.
   # Mark the release as modified because its runtime paths have been patched.
-  # bb70ebecd4 is the commit v0.8.0 points at. Since 0.8.0 the stamp also feeds the
+  # e013a79b3a is the commit v0.9.0 points at. Since 0.8.0 the stamp also feeds the
   # engine's INFO commit= line (serve_shared), not only the bench.
   cat > cmake/git_stamp.cmake <<'PATCH'
-file(WRITE "${OUT}" "#define BASALT_BENCH_GIT \"bb70ebecd4\"\n#define BASALT_BENCH_DIRTY 1\n")
+file(WRITE "${OUT}" "#define BASALT_BENCH_GIT \"e013a79b3a\"\n#define BASALT_BENCH_DIRTY 1\n")
 PATCH
 }
 
@@ -79,8 +74,13 @@ build() {
   # BASALT_PYTHON_ENV=OFF: the python_env target would run `uv sync --locked` (downloading uv
   # itself when absent) and build a source-tree .venv with absolute paths that cannot be packaged.
   # The server falls back to the system python3, whose packages depends() names.
-  # BASALT_MODELS defaults to all (Flash-Next/Qwen4, DeepSeek-V4.1, ERNIE-5.5, ...); narrow it
+  # BASALT_MODELS defaults to all (Flash-Next/Qwen4, DeepSeek-V4.1, Mistral 5, ...); narrow it
   # with -DBASALT_MODELS="qwen4exp;deepseek41;ernie55" to cut most of the DeepSeek compile time.
+  # No CMAKE_INSTALL_RPATH override: since 0.9.0 cmake/cublas.cmake (BASALT_CUDA_RUNPATH, on by
+  # default) links every cuBLAS-calling program with the configured CUDAToolkit_LIBRARY_DIR as its
+  # RUNPATH, and that linker flag survives in the build-tree binaries package() installs. The
+  # hardcoded /opt/cuda/lib64 entry this recipe carried through 0.8.0 now only appends a second
+  # RUNPATH entry, which runpath_readelf_test rejects: it expects exactly the toolkit's own folder.
   cmake -S "$srcdir/basalt-$pkgver" -B "$srcdir/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
@@ -94,8 +94,6 @@ build() {
     -DCMAKE_CXX_FLAGS="${CXXFLAGS} -march=znver5 -mtune=znver5" \
     -DCMAKE_CUDA_FLAGS='-Xcompiler=-march=znver5,-mtune=znver5' \
     -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS}" \
-    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
-    -DCMAKE_INSTALL_RPATH=/opt/cuda/lib64 \
     -DBASALT_PYTHON_ENV=OFF \
     -DBUILD_TESTING=ON
   cmake --build "$srcdir/build"
@@ -137,6 +135,12 @@ package() {
   for file in config_v1_to_v2.py basalt_v1_to_v2.py README.md; do
     install -m644 "tools/migrations/$file" "$pkgdir$_root/tools/migrations/$file"
   done
+
+  # serve/doctor.py's preflight reads the install root's uv.lock to check the server's Python
+  # packages. BASALT_PYTHON_ENV=OFF skips the venv, not this check; without the file every
+  # `basalt serve` fails with "uv.lock cannot be read". On an externally managed interpreter
+  # doctor only checks that depends()' packages are present, not the lock's exact versions.
+  install -Dm644 "uv.lock" "$pkgdir$_root/uv.lock"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 THIRD_PARTY_LICENSES "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_LICENSES"
