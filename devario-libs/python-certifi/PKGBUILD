@@ -5,7 +5,7 @@
 # Contributor: William J Bowman <bluephoenix47@gmail.com>
 
 pkgname=python-certifi
-pkgver=2026.10.23
+pkgver=2026.11.20
 pkgrel=1
 pkgdesc="Python package for providing Mozilla's CA Bundle (using system CA store)"
 arch=(any)
@@ -21,9 +21,9 @@ makedepends=(
   'python-setuptools>=42.0.0'
   python-wheel
 )
-source=("$url/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha512sums=('f44a9f8b16ecd2b8abaa508bf6151574d62566ea782ede28a05caf8d974cc0d24d117384f32c7775784b41ba2efc9534d2a9d4f29fe7948b7727f2a7439175d6')
-b2sums=('bef38e5e7e2a7d646cc75f056546a21b16f2a66689984d311ed93ee897c34e6ae67e88940b16497b6b36d7b6ad287f60264dc56edd2b01fc91621ad202b535c3')
+source=("$url/archive/refs/tags/$pkgver.tar.gz")
+sha512sums=('a247e04860a5c1495e4d156e3576edae8a58bd75d41e03bfdf531c27f276798e4b3f47d2cc7ca8134921d560f6529165638ed6509dc2a83692433e83ce912a1b')
+b2sums=('655f3b897a9343d6d48694e467cda02ad1c1a7ce784322391c7126dacebf09c2b2be69c64313caeb5d1d15fb8daa2499912f5d73884d059981edb16679853a18')
 
 prepare() {
   cd $pkgname-$pkgver
