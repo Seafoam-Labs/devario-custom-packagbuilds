@@ -2,7 +2,7 @@
 # Contributor: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=simdutf
-pkgver=9.5.1
+pkgver=9.6.0
 pkgrel=1
 pkgdesc="Unicode routines (UTF8, UTF16, UTF32) and Base64"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'git')
 provides=('libsimdutf.so')
 source=("git+https://github.com/${pkgname}/${pkgname}.git#tag=v${pkgver}")
-sha256sums=('0a6495bd9e206b08bc1d66d355d04411eb190fbd2ef63f492d0fe3ccba75e277')
+sha256sums=('09b1349cb475581dff7b97b470dcad7148b7077fc0fab2335a826726611ff2ed')
 
 build() {
 	cmake -B build \
