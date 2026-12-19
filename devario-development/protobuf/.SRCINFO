@@ -1,7 +1,7 @@
 pkgbase = protobuf
 	pkgdesc = Protocol Buffers - Google's data interchange format
 	pkgver = 36.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://developers.google.com/protocol-buffers/
 	arch = x86_64
 	license = BSD-3-Clause
@@ -33,8 +33,11 @@ pkgbase = protobuf
 
 pkgname = protobuf
 	provides = libprotoc.so
+	provides = libprotoc.so=36.2.0-64
 	provides = libprotobuf.so
+	provides = libprotobuf.so=36.2.0-64
 	provides = libprotobuf-lite.so
+	provides = libprotobuf-lite.so=36.2.0-64
 	replaces = protobuf-cpp
 
 pkgname = python-protobuf

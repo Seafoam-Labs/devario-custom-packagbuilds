@@ -11,7 +11,7 @@
 pkgbase='protobuf'
 pkgname=('protobuf' 'python-protobuf' 'ruby-google-protobuf')
 pkgver=36.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Protocol Buffers - Google's data interchange format"
 arch=('x86_64')
 url='https://developers.google.com/protocol-buffers/'
@@ -150,9 +150,20 @@ check() {
 
 package_protobuf() {
   replaces=('protobuf-cpp')
-  provides=('libprotoc.so' 'libprotobuf.so' 'libprotobuf-lite.so')
+  # Shelly keeps bare .so provisions unexpanded; pair them with the ELF SONAME.
+  provides=(
+    'libprotoc.so'
+    'libprotoc.so=36.2.0-64'
+    'libprotobuf.so'
+    'libprotobuf.so=36.2.0-64'
+    'libprotobuf-lite.so'
+    'libprotobuf-lite.so=36.2.0-64'
+  )
 
   DESTDIR="$pkgdir" cmake --install build
+  _verify_soname "$pkgdir/usr/lib/libprotoc.so" libprotoc.so.36.2.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libprotobuf.so" libprotobuf.so.36.2.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libprotobuf-lite.so" libprotobuf-lite.so.36.2.0 || return 1
 
   cd $pkgbase
   install -vDm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
@@ -186,4 +197,10 @@ package_ruby-google-protobuf() {
 
   install -vDm 644 $pkgbase/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm 0644 $pkgbase/ruby/*.md -t "$pkgdir/usr/share/doc/${pkgname}"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF64' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

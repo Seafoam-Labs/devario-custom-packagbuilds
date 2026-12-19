@@ -439,6 +439,13 @@ PINNED = {
         "libvte-2.91-gtk4.so": "libvte-2.91-gtk4.so=0-64",
     },
     "xdp-tools": {"libxdp.so": "libxdp.so=1-64"},
+    # Protobuf publishes three SONAME families; the pins match the published
+    # 36.2-1 archive read with readelf -d.
+    "protobuf": {
+        "libprotoc.so": "libprotoc.so=36.2.0-64",
+        "libprotobuf.so": "libprotobuf.so=36.2.0-64",
+        "libprotobuf-lite.so": "libprotobuf-lite.so=36.2.0-64",
+    },
 }
 
 # The lib32 providers, openh264, rtaudio, sdl_image and the libsidplayfp trio live in
@@ -482,6 +489,7 @@ GROUP = {
     "vte3": "devario-libs",
     "xdp-tools": "devario-utilities",
     "brltty": "devario-utilities",
+    "protobuf": "devario-development",
 }
 
 # brltty 6.9.1-4 pairs libbrlapi.so=0.8-64, but its ten bare .so depends stay bare because
