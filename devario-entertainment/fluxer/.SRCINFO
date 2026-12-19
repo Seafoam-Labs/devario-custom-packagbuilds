@@ -2,7 +2,7 @@ pkgbase = fluxer
 	pkgdesc = Instant messaging and VoIP application
 	pkgver = 2026.1219.40327
 	pkgrel = 1
-	url = https://fluxer.app
+	url = https://fluxer.com
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	depends = alsa-lib
@@ -11,7 +11,7 @@ pkgbase = fluxer
 	depends = dbus
 	depends = expat
 	depends = glib2
-	depends = glibc>=2.35
+	depends = glibc
 	depends = gtk3
 	depends = libcups
 	depends = libgcc

@@ -79,7 +79,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `ffcall` | [devario-libs/ffcall](../devario-libs/ffcall/PKGBUILD) | — |
 | `ffnvcodec-headers` | [devario-libs/ffnvcodec-headers](../devario-libs/ffnvcodec-headers/PKGBUILD) | — |
 | `fltk1.3` | [devario-development/fltk1.3](../devario-development/fltk1.3/PKGBUILD) | — |
-| `fluxer-canary-bin` | [devario-gaming/fluxer-canary-bin](../devario-gaming/fluxer-canary-bin/PKGBUILD) | — |
+| `fluxer-canary` | [devario-entertainment/fluxer-canary](../devario-entertainment/fluxer-canary/PKGBUILD) | — |
 | `fpc` | [devario-development/fpc](../devario-development/fpc/PKGBUILD) | Seed: `fpc` |
 | `fpc-src` | [devario-development/fpc-src](../devario-development/fpc-src/PKGBUILD) | — |
 | `freetds` | [devario-libs/freetds](../devario-libs/freetds/PKGBUILD) | — |
