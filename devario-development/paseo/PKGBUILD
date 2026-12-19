@@ -1,5 +1,5 @@
 pkgname=paseo
-pkgver=0.21.6
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='Desktop workspace for coding agents with a bundled Paseo server and CLI'
 arch=('x86_64')
@@ -53,10 +53,10 @@ conflicts=('paseo-desktop')
 # Preserve the bundled Electron runtime and native Node modules.
 options=('!strip' '!debug')
 source=(
-  "paseo-$pkgver.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.21.6.tar.gz"
+  "paseo-$pkgver.tar.gz::https://github.com/getpaseo/paseo/archive/refs/tags/v0.22.0.tar.gz"
   'paseo.desktop'
 )
-sha256sums=('d6b17af3ca35fd10eead89992a519b64523f45c3ca4bbd205ef8a49722c5cd49'
+sha256sums=('a9d9680617c94f944117367671314b8756364a1e76c4c357a123bb20a80647b5'
             '51b1379df3825ad02a50d4f96541bee5d3d3ec53b705fb7dcce85be1838a144b')
 
 _build_environment() {
@@ -75,7 +75,12 @@ prepare() {
   # The lockfile pins the JS dependencies and the bundled Electron runtime.
   # Only initialize native dependencies needed by the Linux desktop build;
   # skip mobile SDK downloads and the repository's git-hook installer.
-  printf '%s\n' 'allow-scripts=esbuild,node-pty,electron,sharp' > .npmrc
+  # npm 12 defaults allow-remote to none; the lockfile's only tarball-URL
+  # dependency (zod-aot, a workspace devDependency with pinned integrity)
+  # needs the root-scoped opt-in.
+  printf '%s\n' \
+    'allow-scripts=esbuild,node-pty,electron,sharp' \
+    'allow-remote=root' > .npmrc
   npm ci --ignore-scripts --no-audit --no-fund
   npm rebuild esbuild node-pty electron sharp
   npm run postinstall
