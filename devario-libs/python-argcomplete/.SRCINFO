@@ -1,6 +1,6 @@
 pkgbase = python-argcomplete
 	pkgdesc = Easy, extensible command line tab completion of arguments for your Python script
-	pkgver = 3.9.2
+	pkgver = 3.9.3
 	pkgrel = 1
 	url = https://github.com/kislyuk/argcomplete
 	arch = any
@@ -12,8 +12,8 @@ pkgbase = python-argcomplete
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	source = argcomplete::git+https://github.com/kislyuk/argcomplete#tag=v3.9.2
+	source = argcomplete::git+https://github.com/kislyuk/argcomplete#tag=v3.9.3
 	validpgpkeys = 29BCBADB4ECAAAC2382699388AFAFCD242818A52
-	sha512sums = 43b683951db8cc078e71ec4c94bc9c2b97d4769a99acb1dd1311c65a06d30c6f4c331d8db8decd13c1a1330ffa3bdcd1706db25d2ee891c7aaedb9aa6c3f39ef
+	sha512sums = dccfd387f3cd178e055fd2c27d882b908f735d59ea8178c0aa1cc5ab863374c530c9d11847c1fa74046cfac714e10632bbc605e9219375b5170a200361e633cf
 
 pkgname = python-argcomplete
