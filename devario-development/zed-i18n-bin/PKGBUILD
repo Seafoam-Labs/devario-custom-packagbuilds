@@ -1,7 +1,7 @@
 # Maintainer: Alex3236 <me@alex3236.moe>
 
 pkgname=zed-i18n-bin
-pkgver=1.32.0+i18n.1
+pkgver=1.33.0
 pkgrel=1
 pkgdesc="Localized build of the Zed editor (community i18n release)"
 arch=('x86_64')
@@ -25,18 +25,21 @@ optdepends=(
 )
 
 # An alternative to the other Zed packages, not a companion: they all install
-# the same editor, so only one may be present. The provided zed version is the
-# upstream release this build is based on (pkgver minus the +i18n suffix).
-provides=("zed=${pkgver%%+*}" 'zed-i18n')
+# the same editor, so only one may be present. pkgver is the upstream Zed
+# release this build is based on, so it is what the package provides.
+provides=("zed=${pkgver}" 'zed-i18n')
 conflicts=('zed' 'zed-bin' 'zed-git' 'zed-preview-bin' 'zed-i18n')
 options=('!debug' '!strip')
 
-# Upstream tags are "v<zed version>-i18n.<n>" while the deb (and hence pkgver)
-# uses "1.22.0+i18n.1", matching the deb's control Version field.
-_tag="v${pkgver/+i18n./-i18n.}"
+# Upstream tags are "v<zed version>-i18n.<n>" while the deb's control Version
+# field uses "1.33.0+i18n.1". pkgver tracks the Zed release only, so the i18n
+# rebuild number is carried separately: bump _i18n when upstream republishes
+# the same Zed release.
+_i18n=1
+_tag="v${pkgver}-i18n.${_i18n}"
 
 source=("${pkgname}-${pkgver}.deb::https://github.com/LI-NA/zed-i18n/releases/download/${_tag}/zed-i18n-linux-x86_64.deb")
-sha256sums=('9d21725fa6b7cc03116d0c2af785913efefe49a0c152f67a3cbace95912adb8c')
+sha256sums=('2f2d89a771ae06d5d75c1fb704dd09d8eb0907c493513891fbfe91426cb54ab5')
 
 package() {
     cd "$srcdir"
