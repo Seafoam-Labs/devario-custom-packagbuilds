@@ -4,8 +4,8 @@
 
 _name=googleapis_common_protos
 pkgname=python-googleapis-common-protos
-pkgver=1.75.5
-pkgrel=1.1
+pkgver=1.76.0
+pkgrel=1
 pkgdesc="Python classes generated from the common protos in the googleapis repository"
 arch=('any')
 url="https://github.com/googleapis/google-cloud-python/tree/main/packages/googleapis-common-protos"
@@ -15,7 +15,7 @@ optdepends=('python-grpcio: for grpc support')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest' 'python-grpcio')
 source=("$_name-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/g/googleapis-common-protos/$_name-$pkgver.tar.gz")
-sha256sums=('c7a866fc34ed29a3b10af627a4b9b1dc2433313ca6e959f0ae4feb132047ed72')
+sha256sums=('71db0e44a1d4c2dd024ebad44ca67129cc1e2892e4861df466764749d5ef8642')
 
 build() {
   cd "$_name-$pkgver"
