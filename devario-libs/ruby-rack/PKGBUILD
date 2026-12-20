@@ -4,7 +4,7 @@
 
 _gemname=rack
 pkgname=ruby-rack
-pkgver=3.2.8
+pkgver=3.2.9
 pkgrel=1
 pkgdesc='Minimal, modular, and adaptable interface for developing web applications'
 url='https://rack.github.io/'
@@ -25,10 +25,10 @@ checkdepends=(
 )
 options=('!emptydirs')
 source=(
-  "https://github.com/rack/rack/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
+  "https://github.com/rack/rack/archive/refs/tags/v3.2.9.tar.gz"
 )
-sha512sums=('d0c04e498d4fba2dd910dc01387ceec922f6c505332776d2670795e8b28fe1760de11a47af510694761d2ea2b818d86dc5bf8347290dae77b7b77e734beab376')
-b2sums=('b0b02903242d037bc5bc652c1056c6b8d98f7df79122c62b2eff69dbe601b9bdf3132b4573c0a4b1cf282d34298d3738c6fafd2ec8f9b58b8725b3a5197395dd')
+sha512sums=('deefc59423ab7ffe687b664e92b2f00a797b38ec1a3044fee546437647e4d1d3094c8bc11418d2164a1064a764a44c230c7a857086d854519db2f017b5336ec8')
+b2sums=('fa6bafd3f76e92f89b3f4fce5a15596ee8cb835b4637fea4d35bc2b6ed07043f3f380af951f34c9a5f5f2f5717c5841f9bf94c93ee8905516e2b8cdc5175f6c0')
 
 prepare() {
   cd "${_gemname}-${pkgver}"
