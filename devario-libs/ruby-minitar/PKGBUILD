@@ -6,7 +6,7 @@
 
 _gemname='minitar'
 pkgname="ruby-${_gemname}"
-pkgver=1.1.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='A pure-Ruby library that provides the ability to deal with POSIX tar(1) archive files'
 arch=('any')
@@ -14,9 +14,9 @@ url='https://github.com/halostatue/minitar/'
 license=('Ruby' 'BSD-2-Clause')
 makedepends=('ruby-rdoc' 'ruby-rake' 'ruby-hoe' 'ruby-minitest' 'ruby-base64')
 depends=(ruby)
-source=("https://github.com/halostatue/minitar/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
+source=("${pkgname}-v${pkgver}.tar.gz::https://github.com/halostatue/minitar/archive/refs/tags/v1.2.1.tar.gz")
 options=("!emptydirs")
-sha512sums=('c76e212c0ae69910acc66eee7673722aecdc08147f29aef0881af604c475893a3cefd05436df08c003c502e2eee9aa72d1bf253117dba5c017f1ad94a1df9366')
+sha512sums=('1b015ea9dbbecd5119284028166516652acdc010313e155bdabed6af1751200843b95537a4441b40367313d87b9a6529924a0c203bcf22f565b77c4c14049ce8')
 
 prepare() {
   cd "${_gemname}-${pkgver}"
