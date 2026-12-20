@@ -11,7 +11,7 @@
 
 _pkgsuffix=devario-gaming
 _major=7.3
-_minor=9
+_minor=10
 # Release channel of the source tag, as created by release-kernel.sh:
 #   ""        stable    devario-<version>-<N>
 #   dev       dev       devario-dev-<version>-<N>
@@ -423,5 +423,5 @@ for _p in "${pkgname[@]}"; do
   }"
 done
 
-b2sums=('21a0a1bf3d73927467ebf0a1f3a429d11aa7c5db70754e26f59d7732076727b23c4e6a90f7146b305f2a0315a4004a55a363255b2591b1ca9e05a9c5f5e82679'
+b2sums=('7dbec3248f9642d3fd7663ba7ee954d871b3f05feed4144472fba81ff06fbb631f44186e68ac3b841307811da371810164c19d86df3d1116d2115d3621b9fd97'
         'fefa7b277caf083811eecd52fe3c30b8f000171b02a02a9ff0383a84c96cd58c2e69cc605a07e418381100d8f7905aef06583443b91d310bad574d191df7458a')
