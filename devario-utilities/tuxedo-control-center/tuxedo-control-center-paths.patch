@@ -18,8 +18,8 @@
      static readonly FANTABLES_FILE: string = '/etc/tcc/fantables';
      static readonly TCCD_LOG_FILE: string = '/var/log/tccd/log';
  }
---- a/src/dist-data/com.tuxedocomputers.tccd.policy
-+++ b/src/dist-data/com.tuxedocomputers.tccd.policy
+--- a/src/dist-data/com.tuxedocomputers.tccd-service.policy
++++ b/src/dist-data/com.tuxedocomputers.tccd-service.policy
 @@ -21,7 +21,7 @@
              <allow_active>auth_admin_keep</allow_active>
          </defaults>
@@ -39,9 +39,9 @@
 -ExecStop=/opt/tuxedo-control-center/resources/dist/tuxedo-control-center/data/service/tccd --stop
 +ExecStart=/usr/lib/tuxedo-control-center/data/service/tccd --start
 +ExecStop=/usr/lib/tuxedo-control-center/data/service/tccd --stop
+ Restart=always
+ RestartSec=3
  
- [Install]
- WantedBy=multi-user.target
 --- a/src/dist-data/tuxedo-control-center-tray.desktop
 +++ b/src/dist-data/tuxedo-control-center-tray.desktop
 @@ -1,7 +1,7 @@
@@ -53,43 +53,21 @@
  Terminal=false
  Type=Application
  Icon=tuxedo-control-center
---- a/src/dist-data/tuxedo-control-center.desktop
-+++ b/src/dist-data/tuxedo-control-center.desktop
-@@ -1,10 +1,10 @@
- [Desktop Entry]
- Name=TUXEDO Control Center
- Comment=An application helping you to tune your TUXEDO
--Exec="/opt/tuxedo-control-center/tuxedo-control-center" %U
-+Exec=tuxedo-control-center %U
- Terminal=false
- Type=Application
--Icon=/opt/tuxedo-control-center/resources/dist/tuxedo-control-center/data/dist-data/tuxedo-control-center_256.svg
-+Icon=tuxedo-control-center
- StartupWMClass=tuxedo-control-center
- Categories=System;TUXEDO;
- Keywords=TCC
---- a/src/e-app/backendAPIs/initMain.ts
-+++ b/src/e-app/backendAPIs/initMain.ts
-@@ -46,8 +46,6 @@
- }
- const tccConfigDir: string = path.join(os.homedir(), '.tcc');
- const tccStandardConfigFile: string = path.join(tccConfigDir, 'user.conf');
--// Tweak to get correct dirname for resource files outside app.asar
--const appPath: string = __dirname.replace('app.asar/', '');
- const autostartLocation: string = path.join(os.homedir(), '.config/autostart');
- const autostartDesktopFilename = 'tuxedo-control-center-tray.desktop';
- export const translation = new NgTranslations();
-@@ -262,7 +260,7 @@
-     try {
-         fs.mkdirSync(autostartLocation, { recursive: true });
-         fs.copyFileSync(
--            path.join(appPath, '../../../data/dist-data', autostartDesktopFilename),
-+            path.join('/usr/share/applications', autostartDesktopFilename),
-             path.join(autostartLocation, autostartDesktopFilename),
-         );
-         return true;
---- a/src/udev/99-webcam.rules
-+++ b/src/udev/99-webcam.rules
+--- a/src/dist-data/99-webcam.rules
++++ b/src/dist-data/99-webcam.rules
 @@ -1 +1 @@
 -SUBSYSTEM=="video4linux", ACTION=="add", KERNEL=="video[0-9]*", RUN+="/usr/bin/python3 /opt/tuxedo-control-center/resources/dist/tuxedo-control-center/data/camera/cameractrls.py -s $devnode,$env{ID_VENDOR_ID},$env{ID_MODEL_ID},/etc/tcc/webcam,/opt/tuxedo-control-center/resources/dist/tuxedo-control-center/data/camera/v4l2_kernel_names.json"
 +SUBSYSTEM=="video4linux", ACTION=="add", KERNEL=="video[0-9]*", RUN+="/usr/bin/python3 /usr/lib/tuxedo-control-center/data/camera/cameractrls.py -s $devnode,$env{ID_VENDOR_ID},$env{ID_MODEL_ID},/etc/tcc/webcam,/usr/lib/tuxedo-control-center/data/camera/v4l2_kernel_names.json"
+--- /dev/null
++++ b/src/dist-data/tuxedo-control-center.desktop
+@@ -0,0 +1,10 @@
++[Desktop Entry]
++Name=TUXEDO Control Center
++Comment=An application helping you to tune your TUXEDO
++Exec=tuxedo-control-center %U
++Terminal=false
++Type=Application
++Icon=tuxedo-control-center
++StartupWMClass=com.tuxedocomputers.tcc
++Categories=System;TUXEDO;
++Keywords=TCC
