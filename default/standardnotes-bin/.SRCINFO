@@ -1,0 +1,21 @@
+pkgbase = standardnotes-bin
+	pkgdesc = Free, open-source encrypted notes app.
+	pkgver = 3.203.7
+	pkgrel = 1
+	url = https://github.com/standardnotes/app
+	install = standardnotes.install
+	arch = x86_64
+	arch = aarch64
+	license = AGPL3
+	depends = hicolor-icon-theme
+	provides = standardnotes-desktop
+	conflicts = standardnotes-desktop
+	options = !strip
+	source = standard-notes.sh
+	sha256sums = 71f0811526d428b541ef39ee804b257ed60b1b9b5d620436c79ed77e17eb4d16
+	source_x86_64 = standardnotes-bin-3.203.7-amd64.deb::https://github.com/standardnotes/app/releases/download/%40standardnotes%2Fdesktop%403.203.7/standard-notes-3.203.7-linux-amd64.deb
+	sha256sums_x86_64 = 7cf39295dac557bb38a3fc6c04b650c73fb5054beaacdf3f07f6412bf2aa0ccd
+	source_aarch64 = standardnotes-bin-3.203.7-aarch64.deb::https://github.com/standardnotes/app/releases/download/%40standardnotes%2Fdesktop%403.203.7/standard-notes-3.203.7-linux-arm64.deb
+	sha256sums_aarch64 = 221deea6fdf589f16625c625f87c52e1aa263e2ee30c2a5d3223fd963a1e2bee
+
+pkgname = standardnotes-bin
