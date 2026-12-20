@@ -1,7 +1,7 @@
 pkgbase = dpkg
 	pkgdesc = The Debian Package Manager tools
-	pkgver = 1.23.11
-	pkgrel = 2
+	pkgver = 1.23.12
+	pkgrel = 1
 	url = https://tracker.debian.org/pkg/dpkg
 	install = dpkg.install
 	arch = x86_64
@@ -22,10 +22,10 @@ pkgbase = dpkg
 	depends = zlib-ng
 	depends = zstd
 	options = !emptydirs
-	source = git+https://git.dpkg.org/git/dpkg/dpkg.git?signed#tag=1.23.11
+	source = git+https://git.dpkg.org/git/dpkg/dpkg.git?signed#tag=1.23.12
 	source = origin.devario
 	validpgpkeys = 4F3E74F436050C10F5696574B972BF3EA4AE57A3
-	b2sums = 9e65912c25268dd00a54db9b0414055b611095bad1f82f6572864dcbe1c3d588f10af0fbaf5efedd5fe24bf01984117fa0359622ebd0a86a6b4b301bc4125595
+	b2sums = 813bcfb99df0f108ccafa80784d8acb531a4feee11224463a0ccb24c1646d7a983973b8ce3dd2f643a6d846a5a8bc3c7441683c599b17b214357ee889597deca
 	b2sums = 5f0b61bc957187219413bd27801dd62189a704a4e18ce97f571346bc4a443eb0b3ebc3077f9b4fb025b1ceb8a1b63ac1be942ae6232cc01490bbcb75f844c8f3
 
 pkgname = dpkg
