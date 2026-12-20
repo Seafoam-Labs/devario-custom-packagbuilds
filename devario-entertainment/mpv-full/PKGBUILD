@@ -5,7 +5,7 @@
 pkgname=mpv-full
 epoch=1
 pkgver=0.42.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-platform media player with the full set of Linux playback backends'
 arch=('x86_64')
 license=('GPL-2.0-or-later AND LGPL-2.1-or-later')

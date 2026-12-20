@@ -1,7 +1,7 @@
 pkgbase = mpv-full
 	pkgdesc = Cross-platform media player with the full set of Linux playback backends
 	pkgver = 0.42.0
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://mpv.io/
 	arch = x86_64
