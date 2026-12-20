@@ -26,7 +26,7 @@ pkgname=(
 )
 pkgver=26.3.0rc3
 _pkgver=${pkgver/[a-z]/-&}
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc="Open-source OpenGL drivers"
 url="https://www.mesa3d.org/"
