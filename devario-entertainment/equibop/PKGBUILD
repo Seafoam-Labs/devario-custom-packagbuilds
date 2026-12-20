@@ -6,7 +6,7 @@
 
 pkgname=equibop
 _pkgname=Equibop
-pkgver=3.3.6
+pkgver=3.3.8
 pkgrel=1
 # Exact version from the release's bun.lock; do not build Chromium separately.
 _electron_ver=45.6.1
@@ -24,7 +24,7 @@ optdepends=('libnotify: desktop notifications'
 conflicts=(equibop-bin equibop-git)
 options=(!strip !lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('97dd06c88b7821645ffeab79d464d7fe3b6941f407de91dcfafa3b9a0198fc29')
+sha256sums=('06729cefc62d80252bb7f486440df89493a38711128561fd88a0720112052944')
 sha256sums_x86_64=('c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c')
 sha256sums_aarch64=('1943c907c218ad10579a0cab7b2a0e19c4ad3c3c0206f571de58b1cdba536213')
 source_x86_64=("https://github.com/electron/electron/releases/download/v$_electron_ver/electron-v$_electron_ver-linux-x64.zip")
