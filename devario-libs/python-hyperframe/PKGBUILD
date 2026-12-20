@@ -1,22 +1,24 @@
 # Maintainer: Devario maintainers
 _name=hyperframe
 pkgname=python-hyperframe
-pkgver=6.1.0
+pkgver=6.2.0
 pkgrel=1
 pkgdesc='Pure-Python HTTP/2 framing'
 arch=(any)
 url='https://github.com/python-hyper/hyperframe'
 license=(MIT)
 depends=(
-  'python>=3.9'
+  'python>=3.11'
 )
 makedepends=(
   'python-build'
   'python-installer'
-  'python-setuptools>=75.6.0'
+  'python-setuptools>=82'
+  'python-setuptools-scm>=10.3.4'
+  'python-wheel>=0.46.3'
 )
 source=("https://files.pythonhosted.org/packages/source/h/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08')
+sha256sums=('80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f')
 
 build() {
   cd "$_name-$pkgver"
