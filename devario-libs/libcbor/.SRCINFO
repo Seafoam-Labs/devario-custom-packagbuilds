@@ -1,7 +1,7 @@
 pkgbase = libcbor
 	pkgdesc = C library for parsing and generating CBOR, the general-purpose schema-less binary data format
-	pkgver = 0.14.0
-	pkgrel = 2
+	pkgver = 0.15.2
+	pkgrel = 1
 	url = https://github.com/PJK/libcbor
 	arch = x86_64
 	license = MIT
@@ -9,9 +9,9 @@ pkgbase = libcbor
 	makedepends = cmocka
 	depends = glibc
 	provides = libcbor.so
-	provides = libcbor.so=0.14-64
-	source = https://github.com/PJK/libcbor/archive/v0.14.0/libcbor-0.14.0.tar.gz
-	sha512sums = e580543d9cb567d484e14c3057c5c1672f012879abe3f04ead64bf0f14b95b986fcc26602b0ffc2b247e9bfbd8a914d676c25d4f62230ac8fd5a6727f7d34595
-	b2sums = c95ce44fd602f53efd6ef1d537f765e9addff0a61cfda0ae852c525692311b4e01725d085ca7700d3018d69ba3e25422168d903cb5e4e53a2c3c277fe63a3518
+	provides = libcbor.so=0.15-64
+	source = libcbor-0.15.2.tar.gz::https://github.com/PJK/libcbor/archive/refs/tags/v0.15.2.tar.gz
+	sha512sums = b937418b53af4961e634ce8a53a1baeb18fdf943678602a12819011ee1f9230b8b86512fef42c455ad6bca41578c975219f0d754f03df036bfe2495e77fc7138
+	b2sums = 39a7ef921a0a3ee5343f6119830d8248d95f6ae6e5dc0d4867c8b88f51dffdfa38a549c40f9914bbf60f835d4c17bc490000933623254f50da7fa0defbc7e612
 
 pkgname = libcbor
