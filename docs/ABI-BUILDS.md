@@ -787,11 +787,18 @@ carries, read with `readelf -d` on the downloaded package rather than derived fr
 | --- | --- | --- | --- |
 | [spice](../devario-libs/spice/PKGBUILD) | `0.16.0-5` | `libspice-server.so=1-64` | `qemu-audio-spice`, `qemu-chardev-spice`, `qemu-hw-display-qxl`, `qemu-ui-spice-core` |
 | [xdp-tools](../devario-utilities/xdp-tools/PKGBUILD) | `1.6.3-3` | `libxdp.so=1-64` (the `libxdp` output) | every `qemu-system-*` |
-| [libcbor](../devario-libs/libcbor/PKGBUILD) | `0.14.0-2` | `libcbor.so=0.14-64` | `qemu-system-x86` |
+| [libcbor](../devario-libs/libcbor/PKGBUILD) | `0.15.2-1` | `libcbor.so=0.15-64` | `qemu-system-x86` |
 | [gtk3](../devario-core/gtk3/PKGBUILD) | `1:3.24.52-4` | `libgtk-3.so=0-64`, `libgdk-3.so=0-64`, `libgailutil-3.so=0-64` | `qemu-ui-gtk` |
 | [gdk-pixbuf2](../devario-core/gdk-pixbuf2/PKGBUILD) | `2.44.8-4` | `libgdk_pixbuf-2.0.so=0-64` | `qemu-ui-gtk` |
 | [vte3](../devario-libs/vte3/PKGBUILD) | `0.84.2-4` | `libvte-2.91.so=0-64`, `libvte-2.91-gtk4.so=0-64` | `qemu-ui-gtk` |
 | [brltty](../devario-utilities/brltty/PKGBUILD) | `6.9.1-4` | `libbrlapi.so=0.8-64` | `qemu-chardev-baum` |
+
+libcbor has since moved to `0.15.2-1`, whose SONAME is `libcbor.so.0.15`, so the
+`libcbor.so=0.14-64` pin no longer resolves: `qemu 11.1.4-2` was rebuilt against 0.15 but
+kept the explicit 0.14 pin, which Shelly preserves verbatim, and became uninstallable once
+0.14 left the repository. `qemu 11.1.4-3` names `libcbor.so=0.15-64` instead. Bare
+`libcbor.so` depends such as libfido2's follow the current SONAME automatically at
+packaging time, so only the explicit pin needed the rebuild.
 
 `qemu` itself names all eight pinned forms now, which is what its published archives record,
 so nothing about the running `qemu 11.1.4-1` changes: no rebuild is needed, only the seven

@@ -14,9 +14,9 @@ makedepends=(
   'cmake'
   'cmocka'
 )
-# qemu 11.1.4 records libcbor.so=0.14-64; a bare provision cannot satisfy that.
-# The 0.15 series ships soname libcbor.so.0.15, so consumers pinned to 0.14
-# must be rebuilt against libcbor.so=0.15-64.
+# The 0.15 series ships soname libcbor.so.0.15. Shelly preserves explicit ABI
+# pins verbatim, so qemu 11.1.4-3 records libcbor.so=0.15-64; a bare provision
+# cannot satisfy that. Consumers still pinned to 0.14 must be rebuilt.
 provides=('libcbor.so' 'libcbor.so=0.15-64')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha512sums=('b937418b53af4961e634ce8a53a1baeb18fdf943678602a12819011ee1f9230b8b86512fef42c455ad6bca41578c975219f0d754f03df036bfe2495e77fc7138')

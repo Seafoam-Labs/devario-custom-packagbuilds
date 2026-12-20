@@ -432,7 +432,7 @@ PINNED = {
         "libgdk-3.so": "libgdk-3.so=0-64",
         "libgtk-3.so": "libgtk-3.so=0-64",
     },
-    "libcbor": {"libcbor.so": "libcbor.so=0.14-64"},
+    "libcbor": {"libcbor.so": "libcbor.so=0.15-64"},
     "spice": {"libspice-server.so": "libspice-server.so=1-64"},
     "vte3": {
         "libvte-2.91.so": "libvte-2.91.so=0-64",

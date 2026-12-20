@@ -27,6 +27,10 @@ provisions that image once from the signed repositories (~1 GB) and reuses it.
 Artifacts land outside the checkout (`/var/tmp/devario-recipe-out/<recipe>` by
 default), so no `src/`, `pkg/` or archives appear in the repository.
 
+Full builds are not required to complete a recipe change: verify with the
+repository checks (`just check` / `just test`) and `--review-only` instead, and
+leave the compile and publish to the build cascade.
+
 - Usual loops: `--review-only`, `--check`, `--sync-deps`, `--install`, `--fresh`,
   `--cleanup` and `--dry-run`.
 - Recipes with security findings are declined unless `--accept-review` (reviews
