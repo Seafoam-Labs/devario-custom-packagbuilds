@@ -1,14 +1,14 @@
 # Maintainer: Piotr Gorski <lucjan.lucjanov@gmail.com>
 
 pkgname=rscode
-pkgver=1.151.0.1
-pkgrel=2
+pkgver=1.151.0.4
+pkgrel=1
 pkgdesc="Visual Studio Code rebuilt in Rust and GPUI, without Electron"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rokartur/rscode"
 license=('Apache-2.0' 'MIT')
-# v1.151.0.1
-_commit=abd1bf2747764bb5edd04ada8f7e8df3431ade12
+# v1.151.0.4
+_commit=6d6457b7c928199d3fdfd314746831e583402d10
 # VS Code 1.151.0, the tree the port is built against
 _vscodever=1.151.0
 _vscodecommit=b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
@@ -83,7 +83,7 @@ source_aarch64=(
   "bun-${_bunver}-linux-aarch64.zip::https://github.com/oven-sh/bun/releases/download/bun-v${_bunver}/bun-linux-aarch64.zip"
 )
 # Git sources are pinned by commit hash.
-sha256sums=('b5e2f823693b41b1b818e4f4bc44d46e9da3e00e86d72281d9d1c716386a081c'
+sha256sums=('cfc2e605e06d13e5642183451f3d3bcf1d99a588da29cbfc91ea23e639f7e549'
             '507f9ff97bdf268901566a91dcfb050a2503380f1b2e9ddac1c29a9119c6ea25'
             '090d196ab61d728110352ae2d4f041d61b5aa1e0948431c4f40c15631be72ac6')
 sha256sums_x86_64=('3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
@@ -97,7 +97,7 @@ _setup_env() {
     aarch64) _arch=arm64; _bunarch=aarch64 ;;
   esac
   export PATH="${srcdir}/zig-${CARCH}-linux-${_zigver}:${srcdir}/bun-linux-${_bunarch}:${srcdir}/pnpm/node_modules/.bin:${PATH}"
-  # The VS Code tree the port reads (native/vscode_src.rs, port/tools/vscode-src.ts).
+  # The VS Code tree the port reads (native/vscode_src.rs, port/tools/lib/vscode-src.ts).
   export VSCODE_SRC="${srcdir}/vscode"
   # Build libghostty-vt from the pinned checkout instead of cloning it in build.rs.
   export GHOSTTY_SOURCE_DIR="${srcdir}/ghostty"
@@ -137,9 +137,9 @@ prepare() {
   cd "${srcdir}/rscode"
 
   # package-linux: keep the part that assembles the app folder, drop the
-  # tar.gz, update feed, AppImage, .deb and .rpm that follow it.
-  grep -q '^const archive = ' port/tools/package-linux
-  sed -i '/^const archive = /,$d' port/tools/package-linux
+  # AppImage, tar.gz, update feed, .deb and .rpm that follow it.
+  grep -q '^const format = process.env.LINUX_FORMAT;' port/tools/linux/package-linux
+  sed -i '/^const format = process.env.LINUX_FORMAT;/,$d' port/tools/linux/package-linux
 
   # Desktop entries, MIME type, completions, appdata and icon, written the
   # same way upstream's .deb/.rpm scripts do (port/tools/linux/system-files.ts).
@@ -154,11 +154,11 @@ writeSystemFiles(root, folder, product, 'usr/share/zsh/site-functions');
 EOF
 
   # Zig packages of the pinned ghostty, so `zig build` does not fetch them.
-  port/tools/fetch-ghostty-zig-packages
+  port/tools/build/fetch-ghostty-zig-packages
 
   # Open VSX built-ins (tombi, path-intellisense), into the folder package-linux
   # reads; it skips the download when the versions already match.
-  port/tools/fetch-builtin-extensions \
+  port/tools/build/fetch-builtin-extensions \
     "${CARGO_TARGET_DIR}/builtInExtensions-linux-${_arch}" "linux-${_arch}"
 
   cd "${srcdir}/rscode/native"
@@ -180,7 +180,7 @@ build() {
   pnpm run compile
 
   cd "${srcdir}/rscode"
-  bun port/tools/build-exthost
+  bun port/tools/build/build-exthost
 
   cd "${srcdir}/rscode/native"
   # package-linux strips the debug info anyway, so do not build it.
@@ -188,7 +188,7 @@ build() {
 
   # Assembles native/target/RSCode-linux-<arch>.
   cd "${srcdir}/rscode"
-  bun port/tools/package-linux
+  bun port/tools/linux/package-linux
 }
 
 package() {
