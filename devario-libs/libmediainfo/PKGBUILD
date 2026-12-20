@@ -4,7 +4,7 @@
 # Contributor:  hydro <hydro@freenet.de>
 
 pkgname=libmediainfo
-pkgver=26.10
+pkgver=26.12
 pkgrel=1
 pkgdesc='Shared library for MediaInfo'
 arch=(x86_64)
@@ -23,8 +23,8 @@ depends=(
   zlib
 )
 source=("$pkgname-$pkgver.tar.xz::https://mediaarea.net/download/source/libmediainfo/$pkgver/libmediainfo_$pkgver.tar.xz")
-sha512sums=('5b155195d92c098c05ea7e9bd5af884350186367297535a3d533a6657bb7a1f0a307d585a10e92caaca0a0d16815c90525b9bb9de9bfc373d44f89cad7ee8c6a')
-b2sums=('5f1d92f4fe4de60bf3e0eb21f2b3bc73ecd4e75856ece7df0b864df3779c9e5301730794d849a603799b69a1e486ecf343d8670505529e0c35507a78dda40983')
+sha512sums=('2410ca2c158a3c92c3dbfb4a8b706f2ecd8c94d524b66c9fba514621d2a8d99e08b1e2872c8caab64aebe08eaeafd0e132f44c3d0b17bb88e264bdfe5e0df5de')
+b2sums=('45a116dcf5c40e1e67abefdc13935c92034d564221289b7ab9399e6c5a7a8b08945e1c38da35ae2d184fd1b8ab5caa418cc445e9145753453a7109c0d07655ab')
 
 build() {
   cd MediaInfoLib/Project/GNU/Library
