@@ -1,7 +1,7 @@
 pkgbase = lact
 	pkgdesc = Linux GPU Configuration Tool
 	pkgver = 0.10.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ilya-zlobintsev/LACT
 	install = lact.install
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = lact
 	makedepends = clang
 	makedepends = git
 	depends = hwdata
-	depends = libdisplay-info
+	depends = libdisplay-info.so=4-64
 	depends = libgcc
 	depends = libstdc++
 	depends = glibc
@@ -20,8 +20,11 @@ pkgbase = lact
 	depends = vulkan-tools
 	depends = ocl-icd
 	source = git+https://github.com/ilya-zlobintsev/LACT.git#tag=v0.10.1
+	source = switch_to_libdisplay-info-rs_0.4.0_fork.patch
 	sha256sums = 0b46c49da3b54bc05992bbae0ef0c022da60485f411891b8d2f5e60c33ead07d
+	sha256sums = 1d9c760e01f97b6cd1c7eab510dd051628f57fbafe7f7c3346fdac331b8d00ce
 	b2sums = 05166815dfaf40c9cc170f6c431411454b65e94072520fb26a6953542bd3da1872907c8e341b017eb5d50702640d2411fd65b8224ab4c8cde2c46c1cbe0e6a86
+	b2sums = d7eff5058cb5e438af5ea149d1ffe1ff25769d4d681350247d4d4c2722fd10239e9041ce68925966a37c9fa679146b2f0a3a4369255201acf5aecb76f3a95a89
 
 pkgname = lact
 	provides = lact-libadwaita
