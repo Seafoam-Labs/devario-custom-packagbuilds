@@ -1,5 +1,5 @@
 pkgbase = coolercontrol
-	pkgver = 5.2.0
+	pkgver = 5.2.1
 	pkgrel = 1
 	url = https://gitlab.com/coolercontrol/coolercontrol
 	arch = x86_64
@@ -16,16 +16,16 @@ pkgbase = coolercontrol
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.0/downloads/packages/coolercontrol-5.2.0.tar.gz
-	source = https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.0/downloads/packages/coolercontrold-vendor-5.2.0.tar.gz
-	sha256sums = 27a0d7653bc22acde8d97a5d09b448c882840b1409bf4737598c8850bbcd45b9
-	sha256sums = 4dc72d5c24216bd06afc295a90c059ab9cf93c543032d8e5708835e0e203739f
+	source = https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.1/downloads/packages/coolercontrol-5.2.1.tar.gz
+	source = https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.1/downloads/packages/coolercontrold-vendor-5.2.1.tar.gz
+	sha256sums = 69ccf220bc2ac0d4d9f4fdf95a5f6b46a609ea08dc30254b0f71f00db528dd91
+	sha256sums = c7189dc55beb253b76ea59af52a8267d18410abafd5d0584fcf8d485944e08db
 
 pkgname = coolercontrol
 	pkgdesc = A program to monitor and control your cooling devices. This package contains the desktop application. (official package)
 	depends = qt6-webengine
 	depends = hicolor-icon-theme
-	depends = coolercontrold=5.2.0-1
+	depends = coolercontrold=5.2.1-1
 
 pkgname = coolercontrold
 	pkgdesc = A program to monitor and control your cooling devices. This package contains the service daemon. (official package)
