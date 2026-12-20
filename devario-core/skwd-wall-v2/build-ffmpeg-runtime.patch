@@ -1,0 +1,18 @@
+Apply the FFmpeg Vulkan-Headers build fix to the private FFmpeg runtime.
+The vendored ffmpeg-9.0.1.tar.xz is checksum-pinned by the script below,
+so the backport is applied to the tree after extraction instead.
+
+--- a/skwd-paper/packaging/build-ffmpeg-runtime.sh
++++ b/skwd-paper/packaging/build-ffmpeg-runtime.sh
+@@ -91,6 +91,11 @@
+ tar -xf "$archive" -C "$build_dir"
+ source_dir="$build_dir/ffmpeg-${ffmpeg_version}"
+ 
++# Devario: backport FFmpeg 8538c6528448 (fix build with Vulkan-Headers 1.4.370,
++# which dropped VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME from the headers).
++patch -d "$source_dir" -p1 \
++    -i "$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)/ffmpeg-vulkan-portability-subset.patch"
++
+ readonly runtime_prefix="/usr/lib/skwd-paper"
+ readonly stage_dir="$build_dir/stage"
+ 

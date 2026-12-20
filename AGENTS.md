@@ -19,6 +19,14 @@ user's keyring and receiving unshipped fingerprints with
   (depends/makedepends/pkgver/…) with no source change, and redirect to update the
   file: `printf 'y\n' | shelly build --makesrcinfo PKGBUILD >.SRCINFO`
 
+## Recipe metadata files are never needed
+
+`DEVARIO-UPSTREAM.json`, `REUSE.toml` and `.nvchecker.toml` are **never**
+needed. Do not create them for new or updated recipes. A recipe directory
+only needs its `PKGBUILD`, the generated `.SRCINFO`, and files the PKGBUILD
+itself references (patches, install scriptlets, `keys/pgp/`, …). Copies in
+older recipes are legacy; do not reproduce them in new work.
+
 ## Local isolated builds
 
 `scripts/build_recipe.py <recipe>...` compiles recipes away from the host, in a
