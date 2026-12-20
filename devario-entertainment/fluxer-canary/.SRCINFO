@@ -1,6 +1,6 @@
 pkgbase = fluxer-canary
 	pkgdesc = Canary build of Fluxer instant messaging and VoIP application
-	pkgver = 2026.1220.72013
+	pkgver = 2026.1220.144423
 	pkgrel = 1
 	url = https://fluxer.com
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = fluxer-canary
 	options = !strip
 	options = !debug
 	options = emptydirs
-	source = fluxer-canary-2026.1220.72013-linux-x64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.72013/tar_gz
-	sha256sums = 7f4089932ab01bdc75b5855a9376b3e7c6c7216eb3c9542ae9ca477c6e7e5af6
+	source = fluxer-canary-2026.1220.144423-linux-x64.tar.gz::https://pkgs.fluxer.com/desktop/canary/linux/x64/2026.1220.144423/tar_gz
+	sha256sums = e15658ee33aa37438981022ce2621a4cd52ea0c8a586a4d9824a9731d61f189e
 
 pkgname = fluxer-canary
