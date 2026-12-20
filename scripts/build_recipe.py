@@ -302,7 +302,10 @@ def pgp_fingerprints(pkgbuild: Path) -> list[str]:
     lines = [line for line in text.splitlines() if not line.lstrip().startswith("#")]
     fingerprints: list[str] = []
     for block in re.findall(r"validpgpkeys\+?=\s*\(([^)]*)\)", "\n".join(lines)):
-        for fingerprint in re.findall(r"[0-9A-Fa-f]{40}", block):
+        for fingerprint in re.findall(
+            r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{40}(?:[0-9A-Fa-f]{24})?(?![0-9A-Fa-f])",
+            block,
+        ):
             normalized = fingerprint.upper()
             if normalized not in fingerprints:
                 fingerprints.append(normalized)

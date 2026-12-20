@@ -441,6 +441,28 @@ def test_fingerprints_parsed() -> None:
         assert build_recipe.pgp_fingerprints(pkgbuild) == [FP, FP2]
 
 
+def test_v5_fingerprint_is_imported_from_shipped_key() -> None:
+    fingerprint = "9F4EC7A0A204BF615341F1560EE22DA76A334BEAC2C2BBF3E883D5EC4E9C91F4"
+    with recipe() as directory:
+        (directory / "PKGBUILD").write_text(
+            f"pkgname=which\nvalidpgpkeys=('{fingerprint}')\n",
+        )
+        keys = directory / "keys" / "pgp"
+        keys.mkdir(parents=True)
+        (keys / f"{fingerprint}.asc").write_text("")
+        assert build_recipe.pgp_fingerprints(directory / "PKGBUILD") == [fingerprint]
+        options = signing_options(directory)
+        resolved = build_recipe.resolve_recipes(options.recipes)
+        commands = build_recipe.key_import_commands(options, resolved[0])
+    assert len(commands) == 1
+    assert commands[0][7:] == [
+        "gpg",
+        "--batch",
+        "--import",
+        f"/build/which/keys/pgp/{fingerprint}.asc",
+    ]
+
+
 def test_no_validpgpkeys() -> None:
     with recipe() as directory:
         assert build_recipe.pgp_fingerprints(directory / "PKGBUILD") == []
