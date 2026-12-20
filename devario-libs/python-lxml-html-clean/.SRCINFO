@@ -1,6 +1,6 @@
 pkgbase = python-lxml-html-clean
 	pkgdesc = HTML cleaner from lxml project
-	pkgver = 0.4.7
+	pkgver = 0.4.8
 	pkgrel = 1
 	url = https://lxml-html-clean.readthedocs.io/
 	arch = any
@@ -12,8 +12,8 @@ pkgbase = python-lxml-html-clean
 	makedepends = python-wheel
 	depends = python
 	depends = python-lxml>=6.1.1
-	source = python-lxml-html-clean::git+https://github.com/fedora-python/lxml_html_clean#tag=0.4.7
-	sha512sums = 8b896c85250273989de969108c290dc8d2eca9b6827abb5fc357a87970317011b9a191a19523bf14fcfc177555fa92eb5e5290a43673d0dca68e77adbd150218
-	b2sums = f8e017a3cf402ff1724517fd5c35ac1bca84076a3d3e9038e0ae21c7774ff2ed92a1899de9b7773bf3c417879e20616660ea864b444975c58d7693e0809fd6ea
+	source = python-lxml-html-clean::git+https://github.com/fedora-python/lxml_html_clean#tag=0.4.8
+	sha512sums = 4f2e0fb2f5228305662f2d71daa16c40e96af4f6aab9998fff3835a576cbb68cc12251995ebf63dc2f8f6967761d2eadb46cb8022984e4e2d5964fde3263cc29
+	b2sums = 9f0cd24fbc7d8cbec0bd763caabd38b66dcf8eca0e3b321817d17fdcfec7300db7574062218bc2b51609a116276e4a2691480162607880bbab9a2e2b3fd9c86c
 
 pkgname = python-lxml-html-clean
