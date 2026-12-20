@@ -1,6 +1,6 @@
 pkgbase = effectcraft
 	pkgdesc = Motion graphics and visual effects compositor, written from scratch in pure Rust
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/storytold/effectcraft
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = effectcraft
 	optdepends = xdg-desktop-portal: native file dialogs and system dark/light theme
 	optdepends = pipewire-alsa: ALSA output through PipeWire
 	optdepends = pulseaudio-alsa: ALSA output through PulseAudio
-	source = https://github.com/storytold/effectcraft/archive/refs/tags/v0.26.0.tar.gz
-	sha256sums = c63bc708a0190b54ac14d059d80e24530eb6e60367274380738322a0d5954ec7
+	source = https://github.com/storytold/effectcraft/archive/refs/tags/v0.27.0.tar.gz
+	sha256sums = 38375a46f79e5c4c4da3036c91a98c58640b4cabbbf87f9e026a3e87149e8284
 
 pkgname = effectcraft
