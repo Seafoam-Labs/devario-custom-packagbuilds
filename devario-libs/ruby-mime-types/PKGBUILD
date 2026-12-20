@@ -4,7 +4,7 @@
 
 _name=mime-types
 pkgname=ruby-mime-types
-pkgver=3.7.0
+pkgver=3.7.1
 pkgrel=1
 pkgdesc='MIME Content-Type database'
 arch=('any')
@@ -15,7 +15,7 @@ makedepends=('ruby-rdoc')
 checkdepends=('ruby-rake' 'ruby-hoe' 'ruby-minitest'{,-hooks})
 options=('!emptydirs')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mime-types/$_name/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('afabe971c4d24a3c1419cb5fdecd541becda8ea6b78c451f410223fb65f33b09')
+sha256sums=('67c5bb338f35f3e1467615874af7f6024960e2f896732c5006517e901fd674f5')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
