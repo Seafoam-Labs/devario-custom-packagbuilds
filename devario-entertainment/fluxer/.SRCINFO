@@ -1,6 +1,6 @@
 pkgbase = fluxer
 	pkgdesc = Instant messaging and VoIP application
-	pkgver = 2026.1219.40327
+	pkgver = 2026.1221.210856
 	pkgrel = 1
 	url = https://fluxer.com
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = fluxer
 	options = !strip
 	options = !debug
 	options = emptydirs
-	source = fluxer-2026.1219.40327-linux-x64.tar.gz::https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1219.40327/tar_gz
-	sha256sums = 847d06f8cd53ae5ec12a0cfd7b3732dc7560389378dba02d3d26d5387f981218
+	source = fluxer-2026.1221.210856-linux-x64.tar.gz::https://pkgs.fluxer.com/desktop/stable/linux/x64/2026.1221.210856/tar_gz
+	sha256sums = d0d598d307550514920abad4a79460c394bac56afef36f77e26b5ea72a32e0b6
 
 pkgname = fluxer
