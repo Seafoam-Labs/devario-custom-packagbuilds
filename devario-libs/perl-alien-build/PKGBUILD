@@ -1,7 +1,7 @@
 # Maintainer: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=perl-alien-build
-pkgver=2.88
+pkgver=2.90
 pkgrel=1
 pkgdesc="Build external dependencies for use in CPAN"
 arch=('any')
@@ -13,7 +13,7 @@ checkdepends=('perl-alien-base-modulebuild' 'perl-alien-cmake3' 'perl-env-shellw
               'perl-pkgconfig' 'perl-readonly' 'perl-sort-versions' 'wget')
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Alien-Build-$pkgver.tar.gz")
-sha512sums=('b5e5a0d7bf6a5f951e65eb0674b577cf2582165ec55e864299b31fa133e7e0e7bb7aa9a37e4003037f4225f0f3b84299a3b042ae71d7773c73872bcc5e3164cf')
+sha512sums=('7ef44ada3104dcd57a63b87afd703fb3e45b06495f5d87204ddca7986776590406fd60f08a675eaececcc394249804116a44fcc315e61db190e5b3ad39fa84e9')
 
 build() {
   cd Alien-Build-$pkgver
