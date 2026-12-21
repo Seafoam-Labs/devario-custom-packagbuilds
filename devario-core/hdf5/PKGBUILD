@@ -10,7 +10,7 @@ pkgname=(
   hdf5
   hdf5-openmpi
 )
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="General purpose library and file format for storing scientific data"
 arch=(x86_64)
@@ -35,8 +35,8 @@ makedepends=(
 )
 replaces=(hdf5-java)
 provides=(hdf5-java)
-source=("git+https://github.com/HDFGroup/hdf5.git#tag=$pkgver")
-b2sums=('af4423ed498952aea2b38146f747abe0c95a4194a7518514832cad1faae51ff7575fe9e201ee654dc72b19a6bab215518c92a4bb262c883f41be7255d816fd37')
+source=("git+https://github.com/HDFGroup/hdf5.git#tag=2.3.0")
+b2sums=('be1e73cffdf40619e71797c821e7e6997ffbc5814152a5d9551e1aa915d2f8b977716aea69457b73910afcb7bc06329ca5673a7e884f1819e545c1777cb5404d')
 
 build() {
   local common_cmake_args=(
