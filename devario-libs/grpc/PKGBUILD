@@ -115,7 +115,14 @@ build() {
     -GNinja
 
   cd build
-  cmake --build .
+  cmake --build . --target \
+    address_sorting gpr grpc grpc_unsecure \
+    upb_base_lib upb_descriptor_lib upb_hash_lib upb_json_lib upb_lex_lib \
+    upb_mem_lib upb_message_lib upb_mini_descriptor_lib upb_mini_table_lib \
+    upb_reflection_lib upb_textformat_lib upb_wire_lib utf8_range_lib \
+    grpc++ grpc++_alts grpc++_error_details grpc++_reflection grpc++_unsecure \
+    grpc_authorization_provider grpc_plugin_support grpcpp_channelz \
+    plugins grpc_cli grpc++_test_config
   export LDFLAGS="$LDFLAGS -L$PWD"
 
   # PHP
