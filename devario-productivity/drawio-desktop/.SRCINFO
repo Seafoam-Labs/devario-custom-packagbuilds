@@ -1,6 +1,6 @@
 pkgbase = drawio-desktop
 	pkgdesc = Official Electron build of draw.io
-	pkgver = 32.8.8
+	pkgver = 33.0.6
 	pkgrel = 1
 	url = https://www.drawio.com
 	arch = any
@@ -12,13 +12,13 @@ pkgbase = drawio-desktop
 	depends = electron45
 	depends = hicolor-icon-theme
 	depends = sh
-	source = git+https://github.com/jgraph/drawio-desktop.git#tag=v32.8.8
-	source = git+https://github.com/jgraph/drawio.git#tag=v32.8.8
+	source = git+https://github.com/jgraph/drawio-desktop.git#tag=v33.0.6
+	source = git+https://github.com/jgraph/drawio.git#tag=v33.0.6
 	source = drawio.desktop
 	source = drawio.sh
 	source = drawio.xml
-	b2sums = ce7de2489182b97027aab5a9525f598794a3ecbc92cedcde6be6f6b40c2a56fe7e4090670dc5fc1b4fcd5859b758fb2374c3c15d193f73396227abc228283566
-	b2sums = 576b32fa1b7f569762558a11a354d1b829466665dc493b5cb00e40d1665e99c4ac59e404dd35f6b5430b289f908c664e2f21a86eb2d255fb00e7c834b4cc533f
+	b2sums = 967165f4537058107f4ae952de0fb432cacb74ccd4f7202763b0d92190aebbaf10fcb62249f39cef6a4b6a49322215acbd24bfff1c318ffca97fab080900d983
+	b2sums = 7f961b7ece898c31cf7f37692d881d4d52bf107ed3193e7d1b79a047e718f836923c59d530fb94f2d491c61d56efb2170984ce0d7fb6672764e7cff3855eab7b
 	b2sums = 7a73131f7fe8e482401227b75a75561c4236acc032e92eb494008f0399400b6b1dd57a64e2c075c55a3f8c6f6d9efd1091804ecb341d20357056855ff2312451
 	b2sums = 591be619e4519bc1e12dfa5db57743145652c2e0e61886ccda57fbce20cba92c77e0cf88aae86c3f5cd6faef72457b94238f79a75812da2fa4ebcf8e3d0545ef
 	b2sums = a029032c7e723d2622329f6a70c6b6a40e11ec285c782194f2cdd2fa184201c6746a7f4f747e22585fe934f3ea082b8bd797d38498e7eab2ec8db8180a7bb24f
