@@ -3,7 +3,7 @@
 # Contributor: Andrew Anderson <aanderso@tcd.ie>
 # Contributor: Jonathon Fernyhough <jonathon_at manjaro_dotorg>
 pkgname=onednn
-pkgver=3.14.2
+pkgver=3.15
 pkgrel=1
 pkgdesc="oneAPI Deep Neural Network Library (oneDNN)"
 arch=(x86_64)
@@ -18,8 +18,8 @@ depends=(
   'glibc'
 )
 makedepends=('cmake' 'ninja')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/oneapi-src/oneDNN/archive/refs/tags/v3.14.2.tar.gz")
-sha256sums=('ed509c84b9d73bacabff00e6aaedbde570568e26dedb129030fee9c8c196f168')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/oneapi-src/oneDNN/archive/refs/tags/v3.15.tar.gz")
+sha256sums=('dc61084991393f8d4dddecf4577c0de647d2c3b5aad426f64553ff17c1f02b7b')
 
 build() {
   cd "oneDNN-$pkgver"
