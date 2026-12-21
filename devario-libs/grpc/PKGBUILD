@@ -5,7 +5,7 @@
 
 pkgbase='grpc'
 pkgname=('grpc' 'python-grpcio' 'python-grpcio-tools' 'php-grpc' 'php-legacy-grpc' 'grpc-cli')
-pkgver=1.85.4
+pkgver=1.86.1
 pkgrel=1
 _protobuf_ver=36.2
 pkgdesc="High performance, open source, general RPC framework that puts mobile and HTTP/2 first."
@@ -36,17 +36,19 @@ makedepends=(
   're2c'
 )
 source=(
-    "$pkgbase::git+https://github.com/grpc/grpc.git#tag=v1.85.4"
+    "$pkgbase::git+https://github.com/grpc/grpc.git#tag=v1.86.1"
     "${pkgname}-grpc-proto::git+https://github.com/grpc/grpc-proto.git"
     "${pkgname}-googletest::git+https://github.com/google/googletest.git"
     "https://github.com/protocolbuffers/protobuf/archive/v${_protobuf_ver}/protobuf-${_protobuf_ver}.tar.gz"
     "fix-python-system-abseil.patch"
+    "php-8.6-offsetof.patch"
 )
-sha256sums=('cd21e21a55768ad2d7ccd753bd3464fa9d8891c5f6be622e1f5f09247b990b93'
+sha256sums=('5ba8c574134f948d81ff984637d9f4e088201ab1cf7841b311b761cbd5280358'
             'SKIP'
             'SKIP'
             '7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530'
-            '4864e9ac189865bf1a012eea05fd4cf6eb11516150e73739bff536eae848099e')
+            '4864e9ac189865bf1a012eea05fd4cf6eb11516150e73739bff536eae848099e'
+            '8b5016a346a53fcde6621a2d41a64060a1b40f8c1ca36c5e6284bfb1d1cc4c21')
 
 prepare() {
   cd "$pkgbase"
@@ -58,6 +60,7 @@ prepare() {
   git -c protocol.file.allow=always submodule update --init -- third_party/grpc-proto third_party/googletest
 
   patch -p1 -i "$srcdir/fix-python-system-abseil.patch"
+  patch -p1 -i "$srcdir/php-8.6-offsetof.patch"
 
   # CMake only downloads third party depends when folder does not exist
   rmdir third_party/{autosharding,cel-spec,envoy-api,xds,googleapis,protoc-gen-validate}

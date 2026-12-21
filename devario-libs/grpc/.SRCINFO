@@ -1,6 +1,6 @@
 pkgbase = grpc
 	pkgdesc = High performance, open source, general RPC framework that puts mobile and HTTP/2 first.
-	pkgver = 1.85.4
+	pkgver = 1.86.1
 	pkgrel = 1
 	url = https://grpc.io
 	arch = x86_64
@@ -27,16 +27,18 @@ pkgbase = grpc
 	makedepends = python-wheel
 	makedepends = re2
 	makedepends = re2c
-	source = grpc::git+https://github.com/grpc/grpc.git#tag=v1.85.4
+	source = grpc::git+https://github.com/grpc/grpc.git#tag=v1.86.1
 	source = grpc-grpc-proto::git+https://github.com/grpc/grpc-proto.git
 	source = grpc-googletest::git+https://github.com/google/googletest.git
 	source = https://github.com/protocolbuffers/protobuf/archive/v36.2/protobuf-36.2.tar.gz
 	source = fix-python-system-abseil.patch
-	sha256sums = cd21e21a55768ad2d7ccd753bd3464fa9d8891c5f6be622e1f5f09247b990b93
+	source = php-8.6-offsetof.patch
+	sha256sums = 5ba8c574134f948d81ff984637d9f4e088201ab1cf7841b311b761cbd5280358
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = 7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530
 	sha256sums = 4864e9ac189865bf1a012eea05fd4cf6eb11516150e73739bff536eae848099e
+	sha256sums = 8b5016a346a53fcde6621a2d41a64060a1b40f8c1ca36c5e6284bfb1d1cc4c21
 
 pkgname = grpc
 	depends = glibc
