@@ -1,0 +1,15 @@
+pkgbase = whitesur-icon-theme
+	pkgdesc = macOS Big Sur style WhiteSur icon theme
+	pkgver = 2026.09.10
+	pkgrel = 1
+	url = https://github.com/vinceliuice/WhiteSur-icon-theme
+	arch = any
+	license = GPL-3.0-only
+	depends = gtk-update-icon-cache
+	depends = hicolor-icon-theme
+	optdepends = breeze-icons: fallback icons
+	options = !strip
+	source = whitesur-icon-theme-2026.09.10.tar.gz::https://github.com/vinceliuice/WhiteSur-icon-theme/archive/refs/tags/2026-09-10.tar.gz
+	sha256sums = 406c9cd59705583f1754b0eaca96cc48bafda042b88ef143f16d8ae1820ecd95
+
+pkgname = whitesur-icon-theme
