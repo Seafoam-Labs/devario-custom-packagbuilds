@@ -1,6 +1,6 @@
 # Git release packaging for Devario; source fetching does not require Git.
 pkgname=git
-pkgver=2.56.0
+pkgver=2.98.0
 pkgrel=1
 pkgdesc='The fast distributed version control system'
 arch=('x86_64')
@@ -25,8 +25,8 @@ optdepends=('tk: gitk and git gui'
 source=("https://www.kernel.org/pub/software/scm/git/git-${pkgver}.tar.xz"
         "https://www.kernel.org/pub/software/scm/git/git-manpages-${pkgver}.tar.xz")
 noextract=("git-manpages-${pkgver}.tar.xz")
-sha256sums=('26c56c296b38c0695b26fa95f475f1d01704d2d38e73465ca30b0b2f5dc789d3'
-            '1f62a7fabaa36a0469c4d51fe247d12e7e246b890d2b8b49aec91df610f417c7')
+sha256sums=('e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725'
+            '36be2202577841bf61fbf5c7fe52bc82e9ad0656df4d01633353396c0df2b39d')
 
 _make() {
   local make_options=(
