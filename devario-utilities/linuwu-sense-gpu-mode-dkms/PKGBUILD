@@ -3,14 +3,15 @@
 # Adapted for Devario from
 # https://github.com/abduvaliy-engineer/Nitro-Sense/tree/main/packaging/aur/linuwu-sense-gpu-mode-dkms
 #
-# linuwu-sense as NitroSense for Linux's installer builds it: upstream
-# 0x7375646F/Linuwu-Sense at 73a25ec plus only the gpu_mode patch (GPU
-# Operating), until that patch is merged upstream (Linuwu-Sense#154).
+# linuwu-sense as NitroSense for Linux's installer builds it: the fork's
+# gpu-mode-pinned branch, upstream 0x7375646F/Linuwu-Sense at 73a25ec plus
+# the gpu_mode patch (GPU Operating) and the ANV16-42 quirk, until they are
+# merged upstream.
 
 pkgname=linuwu-sense-gpu-mode-dkms
-_commit=75ce417b7eb1f85f6c74d83c6148ce61b2cfb6ff  # install.sh's LINUWU_COMMIT; CI checks they match
-# Upstream's 1.0.0 plus the gpu_mode patch, revision 1.
-pkgver=1.0.0.1
+_commit=0c431b9e1cae819e99ebf6d861313a5642a79dca  # nitrosense.sh's LINUWU_COMMIT
+# Upstream's 1.0.0 plus the gpu_mode patch and ANV16-42 quirk, revision 2.
+pkgver=1.0.0.2
 pkgrel=1
 pkgdesc='Acer Nitro/Predator WMI driver (linuwu-sense) with gpu_mode for GPU Operating, DKMS'
 arch=('any')
@@ -22,7 +23,7 @@ provides=('linuwu-sense-dkms')
 conflicts=('linuwu-sense-dkms')
 install=$pkgname.install
 source=("linuwu-sense-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('4181f87561c90aac58bb281096914bcb1244b0521180eef40efae88399bcd799')
+sha256sums=('fafd0888626c5152aedfe5ea5f76f74eac5fa38e5b00409ee2c9fbdf59cd899c')
 
 prepare() {
   cd "Linuwu-Sense-$_commit"

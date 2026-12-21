@@ -1,6 +1,6 @@
 # The parts of the install that depend on the laptop and can't ship as files.
 
-# Models whose linuwu-sense quirks need a module option (install.sh's LINUWU_OPTIONS).
+# Models whose linuwu-sense quirks need a module option (nitrosense.sh's LINUWU_OPTIONS).
 # ANV16-I31 is not in the upstream DMI table yet; nitro_v4=1 forces the
 # NitroSense v4 interface used by the Nitro V 16 Intel models.
 _linuwu_options() {
