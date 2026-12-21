@@ -8,7 +8,7 @@
 # package manager, and the published binaries ship without it.
 
 pkgname=rune-ide
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc='Fast, GPU-rendered, keyboard-driven IDE and terminal multiplexer'
 arch=('x86_64' 'aarch64')
@@ -39,12 +39,12 @@ conflicts=('rune-ide-bin')
 # makepkg's default LTO CFLAGS can break cgo builds, and Go emits no DWARF
 # that makepkg's debug split can use.
 options=('!lto' '!debug')
-source=("rune-$pkgver.tar.gz::https://github.com/unstablebuild/rune/archive/refs/tags/v1.4.1.tar.gz")
-sha256sums=('2c82727b2ac408715231c09cd4d8246fb1ca87011a3e38c395eb1778355e8e2f')
+source=("rune-$pkgver.tar.gz::https://github.com/unstablebuild/rune/archive/refs/tags/v1.4.2.tar.gz")
+sha256sums=('01ca455b6f63481aea427438b264b2558d9c637033a61d5f76e29e17205ac788')
 
-# Commit of the v1.4.1 tag (matches the published release manifests);
+# Commit of the v1.4.2 tag (matches the published release manifests);
 # release tarballs carry no git metadata to derive it from.
-_commit=d733fd27d4352ff4c500060424780ee32f4e807b
+_commit=5f4db7b6d97382ca0624592e3a926f4a5445b76e
 
 prepare() {
   cd "rune-$pkgver"
