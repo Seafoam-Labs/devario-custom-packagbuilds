@@ -28,10 +28,11 @@ post_install() {
   _nitrosense_cpu_max
   _nitrosense_permissions >/dev/null 2>&1
   cat <<'EOF'
-==> NitroSense: run this once as each user who uses it, then log out and back in:
+==> NitroSense: install the linuwu-sense-gpu-mode-dkms driver for the hardware controls,
+    then run this once as each user who uses it, then log out and back in:
       nitrosense-setup
     It joins the linuwu_sense group (for the controls) and binds the NitroSense key on Hyprland and GNOME.
-    GPU Operating needs the linuwu-sense-gpu-mode-dkms driver.
+    GPU Operating needs the driver's gpu_mode attribute.
 EOF
 }
 

@@ -21,9 +21,12 @@ arch=('x86_64')
 url='https://github.com/abduvaliy-engineer/Nitro-Sense'
 license=('GPL-3.0-or-later' 'MIT' 'LicenseRef-Acer')
 depends=('cairo' 'dbus' 'gcc-libs' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'libsoup3'
-         'libx11' 'python' 'webkit2gtk-4.1' 'linuwu-sense-gpu-mode-dkms')
+         'libx11' 'python' 'webkit2gtk-4.1')
 makedepends=('cargo' 'dbus' 'gtk3' 'libx11' 'pkgconf' 'python' 'webkit2gtk-4.1')
-optdepends=('hyprpicker: pick lighting colours from the screen on Hyprland'
+# The driver is runtime-only; keeping it in optdepends avoids pulling its DKMS
+# install hook into isolated build roots that have no /usr/lib/modules.
+optdepends=('linuwu-sense-gpu-mode-dkms: Acer Nitro/Predator driver for modes, fans, lighting and gpu_mode'
+            'hyprpicker: pick lighting colours from the screen on Hyprland'
             'nvidia-utils: NVIDIA GPU clock and usage on the Monitoring page')
 options=('!lto')
 backup=('etc/xdg/autostart/nitrosense.desktop')
