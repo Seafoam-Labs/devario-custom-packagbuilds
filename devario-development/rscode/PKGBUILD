@@ -1,14 +1,14 @@
 # Maintainer: Piotr Gorski <lucjan.lucjanov@gmail.com>
 
 pkgname=rscode
-pkgver=1.151.0.4
+pkgver=1.151.0.5
 pkgrel=1
 pkgdesc="Visual Studio Code rebuilt in Rust and GPUI, without Electron"
 arch=('x86_64' 'aarch64')
 url="https://github.com/rokartur/rscode"
 license=('Apache-2.0' 'MIT')
-# v1.151.0.4
-_commit=6d6457b7c928199d3fdfd314746831e583402d10
+# Upstream release tag v1.151.0.5.
+_tag=v1.151.0.5
 # VS Code 1.151.0, the tree the port is built against
 _vscodever=1.151.0
 _vscodecommit=b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
@@ -70,7 +70,7 @@ conflicts=('rscode-bin')
 # !strip: package-linux already strips debug info and keeps the symbol table for backtraces.
 options=('!lto' '!strip' '!debug')
 source=(
-  "rscode::git+https://github.com/rokartur/rscode.git#commit=${_commit}"
+  "rscode::git+https://github.com/rokartur/rscode.git#tag=v1.151.0.5"
   "vscode::git+https://github.com/microsoft/vscode.git#commit=${_vscodecommit}"
   "ghostty::git+https://github.com/ghostty-org/ghostty.git#commit=${_ghosttycommit}"
 )
@@ -82,14 +82,14 @@ source_aarch64=(
   "https://ziglang.org/download/${_zigver}/zig-aarch64-linux-${_zigver}.tar.xz"
   "bun-${_bunver}-linux-aarch64.zip::https://github.com/oven-sh/bun/releases/download/bun-v${_bunver}/bun-linux-aarch64.zip"
 )
-# Git sources are pinned by commit hash.
-sha256sums=('cfc2e605e06d13e5642183451f3d3bcf1d99a588da29cbfc91ea23e639f7e549'
+# Git sources are pinned by tag/commit; checksums regenerated at validation.
+sha256sums=('9198ac44d2af20760d8f20452d4f43382e0632116b3c44097cfa3f01b9e584ef'
             '507f9ff97bdf268901566a91dcfb050a2503380f1b2e9ddac1c29a9119c6ea25'
             '090d196ab61d728110352ae2d4f041d61b5aa1e0948431c4f40c15631be72ac6')
 sha256sums_x86_64=('3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
-                   '94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb')
+            '94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb')
 sha256sums_aarch64=('a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795'
-                    '18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84')
+            '18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84')
 
 _setup_env() {
   case "${CARCH}" in
