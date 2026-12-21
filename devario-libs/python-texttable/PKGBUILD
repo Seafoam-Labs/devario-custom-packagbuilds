@@ -5,7 +5,7 @@
 # Contributor: Daniel YC Lin <dlin.tw at gmail>
 
 pkgname=python-texttable
-pkgver=1.7.5
+pkgver=1.7.6
 pkgrel=1
 pkgdesc="Generate a formatted text table using ASCII characters"
 arch=('any')
@@ -15,8 +15,8 @@ depends=('python')
 optdepends=('python-cjkwrap: for better CJK support')
 makedepends=('git' 'python-build' 'python-cjkwrap' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest')
-source=("git+https://github.com/foutaise/texttable.git#tag=v1.7.5")
-sha512sums=('ae82affd63d1632663df0191e64ef870d8818d7a52603cf5669d7286b42ec5e6578eed6a1955700cca2b670de31e941ad5bee618d173a084d3773890ebbc8109')
+source=("git+https://github.com/foutaise/texttable.git#tag=v1.7.6")
+sha512sums=('SKIP')
 
 build() {
   cd texttable
