@@ -20,8 +20,3 @@ path = [
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
-
-[[annotations]]
-path = ["0001-Skip-Factory-result-cleanup-for-non-public-destructors.patch"]
-SPDX-FileCopyrightText = "Python-SIP contributors"
-SPDX-License-Identifier = "BSD-2-Clause"
