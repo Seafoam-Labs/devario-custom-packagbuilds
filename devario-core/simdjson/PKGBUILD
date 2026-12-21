@@ -3,7 +3,7 @@
 
 pkgname=simdjson
 epoch=1
-pkgver=5.0.5
+pkgver=5.5.0
 pkgrel=1
 pkgdesc='A fast JSON parser with complete validation'
 arch=('x86_64')
@@ -11,9 +11,9 @@ url='https://github.com/simdjson/simdjson'
 license=('Apache-2.0 OR MIT')
 depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'ninja')
-provides=('libsimdjson.so' 'libsimdjson.so=34-64')
+provides=('libsimdjson.so' 'libsimdjson.so=40-64')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('50bb17769e1054ff1bfcd5dbbfcf33544c77f6ebdb31a318436ea0e47f78f571')
+sha256sums=('303efabe8349b54ff0cb01e2b90d95a5df818680aaa203961d71b0d99a4673ea')
 
 build() {
   # Developer mode downloads extra test/benchmark dependencies through CPM.
@@ -29,7 +29,7 @@ build() {
 
 package() {
   DESTDIR="${pkgdir}" cmake --install build
-  _verify_soname "${pkgdir}/usr/lib/libsimdjson.so" libsimdjson.so.34 || return 1
+  _verify_soname "${pkgdir}/usr/lib/libsimdjson.so" libsimdjson.so.40 || return 1
   install -Dm644 "${pkgname}-${pkgver}/LICENSE" \
     "${pkgname}-${pkgver}/LICENSE-MIT" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
