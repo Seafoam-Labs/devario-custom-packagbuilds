@@ -8,7 +8,7 @@
 
 pkgbase=nvidia-util-beta
 pkgname=('nvidia-util-beta' 'opencl-nvidia-beta' 'lib32-opencl-nvidia-beta' 'nvidia-open-dkms-beta')
-pkgver=621.73.03
+pkgver=621.73.07
 pkgrel=1
 pkgdesc='NVIDIA driver utilities (beta)'
 arch=('x86_64')
@@ -32,8 +32,8 @@ source=("https://developer.nvidia.com/downloads/assets/gameworks/downloads/secur
         'nvidia-utils.conf'
         'fix-supported-sensor-limits.patch'
         'fix-semsurf-fence-poll-safety-net.patch')
-sha512sums=('275142754404609168dfbc14ce37d494da3860de3bd4d0c2403cdf7dec84ece697e94add31b384ba70b5af8af41509a78e19f9574fc91047d0366ecb2c161003'
-            '23965a98c5bce2e8815aa72201a3a2455fc5fabd822cd490e319531999d746da2495ed084a9008b5424097e4d4ece5253af582a915320dd3cc5abfb647abb5da'
+sha512sums=('acc724f0cfdef5428ce898bed5e4a43183d394471f1ecbae45546f53e1c4818323a02412d86f298fc283b34c515298c39679f90fb811c07a429c1024452c6f64'
+            'b33223d6293925bf44aa180554b6004338af323c7cd25e5c39a159a5ee5283478a1bc9d0b37b448368f8f68e41c597cffeb81d7457fdda9009cf25c95ef54a93'
             'de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770'
             '1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891'
             '7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250'
@@ -41,7 +41,7 @@ sha512sums=('275142754404609168dfbc14ce37d494da3860de3bd4d0c2403cdf7dec84ece697e
             '55def6319f6abb1a4ccd28a89cd60f1933d155c10ba775b8dfa60a2dc5696b4b472c14b252dc0891f956e70264be87c3d5d4271e929a4fc4b1a68a6902814cee'
             'a380e5faeb19293c90f613cd92bcd1cef7597ee52f79f03ffdffe5d37d2badc05b6bdb4c26a9d610868ae4c16eafd56e7d16f769e849dc0335d0d248c6235fe9'
             'a754da3da76cb368716f2045c6a9203c192fb581f2a5e6abc702c125336cf53636b123c987d0a8652394b1e495aa8738255550e24f8e088230e9211981fe0329'
-            '92b801a9c74d294973c467797953b0dbbc02e76771b290a0c20d29b816cca7c2fa4d30e88f866e29127c6bfe6112384f7948f5b2fb960dbc860efc0c8a23d83a')
+            '5b786f018e9ea9753cdf1fb811debc4a8fa45b82cf2331bcb954d7fc951b608829237ac08cc04be7d0229f8411926cdcb62de5e25aedbbada947901e986304dc')
 
 create_links() {
     # Create soname and unversioned links, skipping the X extension module.
@@ -62,7 +62,7 @@ prepare() {
 
     patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-supported-sensor-limits.patch"
     # Explicit-sync semaphore-surface safety net (NVIDIA issue #1331).
-    # The ALREADY_SIGNALLED callback leak fix is present upstream in 621.73.03;
+    # The ALREADY_SIGNALLED callback leak fix is present upstream in 621.73.07;
     # the runtime-D3 sysfs patch is obsolete (upstream removed that path).
     patch -Np1 -d "$_pkg_open" -i "$srcdir/fix-semsurf-fence-poll-safety-net.patch"
 

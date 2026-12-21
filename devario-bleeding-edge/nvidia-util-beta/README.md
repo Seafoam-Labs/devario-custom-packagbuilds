@@ -1,7 +1,7 @@
 # NVIDIA driver stack for Devario (beta)
 
 Bleeding-edge **beta variant** of the Devario NVIDIA stack for x86_64
-(`621.73.03-1`), tracking the latest NVIDIA beta driver (currently the
+(`621.73.07-1`), tracking the latest NVIDIA beta driver (currently the
 Vulkan developer beta). It is copied from
 the `devario-core` `nvidia-utils` recipe with an additional experimental
 explicit-sync semaphore-surface kernel patch (see below).
@@ -11,18 +11,18 @@ packages:
 
 - `nvidia-util-beta` — userspace driver, firmware, utilities, X driver, and
   Vulkan/EGL/OpenCL-adjacent payload, including the 32-bit driver libraries.
-  Provides `nvidia-utils=621.73.03`, `lib32-nvidia-utils=621.73.03`,
+  Provides `nvidia-utils=621.73.07`, `lib32-nvidia-utils=621.73.07`,
   `vulkan-driver`, `opengl-driver`, `nvidia-libgl`, `lib32-vulkan-driver`,
   `lib32-opengl-driver`, `lib32-nvidia-libgl`; conflicts with `nvidia-utils`.
 - `opencl-nvidia-beta` — OpenCL implementation and ICD manifest. Provides
-  `opencl-nvidia=621.73.03`, `opencl-driver`; conflicts with `opencl-nvidia`.
+  `opencl-nvidia=621.73.07`, `opencl-driver`; conflicts with `opencl-nvidia`.
 - `lib32-opencl-nvidia-beta` — 32-bit OpenCL implementation. Provides
-  `lib32-opencl-nvidia=621.73.03`, `lib32-opencl-driver`; conflicts with
+  `lib32-opencl-nvidia=621.73.07`, `lib32-opencl-driver`; conflicts with
   `lib32-opencl-nvidia`.
 - `nvidia-open-dkms-beta` — open kernel-module sources for DKMS, carrying the
-  safety-net patch. Provides `nvidia-open-dkms=621.73.03`, `nvidia-open`,
+  safety-net patch. Provides `nvidia-open-dkms=621.73.07`, `nvidia-open`,
   `nvidia-dkms`, `NVIDIA-MODULE`; conflicts with the regular kernel-module
-  packages. Depends on the concrete `nvidia-util-beta=621.73.03` so the
+  packages. Depends on the concrete `nvidia-util-beta=621.73.07` so the
   matching patched userspace is always pulled in.
 
 Because every split conflicts with its regular counterpart, the beta variant
@@ -46,8 +46,8 @@ packages in `devario-libs` are unaffected.
 
 ## Upstream
 
-`621.73.03` is the latest NVIDIA Linux x86_64 beta driver: the Vulkan 1.4
-developer beta published 2026-12-04 on
+`621.73.07` is the latest NVIDIA Linux x86_64 beta driver: the Vulkan 1.4
+developer beta published 2026-12-18 on
 <https://developer.nvidia.com/vulkan-driver>. It is newer than the
 `620.85.02` release on the XFree86 mirror and the `620.73.04` production
 branch still shipped by `devario-core` (and still listed as the recommended
@@ -55,8 +55,8 @@ release in NVIDIA's `latest.txt`). Vulkan beta releases focus on experimental
 Vulkan features and bug fixes and may lack other fixes found in general
 release drivers. Sources:
 
-- <https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-x86_64-621.73.03.run>
-- <https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/621.73.03.tar.gz>
+- <https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-x86_64-621.73.07.run>
+- <https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/621.73.07.tar.gz>
 
 NVIDIA does not publish a `NVIDIA-kernel-module-source` tarball for Vulkan
 beta versions, so the kernel modules come from the matching
@@ -75,7 +75,7 @@ local patches still apply to the matching kernel-module tree.
   `nvidia-settings` on Wayland.
 - Adds the NGX payload introduced with 620:
   `libnvidia-ngx-builtin-dlssd.so.310.9.0` and
-  `ngx-builtins/nvngx_dlssd.dll` (still `310.9.0` in 621.73.03).
+  `ngx-builtins/nvngx_dlssd.dll` (still `310.9.0` in 621.73.07).
 - Installs `supported-gpus/supported-gpus.json` under
   `/usr/share/doc/nvidia/`, which Devario's NVIDIA target helper reads for
   hardware selection.
@@ -124,10 +124,10 @@ repositories available so its dependency closure can resolve `libglvnd`,
 
 ## Validation
 
-- `621.73.03` is a version bump to the Vulkan developer beta (`pkgrel`
+- `621.73.07` is a version bump to the Vulkan developer beta (`pkgrel`
   reset to 1). Both source archives were downloaded and pinned by SHA-512
   with Shelly, the remaining local patches apply cleanly to the
-  621.73.03 kernel-module tree (`patch -Np1 --dry-run`), and every file
+  621.73.07 kernel-module tree (`patch -Np1 --dry-run`), and every file
   the recipe installs is present in the extracted `.run` (64-bit and
   32-bit); the NGX DLSSD payload is still `310.9.0`. A fresh build and
   DKMS compile against the Devario kernel headers are still required
@@ -137,7 +137,7 @@ repositories available so its dependency closure can resolve `libglvnd`,
   staged package.
 - `nvidia-open-dkms-beta` carries the patched source tree and a complete
   `dkms.conf` declaring all five modules with `kernel-open` build locations.
-- Package versions match each other and the exact `nvidia-util-beta=621.73.03`
+- Package versions match each other and the exact `nvidia-util-beta=621.73.07`
   dependency used by DKMS; the bundled multilib payload shares its version.
 
 ## Explicit-sync semaphore-surface fixes (bleeding-edge)
@@ -145,7 +145,7 @@ repositories available so its dependency closure can resolve `libglvnd`,
 The kernel-source patches target the NVIDIA Wayland explicit-sync
 periodic freeze / slab leak tracked in
 [NVIDIA/open-gpu-kernel-modules#1331](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1331).
-They apply to the `open-gpu-kernel-modules-621.73.03` tree with
+They apply to the `open-gpu-kernel-modules-621.73.07` tree with
 `patch -Np1` and are carried by the `nvidia-open-dkms-beta` split package. They are
 the kernel-side counterpart of the `__NV_DISABLE_EXPLICIT_SYNC=1` /
 `WLR_RENDER_NO_EXPLICIT_SYNC=1` workarounds.
@@ -155,7 +155,7 @@ the kernel-side counterpart of the `__NV_DISABLE_EXPLICIT_SYNC=1` /
   `NvKmsKapiSemaphoreSurfaceCallback` in
   `nvKmsKapiRegisterSemaphoreSurfaceCallback()`,
   `src/nvidia-modeset/kapi/src/nvkms-kapi-sync.c`) **landed upstream in
-  620.85.02** and is also present in the 621.73.03 Vulkan beta tree
+  620.85.02** and is also present in the 621.73.07 Vulkan beta tree
   (verified), so the local patch was dropped.
 - `fix-semsurf-fence-poll-safety-net.patch` — **EXPERIMENTAL, unverified on
   hardware.** Bounds the missed-callback stall in
@@ -171,7 +171,7 @@ the kernel-side counterpart of the `__NV_DISABLE_EXPLICIT_SYNC=1` /
   Build and test on the affected hardware before relying on it; the poll adds a
   periodic wakeup while a fence is outstanding.
 
-Validation so far: the remaining patches apply cleanly to the 621.73.03 kernel
+Validation so far: the remaining patches apply cleanly to the 621.73.07 kernel
 source tree (`patch -Np1 --dry-run`), the PKGBUILD passes `bash -n`, and
 `.SRCINFO` was regenerated with Shelly. A full `shelly build` plus DKMS compile
 against the Devario kernel headers and a hardware freeze/leak regression are
