@@ -1,15 +1,15 @@
 pkgname=deepseek-harness
-pkgver=0.2.1rc.5
-pkgrel=2
+pkgver=0.3.0rc.4
+pkgrel=1
 pkgdesc='DeepSeek Harness desktop AI agent with an integrated workspace and terminal'
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url='https://github.com/deepseek-ai/deepseek-harness'
 license=('MIT')
 depends=('alsa-lib' 'at-spi2-core' 'bash' 'cairo' 'dbus' 'expat' 'gcc-libs'
          'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libcups' 'libdrm'
          'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes'
-         'libxkbcommon' 'libxrandr' 'libvips>=8.18.7' 'mesa' 'nspr' 'nss' 'pango')
-makedepends=('gcc' 'git' 'make' 'nodejs>=24.9.0' 'npm' 'pkgconf' 'pnpm>=11.28.5' 'python')
+         'libxkbcommon' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango')
+makedepends=('gcc' 'git' 'make' 'patch' 'nodejs>=24.22.3' 'npm' 'pkgconf' 'pnpm>=11.28.5' 'python')
 checkdepends=('desktop-file-utils')
 optdepends=('bubblewrap: sandbox agent shell commands'
             'git: work with Git repositories and Git-hosted plugins'
@@ -19,14 +19,14 @@ provides=("dsh=${pkgver}")
 conflicts=('dsh')
 # Keep the upstream Electron ABI and the sealed runtime's bytes intact.
 options=('!strip' '!debug')
-_upstreamver=0.2.1-rc.5
-_commit=b830ec950faba0a46dda564be3e2d854afed94f1
+_upstreamver=0.3.0-rc.4
+_commit=22a53e17f6b4c38096bfa655da76c46f2f9887b3
 _srcname="deepseek-harness-dsh-v${_upstreamver}"
 source=("${pkgname}-${_upstreamver}.tar.gz::https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v${_upstreamver}.tar.gz"
-        'linux-desktop.patch'
+        'tarball-build-commit.patch'
         'deepseek-harness.desktop')
-sha256sums=('a2b94ff1183a87bb1f1d898c6274ae5f8b78accc38931594afd97b58cf0db81f'
-            '6bbe510c6b6146c7e9073b8f0d50517654346197b3d484f4d36b80a03be9b108'
+sha256sums=('b572e809f36f597a37d9a4fb6071e75f808b499607458b6e5708f4e910fdb35e'
+            'e9173a12eac9b8d2e77bd9b99fbbe0fc5829a0fc7c38c655549c9806f257caf6'
             '42567b92d12db5d1356d6b1fe8d5346c6b4fdf23067d9eb8236a0acc8685861a')
 
 _build_environment() {
@@ -42,19 +42,16 @@ _build_environment() {
   export DSH_GATE_CONCURRENCY=2
   case "$CARCH" in
     x86_64) export DSH_DESKTOP_TARGET_ARCH=x64 ;;
-    aarch64) export DSH_DESKTOP_TARGET_ARCH=arm64 ;;
     *) return 1 ;;
   esac
   _targetdir="${srcdir}/${_srcname}/apps/desktop/.desktop-build/targets/linux-${DSH_DESKTOP_TARGET_ARCH}"
   _appdir="${_targetdir}/unsigned-artifacts/linux-unpacked"
-  if [[ "$CARCH" == aarch64 ]]; then
-    _appdir="${_targetdir}/unsigned-artifacts/linux-arm64-unpacked"
-  fi
 }
 
 prepare() {
   cd "${srcdir}/${_srcname}"
-  patch -Np1 -i "${srcdir}/linux-desktop.patch"
+  # Release tarballs have no Git metadata; use the pinned commit instead.
+  patch -Np1 -i "${srcdir}/tarball-build-commit.patch"
   _build_environment
   pnpm install --frozen-lockfile --store-dir "${srcdir}/pnpm-store"
 }
@@ -62,27 +59,9 @@ prepare() {
 build() {
   cd "${srcdir}/${_srcname}"
   _build_environment
-  pnpm run build:official
-
-  # Follow upstream's production-runtime assembly, bypassing only the
-  # macOS/Windows release uploader and signing-specific target dispatcher.
-  pnpm run release:pack --family dsh --out "${_targetdir}/packed/dsh" --concurrency 4
-  pnpm --dir apps/desktop-host pack --pack-destination "${_targetdir}/packed/dsh"
-  pnpm run release:pack --family vendor --out "${_targetdir}/packed/vendor" --concurrency 4
-  mkdir -p "${_targetdir}/packed/landlock"
-  pnpm --dir native/system run build:ts
-  pnpm --dir native/system/packages/entry pack --pack-destination "${_targetdir}/packed/landlock"
-  pnpm --dir apps/desktop run prepare:runtime
-  pnpm --dir apps/desktop run prepare:packages
-  # Electron's system GLib conflicts with Sharp's bundled GLib on Linux.
-  # Rebuild against system libvips before sealing and checking the runtime.
-  npm install --prefix "${_targetdir}/sharp-build" --ignore-scripts \
-    --no-audit --no-fund --package-lock=false \
-    sharp@0.35.5 node-addon-api@8.9.2 node-gyp@12.4.0
-  SHARP_FORCE_GLOBAL_LIBVIPS=1 npm --prefix "${_targetdir}/sharp-build/node_modules/sharp" run build
-  pnpm --dir apps/desktop run prepare:dsh
-  pnpm --dir apps/desktop exec electron-builder --linux --"${DSH_DESKTOP_TARGET_ARCH}" \
-    --dir --publish never --config electron-builder.config.mjs
+  # Use upstream's native Linux x64 script with the workspace's pnpm entry point.
+  node "${srcdir}/${_srcname}/node_modules/pnpm/bin/pnpm.mjs" \
+    --dir apps/desktop run package:linux:x64:local --dir
 }
 
 check() {
@@ -91,7 +70,8 @@ check() {
   desktop-file-validate "${srcdir}/deepseek-harness.desktop"
   # Boots the bundled Host and verifies CLI, plugins and runtime resources
   # in temporary profiles, without opening a window or touching user data.
-  pnpm --dir apps/desktop exec tsx scripts/smoke-packaged-runtime.ts --unsigned
+  node "${srcdir}/${_srcname}/node_modules/pnpm/bin/pnpm.mjs" \
+    --dir apps/desktop exec tsx scripts/smoke-packaged-runtime.ts --unsigned
   "${_appdir}/resources/runtime/cli/bin/dsh" --version
 }
 

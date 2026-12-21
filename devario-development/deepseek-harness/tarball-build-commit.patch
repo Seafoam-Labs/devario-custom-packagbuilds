@@ -1,0 +1,11 @@
+--- a/apps/desktop/scripts/package-target.ts
++++ b/apps/desktop/scripts/package-target.ts
+@@ -367,7 +367,7 @@
+     return
+   }
+   process.stdout.write(`desktop package: ${target.name} builds ${buildVersion}${buildVersion === productVersion ? '' : ` for product version ${productVersion}`}\n`)
+-  const packaged = readDesktopBuildCommit(REPOSITORY_ROOT)
++  const packaged = resolveDesktopBuildCommit(process.env) ?? readDesktopBuildCommit(REPOSITORY_ROOT)
+   Object.assign(environment, desktopBuildCommitEnvironment(packaged))
+   const secrets = Object.entries(environment).filter(([name]) => /KEY|SECRET|TOKEN|PASSWORD|APPLE_ID/iu.test(name)).map(([, value]) => value ?? '')
+   const run = createPackagingRun(join(APP_ROOT, '.desktop-build', 'packaging-runs'), {
