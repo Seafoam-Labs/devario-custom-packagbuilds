@@ -5,7 +5,7 @@
 # Contributor: dorphell <dorphell@archlinux.org>
 
 pkgname=faac
-pkgver=2.1
+pkgver=2.2
 pkgrel=1
 pkgdesc="Freeware Advanced Audio Coder"
 arch=(x86_64)
@@ -20,8 +20,8 @@ provides=(libfaac.so)
 source=(
   $pkgname::git+$url#tag=$pkgname-$pkgver
 )
-sha512sums=('26feb81ab47e91cb72e4243cfb33c2eee66e6e2b69a8a0cdeb4bb40fc74f6786a4457a57237431bf8935fabe41a34b99bb5914c7f63836c4fa6e446c4833f85e')
-b2sums=('6f3eadc53c36f321370bb61514f11c08c3b51b7ca53469bf91943f8900f7fa44f2230d5837bf972cbb881b4102b83b485da9a970384879d10c4146989118aee6')
+sha512sums=('229e8a370eacc0345863b942c1796939efb3ebbaa4dfdb0fea121f2b92fcc92d037718833e5c48267b84c0afc2d3e22a65facb8176a830847693b65f703470c6')
+b2sums=('6d5f989731b8692fc82faea31e1f40f9de6f7c1e334360db94365ef8a90aab2ae19ebb1b066ccd5c74d9e4f0333f8fd54d20ecc1701894a58256935ae6a46ebf')
 
 build() {
   arch-meson $pkgname build
