@@ -3,7 +3,7 @@
 pkgbase=pyqt6
 pkgname=python-pyqt6
 pkgdesc='A set of Python bindings for the Qt6 toolkit'
-pkgver=6.12.1
+pkgver=6.12.2
 pkgrel=1
 arch=(x86_64)
 url='https://riverbankcomputing.com/software/pyqt/intro'
@@ -57,7 +57,7 @@ makedepends=(dbus-python
 provides=(qt6-python-bindings)
 source=(https://pypi.python.org/packages/source/P/PyQt6/pyqt6-$pkgver.tar.gz
         sip-6.17-dbus.patch)
-sha256sums=('17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58'
+sha256sums=('204397b3bdb604f675f196701136891aad757484945b76a69d6545819d07c903'
             '2840ea925bef37ca625c1ea38e91a06156f9369e9ff8b574d67b4e3a2f69542b')
 
 prepare() {
