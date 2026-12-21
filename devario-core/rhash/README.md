@@ -1,6 +1,6 @@
 # rhash for Shelly
 
-Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/rhash/-/blob/main/PKGBUILD), pinned to `1.4.6-2`. Copy the whole directory to the worker, including local patches and `keys/` where present.
+Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/rhash/-/blob/main/PKGBUILD), pinned to `1.4.7-1`. Copy the whole directory to the worker, including local patches and `keys/` where present.
 
 Explicitly provides `librhash.so=1-64` for Shelly and checks the installed ELF class and SONAME. Retains upstream command-line and library tests and signed-source verification.
 
