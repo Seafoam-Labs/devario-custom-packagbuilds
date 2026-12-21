@@ -3,8 +3,8 @@
 # Contributor: Tobias Kieslich <tobias@justdreams.de>
 
 pkgname=gthumb
-pkgver=4.0.3
-pkgrel=2.1
+pkgver=4.0.4
+pkgrel=1
 pkgdesc="Image browser and viewer for the GNOME Desktop"
 url="https://wiki.gnome.org/Apps/Gthumb"
 arch=(x86_64)
@@ -53,9 +53,9 @@ makedepends=(
   yelp-tools
 )
 source=(
-  "git+https://gitlab.gnome.org/GNOME/gthumb.git#tag=$pkgver"
+  "git+https://gitlab.gnome.org/GNOME/gthumb.git#tag=4.0.4"
 )
-b2sums=('a6b151339c01d99d0c6eb839e12b56cab78acc24d29d3a871d08a9e1c88814af6cc33555bb7f705733fba24b20311d5ba6be4095e7b64c36464bc638dbaca463')
+b2sums=('fda3e3e07c8e938a8b2d9ae86efd8c0eb00a2913581478eaedd2909cb7f917b576d5a6ee9bb35b95ac090ee3b0a79bef5a9029f0c6e5efc1647bc0f96adb6de9')
 
 prepare() {
   cd gthumb
