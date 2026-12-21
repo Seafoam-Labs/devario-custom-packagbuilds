@@ -10,7 +10,7 @@
 
 pkgname=nodejs
 pkgver=26.15.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Evented I/O for V8 javascript ("LTS" release)'
 arch=('x86_64')
 url='https://nodejs.org/'
@@ -57,6 +57,92 @@ _set_flags() {
   # /usr/lib/libnode.so uses malloc_usable_size, which is incompatible with fortification level 3
   CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
   CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+}
+
+prepare() {
+  cd node
+
+  # Shelly is PID 1 in the guest and does not reap orphaned test processes.
+  # Keep the workaround local to each test command, without changing the worker.
+  cat > seafoam-test-subreaper.py <<'PY'
+import ctypes
+import errno
+import os
+import signal
+import sys
+import time
+
+if len(sys.argv) < 2:
+    raise SystemExit('usage: seafoam-test-subreaper.py COMMAND [ARG ...]')
+
+libc = ctypes.CDLL(None, use_errno=True)
+libc.prctl.argtypes = [ctypes.c_int] + [ctypes.c_ulong] * 4
+libc.prctl.restype = ctypes.c_int
+if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
+    raise OSError(ctypes.get_errno(), 'could not enable the test child subreaper')
+
+main_pid = None
+pending_signal = None
+
+def forward(signum, frame):
+    global pending_signal
+    pending_signal = signum
+    if main_pid is not None:
+        try:
+            os.killpg(main_pid, signum)
+        except ProcessLookupError:
+            pass
+
+forwarded = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
+for signum in forwarded:
+    signal.signal(signum, forward)
+
+pid = os.fork()
+if pid == 0:
+    for signum in forwarded:
+        signal.signal(signum, signal.SIG_DFL)
+    try:
+        os.setpgid(0, 0)
+        os.execvp(sys.argv[1], sys.argv[1:])
+    except OSError as exc:
+        print(f'test command could not start: {exc}', file=sys.stderr, flush=True)
+        os._exit(127 if exc.errno == errno.ENOENT else 126)
+
+main_pid = pid
+try:
+    os.setpgid(pid, pid)
+except OSError as exc:
+    if exc.errno not in (errno.EACCES, errno.ESRCH):
+        raise
+if pending_signal is not None:
+    forward(pending_signal, None)
+
+orphans_reaped = 0
+while True:
+    try:
+        reaped, status = os.waitpid(-1, 0)
+    except InterruptedError:
+        continue
+    if reaped == pid:
+        command_status = status
+        break
+    orphans_reaped += 1
+
+# Drain available zombies without blocking on any surviving background process.
+deadline = time.monotonic() + 0.25
+while time.monotonic() < deadline:
+    try:
+        reaped, _ = os.waitpid(-1, os.WNOHANG)
+    except ChildProcessError:
+        break
+    if reaped == 0:
+        break
+    orphans_reaped += 1
+
+print(f'test subreaper: reaped {orphans_reaped} orphan process(es)', flush=True)
+code = os.waitstatus_to_exitcode(command_status)
+raise SystemExit(code if code >= 0 else 128 - code)
+PY
 }
 
 build() {
@@ -106,7 +192,30 @@ check() {
   # https://github.com/nodejs/node/issues/63914
   rm test/parallel/test-snapshot-reproducible.js
 
-  make test-only
+  # Several REPL tests assume a non-dumb terminal (TERM=dumb makes readline skip line splitting).
+  # Keep the regression set in front of the full suite; they guard the REPL, uv, and cluster fixes.
+  local _regression_tests=(
+    parallel/test-repl-context
+    parallel/test-repl-custom-eval-previews
+    parallel/test-repl-empty
+    parallel/test-repl-eval-error-after-close
+    parallel/test-repl-multiline
+    parallel/test-repl-preview-newlines
+    parallel/test-repl-pretty-stack-custom-writer
+    parallel/test-repl-underscore
+    parallel/test-uv-errmap
+    parallel/test-uv-errno
+    parallel/test-cluster-primary-kill
+    parallel/test-cluster-primary-error
+    parallel/test-repl-custom-eval
+  )
+  python seafoam-test-subreaper.py env -u TERM python tools/test.py -j 2 "${_regression_tests[@]}" || {
+    local _test_status=$?
+    # Show orphan/zombie state if the process-handling tests time out again.
+    ps -eo pid,ppid,stat,comm
+    return "$_test_status"
+  }
+  python seafoam-test-subreaper.py env -u TERM make test-only JOBS=2
 }
 
 package() {

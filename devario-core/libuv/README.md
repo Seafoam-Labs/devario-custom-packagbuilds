@@ -1,6 +1,6 @@
 # libuv for Shelly
 
-Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/libuv/-/blob/main/PKGBUILD), pinned to `1.53.0-1`. Copy the whole directory to the worker, including local patches and `keys/` where present.
+Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/libuv/-/blob/main/PKGBUILD), pinned to `1.53.0-2`. Copy the whole directory to the worker, including local patches and `keys/` where present.
 
 Retains the upstream signed Git tag, Autotools build, documentation, and test exclusions. Version 1.53.0 also requires `python-sphinx-copybutton` to generate documentation; provide it through the bootstrap repository.
 

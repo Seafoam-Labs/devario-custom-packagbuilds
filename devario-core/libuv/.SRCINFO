@@ -1,7 +1,7 @@
 pkgbase = libuv
 	pkgdesc = Multi-platform support library with a focus on asynchronous I/O
 	pkgver = 1.53.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/libuv/libuv
 	arch = x86_64
 	license = MIT
