@@ -2,14 +2,14 @@
 # Contributor: Timothy Redaelli <timothy.redaelli@gmail.com>
 # Contributor: Michael Frey <mail@mfrey.net>
 pkgname=uthash
-pkgver=2.3.0
-pkgrel=3
+pkgver=2.4.0
+pkgrel=1
 pkgdesc="C preprocessor implementations of a hash table and a linked list"
 arch=('any')
 url="https://troydhanson.github.io/uthash/"
 license=('BSD')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/troydhanson/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('e10382ab75518bad8319eb922ad04f907cb20cccb451a3aa980c9d005e661acc')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/troydhanson/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('387ba027946d7c64e9aa19cc53b2edcd714f8f9dca9fa8e3aaef17e0e8e3d736')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}/src"
