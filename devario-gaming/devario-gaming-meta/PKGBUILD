@@ -2,7 +2,7 @@
 
 pkgname=devario-gaming-meta
 pkgver=1
-pkgrel=3
+pkgrel=4
 pkgdesc="Meta package pulling in the gaming dependencies Devario supports"
 arch=('any')
 url="https://github.com/Seafoam-Labs/devario-os"
@@ -34,7 +34,6 @@ depends=(
   'mpg123'
   'opencl-icd-loader'
   'openal'
-  'proton-cachyos-slr'
   'umu-launcher'
   'protontricks'
   'steam'

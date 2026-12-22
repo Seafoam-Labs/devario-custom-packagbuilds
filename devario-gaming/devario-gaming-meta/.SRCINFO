@@ -1,7 +1,7 @@
 pkgbase = devario-gaming-meta
 	pkgdesc = Meta package pulling in the gaming dependencies Devario supports
 	pkgver = 1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/Seafoam-Labs/devario-os
 	arch = any
 	license = GPL-3.0-or-later
@@ -25,7 +25,6 @@ pkgbase = devario-gaming-meta
 	depends = mpg123
 	depends = opencl-icd-loader
 	depends = openal
-	depends = proton-cachyos-slr
 	depends = umu-launcher
 	depends = protontricks
 	depends = steam
