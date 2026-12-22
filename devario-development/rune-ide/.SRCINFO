@@ -1,6 +1,6 @@
 pkgbase = rune-ide
 	pkgdesc = Fast, GPU-rendered, keyboard-driven IDE and terminal multiplexer
-	pkgver = 1.4.2
+	pkgver = 1.4.4
 	pkgrel = 1
 	url = https://rune.build/
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = rune-ide
 	conflicts = rune-ide-bin
 	options = !lto
 	options = !debug
-	source = rune-1.4.2.tar.gz::https://github.com/unstablebuild/rune/archive/refs/tags/v1.4.2.tar.gz
-	sha256sums = 01ca455b6f63481aea427438b264b2558d9c637033a61d5f76e29e17205ac788
+	source = rune-1.4.4.tar.gz::https://github.com/unstablebuild/rune/archive/refs/tags/v1.4.4.tar.gz
+	sha256sums = 71091992fd0e032e57f730da91cdca35c918c3da4aedf80c1467a57046f0e8f9
 
 pkgname = rune-ide
