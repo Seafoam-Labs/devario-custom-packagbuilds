@@ -1,6 +1,6 @@
 pkgbase = tomlplusplus
 	pkgdesc = TOML config file parser and serializer for C++17
-	pkgver = 3.5.1
+	pkgver = 3.5.2
 	pkgrel = 1
 	url = https://marzer.github.io/tomlplusplus/
 	arch = x86_64
@@ -11,8 +11,8 @@ pkgbase = tomlplusplus
 	depends = libgcc
 	provides = libtomlplusplus.so
 	provides = libtomlplusplus.so=3-64
-	source = tomlplusplus-3.5.1.tar.gz::https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.1.tar.gz
-	sha512sums = a06b9c28559e34baf75d58457ef7b65ef092aee2240374b5abfe9c30ee64f5801ec3eeb4ab72238f7850b3ad981c9843a9c79b3b921cf816a2404d1cc3e7ee44
-	b2sums = 4bd6e314ab24d941e0a3d731d9118a52eb80bea119a8cf05109ff85ee67b9e14f8627fd3e2bc2ff79e8b51e09439a4dc53612ff50c52a4a5aeb22b72de1ed58d
+	source = tomlplusplus-3.5.2.tar.gz::https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.2.tar.gz
+	sha512sums = ab48c21369626d1cd921416a2bb6947f1303975a628923938a75877ae499cbe7960c706b3a3cbb382c8376b8acfd50a9e3047faa47ee778b85c4198af8875488
+	b2sums = 8c1c51c38f6926e14edd9ecace793552bde0d1fd6547e65f8d89e27e45a957f37ac6dd7a9af3717bdd06150f12523736fb5485f2b4ddbdcb25d35b293fee0ec7
 
 pkgname = tomlplusplus
