@@ -6,27 +6,27 @@
 
 _gemname=diff-lcs
 pkgname=ruby-${_gemname}
-pkgver=1.6.2
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='Diff::LCS computes the difference between two Enumerable sequences using the McIlroy-Hunt longest common subsequence (LCS) algorithm'
 url='https://github.com/halostatue/diff-lcs'
 arch=('any')
 license=('MIT' 'PerlArtistic' 'GPL2')
 depends=(
-  ruby
+  'ruby>=3.2'
 )
 makedepends=(
   ruby-rdoc
 )
 checkdepends=(
   ruby-hoe
+  ruby-minitest
   ruby-rake
-  ruby-rspec
 )
 options=('!emptydirs')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('79c25336f8f6bb66da6fa148ff1d8802b2631dfc50b6655cf9b6fed207333df8e3079b00cef3ccb4e1802c65fa0d62b9939f53d73c30e0bf1f3dce5f2cfbc949')
-b2sums=('f8276ad867e5a30f3f1cac446faec7cbe7eb67aa8e22b829db288859d50897f90c6fec57699e36524c21349c8f85c615bc8ca8141eeeb8d2f432d5b8165cf03a')
+sha512sums=('463d876474df68b1be8ce53e97779d14b7475063cb4268ec99f9f4db777b31e52c94e30cd0137b413afc1a1de4043c68c54159886e91daaf774b46649188fee6')
+b2sums=('203ca66190bbc7cb311351e202ce449ed461008f75185dec33aea76fe0f75731f8489ae391af2faea86fc8650e2901632d7ecbb290a7ac06002c203ef6ce5c4d')
 
 prepare() {
   cd "${_gemname}-${pkgver}"
@@ -39,7 +39,13 @@ prepare() {
 
   sed --in-place --regexp-extended \
     --expression '/trusted_release/d' \
+    --expression '/self\.licenses =/i\  self.history_file = "CHANGELOG.md"' \
     Rakefile
+
+  # Skip optional coverage dependencies in the packaging check.
+  sed --in-place --regexp-extended \
+    --expression '/simplecov/d' \
+    test/test_helper.rb
 }
 
 build() {
