@@ -7,6 +7,7 @@
 
 typedef int VkResult;
 typedef int VkAllocationCallbacks;
+typedef void *VkPhysicalDevice;
 #define VK_SUCCESS 0
 #define VK_DRIVER_ID_NVIDIA_PROPRIETARY 4
 #define VN_MAKE_NVIDIA_VERSION(a,b,c,d) (((unsigned)(a)<<22)|((b)<<14)|((c)<<6)|(d))
@@ -14,15 +15,25 @@ typedef int VkAllocationCallbacks;
 static unsigned WSI_DEBUG;
 struct wsi_device {
     bool force_buffer_blit, supports_scanout, supports_modifiers;
+    bool (*can_present_on_device)(VkPhysicalDevice physicalDevice, int fd);
 };
 struct wsi_device_options { bool sw_device, extra_xwayland_image; };
 struct wsi_drm_image_params { bool same_gpu; unsigned num_modifier_lists; };
 struct properties { unsigned vendorID, drmRenderMajor, drmRenderMinor, pciDomain, pciBus; };
 struct extensions { bool EXT_external_memory_dma_buf, EXT_image_drm_format_modifier,
                          EXT_physical_device_drm, EXT_pci_bus_info; };
+struct vn_renderer {
+    struct {
+        struct { bool has_bus_info; } pci;
+        struct {
+            struct { bool hasPrimary, hasRender; } props;
+        } drm;
+    } info;
+};
 struct instance {
     struct { struct { VkAllocationCallbacks alloc; } vk; } base;
     struct { int options; } drirc;
+    struct vn_renderer *renderer;
 };
 struct vn_physical_device {
     struct { struct {
@@ -45,6 +56,9 @@ static VkResult wsi_device_init(struct wsi_device *wsi, void *handle, int proc,
     observed = *policy;
     return init_result;
 }
+static bool vn_wsi_can_present_on_device(VkPhysicalDevice physicalDevice, int fd) {
+    return false;
+}
 
 #include "production.h"
 
@@ -52,7 +66,8 @@ int main(void) {
     for (unsigned vendor = 0; vendor < 3; vendor++) {
         for (unsigned old = 0; old < 2; old++) {
             for (unsigned external = 0; external < 2; external++) {
-                struct instance instance = {0};
+                struct vn_renderer renderer = {0};
+                struct instance instance = {.renderer = &renderer};
                 struct vn_physical_device dev = {
                     .instance = &instance,
                     .renderer_driver_id = vendor == 0 ? VK_DRIVER_ID_NVIDIA_PROPRIETARY : 0,
@@ -69,6 +84,7 @@ int main(void) {
                 assert(observed.extra_xwayland_image);
                 assert(dev.wsi_device.force_buffer_blit == (vendor == 0));
                 assert(dev.base.vk.wsi_device == &dev.wsi_device);
+                assert(dev.wsi_device.can_present_on_device == NULL);
                 for (unsigned same = 0; same < 2; same++) {
                     for (unsigned modifiers = 0; modifiers < 2; modifiers++) {
                         struct wsi_drm_image_params params = {same, modifiers};
@@ -84,9 +100,27 @@ int main(void) {
     assert(!wsi_drm_image_needs_buffer_blit(&native, &same));
     WSI_DEBUG = WSI_DEBUG_BUFFER;
     assert(wsi_drm_image_needs_buffer_blit(&native, &same));
-    struct instance instance = {0};
+    struct vn_renderer mmio_renderer = {0};
+    mmio_renderer.info.drm.props.hasPrimary = true;
+    struct instance mmio_instance = {.renderer = &mmio_renderer};
+    struct vn_physical_device mmio = {
+        .instance = &mmio_instance,
+        .base.vk.supported_extensions = {true, true, true, true},
+    };
+    assert(vn_wsi_init(&mmio) == VK_SUCCESS);
+    assert(mmio.wsi_device.can_present_on_device == vn_wsi_can_present_on_device);
+    struct vn_renderer pci_renderer = {.info.pci.has_bus_info = true};
+    struct instance pci_instance = {.renderer = &pci_renderer};
+    struct vn_physical_device pci = {
+        .instance = &pci_instance,
+        .base.vk.supported_extensions = {true, true, true, true},
+    };
+    assert(vn_wsi_init(&pci) == VK_SUCCESS);
+    assert(pci.wsi_device.can_present_on_device == NULL);
+    struct vn_renderer renderer = {0};
+    struct instance instance = {.renderer = &renderer};
     struct vn_physical_device failed = {.instance = &instance};
     init_result = -1;
     assert(vn_wsi_init(&failed) == -1 && !failed.base.vk.wsi_device);
-    puts("PASS: Venus identity, old-driver policy, WSI forced blit, native paths and init failure");
+    puts("PASS: Venus identity, old-driver policy, WSI forced blit, native paths, mmio override and init failure");
 }

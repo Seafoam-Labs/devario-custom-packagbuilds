@@ -1,7 +1,7 @@
 pkgbase = vulkan-virtio
 	pkgdesc = Open-source Vulkan driver for Virtio-GPU (Venus)
-	pkgver = 26.3.2
-	pkgrel = 2
+	pkgver = 26.3.3
+	pkgrel = 1
 	epoch = 1
 	url = https://www.mesa3d.org/
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = vulkan-virtio
 	depends = libxshmfence
 	depends = systemd-libs
 	depends = vulkan-icd-loader
-	depends = vulkan-mesa-implicit-layers=1:26.3.2
+	depends = vulkan-mesa-implicit-layers=1:26.3.3
 	depends = wayland
 	depends = xcb-util-keysyms
 	depends = zlib
@@ -35,17 +35,17 @@ pkgbase = vulkan-virtio
 	optdepends = vulkan-mesa-layers: additional Vulkan layers
 	provides = vulkan-driver
 	options = !lto
-	source = https://archive.mesa3d.org/mesa-26.3.2.tar.xz
-	source = https://archive.mesa3d.org/mesa-26.3.2.tar.xz.sig
+	source = https://archive.mesa3d.org/mesa-26.3.3.tar.xz
+	source = https://archive.mesa3d.org/mesa-26.3.3.tar.xz.sig
 	source = 0001-venus-preserve-identity-use-wsi-blit-policy.patch
 	source = test-venus-wsi.py
 	source = venus-wsi.c
 	validpgpkeys = 57551DE15B968F6341C248F68D8E31AFC32428A6
 	validpgpkeys = 71C4B75620BC75708B4BDB254C95FAAB3EB073EC
-	sha256sums = a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
+	sha256sums = 36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025
 	sha256sums = SKIP
-	sha256sums = e8c019c3068a2754b0832b63affcb302cc3f5b50310496726801f870f40458d6
+	sha256sums = bee9f6d536af5890964821618c7ec03a9557019c89f2078d37b6ff34704cd765
 	sha256sums = aeb1f14387c0c82124e2cb93d2a5abb85f29728486e16a713e668b5db3b5e985
-	sha256sums = b89e84df0134650dd87b153b2a4d04312e955681cf0061519b3ee2bb526a4e44
+	sha256sums = 9dfcdb213bf90f42177951dafa817c5766005e297f3d46b5bd79c7220cd168c4
 
 pkgname = vulkan-virtio

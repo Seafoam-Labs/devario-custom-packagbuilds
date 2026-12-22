@@ -1,6 +1,6 @@
 --- a/src/virtio/vulkan/vn_wsi.c
 +++ b/src/virtio/vulkan/vn_wsi.c
-@@ -138,42 +138,6 @@
+@@ -176,44 +176,6 @@
         physical_dev->renderer_driver_version <
            VN_MAKE_NVIDIA_VERSION(590, 48, 1, 0));
  
@@ -29,7 +29,9 @@
 -      props->pciDevice = 0;
 -      props->pciFunction = 0;
 -
--      /* Fail same_gpu check on wayland. See wsi_wl_display_init. */
+-      /* Fail same_gpu check on wayland and non-PCI x11. See
+-       * wsi_wl_display_init and vn_wsi_can_present_on_device.
+-       */
 -      physical_dev->base.vk.supported_extensions.EXT_physical_device_drm =
 -         false;
 -      props->drmHasPrimary = false;
@@ -43,11 +45,10 @@
     const VkAllocationCallbacks *alloc =
        &physical_dev->instance->base.vk.alloc;
     VkResult result = wsi_device_init(
-@@ -185,6 +149,14 @@
-       });
+@@ -226,6 +188,14 @@
     if (result != VK_SUCCESS)
        return result;
-+
+ 
 +   /* Preserve the guest DRM/PCI identity for device matching. Nvidia still
 +    * needs the PRIME buffer blit when LINEAR is advertised by the compositor:
 +    * a LINEAR image need not support color-attachment usage. Keep that policy
@@ -55,9 +56,10 @@
 +    */
 +   physical_dev->wsi_device.force_buffer_blit =
 +      physical_dev->base.vk.properties.vendorID == 0x10de;
- 
-    physical_dev->wsi_device.supports_scanout = false;
-    physical_dev->wsi_device.supports_modifiers =
++
+    /* The default wsi_device_matches_drm_fd only matches PCI devices, so it
+     * fails when the guest's virtio-gpu is on virtio-mmio. Conditionally
+     * override to compare device numbers then.
 --- a/src/vulkan/wsi/wsi_common_drm.c
 +++ b/src/vulkan/wsi/wsi_common_drm.c
 @@ -910,7 +910,7 @@

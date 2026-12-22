@@ -1,8 +1,8 @@
 # Maintainer: Devario maintainers
-# Mesa source metadata follows the official Arch mesa 26.3.2 packaging.
+# Mesa source metadata follows the upstream Mesa 26.3.3 release.
 pkgname=vulkan-virtio
-pkgver=26.3.2
-pkgrel=2
+pkgver=26.3.3
+pkgrel=1
 epoch=1
 pkgdesc='Open-source Vulkan driver for Virtio-GPU (Venus)'
 arch=('x86_64')
@@ -47,13 +47,11 @@ source=(
   'test-venus-wsi.py'
   'venus-wsi.c'
 )
-sha256sums=(
-  'a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d'
-  'SKIP'
-  'e8c019c3068a2754b0832b63affcb302cc3f5b50310496726801f870f40458d6'
-  'aeb1f14387c0c82124e2cb93d2a5abb85f29728486e16a713e668b5db3b5e985'
-  'b89e84df0134650dd87b153b2a4d04312e955681cf0061519b3ee2bb526a4e44'
-)
+sha256sums=('36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025'
+            'SKIP'
+            'bee9f6d536af5890964821618c7ec03a9557019c89f2078d37b6ff34704cd765'
+            'aeb1f14387c0c82124e2cb93d2a5abb85f29728486e16a713e668b5db3b5e985'
+            '9dfcdb213bf90f42177951dafa817c5766005e297f3d46b5bd79c7220cd168c4')
 validpgpkeys=(
   '57551DE15B968F6341C248F68D8E31AFC32428A6' # Eric Engestrom
   '71C4B75620BC75708B4BDB254C95FAAB3EB073EC' # Dylan Baker
