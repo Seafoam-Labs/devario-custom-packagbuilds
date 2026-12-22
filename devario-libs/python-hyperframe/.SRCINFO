@@ -1,6 +1,6 @@
 pkgbase = python-hyperframe
 	pkgdesc = Pure-Python HTTP/2 framing
-	pkgver = 6.2.0
+	pkgver = 6.2.1
 	pkgrel = 1
 	url = https://github.com/python-hyper/hyperframe
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-hyperframe
 	makedepends = python-setuptools-scm>=10.3.4
 	makedepends = python-wheel>=0.46.3
 	depends = python>=3.11
-	source = https://files.pythonhosted.org/packages/source/h/hyperframe/hyperframe-6.2.0.tar.gz
-	sha256sums = 80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f
+	source = https://files.pythonhosted.org/packages/source/h/hyperframe/hyperframe-6.2.1.tar.gz
+	sha256sums = 658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f
 
 pkgname = python-hyperframe
