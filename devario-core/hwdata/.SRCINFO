@@ -1,14 +1,14 @@
 pkgbase = hwdata
 	pkgdesc = hardware identification databases
-	pkgver = 0.412
+	pkgver = 0.414
 	pkgrel = 1
 	url = https://github.com/vcrhonek/hwdata
 	arch = any
 	license = GPL-2.0-or-later
 	makedepends = git
 	replaces = hwids
-	source = git+https://github.com/vcrhonek/hwdata.git#tag=v0.412?signed
+	source = git+https://github.com/vcrhonek/hwdata.git#tag=v0.414
 	validpgpkeys = 3C40194FB79138CE0F78FD4919C2F062574F5403
-	b2sums = 8f5edaa72fd229b37acb4f5af3805e6a25606bef496742b05afee0a358871735854ac8cfdf44852dd33d0162afca2b887a24e9d4e0695e28f23e8f04204f32ae
+	b2sums = 4d2cca9d7d00915c94587de13c874c575c1382473bc3e2ef7ee68cddcc0e4eb204b17f3a3f8f1ccb01da0a690e30c8be5ed8c6f79c95d3ebd1699a213880e0e4
 
 pkgname = hwdata
