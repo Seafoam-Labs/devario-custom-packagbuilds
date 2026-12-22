@@ -1,0 +1,391 @@
+# Maintainer: Zoey Bauer <zoey.erin.bauer@gmail.com>
+# Maintainer: Caroline Snyder <hirpeng@gmail.com>
+# Maintainer: Piotr Górski <lucjan.lucjanov@gmail.com>
+
+pkgbase=shelly-recovery
+pkgname=shelly-recovery
+pkgver=3.4.3
+pkgrel=1
+arch=('x86_64' 'aarch64')
+url='https://github.com/Seafoam-Labs/Shelly-ALPM'
+pkgdesc='Standalone recovery build of the native Shelly package-manager CLI (Devario release build)'
+license=('GPL-3.0-only' 'BSD-2-Clause' 'BSD-3-Clause')
+
+# Recovery operates on the same system database, configuration, keyring, and
+# cache as the regular shelly-cli package. Devario uses the RLPM-only native
+# backend and compiles out Arch news, including upgrade-time fetches.
+_shelly_libalpm=false
+_shelly_path_profile=devario
+_shelly_native_depends=()
+_shelly_native_optdepends=()
+
+# Vendored libarchive, shipped as a private ICU-free shared library under a
+# recovery-specific SONAME so this package can coexist with shelly-cli and keep
+# working even when the regular CLI's private library is missing or damaged.
+_libarchive_ver=3.8.11
+_libarchive_so=libarchive-shelly-recovery.so.13
+
+makedepends=(
+  'acl'
+  'binutils'
+  'bzip2'
+  'cmake'
+  'curl'
+  'expat'
+  'git'
+  'go-md2man'
+  'libb2'
+  'lz4'
+  'openssl'
+  'patch'
+  'pax-utils'
+  'pkgconf'
+  'sqlite'
+  'xz'
+  'zig>=0.17.1'
+  'zlib'
+  'zstd'
+  "${_shelly_native_depends[@]}"
+)
+checkdepends=('ripgrep')
+_srcdir=Shelly-ALPM
+source=(
+  "${_srcdir}::git+${url}.git#tag=v${pkgver}"
+  "https://github.com/libarchive/libarchive/releases/download/v${_libarchive_ver}/libarchive-${_libarchive_ver}.tar.xz"
+  'libarchive-shelly-recovery-cmake.patch'
+  # Rename the CLI/key-helper and completion identities so recovery does not
+  # invoke or depend on the broken shelly and shelly-key binaries.
+  'shelly-recovery.patch'
+)
+sha256sums=(
+  'SKIP'
+  'a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2'
+  'd950a9f712b22c89c439d1df2fd99a66c71a82abc3dd151369749f61706e7f82'
+  'd82e083e3a6e8658295a3b2f36e5d5fde1e223c8a646088f54ab332d4ea932d9'
+)
+
+# Components with their own build.zig required by the CLI and key helper.
+_components=(
+  Shelly.Rlpm
+  Shelly.PackageManager
+  Shelly.Cli.Zig
+  Shelly.Key
+)
+
+_zig_build() {
+  ZIG_GLOBAL_CACHE_DIR="${srcdir}/zig-global-cache" zig build \
+    --cache-dir "${srcdir}/zig-cache" \
+    -Dcpu=baseline \
+    "$@"
+}
+
+_check_arch_news_disabled() {
+  local news_help
+  if news_help=$("$1" news --help 2>&1); then
+    printf 'Devario packages must be built without Arch news. Use sources with the Devario news build policy.\n' >&2
+    return 1
+  fi
+  if [[ $news_help != *'Arch Linux news is unavailable in Devario builds.'* ]]; then
+    printf 'Could not verify that Arch news is disabled:\n%s\n' "$news_help" >&2
+    return 1
+  fi
+}
+
+# Keep the libarchive build inside CMake so dependency tracking, shared
+# linker flags, and all backend link dependencies follow upstream's target.
+# Restrict the supported codecs explicitly; fail instead of silently
+# producing a package manager unable to read a usual archive format.
+_build_vendored_libarchive() {
+  local vendor="${srcdir}/libarchive-vendor"
+  local build="${srcdir}/libarchive-build"
+
+  cmake -S "${srcdir}/libarchive-${_libarchive_ver}" -B "${build}" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_SHARED_LIBS=ON \
+    -DENABLE_INSTALL=ON \
+    -DENABLE_OPENSSL=ON \
+    -DENABLE_MBEDTLS=OFF \
+    -DENABLE_NETTLE=OFF \
+    -DENABLE_MD=OFF \
+    -DENABLE_LIBB2=ON \
+    -DENABLE_LZ4=ON \
+    -DENABLE_LZMA=ON \
+    -DENABLE_ZSTD=ON \
+    -DENABLE_ZLIB=ON \
+    -DENABLE_BZip2=ON \
+    -DENABLE_EXPAT=ON \
+    -DENABLE_LIBXML2=OFF \
+    -DENABLE_BSDXML=OFF \
+    -DENABLE_LZO=OFF \
+    -DENABLE_PCREPOSIX=OFF \
+    -DENABLE_PCRE2POSIX=OFF \
+    -DENABLE_TAR=OFF \
+    -DENABLE_CPIO=OFF \
+    -DENABLE_CAT=OFF \
+    -DENABLE_UNZIP=OFF \
+    -DENABLE_TEST=OFF \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_INSTALL_PREFIX="${vendor}"
+
+  # CMake's ENABLE_* switches often mean "use if found", not "require".
+  # Enforce the features that the CLI must have in every release build.
+  # ENABLE_MD=OFF removes the libmd fallback, so OpenSSL is the only
+  # digest backend left and must be present as well. Requiring libb2
+  # keeps the bundled BLAKE2 sources (Apache-2.0 OR CC0-1.0 OR OpenSSL)
+  # out of the private DSO, so the declared licenses and the libb2
+  # runtime dependency stay accurate.
+  local feature
+  for feature in \
+    HAVE_LIBZ HAVE_LIBBZ2 HAVE_LIBLZMA HAVE_LIBLZ4 \
+    HAVE_LIBZSTD HAVE_LIBEXPAT HAVE_LIBCRYPTO HAVE_LIBB2; do
+    if ! grep -Eq "^#define ${feature}[[:space:]]+1([[:space:]]|$)" \
+        "${build}/config.h"; then
+      printf 'Vendored libarchive is missing required feature %s\n' "${feature}" >&2
+      return 1
+    fi
+  done
+
+  cmake --build "${build}" --parallel
+  cmake --install "${build}"
+
+  # libarchive installs its static target even with BUILD_SHARED_LIBS=ON.
+  # Remove it so a bare -larchive cannot resolve to the static archive,
+  # whose codec/OpenSSL dependencies Zig would not add to the link line.
+  rm -f "${vendor}/lib/libarchive.a"
+
+  # Drop upstream's pkg-config file and provide the recovery-specific one
+  # used by Zig's linkSystemLibrary("archive") lookups.
+  rm -f "${vendor}/lib/pkgconfig/libarchive.pc"
+  cat > "${vendor}/lib/pkgconfig/archive.pc" <<EOF
+prefix=${vendor}
+exec_prefix=\${prefix}
+libdir=\${exec_prefix}/lib
+includedir=\${prefix}/include
+
+Name: libarchive
+Description: Vendored ICU-free libarchive for shelly-recovery
+Version: ${_libarchive_ver}
+Cflags: -I\${includedir}
+Libs: -L\${libdir} -larchive-shelly-recovery
+EOF
+}
+
+_use_vendored_libarchive() {
+  local vendor="${srcdir}/libarchive-vendor"
+  export PKG_CONFIG_PATH="${vendor}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
+  export CPATH="${vendor}/include${CPATH:+:${CPATH}}"
+  export LD_LIBRARY_PATH="${vendor}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+}
+
+prepare() {
+  (
+    cd "${srcdir}/libarchive-${_libarchive_ver}"
+    patch -Np1 -i "${srcdir}/libarchive-shelly-recovery-cmake.patch"
+  )
+  cd "${_srcdir}"
+
+  patch -Np1 -i "${srcdir}/shelly-recovery.patch"
+
+  # Fetch Zig dependencies up front so build() and check() work offline.
+  local dir
+  for dir in "${_components[@]}"; do
+    (cd "${dir}" && _zig_build --fetch)
+  done
+}
+
+build() {
+  cd "${_srcdir}"
+
+  _build_vendored_libarchive
+  _use_vendored_libarchive
+
+  (cd Shelly.Cli.Zig && _zig_build \
+    --prefix "${srcdir}/out-cli" \
+    -Dlibalpm="${_shelly_libalpm}" \
+    -Dpath-profile="${_shelly_path_profile}" \
+    -Doptimize=small)
+
+  (cd Shelly.Key && _zig_build \
+    --prefix "${srcdir}/out-key" \
+    -Dpath-profile="${_shelly_path_profile}" \
+    -Doptimize=small)
+
+  # Generate documentation with a fresh configuration, independent of the
+  # builder's own Shelly settings.
+  (
+    set -o pipefail
+    export XDG_CONFIG_HOME="${srcdir}/doc-config"
+    export XDG_CACHE_HOME="${srcdir}/doc-cache"
+    export XDG_DATA_HOME="${srcdir}/doc-data"
+    export XDG_STATE_HOME="${srcdir}/doc-state"
+    local shelly="${srcdir}/out-cli/bin/shelly-recovery" shell
+    # Enforce the news policy even when package check() is skipped.
+    _check_arch_news_disabled "${shelly}" || return 1
+    for shell in bash fish zsh; do
+      "${shelly}" utility --completions "${shell}" > "${srcdir}/shelly-recovery.${shell}" || return 1
+    done
+    "${shelly}" utility --docs | go-md2man > "${srcdir}/shelly-recovery.1"
+  ) || return 1
+  sed -i "s|^\\.TH .*|.TH \"SHELLY-RECOVERY\" \"1\" \"\" \"Shelly ${pkgver}\" \"Shelly CLI Manual\"|" \
+    "${srcdir}/shelly-recovery.1"
+  printf '\n.SH AUTHORS\nSeafoam Labs.\n' >> "${srcdir}/shelly-recovery.1"
+}
+
+check() {
+  cd "${_srcdir}"
+
+  # Test against the same vendored libarchive the shipped CLI will link.
+  _use_vendored_libarchive
+
+  # Test the same native backend and path profile as the shipped recovery CLI.
+  (cd Shelly.PackageManager && _zig_build -Dlibalpm="${_shelly_libalpm}" \
+    -Dpath-profile="${_shelly_path_profile}" \
+    flatpak-test native-backend-test rlpm-adapter-test bootstrap-test \
+    pacfile-test path-profile-test buildinfo-test sandbox-policy-test)
+  (cd Shelly.Rlpm && _zig_build test -Dpath-profile="${_shelly_path_profile}")
+  (cd Shelly.Key && _zig_build test -Dpath-profile="${_shelly_path_profile}")
+  (cd Shelly.Cli.Zig && _zig_build test -Dlibalpm="${_shelly_libalpm}" \
+    -Dpath-profile="${_shelly_path_profile}")
+}
+
+package() {
+  # Runtime dependencies mirror shelly-cli, without the UI, TUI, notification,
+  # or Flatpak backend packages. The recovery CLI reads the shared system
+  # database, configuration, keyring, and cache used by the regular packages.
+  depends=(
+    'acl'
+    'bzip2'
+    'curl'
+    'diffutils'
+    'expat'
+    'git'
+    'glibc'
+    'gnupg'
+    'libb2'
+    'lz4'
+    'openssl'
+    'sqlite'
+    'sudo'
+    'tar'
+    'xz'
+    'zlib'
+    'zstd'
+    "${_shelly_native_depends[@]}"
+  )
+  optdepends=(
+    "${_shelly_native_optdepends[@]}"
+    'devario-devel: build AUR packages and run native isolated builds'
+    'desktop-file-utils: update AppImage desktop entries'
+    'fuse2: run AppImages that require FUSE 2'
+    'gtk-update-icon-cache: update AppImage icons'
+    'opendoas: alternative privilege elevator to sudo'
+    'plocate: locate-based pacfile discovery'
+    'shelly-flatpak-backend: Flatpak package management support'
+    'systemd: run isolated build containers with systemd-nspawn'
+    'util-linux: isolate fresh-root provisioning for --isolated builds'
+    'vim: default visual pacfile diff viewer'
+  )
+
+  cd "${_srcdir}"
+
+  install -Dm755 "${srcdir}/out-cli/bin/shelly-recovery" -t "${pkgdir}/usr/bin"
+  install -Dm755 "${srcdir}/out-key/bin/shelly-recovery-key" -t "${pkgdir}/usr/bin"
+
+  # The vendored ICU-free libarchive that the recovery CLI links against.
+  # Its recovery-specific SONAME avoids a file conflict with shelly-cli.
+  install -Dm755 "${srcdir}/libarchive-vendor/lib/${_libarchive_so}" \
+    "${pkgdir}/usr/lib/${_libarchive_so}"
+  # /etc/shellybuild.conf remains owned by shelly-cli; the recovery CLI reads
+  # the shared file when present and otherwise uses its compiled defaults.
+  install -Dm644 "${srcdir}/libarchive-${_libarchive_ver}/COPYING" \
+    "${pkgdir}/usr/share/licenses/shelly-recovery/libarchive-COPYING"
+
+  # The package metadata must match the compiled native backend variant.
+  local dynamic
+  dynamic=$(LC_ALL=C readelf -d "${pkgdir}/usr/bin/shelly-recovery") || return 1
+  if [[ $dynamic != *'Shared library: [libsqlite3.so.0]'* ]]; then
+    printf 'shelly-recovery must directly depend on libsqlite3.so.0 (#2059)\n' >&2
+    return 1
+  fi
+  if [[ $dynamic != *"Shared library: [${_libarchive_so}]"* ]]; then
+    printf 'shelly-recovery must link the vendored libarchive (%s)\n' "${_libarchive_so}" >&2
+    return 1
+  fi
+  if [[ $dynamic == *'Shared library: [libarchive.so'* ||
+        $dynamic == *'Shared library: [libxml2'* ||
+        $dynamic == *'Shared library: [libicu'* ]]; then
+    printf 'shelly-recovery must not depend on the system libarchive or its ICU chain\n' >&2
+    return 1
+  fi
+  if [[ ${_shelly_libalpm} == true && ${dynamic} != *libalpm.so* ]] ||
+     [[ ${_shelly_libalpm} == false && ${dynamic} == *libalpm.so* ]]; then
+    printf 'shelly-recovery does not match SHELLY_LIBALPM=%s\n' "${_shelly_libalpm}" >&2
+    return 1
+  fi
+
+  # Check the private DSO separately: a clean CLI DT_NEEDED list does
+  # not prove that the library it loads is independent of libxml2/ICU.
+  local private
+  private=$(LC_ALL=C readelf -d "${pkgdir}/usr/lib/${_libarchive_so}") || return 1
+  if [[ $private != *"(SONAME)"*"[${_libarchive_so}]"* ]]; then
+    printf 'Vendored libarchive has the wrong SONAME\n' >&2
+    return 1
+  fi
+  if [[ $private == *'Shared library: [libarchive.so'* ||
+        $private == *'Shared library: [libxml2.so'* ||
+        $private == *'Shared library: [libicu'* ]]; then
+    printf 'Vendored libarchive must not depend on system libarchive/libxml2/ICU\n' >&2
+    return 1
+  fi
+
+  # Resolve every DT_NEEDED edge with the staged private library first.
+  # lddtree reads ELF metadata; it does not execute the packaged binary.
+  local closure
+  closure=$(LD_LIBRARY_PATH="${pkgdir}/usr/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" \
+    lddtree -l "${pkgdir}/usr/bin/shelly-recovery") || return 1
+  # In list mode lddtree prints resolved entries as absolute paths and an
+  # unresolved DT_NEEDED entry as a bare soname, still exiting with 0.
+  if grep -qv '^/' <<< "${closure}"; then
+    printf 'Shelly recovery ELF dependency closure has unresolved entries:\n%s\n' \
+      "${closure}" >&2
+    return 1
+  fi
+  if [[ $closure != *"${pkgdir}/usr/lib/${_libarchive_so}"* ]]; then
+    printf 'Shelly recovery dependency closure does not resolve the staged private libarchive\n' >&2
+    return 1
+  fi
+  if grep -Eq '(^|/)(libarchive\.so|libxml2\.so|libicu[^/[:space:]]*\.so)' \
+      <<< "${closure}"; then
+    printf 'Shelly recovery ELF dependency closure still contains libarchive/libxml2/ICU:\n%s\n' \
+      "${closure}" >&2
+    return 1
+  fi
+
+  install -Dm644 "${srcdir}/shelly-recovery.bash" "${pkgdir}/usr/share/bash-completion/completions/shelly-recovery"
+  install -Dm644 "${srcdir}/shelly-recovery.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/shelly-recovery.fish"
+  install -Dm644 "${srcdir}/shelly-recovery.zsh" "${pkgdir}/usr/share/zsh/site-functions/_shelly-recovery"
+  install -Dm644 "${srcdir}/shelly-recovery.1" -t "${pkgdir}/usr/share/man/man1"
+
+  # Prefix every policy path, action id, and file name with shelly-recovery so
+  # this package can be installed alongside shelly-cli without file conflicts.
+  install -Dm644 /dev/stdin "${pkgdir}/usr/share/polkit-1/actions/com.shellyorg.shelly-recovery.policy" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <vendor>Shelly</vendor>
+  <vendor_url>https://github.com/Seafoam-Labs/Shelly-ALPM</vendor_url>
+  <action id="com.shellyorg.shelly-recovery.pkexec.cli">
+    <description>Run Shelly recovery CLI as administrator</description>
+    <message>Run Shelly recovery CLI with administrator privileges.</message>
+    <icon_name>shelly</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/shelly-recovery</annotate>
+  </action>
+</policyconfig>
+EOF
+}

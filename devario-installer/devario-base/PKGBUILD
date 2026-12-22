@@ -2,7 +2,7 @@
 
 pkgname=devario-base
 pkgver=3
-pkgrel=22
+pkgrel=23
 pkgdesc="Minimal package set defining a base Devario installation"
 arch=('any')
 url="https://github.com/Seafoam-Labs/devario-os"
@@ -35,6 +35,7 @@ depends=(
   'xz'
   'licenses'
   'shelly>=3.1.6-2'
+  'shelly-recovery'
   'devario-boot>=1-7'
   'devario-keyring'
   'systemd'

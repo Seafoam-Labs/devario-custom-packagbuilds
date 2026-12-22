@@ -1,0 +1,1962 @@
+diff -ruN a/Shelly.Cli.Zig/build.zig b/Shelly.Cli.Zig/build.zig
+--- a/Shelly.Cli.Zig/build.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/build.zig	2026-12-22 13:08:16.073993827 -0500
+@@ -44,7 +44,7 @@
+     executable_module.addImport("PackageManager", package_manager);
+ 
+     const executable = b.addExecutable(.{
+-        .name = "shelly",
++        .name = "shelly-recovery",
+         .root_module = executable_module,
+     });
+     executable.root_module.addImport("diagnostics", diagnostics);
+diff -ruN a/Shelly.Cli.Zig/src/cli/app.zig b/Shelly.Cli.Zig/src/cli/app.zig
+--- a/Shelly.Cli.Zig/src/cli/app.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/app.zig	2026-12-22 13:08:16.074065698 -0500
+@@ -245,7 +245,7 @@
+             ) !u8 {
+                 const called: *bool = @ptrCast(@alignCast(data.?));
+                 called.* = true;
+-                try std.testing.expectEqualStrings("shelly upgrade all", invocation.command.path);
++                try std.testing.expectEqualStrings("shelly-recovery upgrade all", invocation.command.path);
+                 return 37;
+             }
+         }.dispatch },
+@@ -282,7 +282,7 @@
+     try std.testing.expect(parsed.value == .object);
+     const object = parsed.value.object;
+     try std.testing.expectEqual(@as(i64, 1), object.get("schemaVersion").?.integer);
+-    try std.testing.expectEqualStrings("shelly", object.get("name").?.string);
++    try std.testing.expectEqualStrings("shelly-recovery", object.get("name").?.string);
+     try std.testing.expectEqualStrings(manifest.version, object.get("version").?.string);
+     const capabilities = object.get("capabilities").?.array.items;
+     try std.testing.expectEqual(automation_capabilities.len, capabilities.len);
+@@ -309,22 +309,22 @@
+     };
+ 
+     try std.testing.expectEqual(@as(u8, 0), try run(&context, &.{ "search", "standard", "--help" }));
+-    try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "shelly search standard [<package>]") != null);
++    try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "shelly-recovery search standard [<package>]") != null);
+ 
+     stdout.writer.end = 0;
+     try std.testing.expectEqual(@as(u8, 0), try run(&context, &.{"-Sah"}));
+-    try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "shelly search aur <query>...") != null);
++    try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "shelly-recovery search aur <query>...") != null);
+     try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "AurManager.searchPackages") == null);
+     try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "Implementation:") == null);
+ 
+     stdout.writer.end = 0;
+     try std.testing.expectEqual(@as(u8, 0), try run(&context, &.{"-Iah"}));
+-    try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "shelly install aur [<packages>...]") != null);
++    try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "shelly-recovery install aur [<packages>...]") != null);
+     try std.testing.expect(std.mem.indexOf(u8, stdout.writer.buffered(), "AurManager.installPackages") == null);
+ 
+     stdout.writer.end = 0;
+     try std.testing.expectEqual(@as(u8, 1), try run(&context, &.{ "config", "get" }));
+-    try std.testing.expect(std.mem.indexOf(u8, stderr.writer.buffered(), "Command 'shelly config get' requires 'key'") != null);
++    try std.testing.expect(std.mem.indexOf(u8, stderr.writer.buffered(), "Command 'shelly-recovery config get' requires 'key'") != null);
+ }
+ 
+ test "combined search shortcodes dispatch each selected type and route modifiers" {
+@@ -350,9 +350,9 @@
+             ) !u8 {
+                 const observed: *Capture = @ptrCast(@alignCast(data.?));
+                 const expected_paths = [_][]const u8{
+-                    "shelly search standard",
+-                    "shelly search aur",
+-                    "shelly search flatpak",
++                    "shelly-recovery search standard",
++                    "shelly-recovery search aur",
++                    "shelly-recovery search flatpak",
+                 };
+                 try std.testing.expect(observed.calls < expected_paths.len);
+                 try std.testing.expectEqualStrings(expected_paths[observed.calls], invocation.command.path);
+diff -ruN a/Shelly.Cli.Zig/src/cli/catalog/keyring.zig b/Shelly.Cli.Zig/src/cli/catalog/keyring.zig
+--- a/Shelly.Cli.Zig/src/cli/catalog/keyring.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/catalog/keyring.zig	2026-12-22 13:08:16.074107478 -0500
+@@ -10,28 +10,28 @@
+         .name = "init",
+         .type_code = 'i',
+         .description = "Initialize the package-signing keyring.",
+-        .implementation = "shelly-key --init",
++        .implementation = "shelly-recovery-key --init",
+     },
+     .{
+         .action = .keyring,
+         .name = "list",
+         .type_code = 'l',
+         .description = "List package-signing keys.",
+-        .implementation = "shelly-key --list-keys",
++        .implementation = "shelly-recovery-key --list-keys",
+     },
+     .{
+         .action = .keyring,
+         .name = "refresh",
+         .type_code = 'r',
+         .description = "Refresh package-signing keys from the configured keyserver.",
+-        .implementation = "shelly-key --refresh-keys",
++        .implementation = "shelly-recovery-key --refresh-keys",
+     },
+     .{
+         .action = .keyring,
+         .name = "lsign",
+         .type_code = 's',
+         .description = "Locally sign one or more package-signing keys.",
+-        .implementation = "shelly-key --lsign-key for each requested key",
++        .implementation = "shelly-recovery-key --lsign-key for each requested key",
+         .arguments = &.{repeatedArgument(
+             "keys",
+             1,
+@@ -43,7 +43,7 @@
+         .name = "populate",
+         .type_code = 'p',
+         .description = "Populate the package-signing keyring with default or named distribution keys.",
+-        .implementation = "shelly-key --populate",
++        .implementation = "shelly-recovery-key --populate",
+         .arguments = &.{repeatedArgument(
+             "keys",
+             0,
+@@ -55,7 +55,7 @@
+         .name = "recv",
+         .type_code = 'v',
+         .description = "Receive keys into the package-signing keyring or the current user's source-signing keyring.",
+-        .implementation = "shelly-key --recv-keys, or shelly-key --user --recv-keys with --user",
++        .implementation = "shelly-recovery-key --recv-keys, or shelly-recovery-key --user --recv-keys with --user",
+         .arguments = &.{repeatedArgument(
+             "keys",
+             1,
+diff -ruN a/Shelly.Cli.Zig/src/cli/catalog/repository.zig b/Shelly.Cli.Zig/src/cli/catalog/repository.zig
+--- a/Shelly.Cli.Zig/src/cli/catalog/repository.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/catalog/repository.zig	2026-12-22 13:08:16.074128318 -0500
+@@ -10,7 +10,7 @@
+         .name = "repository",
+         .type_code = 'r',
+         .description = "Add, remove, or list pacman.conf ALPM repositories; optionally locally sign a key and refresh databases.",
+-        .implementation = "PackageManager.Manager.add_repository / remove_repository / get_repository_names; shelly-key --lsign-key; PackageManager.Manager.sync",
++        .implementation = "PackageManager.Manager.add_repository / remove_repository / get_repository_names; shelly-recovery-key --lsign-key; PackageManager.Manager.sync",
+         .arguments = &.{
+             optionalArgument("name", "Repository (database) name, e.g. my-repo"),
+             optionalArgument("url", "Server URL; required for --add, e.g. 'https://my-repo.ee/$arch/$repo', ignored for --remove/--list"),
+diff -ruN a/Shelly.Cli.Zig/src/cli/catalog.zig b/Shelly.Cli.Zig/src/cli/catalog.zig
+--- a/Shelly.Cli.Zig/src/cli/catalog.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/catalog.zig	2026-12-22 13:08:16.074153608 -0500
+@@ -31,7 +31,7 @@
+ pub const SharedModifier = core.SharedModifier;
+ pub const Variant = core.Variant;
+ 
+-pub const binary = "shelly";
++pub const binary = "shelly-recovery";
+ pub const version = build_options.version;
+ pub const informational_version = version;
+ pub const root_description = "Shelly — a native, unified package manager for Arch Linux repository packages, the AUR, Flatpaks, and AppImages. A bare value searches standard repositories and the AUR, then prompts for a package to install.";
+diff -ruN a/Shelly.Cli.Zig/src/cli/completions.zig b/Shelly.Cli.Zig/src/cli/completions.zig
+--- a/Shelly.Cli.Zig/src/cli/completions.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/completions.zig	2026-12-22 13:08:16.074204438 -0500
+@@ -29,29 +29,29 @@
+ 
+ fn renderBash(manifest: *const spec.Manifest, writer: *std.Io.Writer) !void {
+     try writer.writeAll(
+-        \\# Bash completions for shelly
++        \\# Bash completions for shelly-recovery
+         \\# Auto-generated from the native Shelly CLI catalog. Do not edit.
+-        \\_shelly_packages_standard_sync() {
+-        \\    shelly search standard --names-only --show-hidden 2>/dev/null
++        \\_shelly_recovery_packages_standard_sync() {
++        \\    shelly-recovery search standard --names-only --show-hidden 2>/dev/null
+         \\}
+         \\
+-        \\_shelly_packages_standard_local() {
+-        \\    shelly list standard --names-only 2>/dev/null
++        \\_shelly_recovery_packages_standard_local() {
++        \\    shelly-recovery list standard --names-only 2>/dev/null
+         \\}
+         \\
+-        \\_shelly_packages_aur_local() {
+-        \\    shelly list aur --names-only --show-hidden 2>/dev/null
++        \\_shelly_recovery_packages_aur_local() {
++        \\    shelly-recovery list aur --names-only --show-hidden 2>/dev/null
+         \\}
+         \\
+-        \\_shelly_packages_flatpak_remote() {
++        \\_shelly_recovery_packages_flatpak_remote() {
+         \\    flatpak remote-ls --app --columns=application 2>/dev/null
+         \\}
+         \\
+-        \\_shelly_packages_flatpak_local() {
++        \\_shelly_recovery_packages_flatpak_local() {
+         \\    flatpak list --app --columns=application 2>/dev/null
+         \\}
+         \\
+-        \\_shelly() {
++        \\_shelly_recovery() {
+         \\    local cur prev action selector consumed
+         \\    COMPREPLY=()
+         \\    cur="${COMP_WORDS[COMP_CWORD]}"
+@@ -125,7 +125,7 @@
+     try writer.writeAll(
+         \\    esac
+         \\}
+-        \\complete -F _shelly shelly
++        \\complete -F _shelly_recovery shelly-recovery
+         \\
+     );
+ }
+@@ -185,29 +185,29 @@
+ 
+ fn renderFish(manifest: *const spec.Manifest, writer: *std.Io.Writer) !void {
+     try writer.writeAll(
+-        \\# Fish completions for shelly
++        \\# Fish completions for shelly-recovery
+         \\# Auto-generated from the native Shelly CLI catalog. Do not edit.
+-        \\function __shelly_packages_standard_sync
+-        \\    shelly search standard --names-only --show-hidden 2>/dev/null
++        \\function __shelly_recovery_packages_standard_sync
++        \\    shelly-recovery search standard --names-only --show-hidden 2>/dev/null
+         \\end
+         \\
+-        \\function __shelly_packages_standard_local
+-        \\    shelly list standard --names-only 2>/dev/null
++        \\function __shelly_recovery_packages_standard_local
++        \\    shelly-recovery list standard --names-only 2>/dev/null
+         \\end
+         \\
+-        \\function __shelly_packages_aur_local
+-        \\    shelly list aur --names-only --show-hidden 2>/dev/null
++        \\function __shelly_recovery_packages_aur_local
++        \\    shelly-recovery list aur --names-only --show-hidden 2>/dev/null
+         \\end
+         \\
+-        \\function __shelly_packages_flatpak_remote
++        \\function __shelly_recovery_packages_flatpak_remote
+         \\    flatpak remote-ls --app --columns=application 2>/dev/null
+         \\end
+         \\
+-        \\function __shelly_packages_flatpak_local
++        \\function __shelly_recovery_packages_flatpak_local
+         \\    flatpak list --app --columns=application 2>/dev/null
+         \\end
+         \\
+-        \\function __shelly_shortcut
++        \\function __shelly_recovery_shortcut
+         \\    set -l cmd (commandline -opc)
+         \\    test (count $cmd) -ge 2; or return 1
+         \\    for shortcut in $argv
+@@ -216,7 +216,7 @@
+         \\    return 1
+         \\end
+         \\
+-        \\function __shelly_shortcode_token
++        \\function __shelly_recovery_shortcode_token
+         \\    set -l token (commandline -ct)
+         \\    for shortcode in $argv
+         \\        string match -q -- "$shortcode*" "$token"; and return 0
+@@ -224,7 +224,7 @@
+         \\    return 1
+         \\end
+         \\
+-        \\complete -c shelly -f
++        \\complete -c shelly-recovery -f
+         \\
+     );
+     var top_level_condition = std.Io.Writer.Allocating.init(std.heap.page_allocator);
+@@ -233,7 +233,7 @@
+     {
+         var any_shortcut = std.Io.Writer.Allocating.init(std.heap.page_allocator);
+         defer any_shortcut.deinit();
+-        try any_shortcut.writer.writeAll("__shelly_shortcut");
++        try any_shortcut.writer.writeAll("__shelly_recovery_shortcut");
+         for (manifest.commands) |*command| {
+             const action_code = command.actionCode orelse continue;
+             var codes: [16]u8 = undefined;
+@@ -244,7 +244,7 @@
+                 try any_shortcut.writer.print(" -{c}", .{action_code});
+             }
+         }
+-        if (any_shortcut.writer.buffered().len > "__shelly_shortcut".len) {
++        if (any_shortcut.writer.buffered().len > "__shelly_recovery_shortcut".len) {
+             try top_level_condition.writer.print("; and not {s}", .{any_shortcut.writer.buffered()});
+         }
+     }
+@@ -266,14 +266,14 @@
+         const modifier_list = collectModifiers(manifest, command, &modifiers);
+         for (collectTypeCodes(command, &codes)) |type_code| {
+             try writer.print(
+-                "complete -c shelly -f -n '{s}' -a '-{c}{c}' -d '",
++                "complete -c shelly-recovery -f -n '{s}' -a '-{c}{c}' -d '",
+                 .{ top_level_condition.writer.buffered(), action_code, type_code },
+             );
+             try writeFishEscaped(writer, command.description orelse "");
+             try writer.writeAll("'\n");
+             for (modifier_list) |modifier| {
+                 try writer.print(
+-                    "complete -c shelly -f -n '__shelly_shortcode_token -{c}{c}' -a '-{c}{c}{c}' -d '",
++                    "complete -c shelly-recovery -f -n '__shelly_recovery_shortcode_token -{c}{c}' -a '-{c}{c}{c}' -d '",
+                     .{ action_code, type_code, action_code, type_code, modifier.character },
+                 );
+                 try writeFishEscaped(writer, modifier.description orelse "");
+@@ -289,7 +289,7 @@
+         const action_code = command.actionCode orelse continue;
+         if (!isBareShortcode(command)) continue;
+         try writer.print(
+-            "complete -c shelly -f -n '{s}' -a '-{c}' -d '",
++            "complete -c shelly-recovery -f -n '{s}' -a '-{c}' -d '",
+             .{ top_level_condition.writer.buffered(), action_code },
+         );
+         try writeFishEscaped(writer, command.description orelse "");
+@@ -298,7 +298,7 @@
+         var modifiers: [16]Modifier = undefined;
+         for (collectStandaloneModifiers(manifest, command, &modifiers)) |modifier| {
+             try writer.print(
+-                "complete -c shelly -f -n '__shelly_shortcode_token -{c}' -a '-{c}{c}' -d '",
++                "complete -c shelly-recovery -f -n '__shelly_recovery_shortcode_token -{c}' -a '-{c}{c}' -d '",
+                 .{ action_code, action_code, modifier.character },
+             );
+             try writeFishEscaped(writer, modifier.description orelse "");
+@@ -323,14 +323,14 @@
+ 
+     for (manifest.commands) |*action| {
+         if (!isChildOf(action, manifest.root())) continue;
+-        try writer.print("complete -c shelly -f -n '{s}' -a '{s}' -d '", .{ top_level_condition.writer.buffered(), action.name });
++        try writer.print("complete -c shelly-recovery -f -n '{s}' -a '{s}' -d '", .{ top_level_condition.writer.buffered(), action.name });
+         try writeFishEscaped(writer, action.description orelse "");
+         try writer.writeAll("'\n");
+ 
+         const default_child = manifest.findDefaultChild(action);
+         for (manifest.commands) |*child| {
+             if (!isChildOf(child, action) or child == default_child) continue;
+-            try writer.print("complete -c shelly -f -n '__fish_seen_subcommand_from {s}; and not __fish_seen_subcommand_from ", .{action.name});
++            try writer.print("complete -c shelly-recovery -f -n '__fish_seen_subcommand_from {s}; and not __fish_seen_subcommand_from ", .{action.name});
+             try writeChildNames(manifest, action, writer);
+             try writer.print("' -a '{s}' -d '", .{child.name});
+             try writeFishEscaped(writer, child.description orelse "");
+@@ -363,18 +363,18 @@
+     if (command.arguments.len == 0) return;
+     if (packageCompleter(command)) |helper| {
+         if (fishPackageCompleter(helper)) |fish_helper| {
+-            try writer.print("complete -c shelly -f -n '{s}' -a '({s})'\n", .{ condition, fish_helper });
++            try writer.print("complete -c shelly-recovery -f -n '{s}' -a '({s})'\n", .{ condition, fish_helper });
+         }
+         return;
+     }
+     if (isAppimageInstall(command)) {
+-        try writer.print("complete -c shelly -f -n '{s}' -a '(__fish_complete_suffix .AppImage)'\n", .{condition});
++        try writer.print("complete -c shelly-recovery -f -n '{s}' -a '(__fish_complete_suffix .AppImage)'\n", .{condition});
+     }
+ }
+ 
+ fn writeFishOption(option: spec.Option, condition: ?[]const u8, writer: *std.Io.Writer) !void {
+     if (option.hidden) return;
+-    try writer.writeAll("complete -c shelly -f");
++    try writer.writeAll("complete -c shelly-recovery -f");
+     if (condition) |value| try writer.print(" -n '{s}'", .{value});
+     try writeFishNames(option, writer);
+     if (option.description) |description| {
+@@ -425,7 +425,7 @@
+ ) !void {
+     const action_code = command.actionCode orelse return;
+     var codes: [16]u8 = undefined;
+-    try writer.writeAll("__shelly_shortcut");
++    try writer.writeAll("__shelly_recovery_shortcut");
+     for (collectTypeCodes(command, &codes)) |type_code| {
+         try writer.print(" -{c}{c}", .{ action_code, type_code });
+     }
+@@ -438,7 +438,7 @@
+         var sibling_codes: [16]u8 = undefined;
+         for (collectTypeCodes(sibling, &sibling_codes)) |type_code| {
+             if (!wrote_exclusion) {
+-                try writer.writeAll("; and not __shelly_shortcut");
++                try writer.writeAll("; and not __shelly_recovery_shortcut");
+                 wrote_exclusion = true;
+             }
+             try writer.print(" -{c}{c}", .{ action_code, type_code });
+@@ -448,46 +448,46 @@
+ 
+ fn renderZsh(manifest: *const spec.Manifest, writer: *std.Io.Writer) !void {
+     try writer.writeAll(
+-        \\#compdef shelly
+-        \\# Zsh completions for shelly
++        \\#compdef shelly-recovery
++        \\# Zsh completions for shelly-recovery
+         \\# Auto-generated from the native Shelly CLI catalog. Do not edit.
+         \\
+-        \\typeset -ga _shelly_repo_packages
+-        \\typeset -ga _shelly_flatpak_remote_packages
++        \\typeset -ga _shelly_recovery_repo_packages
++        \\typeset -ga _shelly_recovery_flatpak_remote_packages
+         \\
+-        \\_shelly_packages_standard_sync() {
+-        \\    if (( ${#_shelly_repo_packages} == 0 )); then
+-        \\        _shelly_repo_packages=(${(f)"$(shelly search standard --names-only --show-hidden 2>/dev/null)"})
++        \\_shelly_recovery_packages_standard_sync() {
++        \\    if (( ${#_shelly_recovery_repo_packages} == 0 )); then
++        \\        _shelly_recovery_repo_packages=(${(f)"$(shelly-recovery search standard --names-only --show-hidden 2>/dev/null)"})
+         \\    fi
+-        \\    _describe -t packages 'package' _shelly_repo_packages
++        \\    _describe -t packages 'package' _shelly_recovery_repo_packages
+         \\}
+         \\
+-        \\_shelly_packages_standard_local() {
++        \\_shelly_recovery_packages_standard_local() {
+         \\    local -a packages
+-        \\    packages=(${(f)"$(shelly list standard --names-only 2>/dev/null)"})
++        \\    packages=(${(f)"$(shelly-recovery list standard --names-only 2>/dev/null)"})
+         \\    _describe -t packages 'package' packages
+         \\}
+         \\
+-        \\_shelly_packages_aur_local() {
++        \\_shelly_recovery_packages_aur_local() {
+         \\    local -a packages
+-        \\    packages=(${(f)"$(shelly list aur --names-only --show-hidden 2>/dev/null)"})
++        \\    packages=(${(f)"$(shelly-recovery list aur --names-only --show-hidden 2>/dev/null)"})
+         \\    _describe -t packages 'package' packages
+         \\}
+         \\
+-        \\_shelly_packages_flatpak_remote() {
+-        \\    if (( ${#_shelly_flatpak_remote_packages} == 0 )); then
+-        \\        _shelly_flatpak_remote_packages=(${(f)"$(flatpak remote-ls --app --columns=application 2>/dev/null)"})
++        \\_shelly_recovery_packages_flatpak_remote() {
++        \\    if (( ${#_shelly_recovery_flatpak_remote_packages} == 0 )); then
++        \\        _shelly_recovery_flatpak_remote_packages=(${(f)"$(flatpak remote-ls --app --columns=application 2>/dev/null)"})
+         \\    fi
+-        \\    _describe -t packages 'package' _shelly_flatpak_remote_packages
++        \\    _describe -t packages 'package' _shelly_recovery_flatpak_remote_packages
+         \\}
+         \\
+-        \\_shelly_packages_flatpak_local() {
++        \\_shelly_recovery_packages_flatpak_local() {
+         \\    local -a packages
+         \\    packages=(${(f)"$(flatpak list --app --columns=application 2>/dev/null)"})
+         \\    _describe -t packages 'package' packages
+         \\}
+         \\
+-        \\_shelly() {
++        \\_shelly_recovery() {
+         \\    local action selector
+         \\    integer consumed=0
+         \\    action=$words[2]
+@@ -645,7 +645,7 @@
+     try writer.writeAll(
+         \\    esac
+         \\}
+-        \\_shelly "$@"
++        \\_shelly_recovery "$@"
+         \\
+     );
+ }
+@@ -922,41 +922,41 @@
+ }
+ 
+ fn packageCompleter(command: *const spec.Command) ?[]const u8 {
+-    if (std.mem.eql(u8, command.path, "shelly install standard") or
+-        std.mem.eql(u8, command.path, "shelly search standard"))
+-        return "_shelly_packages_standard_sync";
+-    if (std.mem.eql(u8, command.path, "shelly remove standard"))
+-        return "_shelly_packages_standard_local";
+-    if (std.mem.eql(u8, command.path, "shelly remove aur"))
+-        return "_shelly_packages_aur_local";
+-    if (std.mem.eql(u8, command.path, "shelly install flatpak") or
+-        std.mem.eql(u8, command.path, "shelly search flatpak"))
+-        return "_shelly_packages_flatpak_remote";
+-    if (std.mem.eql(u8, command.path, "shelly remove flatpak"))
+-        return "_shelly_packages_flatpak_local";
++    if (std.mem.eql(u8, command.path, "shelly-recovery install standard") or
++        std.mem.eql(u8, command.path, "shelly-recovery search standard"))
++        return "_shelly_recovery_packages_standard_sync";
++    if (std.mem.eql(u8, command.path, "shelly-recovery remove standard"))
++        return "_shelly_recovery_packages_standard_local";
++    if (std.mem.eql(u8, command.path, "shelly-recovery remove aur"))
++        return "_shelly_recovery_packages_aur_local";
++    if (std.mem.eql(u8, command.path, "shelly-recovery install flatpak") or
++        std.mem.eql(u8, command.path, "shelly-recovery search flatpak"))
++        return "_shelly_recovery_packages_flatpak_remote";
++    if (std.mem.eql(u8, command.path, "shelly-recovery remove flatpak"))
++        return "_shelly_recovery_packages_flatpak_local";
+     return null;
+ }
+ 
+ fn bashPackageCompleter(helper: []const u8) ?[]const u8 {
+-    if (std.mem.eql(u8, helper, "_shelly_packages_standard_sync")) return "_shelly_packages_standard_sync";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_standard_local")) return "_shelly_packages_standard_local";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_aur_local")) return "_shelly_packages_aur_local";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_flatpak_remote")) return "_shelly_packages_flatpak_remote";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_flatpak_local")) return "_shelly_packages_flatpak_local";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_standard_sync")) return "_shelly_recovery_packages_standard_sync";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_standard_local")) return "_shelly_recovery_packages_standard_local";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_aur_local")) return "_shelly_recovery_packages_aur_local";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_flatpak_remote")) return "_shelly_recovery_packages_flatpak_remote";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_flatpak_local")) return "_shelly_recovery_packages_flatpak_local";
+     return null;
+ }
+ 
+ fn fishPackageCompleter(helper: []const u8) ?[]const u8 {
+-    if (std.mem.eql(u8, helper, "_shelly_packages_standard_sync")) return "__shelly_packages_standard_sync";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_standard_local")) return "__shelly_packages_standard_local";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_aur_local")) return "__shelly_packages_aur_local";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_flatpak_remote")) return "__shelly_packages_flatpak_remote";
+-    if (std.mem.eql(u8, helper, "_shelly_packages_flatpak_local")) return "__shelly_packages_flatpak_local";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_standard_sync")) return "__shelly_recovery_packages_standard_sync";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_standard_local")) return "__shelly_recovery_packages_standard_local";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_aur_local")) return "__shelly_recovery_packages_aur_local";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_flatpak_remote")) return "__shelly_recovery_packages_flatpak_remote";
++    if (std.mem.eql(u8, helper, "_shelly_recovery_packages_flatpak_local")) return "__shelly_recovery_packages_flatpak_local";
+     return null;
+ }
+ 
+ fn isAppimageInstall(command: *const spec.Command) bool {
+-    return std.mem.eql(u8, command.path, "shelly install appimage");
++    return std.mem.eql(u8, command.path, "shelly-recovery install appimage");
+ }
+ 
+ fn writeZshEscaped(writer: *std.Io.Writer, value: []const u8) !void {
+@@ -1057,9 +1057,9 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+ 
+     for ([_]struct { shell: Shell, header: []const u8, registration: []const u8, permission_option: []const u8 }{
+-        .{ .shell = .bash, .header = "# Bash completions for shelly", .registration = "complete -F _shelly shelly", .permission_option = "--fix-permissions" },
+-        .{ .shell = .fish, .header = "# Fish completions for shelly", .registration = "complete -c shelly", .permission_option = "-l fix-permissions" },
+-        .{ .shell = .zsh, .header = "#compdef shelly", .registration = "_shelly \"$@\"", .permission_option = "--fix-permissions" },
++        .{ .shell = .bash, .header = "# Bash completions for shelly-recovery", .registration = "complete -F _shelly_recovery shelly-recovery", .permission_option = "--fix-permissions" },
++        .{ .shell = .fish, .header = "# Fish completions for shelly-recovery", .registration = "complete -c shelly-recovery", .permission_option = "-l fix-permissions" },
++        .{ .shell = .zsh, .header = "#compdef shelly-recovery", .registration = "_shelly_recovery \"$@\"", .permission_option = "--fix-permissions" },
+     }) |expected| {
+         var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+         defer output.deinit();
+@@ -1073,12 +1073,12 @@
+         try std.testing.expect(std.mem.indexOf(u8, script, "threeway") != null);
+         try std.testing.expect(std.mem.indexOf(u8, script, "bash fish zsh") != null);
+         try std.testing.expect(std.mem.indexOf(u8, script, "pacman -") == null);
+-        try std.testing.expect(std.mem.indexOf(u8, script, "shelly search standard --names-only --show-hidden") != null);
+-        try std.testing.expect(std.mem.indexOf(u8, script, "shelly list standard --names-only") != null);
+-        try std.testing.expect(std.mem.indexOf(u8, script, "shelly list aur --names-only --show-hidden") != null);
++        try std.testing.expect(std.mem.indexOf(u8, script, "shelly-recovery search standard --names-only --show-hidden") != null);
++        try std.testing.expect(std.mem.indexOf(u8, script, "shelly-recovery list standard --names-only") != null);
++        try std.testing.expect(std.mem.indexOf(u8, script, "shelly-recovery list aur --names-only --show-hidden") != null);
+         if (expected.shell == .bash) {
+-            try std.testing.expect(std.mem.indexOf(u8, script, "_shelly_packages_standard_sync") != null);
+-            try std.testing.expect(std.mem.indexOf(u8, script, "_shelly_packages_flatpak_local") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "_shelly_recovery_packages_standard_sync") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "_shelly_recovery_packages_flatpak_local") != null);
+             try std.testing.expect(std.mem.indexOf(u8, script, "compgen -f -X '!*.AppImage'") != null);
+             // Shortcodes dispatch directly to their command variant, with prefix
+             // patterns so modifier extensions (e.g., -Sad) dispatch like their base.
+@@ -1098,22 +1098,22 @@
+             try std.testing.expect(std.mem.indexOf(u8, script, "-Be") != null);
+         }
+         if (expected.shell == .fish) {
+-            try std.testing.expect(std.mem.indexOf(u8, script, "function __shelly_packages_standard_sync") != null);
+-            try std.testing.expect(std.mem.indexOf(u8, script, "function __shelly_packages_flatpak_local") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "function __shelly_recovery_packages_standard_sync") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "function __shelly_recovery_packages_flatpak_local") != null);
+             try std.testing.expect(std.mem.indexOf(u8, script, "(__fish_complete_suffix .AppImage)") != null);
+             // Shortcodes themselves, their command options, and alias type codes are emitted.
+             try std.testing.expect(std.mem.indexOf(u8, script, "-a '-Ss'") != null);
+-            try std.testing.expect(std.mem.indexOf(u8, script, "__shelly_shortcut -Is") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "__shelly_recovery_shortcut -Is") != null);
+             try std.testing.expect(std.mem.indexOf(u8, script, "-a '-LI'") != null);
+             // Modifier extensions are emitted conditioned on their base shortcode token.
+-            try std.testing.expect(std.mem.indexOf(u8, script, "__shelly_shortcode_token -Sa' -a '-Sad'") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "__shelly_recovery_shortcode_token -Sa' -a '-Sad'") != null);
+             // Bare action shortcodes are offered as top-level candidates.
+             try std.testing.expect(std.mem.indexOf(u8, script, "-a '-U'") != null);
+             try std.testing.expectEqual(news_enabled, std.mem.indexOf(u8, script, "-a '-N'") != null);
+             // Standalone modifier extensions are conditioned on the bare token.
+-            try std.testing.expectEqual(news_enabled, std.mem.indexOf(u8, script, "__shelly_shortcode_token -N' -a '-Na'") != null);
++            try std.testing.expectEqual(news_enabled, std.mem.indexOf(u8, script, "__shelly_recovery_shortcode_token -N' -a '-Na'") != null);
+             // Bare shortcodes exclude their typed siblings from their option condition.
+-            try std.testing.expect(std.mem.indexOf(u8, script, "__shelly_shortcut -Ux -U; and not __shelly_shortcut -Us -Ui -Ua -Uf") != null);
++            try std.testing.expect(std.mem.indexOf(u8, script, "__shelly_recovery_shortcut -Ux -U; and not __shelly_recovery_shortcut -Us -Ui -Ua -Uf") != null);
+             // Standalone shortcodes whose action also has typed variants are still offered.
+             try std.testing.expect(std.mem.indexOf(u8, script, "-a '-C'") != null);
+         }
+diff -ruN a/Shelly.Cli.Zig/src/cli/documentation.zig b/Shelly.Cli.Zig/src/cli/documentation.zig
+--- a/Shelly.Cli.Zig/src/cli/documentation.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/documentation.zig	2026-12-22 13:08:16.074302939 -0500
+@@ -9,7 +9,7 @@
+     try writer.writeAll(
+         \\# Shelly CLI Documentation
+         \\
+-        \\> Auto-generated by `shelly utility --docs` (`shelly -Td`).
++        \\> Auto-generated by `shelly-recovery utility --docs` (`shelly-recovery -Td`).
+         \\
+         \\## Overview
+         \\
+@@ -170,14 +170,14 @@
+     try render(arena.allocator(), &manifest, &output.writer);
+     const markdown = output.writer.buffered();
+     try std.testing.expect(std.mem.startsWith(u8, markdown, "# Shelly CLI Documentation\n"));
+-    try std.testing.expect(std.mem.indexOf(u8, markdown, "`shelly utility --docs`") != null);
+-    try std.testing.expect(std.mem.indexOf(u8, markdown, "| `-T` | `shelly utility` |") != null);
++    try std.testing.expect(std.mem.indexOf(u8, markdown, "`shelly-recovery utility --docs`") != null);
++    try std.testing.expect(std.mem.indexOf(u8, markdown, "| `-T` | `shelly-recovery utility` |") != null);
+     try std.testing.expect(std.mem.indexOf(u8, markdown, "`--completions, -c <completions>`") != null);
+     try std.testing.expect(std.mem.indexOf(u8, markdown, "`--pacfiles, -p`") != null);
+     try std.testing.expect(std.mem.indexOf(u8, markdown, "`--threeway, -3`") != null);
+     try std.testing.expect(std.mem.indexOf(u8, markdown, "`bash`, `fish`, `zsh`") != null);
+-    try std.testing.expect(std.mem.indexOf(u8, markdown, "shelly utility utility") == null);
+-    try std.testing.expect(std.mem.indexOf(u8, markdown, "shelly docs") == null);
++    try std.testing.expect(std.mem.indexOf(u8, markdown, "shelly-recovery utility utility") == null);
++    try std.testing.expect(std.mem.indexOf(u8, markdown, "shelly-recovery docs") == null);
+ }
+ 
+ test "escapes Markdown table cells" {
+diff -ruN a/Shelly.Cli.Zig/src/cli/help.zig b/Shelly.Cli.Zig/src/cli/help.zig
+--- a/Shelly.Cli.Zig/src/cli/help.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/help.zig	2026-12-22 13:08:16.074335979 -0500
+@@ -297,7 +297,7 @@
+         if (try appendRootActionExample(allocator, manifest, &rows, action)) continue;
+     }
+     try writeIndentedRows(writer, rows.items, 4);
+-    try writer.writeAll("\n  Run `shelly <command> --help` for examples within a command.\n");
++    try writer.writeAll("\n  Run `shelly-recovery <command> --help` for examples within a command.\n");
+     try writer.writeAll("  In shortcode mode use --ui-mode instead of -U.\n");
+ }
+ 
+@@ -398,7 +398,7 @@
+     const base_shortcode = try shortcodeUsage(allocator, command, null) orelse return;
+     var rows: std.ArrayList(Row) = .empty;
+     try rows.append(allocator, .{
+-        .label = if (std.mem.eql(u8, command.path, "shelly backup utility"))
++        .label = if (std.mem.eql(u8, command.path, "shelly-recovery backup utility"))
+             try std.fmt.allocPrint(
+                 allocator,
+                 "{s} --export",
+@@ -414,7 +414,7 @@
+         .label = base_shortcode,
+         .description = "Shortcode",
+     });
+-    if (std.mem.eql(u8, command.path, "shelly sync appimage")) {
++    if (std.mem.eql(u8, command.path, "shelly-recovery sync appimage")) {
+         try rows.append(allocator, .{
+             .label = "-CI <appimage> <url> <type>",
+             .description = "Compatibility shortcode for update configuration",
+@@ -458,7 +458,7 @@
+     var usage: std.ArrayList(u8) = .empty;
+     try usage.appendSlice(allocator, try shortcodePrefix(allocator, command, option == null) orelse return null);
+     if (option) |selected_option| {
+-        if (std.mem.eql(u8, command.path, "shelly backup utility") and
++        if (std.mem.eql(u8, command.path, "shelly-recovery backup utility") and
+             !std.mem.eql(u8, selected_option.name, "--export") and
+             !std.mem.eql(u8, selected_option.name, "--import"))
+             try usage.append(allocator, 'e');
+@@ -482,7 +482,7 @@
+     }
+ 
+     if (option) |selected_option| {
+-        if (std.mem.eql(u8, command.path, "shelly run flatpak") and
++        if (std.mem.eql(u8, command.path, "shelly-recovery run flatpak") and
+             std.mem.eql(u8, selected_option.name, "--list"))
+         {
+             const result: []const u8 = try usage.toOwnedSlice(allocator);
+@@ -491,7 +491,7 @@
+     }
+ 
+     if (option) |selected_option| {
+-        if (std.mem.eql(u8, command.path, "shelly install aur") and
++        if (std.mem.eql(u8, command.path, "shelly-recovery install aur") and
+             std.mem.eql(u8, selected_option.name, "--version"))
+         {
+             try usage.appendSlice(allocator, " <package> <commit>");
+@@ -531,7 +531,7 @@
+ 
+ fn displayTypeCode(command: *const spec.Command) ?u8 {
+     const type_code = command.typeCode orelse return null;
+-    if (!std.mem.startsWith(u8, command.path, "shelly list ")) return type_code;
++    if (!std.mem.startsWith(u8, command.path, "shelly-recovery list ")) return type_code;
+     return switch (type_code) {
+         'i' => 'I',
+         'a' => 'A',
+@@ -678,13 +678,13 @@
+     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+     defer arena.deinit();
+     const manifest = try spec.Manifest.load(arena.allocator());
+-    const command = manifest.findByPath("shelly install").?;
++    const command = manifest.findByPath("shelly-recovery install").?;
+     var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+     defer output.deinit();
+ 
+     try render(arena.allocator(), &manifest, command, &output.writer);
+     const rendered = output.writer.buffered();
+-    try std.testing.expect(std.mem.indexOf(u8, rendered, "shelly install [type]") != null);
++    try std.testing.expect(std.mem.indexOf(u8, rendered, "shelly-recovery install [type]") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "Modifiers by Type:") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "Shared:") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "--build-deps") != null);
+@@ -695,7 +695,7 @@
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "-e, --ref-file") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "-u, --bundle") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "Commands:") != null);
+-    try std.testing.expect(std.mem.indexOf(u8, rendered, "shelly install aur <packages>") != null);
++    try std.testing.expect(std.mem.indexOf(u8, rendered, "shelly-recovery install aur <packages>") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "\nTypes:\n") == null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "[shortcode: -Ia]") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "Implementation:") == null);
+@@ -710,7 +710,7 @@
+     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+     defer arena.deinit();
+     const manifest = try spec.Manifest.load(arena.allocator());
+-    const command = manifest.findByPath("shelly sync").?;
++    const command = manifest.findByPath("shelly-recovery sync").?;
+     var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+     defer output.deinit();
+ 
+@@ -729,7 +729,7 @@
+     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+     defer arena.deinit();
+     const manifest = try spec.Manifest.load(arena.allocator());
+-    const command = manifest.findByPath("shelly upgrade").?;
++    const command = manifest.findByPath("shelly-recovery upgrade").?;
+     var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+     defer output.deinit();
+ 
+@@ -747,7 +747,7 @@
+     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+     defer arena.deinit();
+     const manifest = try spec.Manifest.load(arena.allocator());
+-    const command = manifest.findByPath("shelly update").?;
++    const command = manifest.findByPath("shelly-recovery update").?;
+     var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+     defer output.deinit();
+ 
+@@ -770,15 +770,15 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly downgrade").?,
++        manifest.findByPath("shelly-recovery downgrade").?,
+         &rendered.writer,
+     );
+     const value = rendered.writer.buffered();
+-    try std.testing.expect(std.mem.indexOf(u8, value, "shelly downgrade <packages>... [options]") != null);
+-    try std.testing.expect(std.mem.indexOf(u8, value, "shelly downgrade [type]") == null);
++    try std.testing.expect(std.mem.indexOf(u8, value, "shelly-recovery downgrade <packages>... [options]") != null);
++    try std.testing.expect(std.mem.indexOf(u8, value, "shelly-recovery downgrade [type]") == null);
+     try std.testing.expect(std.mem.indexOf(u8, value, "--list-options") != null);
+     try std.testing.expect(std.mem.indexOf(u8, value, "Implementation:") == null);
+-    try std.testing.expect(std.mem.indexOf(u8, value, "shelly downgrade <packages>...  Long form") != null);
++    try std.testing.expect(std.mem.indexOf(u8, value, "shelly-recovery downgrade <packages>...  Long form") != null);
+     try std.testing.expect(std.mem.indexOf(u8, value, "-D <packages>...") != null);
+     try std.testing.expect(std.mem.indexOf(u8, value, "-Do <packages>...") != null);
+     try std.testing.expect(std.mem.indexOf(u8, value, "-Ds <packages>...") == null);
+@@ -788,7 +788,7 @@
+     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+     defer arena.deinit();
+     const manifest = try spec.Manifest.load(arena.allocator());
+-    const command = manifest.findByPath("shelly purify").?;
++    const command = manifest.findByPath("shelly-recovery purify").?;
+     var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+     defer output.deinit();
+ 
+@@ -810,7 +810,7 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly search flatpak").?,
++        manifest.findByPath("shelly-recovery search flatpak").?,
+         &output.writer,
+     );
+     const rendered = output.writer.buffered();
+@@ -829,7 +829,7 @@
+ 
+     try render(arena.allocator(), &manifest, manifest.root(), &output.writer);
+     const rendered = output.writer.buffered();
+-    try std.testing.expect(std.mem.indexOf(u8, rendered, "shelly [command | <query>...] [options]") != null);
++    try std.testing.expect(std.mem.indexOf(u8, rendered, "shelly-recovery [command | <query>...] [options]") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "interactive standard/AUR install fallback") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "Implementation:") == null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "[implementation:") == null);
+@@ -843,7 +843,7 @@
+     for ([_][]const u8{ "sync-meta", "configure-updates", "running", "get-remote-appstream", "list-remotes", "add-remotes", "remove-remotes", "app-remote-info" }) |unimplemented|
+         try std.testing.expect(std.mem.indexOf(u8, rendered, unimplemented) == null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "Search may combine standard, AUR, and Flatpak types (s/a/f)") != null);
+-    try std.testing.expect(std.mem.indexOf(u8, rendered, "Run `shelly <command> --help` for examples within a command.") != null);
++    try std.testing.expect(std.mem.indexOf(u8, rendered, "Run `shelly-recovery <command> --help` for examples within a command.") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "\n    s  standard\n") != null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "\n    S  standard\n") == null);
+     try std.testing.expect(std.mem.indexOf(u8, rendered, "-<Type><Action>") == null);
+@@ -859,7 +859,7 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly keyring").?,
++        manifest.findByPath("shelly-recovery keyring").?,
+         &output.writer,
+     );
+     const rendered = output.writer.buffered();
+@@ -879,12 +879,12 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly install flatpak").?,
++        manifest.findByPath("shelly-recovery install flatpak").?,
+         &output.writer,
+     );
+     const rendered = output.writer.buffered();
+     for ([_][]const u8{
+-        "shelly install flatpak <package>  Long form",
++        "shelly-recovery install flatpak <package>  Long form",
+         "-If <package>",
+         "-Ifr <remote> <package>",
+         "-Iff <package>",
+@@ -907,7 +907,7 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly search aur").?,
++        manifest.findByPath("shelly-recovery search aur").?,
+         &aur_search.writer,
+     );
+     try std.testing.expect(std.mem.indexOf(u8, aur_search.writer.buffered(), "-Sa -s <query>...") != null);
+@@ -918,10 +918,10 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly upgrade all").?,
++        manifest.findByPath("shelly-recovery upgrade all").?,
+         &upgrade_all.writer,
+     );
+-    try std.testing.expect(std.mem.indexOf(u8, upgrade_all.writer.buffered(), "-U                  Shortcode") != null);
++    try std.testing.expect(std.mem.indexOf(u8, upgrade_all.writer.buffered(), "-U                           Shortcode") != null);
+     try std.testing.expect(std.mem.indexOf(u8, upgrade_all.writer.buffered(), "-Uxh") != null);
+     try std.testing.expect(std.mem.indexOf(u8, upgrade_all.writer.buffered(), "-Uh") == null);
+ }
+@@ -936,7 +936,7 @@
+     try render(
+         arena.allocator(),
+         &manifest,
+-        manifest.findByPath("shelly backup utility").?,
++        manifest.findByPath("shelly-recovery backup utility").?,
+         &output.writer,
+     );
+     const rendered = output.writer.buffered();
+diff -ruN a/Shelly.Cli.Zig/src/cli/parser.zig b/Shelly.Cli.Zig/src/cli/parser.zig
+--- a/Shelly.Cli.Zig/src/cli/parser.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/parser.zig	2026-12-22 13:08:16.074407199 -0500
+@@ -164,12 +164,12 @@
+     }
+ 
+     if (command == manifest.root() and positionals.items.len == 0) {
+-        command = manifest.findByPath("shelly upgrade all") orelse return error.InvalidCatalog;
++        command = manifest.findByPath("shelly-recovery upgrade all") orelse return error.InvalidCatalog;
+     } else if (command.isBranch and positionals.items.len > 0 and command != manifest.root()) {
+         return unrecognized(allocator, command, positionals.items[0], false);
+     } else if (command.isBranch and !command.hasAction) {
+         return .{ .failure = .{
+-            .message = "Choose a Shelly command to run. See 'shelly --help' for available commands.",
++            .message = "Choose a Shelly command to run. See 'shelly-recovery --help' for available commands.",
+             .help_command = command,
+         } };
+     }
+@@ -333,7 +333,7 @@
+         "25",
+     });
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly search standard", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery search standard", outcome.dispatch.command.path);
+     try std.testing.expectEqualStrings("firefox", outcome.dispatch.positionals[0]);
+     try std.testing.expect(outcome.dispatch.globals.json);
+     try std.testing.expectEqual(@as(usize, 2), outcome.dispatch.options.len);
+@@ -346,11 +346,11 @@
+ 
+     const long = try parse(arena.allocator(), &manifest, &.{ "search", "standard", "firefox", "--verbose" });
+     try std.testing.expect(long == .failure);
+-    try std.testing.expectEqualStrings("Unrecognized command or argument '--verbose'. See 'shelly search standard --help' for valid commands and options.", long.failure.message);
++    try std.testing.expectEqualStrings("Unrecognized command or argument '--verbose'. See 'shelly-recovery search standard --help' for valid commands and options.", long.failure.message);
+ 
+     const short = try parse(arena.allocator(), &manifest, &.{ "install", "flatpak", "demo-git", "-v" });
+     try std.testing.expect(short == .failure);
+-    try std.testing.expectEqualStrings("Unrecognized command or argument '-v'. See 'shelly install flatpak --help' for valid commands and options.", short.failure.message);
++    try std.testing.expectEqualStrings("Unrecognized command or argument '-v'. See 'shelly-recovery install flatpak --help' for valid commands and options.", short.failure.message);
+ }
+ 
+ test "removed commands are treated as root package queries" {
+@@ -360,7 +360,7 @@
+ 
+     const outcome = try parse(arena.allocator(), &manifest, &.{ "add-remotes", "flatpak", "flathub" });
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", outcome.dispatch.command.path);
+     try std.testing.expectEqualStrings("add-remotes", outcome.dispatch.positionals[0]);
+ }
+ 
+@@ -370,7 +370,7 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+     const outcome = try parse(arena.allocator(), &manifest, &.{});
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly upgrade all", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery upgrade all", outcome.dispatch.command.path);
+ }
+ 
+ test "maps unknown bare values to the root search-install fallback" {
+@@ -379,7 +379,7 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+     const outcome = try parse(arena.allocator(), &manifest, &.{ "visual", "studio", "code" });
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", outcome.dispatch.command.path);
+     try std.testing.expectEqual(@as(usize, 3), outcome.dispatch.positionals.len);
+     try std.testing.expectEqualStrings("visual", outcome.dispatch.positionals[0]);
+     try std.testing.expectEqualStrings("code", outcome.dispatch.positionals[2]);
+@@ -406,7 +406,7 @@
+         "deadbeef",
+     });
+     try std.testing.expect(install_version == .dispatch);
+-    try std.testing.expectEqualStrings("shelly install aur", install_version.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery install aur", install_version.dispatch.command.path);
+     try std.testing.expectEqualStrings("--version", install_version.dispatch.options[0].name);
+     try std.testing.expectEqualStrings("demo-git", install_version.dispatch.positionals[0]);
+     try std.testing.expectEqualStrings("deadbeef", install_version.dispatch.positionals[1]);
+@@ -418,7 +418,7 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+     const outcome = try parse(arena.allocator(), &manifest, &.{ "sync", "--force" });
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly sync standard", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery sync standard", outcome.dispatch.command.path);
+     try std.testing.expectEqualStrings("--force", outcome.dispatch.options[0].name);
+ }
+ 
+@@ -433,7 +433,7 @@
+         "linux",
+     });
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly downgrade standard", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery downgrade standard", outcome.dispatch.command.path);
+     try std.testing.expectEqualStrings("linux", outcome.dispatch.positionals[0]);
+     try std.testing.expectEqualStrings("6.12.1-1", outcome.dispatch.options[0].value.?);
+ }
+@@ -444,7 +444,7 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+     const outcome = try parse(arena.allocator(), &manifest, &.{ "sync", "flatpak" });
+     try std.testing.expect(outcome == .dispatch);
+-    try std.testing.expectEqualStrings("shelly sync flatpak", outcome.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery sync flatpak", outcome.dispatch.command.path);
+ }
+ 
+ test "unknown old root paths fall back to search while known commands still validate" {
+@@ -454,22 +454,22 @@
+ 
+     const type_first = try parse(arena.allocator(), &manifest, &.{ "flatpak", "search", "query" });
+     try std.testing.expect(type_first == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", type_first.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", type_first.dispatch.command.path);
+ 
+     const old_flatpak_sync = try parse(arena.allocator(), &manifest, &.{ "sync-remote-appstream", "flatpak" });
+     try std.testing.expect(old_flatpak_sync == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", old_flatpak_sync.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", old_flatpak_sync.dispatch.command.path);
+ 
+     const implicit_standard = try parse(arena.allocator(), &manifest, &.{ "install", "firefox" });
+     try std.testing.expect(implicit_standard == .failure);
+     try std.testing.expectEqualStrings(
+-        "Unrecognized command or argument 'firefox'. See 'shelly install --help' for valid commands and options.",
++        "Unrecognized command or argument 'firefox'. See 'shelly-recovery install --help' for valid commands and options.",
+         implicit_standard.failure.message,
+     );
+ 
+     const upgrade_all = try parse(arena.allocator(), &manifest, &.{"upgrade-all"});
+     try std.testing.expect(upgrade_all == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", upgrade_all.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", upgrade_all.dispatch.command.path);
+ }
+ 
+ test "global config accepts separate and equals values and rejects missing values" {
+diff -ruN a/Shelly.Cli.Zig/src/cli/shortcodes.zig b/Shelly.Cli.Zig/src/cli/shortcodes.zig
+--- a/Shelly.Cli.Zig/src/cli/shortcodes.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/shortcodes.zig	2026-12-22 13:08:16.082021327 -0500
+@@ -103,7 +103,7 @@
+     };
+     const path = try std.fmt.allocPrint(
+         allocator,
+-        "shelly {s} {s}",
++        "shelly-recovery {s} {s}",
+         .{ variant.action.name(), variant.name },
+     );
+     const command = manifest.findByPath(path) orelse return error.InvalidCatalog;
+@@ -137,7 +137,7 @@
+     token: []const u8,
+ ) !?Translation {
+     if (token.len < 4 or !std.mem.eql(u8, token[0..4], "-Iav")) return null;
+-    const command = manifest.findByPath("shelly install aur") orelse return error.InvalidCatalog;
++    const command = manifest.findByPath("shelly-recovery install aur") orelse return error.InvalidCatalog;
+ 
+     var result: std.ArrayList([]const u8) = .empty;
+     try result.appendSlice(allocator, &.{ "install", "aur", "--version" });
+@@ -176,7 +176,7 @@
+         return null;
+     const path = try std.fmt.allocPrint(
+         allocator,
+-        "shelly {s} {s}",
++        "shelly-recovery {s} {s}",
+         .{ variant.action.name(), variant.name },
+     );
+     const command = manifest.findByPath(path) orelse return error.InvalidCatalog;
+@@ -278,7 +278,7 @@
+     for (selected.items) |variant| {
+         const path = try std.fmt.allocPrint(
+             allocator,
+-            "shelly {s} {s}",
++            "shelly-recovery {s} {s}",
+             .{ variant.action.name(), variant.name },
+         );
+         try commands.append(allocator, manifest.findByPath(path) orelse return error.InvalidCatalog);
+@@ -402,7 +402,7 @@
+     // Ensure the corresponding top-level command exists.
+     const path = try std.fmt.allocPrint(
+         allocator,
+-        "shelly {s}",
++        "shelly-recovery {s}",
+         .{action},
+     );
+     if (manifest.findByPath(path) == null)
+@@ -719,7 +719,7 @@
+             &.{ "remove", command_type, "package" },
+         );
+         try std.testing.expect(parsed == .dispatch);
+-        const expected_path = try std.fmt.allocPrint(allocator, "shelly remove {s}", .{command_type});
++        const expected_path = try std.fmt.allocPrint(allocator, "shelly-recovery remove {s}", .{command_type});
+         try std.testing.expectEqualStrings(expected_path, parsed.dispatch.command.path);
+     }
+ }
+@@ -783,7 +783,7 @@
+             &.{ variant.action.name(), variant.name, "--help" },
+         );
+         try std.testing.expect(long_form == .help);
+-        try std.testing.expectEqualStrings(variant.action.name(), long_form.help.parentPath.?["shelly ".len..]);
++        try std.testing.expectEqualStrings(variant.action.name(), long_form.help.parentPath.?["shelly-recovery ".len..]);
+ 
+         const type_code = variant.type_code orelse continue;
+         const token = try std.fmt.allocPrint(
+diff -ruN a/Shelly.Cli.Zig/src/cli/spec.zig b/Shelly.Cli.Zig/src/cli/spec.zig
+--- a/Shelly.Cli.Zig/src/cli/spec.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/cli/spec.zig	2026-12-22 13:08:16.082559240 -0500
+@@ -171,24 +171,24 @@
+     const manifest = try Manifest.load(arena.allocator());
+     try std.testing.expectEqual(catalog.variants.len, manifest.leafCommandCount);
+     try std.testing.expectEqualStrings(catalog.version, manifest.version);
+-    try std.testing.expect(manifest.findByPath("shelly search flatpak") != null);
+-    try std.testing.expect(manifest.findByPath("shelly sync flatpak") != null);
+-    try std.testing.expect(manifest.findByPath("shelly flatpak search") == null);
+-    try std.testing.expect(manifest.findByPath("shelly query") == null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery search flatpak") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery sync flatpak") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery flatpak search") == null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery query") == null);
+     try std.testing.expectEqualStrings("query", manifest.root().arguments[0].name);
+-    try std.testing.expect(manifest.findByPath("shelly config get") != null);
+-    try std.testing.expect(manifest.findByPath("shelly config set") != null);
+-    try std.testing.expect(manifest.findByPath("shelly config list") != null);
+-    try std.testing.expect(manifest.findByPath("shelly config reset") != null);
+-    try std.testing.expect(manifest.findByPath("shelly config parallel") != null);
+-    try std.testing.expect(manifest.findByPath("shelly get config") == null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery config get") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery config set") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery config list") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery config reset") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery config parallel") != null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery get config") == null);
+     try std.testing.expectEqualStrings(
+-        "shelly config list",
+-        manifest.findDefaultChild(manifest.findByPath("shelly config").?).?.path,
++        "shelly-recovery config list",
++        manifest.findDefaultChild(manifest.findByPath("shelly-recovery config").?).?.path,
+     );
+     try std.testing.expectEqualStrings(
+-        "shelly sync standard",
+-        manifest.findDefaultChild(manifest.findByPath("shelly sync").?).?.path,
++        "shelly-recovery sync standard",
++        manifest.findDefaultChild(manifest.findByPath("shelly-recovery sync").?).?.path,
+     );
+ }
+ 
+@@ -197,8 +197,8 @@
+     defer arena.deinit();
+     const manifest = try Manifest.load(arena.allocator());
+ 
+-    const standard = manifest.findByPath("shelly install standard").?;
+-    const aur = manifest.findByPath("shelly install aur").?;
++    const standard = manifest.findByPath("shelly-recovery install standard").?;
++    const aur = manifest.findByPath("shelly-recovery install aur").?;
+     try std.testing.expect(standard.options[0].matches("-b"));
+     try std.testing.expect(aur.options[0].matches("-b"));
+     try std.testing.expect(!aur.options[0].matches("-o"));
+@@ -206,18 +206,18 @@
+     try std.testing.expect(manifest.findOption(aur, "--version") != null);
+     try std.testing.expect(manifest.findOption(aur, "--verbose") == null);
+     try std.testing.expectEqualStrings("--version", manifest.findOption(aur, "-v").?.name);
+-    try std.testing.expect(manifest.findByPath("shelly install-version aur") == null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery install-version aur") == null);
+ 
+-    const flatpak_install = manifest.findByPath("shelly install flatpak").?;
++    const flatpak_install = manifest.findByPath("shelly-recovery install flatpak").?;
+     try std.testing.expectEqualStrings("--ref-file", manifest.findOption(flatpak_install, "-e").?.name);
+     try std.testing.expectEqualStrings("--bundle", manifest.findOption(flatpak_install, "-u").?.name);
+-    try std.testing.expect(manifest.findByPath("shelly install-ref-file flatpak") == null);
+-    try std.testing.expect(manifest.findByPath("shelly install-bundle flatpak") == null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery install-ref-file flatpak") == null);
++    try std.testing.expect(manifest.findByPath("shelly-recovery install-bundle flatpak") == null);
+ 
+-    const aur_search = manifest.findByPath("shelly search aur").?;
++    const aur_search = manifest.findByPath("shelly-recovery search aur").?;
+     try std.testing.expectEqualStrings("--pkgbuild", manifest.findOption(aur_search, "-p").?.name);
+ 
+-    const flatpak_remove = manifest.findByPath("shelly remove flatpak").?;
++    const flatpak_remove = manifest.findByPath("shelly-recovery remove flatpak").?;
+     try std.testing.expect(manifest.findOption(flatpak_remove, "--remove-config") != null);
+     try std.testing.expect(manifest.findOption(flatpak_remove, "--config") != null);
+ }
+@@ -227,7 +227,7 @@
+     defer arena.deinit();
+     const manifest = try Manifest.load(arena.allocator());
+ 
+-    const standard = manifest.findByPath("shelly search standard").?;
++    const standard = manifest.findByPath("shelly-recovery search standard").?;
+     try std.testing.expect(std.mem.indexOf(u8, standard.description.?, "ALPM repository") != null);
+     try std.testing.expect(std.mem.indexOf(u8, standard.implementation.?, "get_installed_packages") != null);
+     try std.testing.expectEqualStrings(
+@@ -235,7 +235,7 @@
+         manifest.findOption(standard, "--installed").?.description.?,
+     );
+ 
+-    const install_standard = manifest.findByPath("shelly install standard").?;
++    const install_standard = manifest.findByPath("shelly-recovery install standard").?;
+     try std.testing.expect(std.mem.indexOf(u8, install_standard.implementation.?, "install_packages") != null);
+-    try std.testing.expect(manifest.findOption(manifest.findByPath("shelly upgrade standard").?, "--all") != null);
++    try std.testing.expect(manifest.findOption(manifest.findByPath("shelly-recovery upgrade standard").?, "--all") != null);
+ }
+diff -ruN a/Shelly.Cli.Zig/src/commands/backup.zig b/Shelly.Cli.Zig/src/commands/backup.zig
+--- a/Shelly.Cli.Zig/src/commands/backup.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/backup.zig	2026-12-22 13:08:16.082605280 -0500
+@@ -13,7 +13,7 @@
+ const aur_url = @import("../config/aur_url.zig");
+ const install = @import("install.zig");
+ 
+-const command_path = "shelly backup utility";
++const command_path = "shelly-recovery backup utility";
+ 
+ pub const Package = struct {
+     name: []const u8,
+@@ -902,7 +902,7 @@
+ 
+     const removed_export_command = try parser.parse(allocator, &manifest, &.{"export"});
+     try std.testing.expect(removed_export_command == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", removed_export_command.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", removed_export_command.dispatch.command.path);
+ 
+     const removed_export_shortcode = try @import("../cli/shortcodes.zig").translate(
+         allocator,
+diff -ruN a/Shelly.Cli.Zig/src/commands/builder.zig b/Shelly.Cli.Zig/src/commands/builder.zig
+--- a/Shelly.Cli.Zig/src/commands/builder.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/builder.zig	2026-12-22 13:08:16.082771550 -0500
+@@ -18,7 +18,7 @@
+ 
+ const build_plan = PackageManager.Manager.build_plan;
+ 
+-const command_path = "shelly build build";
++const command_path = "shelly-recovery build build";
+ const compression_policy = PackageManager.shared.archive.compression_policy;
+ 
+ pub const BuildCommandArtifact = struct {
+@@ -500,7 +500,7 @@
+         if (err == error.PgpKeyImportDeclined) {
+             try context.stderr.writeAll("Source key imports require approval. Before an unattended isolated build, import the required keys as the invoking host user:\n");
+             for (result.source_pgp_fingerprints) |fingerprint|
+-                try context.stderr.print("  shelly keyring recv --user {s}\n", .{fingerprint});
++                try context.stderr.print("  shelly-recovery keyring recv --user {s}\n", .{fingerprint});
+             try context.stderr.flush();
+         }
+         return err;
+@@ -4250,7 +4250,7 @@
+     defer declined.deinit();
+     try std.testing.expectEqualStrings("PgpKeyImportDeclined", declined.value.failure.?);
+     try std.testing.expectEqualStrings("", declined.value.public_keys);
+-    try std.testing.expect(std.mem.indexOf(u8, context.stderr.written(), "shelly keyring recv --user 2E37DFCC9287C8A2F84B2519241A5B24548FAC70") != null);
++    try std.testing.expect(std.mem.indexOf(u8, context.stderr.written(), "shelly-recovery keyring recv --user 2E37DFCC9287C8A2F84B2519241A5B24548FAC70") != null);
+     try std.testing.expectError(error.FileNotFound, temporary.dir.access(io, "lifecycle-ran", .{}));
+     try temporary.dir.writeFile(io, .{ .sub_path = "public.asc", .data = @embedFile("fixtures/source-pgp/public.asc") });
+     const public_path = try std.fs.path.join(allocator, &.{ directory, "public.asc" });
+diff -ruN a/Shelly.Cli.Zig/src/commands/config.zig b/Shelly.Cli.Zig/src/commands/config.zig
+--- a/Shelly.Cli.Zig/src/commands/config.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/config.zig	2026-12-22 13:08:16.082962611 -0500
+@@ -27,8 +27,8 @@
+     context: *runtime.RuntimeContext,
+     invocation: *const parser.Invocation,
+ ) !?u8 {
+-    if (!std.mem.startsWith(u8, invocation.command.path, "shelly config ")) return null;
+-    if (std.mem.eql(u8, invocation.command.path, "shelly config appimage")) {
++    if (!std.mem.startsWith(u8, invocation.command.path, "shelly-recovery config ")) return null;
++    if (std.mem.eql(u8, invocation.command.path, "shelly-recovery config appimage")) {
+         const saved = configureAppImage(context, invocation) catch |err| {
+             const message = try std.fmt.allocPrint(context.allocator, "Could not save configuration for AppImage {0f}. {1s}\n\nTechnical details: {2s}", .{ diagnostics.safe(if (invocation.positionals.len > 0) invocation.positionals[0] else "the selected application"), diagnostics.cause(err), @errorName(err) });
+             defer context.allocator.free(message);
+@@ -40,7 +40,7 @@
+     }
+     const manager = config_manager.Manager.init(context);
+ 
+-    if (std.mem.eql(u8, invocation.command.path, "shelly config list")) {
++    if (std.mem.eql(u8, invocation.command.path, "shelly-recovery config list")) {
+         const config = try manager.read();
+         if (invocation.globals.ui_mode) {
+             try output.writeConfigFrame(context, &config);
+@@ -53,7 +53,7 @@
+         return 0;
+     }
+ 
+-    if (std.mem.eql(u8, invocation.command.path, "shelly config get")) {
++    if (std.mem.eql(u8, invocation.command.path, "shelly-recovery config get")) {
+         const key = invocation.positionals[0];
+         const value = try manager.get(key);
+         if (invocation.globals.ui_mode) {
+@@ -76,14 +76,14 @@
+         return 0;
+     }
+ 
+-    if (std.mem.eql(u8, invocation.command.path, "shelly config set")) {
++    if (std.mem.eql(u8, invocation.command.path, "shelly-recovery config set")) {
+         const key = invocation.positionals[0];
+         const value = invocation.positionals[1];
+         const updated = try manager.update(key, value);
+         const message = if (updated)
+             try std.fmt.allocPrint(context.allocator, "Set {s} to {s}", .{ key, value })
+         else
+-            try std.fmt.allocPrint(context.allocator, "Invalid configuration setting or value for '{f}'. {s} See 'shelly config list' for available settings. Your change was not saved.", .{ diagnostics.safe(key), try config_model.valueHint(context.allocator, key) });
++            try std.fmt.allocPrint(context.allocator, "Invalid configuration setting or value for '{f}'. {s} See 'shelly-recovery config list' for available settings. Your change was not saved.", .{ diagnostics.safe(key), try config_model.valueHint(context.allocator, key) });
+         if (invocation.globals.ui_mode) {
+             if (updated) try output.writeInfoFrame(context, message) else try output.writeErrorFrame(context, message);
+         } else if (updated) {
+@@ -94,7 +94,7 @@
+         return if (updated) 0 else 1;
+     }
+ 
+-    if (std.mem.eql(u8, invocation.command.path, "shelly config reset")) {
++    if (std.mem.eql(u8, invocation.command.path, "shelly-recovery config reset")) {
+         try manager.reset();
+         const message = "Configuration reset to defaults.";
+         if (invocation.globals.ui_mode)
+@@ -104,7 +104,7 @@
+         return 0;
+     }
+ 
+-    if (std.mem.eql(u8, invocation.command.path, "shelly config parallel")) {
++    if (std.mem.eql(u8, invocation.command.path, "shelly-recovery config parallel")) {
+         const value = invocation.positionals[0];
+         const updated = try manager.update("ParallelDownloadCount", value);
+         const message = if (updated)
+diff -ruN a/Shelly.Cli.Zig/src/commands/downgrade.zig b/Shelly.Cli.Zig/src/commands/downgrade.zig
+--- a/Shelly.Cli.Zig/src/commands/downgrade.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/downgrade.zig	2026-12-22 13:08:16.083018161 -0500
+@@ -12,7 +12,7 @@
+ const elevation = @import("../runtime/elevation.zig");
+ const spec = @import("../cli/spec.zig");
+ 
+-const command_path = "shelly downgrade standard";
++const command_path = "shelly-recovery downgrade standard";
+ 
+ const DowngradeCandidate = PackageManager.Manager.DowngradeCandidate;
+ 
+diff -ruN a/Shelly.Cli.Zig/src/commands/install.zig b/Shelly.Cli.Zig/src/commands/install.zig
+--- a/Shelly.Cli.Zig/src/commands/install.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/install.zig	2026-12-22 13:08:16.083102912 -0500
+@@ -17,10 +17,10 @@
+ const spec = @import("../cli/spec.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const standard_command_path = "shelly install standard";
+-const appimage_command_path = "shelly install appimage";
+-const aur_command_path = "shelly install aur";
+-const flatpak_command_path = "shelly install flatpak";
++const standard_command_path = "shelly-recovery install standard";
++const appimage_command_path = "shelly-recovery install appimage";
++const aur_command_path = "shelly-recovery install aur";
++const flatpak_command_path = "shelly-recovery install flatpak";
+ 
+ const InstallError = error{
+     BackendFailed,
+@@ -94,7 +94,7 @@
+ 
+ /// Runs the regular install command path for an internal caller. This keeps
+ /// validation, elevation, output, question defaults, and backend resolution
+-/// identical to a user-entered `shelly install <backend> ...` invocation.
++/// identical to a user-entered `shelly-recovery install <backend> ...` invocation.
+ pub fn call(
+     context: *runtime.RuntimeContext,
+     backend: Backend,
+@@ -1436,14 +1436,14 @@
+         &.{ "install-ref-file", "flatpak", "demo.flatpakref" },
+     );
+     try std.testing.expect(old_ref == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", old_ref.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", old_ref.dispatch.command.path);
+     const old_bundle = try parser.parse(
+         arena.allocator(),
+         &manifest,
+         &.{ "install-bundle", "flatpak", "demo.flatpak" },
+     );
+     try std.testing.expect(old_bundle == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", old_bundle.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", old_bundle.dispatch.command.path);
+ }
+ 
+ test "Flatpak file install modifiers reject conflicting modes and repository options" {
+diff -ruN a/Shelly.Cli.Zig/src/commands/isolated_build.zig b/Shelly.Cli.Zig/src/commands/isolated_build.zig
+--- a/Shelly.Cli.Zig/src/commands/isolated_build.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/isolated_build.zig	2026-12-22 13:08:16.083200132 -0500
+@@ -1,4 +1,4 @@
+-//! Operation-scoped systemd-nspawn backend for `shelly build --isolated`.
++//! Operation-scoped systemd-nspawn backend for `shelly-recovery build --isolated`.
+ //!
+ //! Reviewed host inputs are materialized in a root-owned staging tree. The
+ //! checkout, host home, host package database, and runtime sockets are never
+diff -ruN a/Shelly.Cli.Zig/src/commands/keyring.zig b/Shelly.Cli.Zig/src/commands/keyring.zig
+--- a/Shelly.Cli.Zig/src/commands/keyring.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/keyring.zig	2026-12-22 13:08:16.083262942 -0500
+@@ -8,7 +8,7 @@
+ const elevation = @import("../runtime/elevation.zig");
+ const spec = @import("../cli/spec.zig");
+ 
+-const command_prefix = "shelly keyring ";
++const command_prefix = "shelly-recovery keyring ";
+ 
+ const Action = enum {
+     init,
+@@ -103,14 +103,14 @@
+     runner: anytype,
+ ) anyerror!RunOutcome {
+     switch (action) {
+-        .init => return .{ .exit_code = try runner.call(context, &.{ "shelly-key", "--init" }) },
+-        .list => return .{ .exit_code = try runner.call(context, &.{ "shelly-key", "--list-keys" }) },
+-        .refresh => return .{ .exit_code = try runner.call(context, &.{ "shelly-key", "--refresh-keys" }) },
++        .init => return .{ .exit_code = try runner.call(context, &.{ "shelly-recovery-key", "--init" }) },
++        .list => return .{ .exit_code = try runner.call(context, &.{ "shelly-recovery-key", "--list-keys" }) },
++        .refresh => return .{ .exit_code = try runner.call(context, &.{ "shelly-recovery-key", "--refresh-keys" }) },
+         .lsign => {
+             for (invocation.positionals) |key| {
+                 const exit_code = try runner.call(
+                     context,
+-                    &.{ "shelly-key", "--lsign-key", key },
++                    &.{ "shelly-recovery-key", "--lsign-key", key },
+                 );
+                 if (exit_code != 0) return .{ .exit_code = exit_code, .failed_key = key };
+             }
+@@ -119,7 +119,7 @@
+         .populate => {
+             const arguments = try context.allocator.alloc([]const u8, invocation.positionals.len + 2);
+             defer context.allocator.free(arguments);
+-            arguments[0] = "shelly-key";
++            arguments[0] = "shelly-recovery-key";
+             arguments[1] = "--populate";
+             @memcpy(arguments[2..], invocation.positionals);
+             return .{ .exit_code = try runner.call(context, arguments) };
+@@ -135,7 +135,7 @@
+             );
+             defer context.allocator.free(arguments);
+             var next: usize = 0;
+-            arguments[next] = "shelly-key";
++            arguments[next] = "shelly-recovery-key";
+             next += 1;
+             if (user_receive) {
+                 arguments[next] = "--user";
+@@ -318,13 +318,13 @@
+     inline for (std.meta.tags(Action)) |action| {
+         const path = try std.fmt.allocPrint(
+             arena.allocator(),
+-            "shelly keyring {s}",
++            "shelly-recovery keyring {s}",
+             .{@tagName(action)},
+         );
+         try std.testing.expect(manifest.findByPath(path) != null);
+     }
+-    try std.testing.expect(manifest.findByPath("shelly recv keyring") == null);
+-    const recv = manifest.findByPath("shelly keyring recv").?;
++    try std.testing.expect(manifest.findByPath("shelly-recovery recv keyring") == null);
++    const recv = manifest.findByPath("shelly-recovery keyring recv").?;
+     try std.testing.expectEqualStrings("--keyserver", manifest.findOption(recv, "--keyserver").?.name);
+     try std.testing.expectEqualStrings("--user", manifest.findOption(recv, "--user").?.name);
+ 
+@@ -340,14 +340,14 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+ 
+     const expected_calls = [_][]const []const u8{
+-        &.{ "shelly-key", "--init" },
+-        &.{ "shelly-key", "--list-keys" },
+-        &.{ "shelly-key", "--refresh-keys" },
+-        &.{ "shelly-key", "--lsign-key", "AAAA" },
+-        &.{ "shelly-key", "--lsign-key", "BBBB" },
+-        &.{ "shelly-key", "--populate", "archlinux", "cachyos" },
+-        &.{ "shelly-key", "--keyserver", "hkps://keys.example", "--recv-keys", "CCCC", "DDDD" },
+-        &.{ "shelly-key", "--user", "--keyserver", "hkps://keys.example", "--recv-keys", "EEEE" },
++        &.{ "shelly-recovery-key", "--init" },
++        &.{ "shelly-recovery-key", "--list-keys" },
++        &.{ "shelly-recovery-key", "--refresh-keys" },
++        &.{ "shelly-recovery-key", "--lsign-key", "AAAA" },
++        &.{ "shelly-recovery-key", "--lsign-key", "BBBB" },
++        &.{ "shelly-recovery-key", "--populate", "archlinux", "cachyos" },
++        &.{ "shelly-recovery-key", "--keyserver", "hkps://keys.example", "--recv-keys", "CCCC", "DDDD" },
++        &.{ "shelly-recovery-key", "--user", "--keyserver", "hkps://keys.example", "--recv-keys", "EEEE" },
+     };
+     const Capture = struct {
+         expected: []const []const []const u8,
+diff -ruN a/Shelly.Cli.Zig/src/commands/list_updates.zig b/Shelly.Cli.Zig/src/commands/list_updates.zig
+--- a/Shelly.Cli.Zig/src/commands/list_updates.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/list_updates.zig	2026-12-22 13:08:16.083356423 -0500
+@@ -15,11 +15,11 @@
+ const spec = @import("../cli/spec.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const all_command_path = "shelly list-updates all";
+-const standard_command_path = "shelly list-updates standard";
+-const appimage_command_path = "shelly list-updates appimage";
+-const aur_command_path = "shelly list-updates aur";
+-const flatpak_command_path = "shelly list-updates flatpak";
++const all_command_path = "shelly-recovery list-updates all";
++const standard_command_path = "shelly-recovery list-updates standard";
++const appimage_command_path = "shelly-recovery list-updates appimage";
++const aur_command_path = "shelly-recovery list-updates aur";
++const flatpak_command_path = "shelly-recovery list-updates flatpak";
+ 
+ // Update listings must not trust a cache file's local mtime as an HTTP
+ // validator. Some repositories publish databases with an older Last-Modified
+diff -ruN a/Shelly.Cli.Zig/src/commands/list.zig b/Shelly.Cli.Zig/src/commands/list.zig
+--- a/Shelly.Cli.Zig/src/commands/list.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/list.zig	2026-12-22 13:08:16.083438703 -0500
+@@ -15,10 +15,10 @@
+ const xdg = @import("../runtime/xdg.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const standard_command_path = "shelly list standard";
+-const appimage_command_path = "shelly list appimage";
+-const aur_command_path = "shelly list aur";
+-const flatpak_command_path = "shelly list flatpak";
++const standard_command_path = "shelly-recovery list standard";
++const appimage_command_path = "shelly-recovery list appimage";
++const aur_command_path = "shelly-recovery list aur";
++const flatpak_command_path = "shelly-recovery list flatpak";
+ 
+ pub const Backend = enum { standard, appimage, aur, flatpak };
+ 
+diff -ruN a/Shelly.Cli.Zig/src/commands/mark.zig b/Shelly.Cli.Zig/src/commands/mark.zig
+--- a/Shelly.Cli.Zig/src/commands/mark.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/mark.zig	2026-12-22 13:08:16.083506643 -0500
+@@ -9,10 +9,10 @@
+ const elevation = @import("../runtime/elevation.zig");
+ const spec = @import("../cli/spec.zig");
+ 
+-const ignore_command_path = "shelly mark ignore";
+-const hold_command_path = "shelly mark hold";
+-const explicit_command_path = "shelly mark explicit";
+-const dependency_command_path = "shelly mark dependency";
++const ignore_command_path = "shelly-recovery mark ignore";
++const hold_command_path = "shelly-recovery mark hold";
++const explicit_command_path = "shelly-recovery mark explicit";
++const dependency_command_path = "shelly-recovery mark dependency";
+ 
+ const MarkKind = enum {
+     ignore,
+@@ -521,7 +521,7 @@
+     try std.testing.expectEqualStrings("--help", help_translation.translated[1]);
+     const mark_help = try parser.parse(arena.allocator(), &manifest, help_translation.translated);
+     try std.testing.expect(mark_help == .help);
+-    try std.testing.expectEqualStrings("shelly mark", mark_help.help.path);
++    try std.testing.expectEqualStrings("shelly-recovery mark", mark_help.help.path);
+ 
+     const hold_translation = try @import("../cli/shortcodes.zig").translate(
+         arena.allocator(),
+diff -ruN a/Shelly.Cli.Zig/src/commands/news.zig b/Shelly.Cli.Zig/src/commands/news.zig
+--- a/Shelly.Cli.Zig/src/commands/news.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/news.zig	2026-12-22 13:08:16.083569563 -0500
+@@ -10,7 +10,7 @@
+ const elevation = @import("../runtime/elevation.zig");
+ const features = @import("../build_features.zig");
+ 
+-const command_path = "shelly news standard";
++const command_path = "shelly-recovery news standard";
+ const arch_linux_feed = "https://archlinux.org/feeds/news/";
+ const max_feed_size = 8 * 1024 * 1024;
+ const max_cache_size = 32 * 1024 * 1024;
+@@ -792,16 +792,16 @@
+     defer arena.deinit();
+     const allocator = arena.allocator();
+     const manifest = try spec.Manifest.load(allocator);
+-    try std.testing.expectEqual(features.arch_news_enabled, manifest.findByPath("shelly news") != null);
++    try std.testing.expectEqual(features.arch_news_enabled, manifest.findByPath("shelly-recovery news") != null);
+     try std.testing.expectEqual(features.arch_news_enabled, manifest.findByPath(command_path) != null);
+ 
+     var rendered = std.Io.Writer.Allocating.init(allocator);
+     try @import("../cli/help.zig").render(allocator, &manifest, manifest.root(), &rendered.writer);
+-    try std.testing.expectEqual(features.arch_news_enabled, std.mem.indexOf(u8, rendered.written(), "shelly news") != null);
++    try std.testing.expectEqual(features.arch_news_enabled, std.mem.indexOf(u8, rendered.written(), "shelly-recovery news") != null);
+     try std.testing.expectEqual(features.arch_news_enabled, std.mem.indexOf(u8, rendered.written(), "-N") != null);
+     rendered.clearRetainingCapacity();
+     try @import("../cli/documentation.zig").render(allocator, &manifest, &rendered.writer);
+-    try std.testing.expectEqual(features.arch_news_enabled, std.mem.indexOf(u8, rendered.written(), "shelly news") != null);
++    try std.testing.expectEqual(features.arch_news_enabled, std.mem.indexOf(u8, rendered.written(), "shelly-recovery news") != null);
+     try std.testing.expectEqual(features.arch_news_enabled, std.mem.indexOf(u8, rendered.written(), "-N") != null);
+ 
+     const completions = @import("../cli/completions.zig");
+@@ -850,11 +850,11 @@
+     const manifest = try spec.Manifest.load(tc.context.allocator);
+     const search = try parser.parse(tc.context.allocator, &manifest, &.{ "search", "standard", "news" });
+     try std.testing.expect(search == .dispatch);
+-    try std.testing.expectEqualStrings("shelly search standard", search.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery search standard", search.dispatch.command.path);
+     try expectArguments(&.{"news"}, search.dispatch.positionals);
+     const escaped = try parser.parse(tc.context.allocator, &manifest, &.{ "--", "news" });
+     try std.testing.expect(escaped == .dispatch);
+-    try std.testing.expectEqualStrings("shelly", escaped.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery", escaped.dispatch.command.path);
+     try expectArguments(&.{"news"}, escaped.dispatch.positionals);
+ }
+ 
+diff -ruN a/Shelly.Cli.Zig/src/commands/purify.zig b/Shelly.Cli.Zig/src/commands/purify.zig
+--- a/Shelly.Cli.Zig/src/commands/purify.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/purify.zig	2026-12-22 13:08:16.083627384 -0500
+@@ -12,8 +12,8 @@
+ const xdg = @import("../runtime/xdg.zig");
+ const aur_cache = @import("purify_aur_cache.zig");
+ 
+-const standard_command_path = "shelly purify standard";
+-const flatpak_command_path = "shelly purify flatpak";
++const standard_command_path = "shelly-recovery purify standard";
++const flatpak_command_path = "shelly-recovery purify flatpak";
+ 
+ pub const Backend = enum { standard, flatpak };
+ 
+@@ -671,7 +671,7 @@
+ test "recognizes standard and Flatpak purify paths" {
+     try std.testing.expectEqual(Backend.standard, backendForPath(standard_command_path).?);
+     try std.testing.expectEqual(Backend.flatpak, backendForPath(flatpak_command_path).?);
+-    try std.testing.expect(backendForPath("shelly purify keyring") == null);
++    try std.testing.expect(backendForPath("shelly-recovery purify keyring") == null);
+ }
+ 
+ test "purify long forms and shortcodes route with standard modifiers" {
+diff -ruN a/Shelly.Cli.Zig/src/commands/remove.zig b/Shelly.Cli.Zig/src/commands/remove.zig
+--- a/Shelly.Cli.Zig/src/commands/remove.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/remove.zig	2026-12-22 13:08:16.083690134 -0500
+@@ -13,10 +13,10 @@
+ const xdg = @import("../runtime/xdg.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const standard_command_path = "shelly remove standard";
+-const appimage_command_path = "shelly remove appimage";
+-const aur_command_path = "shelly remove aur";
+-const flatpak_command_path = "shelly remove flatpak";
++const standard_command_path = "shelly-recovery remove standard";
++const appimage_command_path = "shelly-recovery remove appimage";
++const aur_command_path = "shelly-recovery remove aur";
++const flatpak_command_path = "shelly-recovery remove flatpak";
+ 
+ const RemoveError = error{
+     AmbiguousAppImage,
+@@ -631,7 +631,7 @@
+     try std.testing.expect(isRemovePath(appimage_command_path));
+     try std.testing.expect(isRemovePath(aur_command_path));
+     try std.testing.expect(isRemovePath(flatpak_command_path));
+-    try std.testing.expect(!isRemovePath("shelly install standard"));
++    try std.testing.expect(!isRemovePath("shelly-recovery install standard"));
+ }
+ 
+ test "maps dependency modifiers and force precedence" {
+diff -ruN a/Shelly.Cli.Zig/src/commands/repo_db.zig b/Shelly.Cli.Zig/src/commands/repo_db.zig
+--- a/Shelly.Cli.Zig/src/commands/repo_db.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/repo_db.zig	2026-12-22 13:08:16.083747694 -0500
+@@ -1,4 +1,4 @@
+-//! `shelly repo-db add|remove|list|verify`: the CLI surface of
++//! `shelly-recovery repo-db add|remove|list|verify`: the CLI surface of
+ //! `PackageManager.repo.Database`. Lines are bare text with a fixed shape: stdout
+ //! carries progress and results, stderr carries warnings and errors.
+ 
+@@ -15,7 +15,7 @@
+ const Warning = PackageManager.source_pgp_verifier.Warning;
+ const archive = PackageManager.shared.archive;
+ 
+-const command_prefix = "shelly repo-db ";
++const command_prefix = "shelly-recovery repo-db ";
+ 
+ const Operation = enum { add, remove, list, verify };
+ 
+@@ -340,11 +340,11 @@
+     defer arena.deinit();
+     const manifest = try spec.Manifest.load(arena.allocator());
+ 
+-    const add = manifest.findByPath("shelly repo-db add").?;
++    const add = manifest.findByPath("shelly-recovery repo-db add").?;
+     try std.testing.expectEqual(@as(u8, 'G'), add.actionCode);
+     try std.testing.expectEqual(@as(?u8, 'a'), add.typeCode);
+     inline for (.{ "add", "remove", "list", "verify" }) |name| {
+-        const path = "shelly repo-db " ++ name;
++        const path = "shelly-recovery repo-db " ++ name;
+         const command = manifest.findByPath(path) orelse return error.TestUnexpectedResult;
+         try std.testing.expectEqual(@as(u8, 'G'), command.actionCode);
+         try std.testing.expect(command.typeCode != null);
+@@ -356,7 +356,7 @@
+         &.{ "repo-db", "list", "demo.db.tar.zst" },
+     );
+     try std.testing.expect(list == .dispatch);
+-    try std.testing.expectEqualStrings("shelly repo-db list", list.dispatch.command.path);
++    try std.testing.expectEqualStrings("shelly-recovery repo-db list", list.dispatch.command.path);
+     try std.testing.expectEqual(@as(usize, 1), list.dispatch.positionals.len);
+     try std.testing.expectEqualStrings("demo.db.tar.zst", list.dispatch.positionals[0]);
+ }
+@@ -404,7 +404,7 @@
+         &.{ "repo-db", "add", "demo.db.tar.zst" },
+     );
+     try std.testing.expect(without_packages == .failure);
+-    try std.testing.expect(std.mem.indexOf(u8, without_packages.failure.message, "Command 'shelly repo-db add'") != null);
++    try std.testing.expect(std.mem.indexOf(u8, without_packages.failure.message, "Command 'shelly-recovery repo-db add'") != null);
+ }
+ 
+ test "repo-db remove requires a database and one or more names" {
+@@ -422,7 +422,7 @@
+         &.{ "repo-db", "remove", "demo.db.tar.zst" },
+     );
+     try std.testing.expect(without_names == .failure);
+-    try std.testing.expect(std.mem.indexOf(u8, without_names.failure.message, "Command 'shelly repo-db remove'") != null);
++    try std.testing.expect(std.mem.indexOf(u8, without_names.failure.message, "Command 'shelly-recovery repo-db remove'") != null);
+ }
+ 
+ test "repo-db list prints entries in plain and JSON output" {
+diff -ruN a/Shelly.Cli.Zig/src/commands/repository.zig b/Shelly.Cli.Zig/src/commands/repository.zig
+--- a/Shelly.Cli.Zig/src/commands/repository.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/repository.zig	2026-12-22 13:08:16.083795734 -0500
+@@ -9,7 +9,7 @@
+ const elevation = @import("../runtime/elevation.zig");
+ const spec = @import("../cli/spec.zig");
+ 
+-const command_path = "shelly utility repository";
++const command_path = "shelly-recovery utility repository";
+ 
+ const Action = enum { add, remove, list };
+ 
+@@ -30,7 +30,7 @@
+     }
+ 
+     fn receive(_: Real, context: *runtime.RuntimeContext, fingerprint: []const u8, ui_mode: bool) !u8 {
+-        return runShellyKey(context, &.{ "shelly-key", "--recv-keys", fingerprint }, ui_mode);
++        return runShellyKey(context, &.{ "shelly-recovery-key", "--recv-keys", fingerprint }, ui_mode);
+     }
+ 
+     fn lsign(
+@@ -39,7 +39,7 @@
+         key: []const u8,
+         ui_mode: bool,
+     ) !u8 {
+-        return runShellyKey(context, &.{ "shelly-key", "--lsign-key", key }, ui_mode);
++        return runShellyKey(context, &.{ "shelly-recovery-key", "--lsign-key", key }, ui_mode);
+     }
+ 
+     fn list(
+diff -ruN a/Shelly.Cli.Zig/src/commands/resolve.zig b/Shelly.Cli.Zig/src/commands/resolve.zig
+--- a/Shelly.Cli.Zig/src/commands/resolve.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/resolve.zig	2026-12-22 13:08:16.083836004 -0500
+@@ -4,7 +4,7 @@
+ const runtime = @import("../runtime/context.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const command_path = "shelly resolve resolve";
++const command_path = "shelly-recovery resolve resolve";
+ 
+ const Source = enum { auto, standard, aur };
+ 
+@@ -32,7 +32,7 @@
+ ) !?u8 {
+     if (!std.mem.eql(u8, invocation.command.path, command_path)) return null;
+     if (!invocation.globals.json) {
+-        try context.stderr.writeAll("shelly resolve requires --json.\n");
++        try context.stderr.writeAll("shelly-recovery resolve requires --json.\n");
+         try context.stderr.flush();
+         return 2;
+     }
+diff -ruN a/Shelly.Cli.Zig/src/commands/run.zig b/Shelly.Cli.Zig/src/commands/run.zig
+--- a/Shelly.Cli.Zig/src/commands/run.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/run.zig	2026-12-22 13:08:16.083885365 -0500
+@@ -12,8 +12,8 @@
+ const spec = @import("../cli/spec.zig");
+ const xdg = @import("../runtime/xdg.zig");
+ 
+-const flatpak_command_path = "shelly run flatpak";
+-const appimage_command_path = "shelly run appimage";
++const flatpak_command_path = "shelly-recovery run flatpak";
++const appimage_command_path = "shelly-recovery run appimage";
+ 
+ const Backend = enum {
+     flatpak,
+@@ -618,7 +618,7 @@
+     const manifest = try spec.Manifest.load(arena.allocator());
+ 
+     inline for (.{ "flatpak", "appimage" }) |type_name| {
+-        const path = try std.fmt.allocPrint(arena.allocator(), "shelly run {s}", .{type_name});
++        const path = try std.fmt.allocPrint(arena.allocator(), "shelly-recovery run {s}", .{type_name});
+         const command = manifest.findByPath(path).?;
+         try std.testing.expectEqual(@as(usize, 1), command.arguments.len);
+         try std.testing.expectEqualStrings("--kill", manifest.findOption(command, "-k").?.name);
+diff -ruN a/Shelly.Cli.Zig/src/commands/search_install.zig b/Shelly.Cli.Zig/src/commands/search_install.zig
+--- a/Shelly.Cli.Zig/src/commands/search_install.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/search_install.zig	2026-12-22 13:08:16.083932075 -0500
+@@ -12,7 +12,7 @@
+ const runtime = @import("../runtime/context.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const command_path = "shelly";
++const command_path = "shelly-recovery";
+ const maximum_results = 10;
+ 
+ pub const Source = enum {
+diff -ruN a/Shelly.Cli.Zig/src/commands/search.zig b/Shelly.Cli.Zig/src/commands/search.zig
+--- a/Shelly.Cli.Zig/src/commands/search.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/search.zig	2026-12-22 13:08:16.084012195 -0500
+@@ -20,9 +20,9 @@
+ const formatIsoDateTime = format.formatIsoDateTime;
+ const truncate = format.truncate;
+ 
+-const standard_command_path = "shelly search standard";
+-const aur_command_path = "shelly search aur";
+-const flatpak_command_path = "shelly search flatpak";
++const standard_command_path = "shelly-recovery search standard";
++const aur_command_path = "shelly-recovery search aur";
++const flatpak_command_path = "shelly-recovery search flatpak";
+ 
+ pub const StandardPackage = struct {
+     name: []const u8,
+diff -ruN a/Shelly.Cli.Zig/src/commands/sync.zig b/Shelly.Cli.Zig/src/commands/sync.zig
+--- a/Shelly.Cli.Zig/src/commands/sync.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/sync.zig	2026-12-22 13:08:16.084138216 -0500
+@@ -13,9 +13,9 @@
+ const spec = @import("../cli/spec.zig");
+ const xdg = @import("../runtime/xdg.zig");
+ 
+-const standard_command_path = "shelly sync standard";
+-const appimage_command_path = "shelly sync appimage";
+-const flatpak_command_path = "shelly sync flatpak";
++const standard_command_path = "shelly-recovery sync standard";
++const appimage_command_path = "shelly-recovery sync appimage";
++const flatpak_command_path = "shelly-recovery sync flatpak";
+ 
+ const Standard = struct {
+     pub fn run(
+diff -ruN a/Shelly.Cli.Zig/src/commands/update.zig b/Shelly.Cli.Zig/src/commands/update.zig
+--- a/Shelly.Cli.Zig/src/commands/update.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/update.zig	2026-12-22 13:08:16.084197676 -0500
+@@ -10,9 +10,9 @@
+ const elevation = @import("../runtime/elevation.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const standard_command_path = "shelly update standard";
+-const aur_command_path = "shelly update aur";
+-const flatpak_command_path = "shelly update flatpak";
++const standard_command_path = "shelly-recovery update standard";
++const aur_command_path = "shelly-recovery update aur";
++const flatpak_command_path = "shelly-recovery update flatpak";
+ 
+ const UpdateError = error{
+     BackendFailed,
+@@ -87,7 +87,7 @@
+     defer context.allocator.free(names);
+     try context.stdout.print("Packages to update: {s}\n", .{names});
+     try context.stdout.writeAll(
+-        "Updating individual standard packages is a partial upgrade and is unsupported on Arch Linux.\nPartial upgrades can break your system; a full `shelly upgrade standard` is the supported update path.\n",
++        "Updating individual standard packages is a partial upgrade and is unsupported on Arch Linux.\nPartial upgrades can break your system; a full `shelly-recovery upgrade standard` is the supported update path.\n",
+     );
+ 
+     const reader = context.stdin orelse {
+@@ -129,7 +129,7 @@
+     try output.writeInfoFrame(context, package_message);
+     try output.writeInfoFrame(
+         context,
+-        "Updating individual standard packages is an unsupported partial upgrade and can break your system. Use `shelly upgrade standard` for a full update.",
++        "Updating individual standard packages is an unsupported partial upgrade and can break your system. Use `shelly-recovery upgrade standard` for a full update.",
+     );
+ 
+     var operation_context = PackageManager.OperationContext.init(context.allocator, context.io);
+diff -ruN a/Shelly.Cli.Zig/src/commands/upgrade.zig b/Shelly.Cli.Zig/src/commands/upgrade.zig
+--- a/Shelly.Cli.Zig/src/commands/upgrade.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/upgrade.zig	2026-12-22 13:08:16.084284796 -0500
+@@ -18,11 +18,11 @@
+ const news = @import("news.zig");
+ const aur_url = @import("../config/aur_url.zig");
+ 
+-const standard_command_path = "shelly upgrade standard";
+-const all_command_path = "shelly upgrade all";
+-const appimage_command_path = "shelly upgrade appimage";
+-const aur_command_path = "shelly upgrade aur";
+-const flatpak_command_path = "shelly upgrade flatpak";
++const standard_command_path = "shelly-recovery upgrade standard";
++const all_command_path = "shelly-recovery upgrade all";
++const appimage_command_path = "shelly-recovery upgrade appimage";
++const aur_command_path = "shelly-recovery upgrade aur";
++const flatpak_command_path = "shelly-recovery upgrade flatpak";
+ const auto_confirm_cache_clean_option = "--auto-confirm-cache-clean";
+ const disable_cache_clean_option = "--disable-cache-clean";
+ const disable_appimage_update_check_option = "--disable-appimage-update-check";
+diff -ruN a/Shelly.Cli.Zig/src/commands/utility.zig b/Shelly.Cli.Zig/src/commands/utility.zig
+--- a/Shelly.Cli.Zig/src/commands/utility.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/commands/utility.zig	2026-12-22 13:08:16.084379006 -0500
+@@ -14,7 +14,7 @@
+ const spec = @import("../cli/spec.zig");
+ const xdg = @import("../runtime/xdg.zig");
+ 
+-const command_path = "shelly utility utility";
++const command_path = "shelly-recovery utility utility";
+ 
+ const Operation = union(enum) {
+     fix_permissions,
+@@ -440,7 +440,7 @@
+     try std.testing.expect(std.mem.startsWith(u8, tc.stdout.writer.buffered(), "# Shelly CLI Documentation"));
+     tc.stdout.writer.end = 0;
+     try std.testing.expectEqual(@as(u8, 0), try generateCompletions(&tc.context, .bash));
+-    try std.testing.expect(std.mem.indexOf(u8, tc.stdout.writer.buffered(), "complete -F _shelly shelly") != null);
++    try std.testing.expect(std.mem.indexOf(u8, tc.stdout.writer.buffered(), "complete -F _shelly_recovery shelly-recovery") != null);
+ }
+ 
+ test "permission repair targets only existing Shelly user directories" {
+diff -ruN a/Shelly.Cli.Zig/src/main.zig b/Shelly.Cli.Zig/src/main.zig
+--- a/Shelly.Cli.Zig/src/main.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/main.zig	2026-12-22 13:08:16.084416117 -0500
+@@ -103,7 +103,7 @@
+         if (ui_mode) {
+             Shelly_Cli_Zig.config_output.writeErrorFrame(&context, message) catch {};
+         } else {
+-            stderr_writer.print("shelly: {s}\n", .{message}) catch {};
++            stderr_writer.print("shelly-recovery: {s}\n", .{message}) catch {};
+         }
+         break :code 1;
+     };
+diff -ruN a/Shelly.Cli.Zig/src/runtime/context.zig b/Shelly.Cli.Zig/src/runtime/context.zig
+--- a/Shelly.Cli.Zig/src/runtime/context.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/runtime/context.zig	2026-12-22 13:08:16.084442547 -0500
+@@ -105,7 +105,7 @@
+     invocation: *const parser.Invocation,
+ ) !u8 {
+     try context.stderr.print(
+-        "Command '{0f}' is not implemented in this Shelly version. See 'shelly --help' for supported commands.\n",
++        "Command '{0f}' is not implemented in this Shelly version. See 'shelly-recovery --help' for supported commands.\n",
+         .{diagnostics.safe(invocation.command.path)},
+     );
+     return 1;
+@@ -174,9 +174,9 @@
+         .stderr = &output.writer,
+         .config_path = path,
+     };
+-    const args = try context.keyArguments(arena.allocator(), &.{ "shelly-key", "--init" });
++    const args = try context.keyArguments(arena.allocator(), &.{ "shelly-recovery-key", "--init" });
+     try t.expectEqualStrings("--gpgdir", args[2]);
+     try t.expectEqualStrings("/custom/signing-keys", args[3]);
+-    const user_args = try context.keyArguments(arena.allocator(), &.{ "shelly-key", "--user", "--recv-keys", "KEY" });
++    const user_args = try context.keyArguments(arena.allocator(), &.{ "shelly-recovery-key", "--user", "--recv-keys", "KEY" });
+     try t.expectEqual(@as(usize, 4), user_args.len);
+ }
+diff -ruN a/Shelly.Cli.Zig/src/runtime/log.zig b/Shelly.Cli.Zig/src/runtime/log.zig
+--- a/Shelly.Cli.Zig/src/runtime/log.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Cli.Zig/src/runtime/log.zig	2026-12-22 13:08:16.084478707 -0500
+@@ -86,7 +86,7 @@
+         buffer.writer.writeAll("] SESSION START\n") catch return;
+         buffer.writer.writeAll("[") catch return;
+         writeUtcTime(&buffer.writer, raw) catch return;
+-        buffer.writer.writeAll("] Command: shelly") catch return;
++        buffer.writer.writeAll("] Command: shelly-recovery") catch return;
+         for (arguments) |argument| {
+             buffer.writer.print(" {s}", .{argument}) catch return;
+         }
+@@ -320,7 +320,7 @@
+         .limited(4096),
+     );
+     defer allocator.free(contents);
+-    try std.testing.expect(std.mem.indexOf(u8, contents, "Command: shelly query firefox") != null);
++    try std.testing.expect(std.mem.indexOf(u8, contents, "Command: shelly-recovery query firefox") != null);
+     try std.testing.expect(std.mem.indexOf(u8, contents, "SESSION END — exit code: 7") != null);
+ }
+ 
+diff -ruN a/Shelly.Key/build.zig b/Shelly.Key/build.zig
+--- a/Shelly.Key/build.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Key/build.zig	2026-12-22 13:08:16.084507737 -0500
+@@ -15,7 +15,7 @@
+     mod.addImport("paths", paths);
+ 
+     const exe = b.addExecutable(.{
+-        .name = "shelly-key",
++        .name = "shelly-recovery-key",
+         .root_module = b.createModule(.{
+             .root_source_file = b.path("src/main.zig"),
+             .target = target,
+diff -ruN a/Shelly.Key/src/cli.zig b/Shelly.Key/src/cli.zig
+--- a/Shelly.Key/src/cli.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Key/src/cli.zig	2026-12-22 13:08:16.084541177 -0500
+@@ -2,7 +2,7 @@
+ 
+ const keyring = @import("keyring/keyring.zig");
+ 
+-pub const exe_name = "shelly-key";
++pub const exe_name = "shelly-recovery-key";
+ 
+ pub const default_gpgdir = keyring.default_gpgdir;
+ pub const default_populate_from = keyring.default_populate_from;
+@@ -459,7 +459,7 @@
+     const expected = try std.mem.replaceOwned(
+         u8,
+         std.testing.allocator,
+-        \\Usage: shelly-key [OPTIONS] operation [targets]
++        \\Usage: shelly-recovery-key [OPTIONS] operation [targets]
+         \\
+         \\Operations:
+         \\  --init [dir]              Initialize the package-signing keyring (default: /etc/pacman.d/gnupg)
+diff -ruN a/Shelly.Key/src/main.zig b/Shelly.Key/src/main.zig
+--- a/Shelly.Key/src/main.zig	2026-12-07 01:02:24.000000000 -0500
++++ b/Shelly.Key/src/main.zig	2026-12-22 13:08:16.084573867 -0500
+@@ -93,12 +93,12 @@
+             stdout,
+         ) catch |err| switch (err) {
+             error.NoTargetsSpecified => {
+-                stderrPrint(init.io, "Specify at least one key ID for this operation. See shelly-key --help for usage.", .{});
++                stderrPrint(init.io, "Specify at least one key ID for this operation. See shelly-recovery-key --help for usage.", .{});
+                 std.process.exit(1);
+             },
+             error.NoSecretKey => {
+                 stderrPrint(init.io, "Could not sign keys because keyring {f} has no secret signing key.", .{diagnostics.safe(opts.gpgdir)});
+-                stderrPrint(init.io, "Initialize the intended keyring before signing keys: shelly-key --init {f}{s}", .{ diagnostics.shellQuote(opts.gpgdir), if (opts.user) " --user" else "" });
++                stderrPrint(init.io, "Initialize the intended keyring before signing keys: shelly-recovery-key --init {f}{s}", .{ diagnostics.shellQuote(opts.gpgdir), if (opts.user) " --user" else "" });
+                 std.process.exit(1);
+             },
+             error.GpgFailed => {
+@@ -119,7 +119,7 @@
+             stdout,
+         ) catch |err| switch (err) {
+             error.NoTargetsSpecified => {
+-                stderrPrint(init.io, "Specify at least one key ID for this operation. See shelly-key --help for usage.", .{});
++                stderrPrint(init.io, "Specify at least one key ID for this operation. See shelly-recovery-key --help for usage.", .{});
+                 std.process.exit(1);
+             },
+             error.GpgFailed => {
+@@ -174,7 +174,7 @@
+             },
+             error.NoSecretKey => {
+                 stderrPrint(init.io, "Could not sign keys because keyring {f} has no secret signing key.", .{diagnostics.safe(opts.gpgdir)});
+-                stderrPrint(init.io, "Initialize the intended keyring before signing keys: shelly-key --init {f}{s}", .{ diagnostics.shellQuote(opts.gpgdir), if (opts.user) " --user" else "" });
++                stderrPrint(init.io, "Initialize the intended keyring before signing keys: shelly-recovery-key --init {f}{s}", .{ diagnostics.shellQuote(opts.gpgdir), if (opts.user) " --user" else "" });
+                 std.process.exit(1);
+             },
+             error.NoKeyringsFound => {
+@@ -227,7 +227,7 @@
+ pub fn main(init: std.process.Init) !void {
+     run(init) catch |err| switch (err) {
+         error.UnknownArgument => {
+-            stderrPrint(init.io, "An unrecognized or invalid argument was supplied. See shelly-key --help for usage.", .{});
++            stderrPrint(init.io, "An unrecognized or invalid argument was supplied. See shelly-recovery-key --help for usage.", .{});
+             std.process.exit(1);
+         },
+         error.MultipleOperations => {
+@@ -235,7 +235,7 @@
+             std.process.exit(1);
+         },
+         error.MissingArgumentValue => {
+-            stderrPrint(init.io, "An option requires a value. See shelly-key --help for usage.", .{});
++            stderrPrint(init.io, "An option requires a value. See shelly-recovery-key --help for usage.", .{});
+             std.process.exit(1);
+         },
+         error.NoElevator => {
+@@ -243,7 +243,7 @@
+             std.process.exit(1);
+         },
+         error.ExecFailed => {
+-            stderrPrint(init.io, "Could not restart shelly-key with administrator privileges.", .{});
++            stderrPrint(init.io, "Could not restart shelly-recovery-key with administrator privileges.", .{});
+             std.process.exit(1);
+         },
+         else => {
