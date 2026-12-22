@@ -1,6 +1,6 @@
 pkgbase = libvirt
 	pkgdesc = API for controlling virtualization engines (openvz,kvm,qemu,virtualbox,xen,etc)
-	pkgver = 12.8.0
+	pkgver = 12.10.0
 	pkgrel = 1
 	epoch = 1
 	url = https://libvirt.org/
@@ -110,11 +110,11 @@ pkgbase = libvirt
 	backup = etc/logrotate.d/libvirtd.lxc
 	backup = etc/logrotate.d/libvirtd.qemu
 	backup = etc/sasl2/libvirt.conf
-	source = git+https://gitlab.com/libvirt/libvirt.git#tag=v12.8.0
-	sha256sums = 66c9dc02b0663458e1aba60a747c61fcf6412fc8c73be4d4461947ff9fb9417d
+	source = git+https://gitlab.com/libvirt/libvirt.git#tag=v12.10.0
+	sha256sums = 54339227d75d6149f789612ea1d7bbef50d247787eb67a852eb5233c18490d50
 
 pkgname = libvirt
-	provides = libvirt=12.8.0
+	provides = libvirt=12.10.0
 	provides = libvirt.so
 	provides = libvirt-admin.so
 	provides = libvirt-lxc.so
@@ -122,7 +122,7 @@ pkgname = libvirt
 
 pkgname = libvirt-storage-gluster
 	pkgdesc = Libvirt Gluster storage backend
-	depends = libvirt=12.8.0
+	depends = libvirt=12.10.0
 	depends = libgcc
 	depends = glib2
 	depends = glibc
@@ -132,7 +132,7 @@ pkgname = libvirt-storage-gluster
 
 pkgname = libvirt-storage-iscsi-direct
 	pkgdesc = Libvirt iSCSI-direct storage backend
-	depends = libvirt=12.8.0
+	depends = libvirt=12.10.0
 	depends = libgcc
 	depends = glib2
 	depends = glibc

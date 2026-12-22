@@ -6,7 +6,7 @@
 
 pkgname=(libvirt libvirt-storage-gluster libvirt-storage-iscsi-direct)
 epoch=1
-pkgver=12.8.0
+pkgver=12.10.0
 pkgrel=1
 pkgdesc="API for controlling virtualization engines (openvz,kvm,qemu,virtualbox,xen,etc)"
 arch=('x86_64')
@@ -128,9 +128,9 @@ backup=(
   'etc/sasl2/libvirt.conf'
 )
 source=(
-  "git+https://gitlab.com/libvirt/libvirt.git#tag=v${pkgver}"
+  "git+https://gitlab.com/libvirt/libvirt.git#tag=v12.10.0"
 )
-sha256sums=('66c9dc02b0663458e1aba60a747c61fcf6412fc8c73be4d4461947ff9fb9417d')
+sha256sums=('54339227d75d6149f789612ea1d7bbef50d247787eb67a852eb5233c18490d50')
 
 prepare() {
   cd ${pkgname}
