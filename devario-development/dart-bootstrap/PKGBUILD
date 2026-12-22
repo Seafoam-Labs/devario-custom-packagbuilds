@@ -3,7 +3,7 @@
 # same repository as the real dart: no shared ALPM name, no shared path, and no provides,
 # so no downstream dependency can ever resolve to this seed instead of dart.
 pkgname=dart-bootstrap
-pkgver=3.14.4
+pkgver=3.14.5
 pkgrel=1
 pkgdesc='The dart programming language SDK (bootstrap seed)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('glibc')
 # Preserve the prebuilt SDK exactly as distributed.
 options=('!strip' '!debug' '!lto')
 source=("https://storage.googleapis.com/dart-archive/channels/stable/release/$pkgver/sdk/dartsdk-linux-x64-release.zip")
-sha256sums=('182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070')
+sha256sums=('a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c')
 
 package() {
   install -d "$pkgdir/opt/$pkgname-sdk"
