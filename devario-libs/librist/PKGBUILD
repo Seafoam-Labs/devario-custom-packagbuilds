@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=librist
-pkgver=0.2.20
+pkgver=0.2.21
 pkgrel=1
 pkgdesc='A library that can be used to add the RIST protocol to applications'
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
     'meson')
 source=("https://code.videolan.org/rist/librist/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.bz2"
         '010-librist-disable-multicast-tests.patch')
-sha256sums=('20a5cdce88ccaeab11cd8860c82c565472f21572705d9a476265c5148bf4aeb1'
+sha256sums=('3a177d3b1cf4bf9ed74229c97e1e7571552682a0d441268cf75a6a066b4a813d'
             'ce3c9e6065c13287ec55168a16722969b8741eb312972b5f574907671a86d858')
 
 prepare() {
