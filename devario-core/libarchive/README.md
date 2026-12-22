@@ -1,7 +1,7 @@
 # libarchive for Shelly
 
 Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/libarchive/-/blob/main/PKGBUILD),
-this recipe builds `libarchive 3.8.9-2` with explicit `libarchive.so=13-64` and
+this recipe builds `libarchive 3.8.12-1` with explicit `libarchive.so=13-64` and
 bare `libarchive.so` provisions. The packaging function checks the installed
 library's ELF64 class and SONAME before accepting the declared ABI.
 
