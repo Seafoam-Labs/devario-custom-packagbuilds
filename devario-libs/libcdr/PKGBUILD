@@ -3,7 +3,7 @@
 # Contributor: Luca Bennati <lucak3 AT gmail DOT com>
 
 pkgname=libcdr
-pkgver=0.1.9
+pkgver=0.1.11
 pkgrel=1
 pkgdesc="CorelDraw file format importer library for LibreOffice"
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=('lcms2' 'icu' 'librevenge'
          'zlib' 'glibc' 'libstdc++' 'libgcc')
 makedepends=('libwpg' 'boost' 'doxygen' 'cppunit')
 source=(https://dev-www.libreoffice.org/src/$pkgname/$pkgname-$pkgver.tar.xz)
-sha256sums=('f7bb6abdd7f226820f288a93dd8d07759833c0250d9e202af90f9b312c4665a3')
+sha256sums=('63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d')
 
 build() {
   cd $pkgname-$pkgver
