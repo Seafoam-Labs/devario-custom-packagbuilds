@@ -1,6 +1,6 @@
 pkgbase = flex
 	pkgdesc = A tool for generating text-scanning programs
-	pkgver = 2.7.24
+	pkgver = 2.7.25
 	pkgrel = 1
 	url = https://github.com/westes/flex
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = flex
 	depends = glibc
 	depends = m4
 	depends = sh
-	source = https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz
-	source = https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz.sig
+	source = https://github.com/westes/flex/releases/download/v2.7.25/flex-2.7.25.tar.gz
+	source = https://github.com/westes/flex/releases/download/v2.7.25/flex-2.7.25.tar.gz.sig
 	validpgpkeys = 56D664C70CC2364CF5164914B7DFE8BB6C241FED
 	validpgpkeys = 56C67868E93390AA1039AD1CE4B29C8D64885307
-	sha256sums = d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b
+	sha256sums = 9129cc37c086f87de7b25138bb098180d5cdc77bc66a9230b39f8028ee82734e
 	sha256sums = SKIP
 
 pkgname = flex
