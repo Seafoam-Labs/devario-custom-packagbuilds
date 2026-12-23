@@ -2,7 +2,7 @@
 # Maintainer: George Rawlinson <grawlinson@archlinux.org>
 
 pkgname=python-lxml-html-clean
-pkgver=0.4.8
+pkgver=0.4.9
 pkgrel=1
 pkgdesc='HTML cleaner from lxml project'
 arch=(any)
@@ -19,9 +19,9 @@ makedepends=(
   python-setuptools
   python-wheel
 )
-source=("$pkgname::git+https://github.com/fedora-python/lxml_html_clean#tag=0.4.8")
-sha512sums=('4f2e0fb2f5228305662f2d71daa16c40e96af4f6aab9998fff3835a576cbb68cc12251995ebf63dc2f8f6967761d2eadb46cb8022984e4e2d5964fde3263cc29')
-b2sums=('9f0cd24fbc7d8cbec0bd763caabd38b66dcf8eca0e3b321817d17fdcfec7300db7574062218bc2b51609a116276e4a2691480162607880bbab9a2e2b3fd9c86c')
+source=("$pkgname::git+https://github.com/fedora-python/lxml_html_clean#tag=0.4.9")
+sha512sums=('ae696f4c35e30aae239cdf5f9e1e796afbbe4c34efb27557e452ea99a7adac4b9581b161af07046c89fd7fbe2cc2df93e737e07f5566864d93a1e5115e54cf1e')
+b2sums=('9f55b5bd6252a0feb5b9eb895af3dc5533bcdfcdfbc7119918b6e8e1c3f0ca042afd4ceeccd464fbe38a66821ed0667bb787838cce056b8b92c8f5e53401e978')
 
 build() {
   cd "$pkgname"
