@@ -1,6 +1,6 @@
 pkgbase = python-jsonpointer
 	pkgdesc = Identify specific nodes in a JSON document (RFC 6901)
-	pkgver = 3.12
+	pkgver = 3.13
 	pkgrel = 1
 	url = https://python-json-pointer.readthedocs.org/
 	arch = any
@@ -11,8 +11,8 @@ pkgbase = python-jsonpointer
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python>=3.10
-	source = python-jsonpointer::git+https://github.com/stefankoegl/python-json-pointer#tag=v3.12
-	sha512sums = def158c2ab2435be9124105ff3442ae0bc2420b714cd0c6f45ab03603daaaa57930fa6d5c651f23ff9c9a43e0ec0bebb3c5f12466e35e60257a44feed7a5cfeb
-	b2sums = 2504a71f3c977de839c9237d55d29315434ed44ffaf7dea94c692b4f3fda0605e910f3e7cd5fe4d18800d363e63489b3556446d6a660aad70648e8476bdf3626
+	source = python-jsonpointer::git+https://github.com/stefankoegl/python-json-pointer#tag=v3.13
+	sha512sums = c216a79b7a781a5c81424527d664007e62dc8ab4888667b87de30f87c5bd9bd0f35d777d24ef004e4233f4044b3cc5061894ef3f7a095f9eaf611aa676da2a64
+	b2sums = 2ded111145df60240dad011e6d93442eb63946a0fd9d51aef7665f9007384adb50870a6b65edfdb42d56b1e37b18ce28dcc8efb35b23bb9a9b54254dd0e102ce
 
 pkgname = python-jsonpointer
