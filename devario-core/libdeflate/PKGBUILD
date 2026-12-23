@@ -2,8 +2,8 @@
 # Contributor: Chocobo1 <chocobo1@archlinux.net>
 
 pkgname=libdeflate
-pkgver=1.26
-pkgrel=2
+pkgver=1.27
+pkgrel=1
 pkgdesc='Heavily optimized library for DEFLATE/zlib/gzip compression and decompression'
 arch=(x86_64)
 url=https://github.com/ebiggers/libdeflate
@@ -15,8 +15,8 @@ makedepends=(
   ninja
 )
 provides=(libdeflate.so 'libdeflate.so=0-64')
-source=(git+https://github.com/ebiggers/libdeflate.git#tag=v${pkgver})
-b2sums=('00204ed5c71f5601e2dfa33dd38b32abcd66d9f9257c8a0d3a1c678529c5a94f2cb31a623001a6ffd950a508bd583ad9dabaefb03de112c97c362a32f7264df8')
+source=(git+https://github.com/ebiggers/libdeflate.git#tag=v1.27)
+b2sums=('a4770075272a0ce29d4202ddce0fed5ee2b85e958a2412c819a7127f1edca3d2730c5ca5625d12b0886e9bfcf45814807d5ab240301419adc2de36f0ae3e4333')
 
 build() {
   cmake -S libdeflate -B build -G Ninja \
