@@ -1,6 +1,6 @@
 pkgbase = python-pyee
 	pkgdesc = Port of node.js's EventEmitter to python
-	pkgver = 16.1.1
+	pkgver = 16.1.2
 	pkgrel = 1
 	url = https://github.com/jfhbrook/pyee
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-pyee
 	depends = python-typing_extensions
 	optdepends = python-trio
 	optdepends = python-twisted
-	source = git+https://github.com/jfhbrook/pyee#tag=v16.1.1
-	sha256sums = 5f008662c1e0908e29451ca16f5d93f06490e0023459a43417559fa59a380228
+	source = git+https://github.com/jfhbrook/pyee#tag=v16.1.2
+	sha256sums = 6665197260b9122de545d8fbd7ecd7fb751291b7f90e33ad45e6b3fdf9dbab9a
 
 pkgname = python-pyee
