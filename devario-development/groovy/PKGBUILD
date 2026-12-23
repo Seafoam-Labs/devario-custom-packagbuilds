@@ -6,7 +6,7 @@
 # Contributor: YongMing Zhang
 
 pkgname=groovy
-pkgver=6.0.1
+pkgver=6.0.2
 pkgrel=1
 pkgdesc='Programming language for the Java platform, inspired by Python, Ruby and Smalltalk'
 arch=(any)
@@ -18,9 +18,9 @@ optdepends=('groovy-docs: html and pdf documentation for Groovy')
 validpgpkeys=('34441E504A937F43EB0DAEF96A65176A0FB1CD0B') # Paul King <paulk@apache.org>
 source=("https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-$pkgname-binary-$pkgver.zip"
         "https://downloads.apache.org/groovy/$pkgver/distribution/apache-$pkgname-binary-$pkgver.zip.asc")
-sha256sums=('aa04f3eded7761171c2d4260d352bd72ce742b2b6aa3284e5d531e5355ede881'
+sha256sums=('b8556abcdd2b9b397b0ae66ca60a9d6ef4ff8002b62dce4d6083964f29005ad2'
             'SKIP')
-b2sums=('975d68c01ddd5693f5a650ec8b3d7a4a3262203af02ae412f8135a3b045f00656055709caf78c9df3692d0899f42d039eecaf9893e1a80025d36bd3432b67ae8'
+b2sums=('a99eaed0da1116ddb972d1497e80c2eb8cca79ae531b4b3a7ec2263f1ed3f6fb4b7f6435b3d6c9eb96e9bf94c06d3ec53d4acfb126c3950b8a61d937c968eaca'
             'SKIP')
 
 prepare() {
