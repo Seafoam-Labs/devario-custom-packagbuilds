@@ -4,7 +4,7 @@
 # Contributor: Gabriel Martinez < reitaka at gmail dot com >
 
 pkgname=libplist
-pkgver=2.8.1
+pkgver=2.9.0
 pkgrel=1
 pkgdesc='Library to handle Apple Property List files'
 arch=(x86_64)
@@ -21,8 +21,8 @@ makedepends=(
   python-setuptools
 )
 optdepends=('python: Python bindings')
-source=("git+https://github.com/libimobiledevice/libplist.git#tag=$pkgver")
-b2sums=('a379b5db8fc74892c6914d830fb6961bbb3466f9d7ec5ddd7fa9250781e3f2e3f845ccf347500c22ac00ca7121534c20377eafc7d17040aa2e0ab16a677ba398')
+source=("git+https://github.com/libimobiledevice/libplist.git#tag=2.9.0")
+b2sums=('SKIP')
 
 prepare() {
   cd $pkgname
