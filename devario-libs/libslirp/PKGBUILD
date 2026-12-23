@@ -3,7 +3,7 @@
 # Contributor: Bartłomiej Piotrowski <bpiotrowski@archlinux.org>
 
 pkgname=libslirp
-pkgver=4.9.8
+pkgver=4.9.9
 pkgrel=1
 pkgdesc='General purpose TCP-IP emulator'
 arch=(x86_64)
@@ -13,8 +13,8 @@ depends=(glib2)
 makedepends=(meson)
 provides=('libslirp.so')
 source=("${url}/-/archive/v${pkgver}/libslirp-v${pkgver}.tar.gz")
-sha512sums=('f722c89cefa08be34884bce0339f1016c3ee5d7ae49e1a14a3510441bd8515e02b3d906d6c0703a8103bd619a75132d025153c1a6ecb88cc1591ba51e334a1aa')
-b2sums=('eae15a7a16490db7b4cc14dff923354463a90ff96f2610d97ec227505a7a68bfe4b6120eb0cba188f95a89f096c85f012893b5f1a51b283bf68287ce52be21c5')
+sha512sums=('bd81ff8f4f382b92381f940d15f5fd81a300110f4a3e76ba8af30beaeb03ff7933308b2392794218d641065f05ca5012d2084db7192b57a3ed1d5de8c56fbedc')
+b2sums=('00769a7ab1a851d033304a9159a81ae95ea84a16d2c140db1083fcf0da4aee724826cac164c4a4ad0fe1590313550cd8e6a11ddcf8e5a239609e31075c465229')
 
 build() {
   arch-meson "$pkgname-v${pkgver}" build
