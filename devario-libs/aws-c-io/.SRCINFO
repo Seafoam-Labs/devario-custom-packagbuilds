@@ -1,6 +1,6 @@
 pkgbase = aws-c-io
 	pkgdesc = AWS SDK module to handle all IO and TLS work for application protocols
-	pkgver = 1.1.4
+	pkgver = 1.1.5
 	pkgrel = 1
 	url = https://github.com/awslabs/aws-c-io
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = aws-c-io
 	depends = aws-c-common
 	depends = glibc
 	depends = s2n-tls
-	source = aws-c-io-1.1.4.tar.gz::https://github.com/awslabs/aws-c-io/archive/refs/tags/v1.1.4.tar.gz
-	b2sums = fa802cc648a055e8464d728e25f62154b3bbe18bebb423459a302af9c3e3dc098832bf3f1e74dc84de439d45b328a5624c255d5d2cbf584bdbcd964048a6550d
+	source = aws-c-io-1.1.5.tar.gz::https://github.com/awslabs/aws-c-io/archive/refs/tags/v1.1.5.tar.gz
+	b2sums = 33093f5289433e4b497eed5c657070f759f6c1c1915d10b37d23c704b7b88a5033e627fd05c18d1446eca01295903155d343f07de5918d1d30c73b3c2122387e
 
 pkgname = aws-c-io
