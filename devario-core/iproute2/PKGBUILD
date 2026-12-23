@@ -3,7 +3,7 @@
 # Contributor: Judd Vinet <jvinet@zeroflux.org>
 
 pkgname=iproute2
-pkgver=7.3.0
+pkgver=7.4.0
 pkgrel=1
 pkgdesc='IP Routing Utilities'
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=('!emptydirs')
 validpgpkeys=('9F6FC345B05BE7E766B83C8F80A77F6095CDE47E') # Stephen Hemminger
 source=("git+https://git.kernel.org/pub/scm/network/${pkgname}/${pkgname}.git#tag=v${pkgver}"
         '0001-make-iproute2-fhs-compliant.patch')
-sha256sums=('ad89c9e89cb74de7d26da8c15f835ab12f840d17e769f6273b0e4ef72a53004c'
+sha256sums=('8c78692fd7fbed649bd8742a0d27578c592eeaa9a9296470179497911376430e'
             '758b82bd61ed7512d215efafd5fab5ae7a28fbfa6161b85e2ce7373285e56a5d')
 
 prepare() {
