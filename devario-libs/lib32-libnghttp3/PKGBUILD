@@ -1,8 +1,8 @@
 # Maintainer: Christian Hesse <eworm@archlinux.org>
 
 pkgname=lib32-libnghttp3
-pkgver=1.18.0
-pkgrel=2
+pkgver=1.20.0
+pkgrel=1
 pkgdesc='HTTP/3 library written in C (32-bit)'
 url='https://github.com/ngtcp2/nghttp3'
 arch=('x86_64')
@@ -11,10 +11,10 @@ depends=('lib32-gcc-libs' 'lib32-glibc' 'libnghttp3')
 makedepends=('git')
 provides=('libnghttp3.so' 'libnghttp3.so=9-32')
 validpgpkeys=('F4F3B91474D1EB29889BD0EF7E8403D5D673C366') # Tatsuhiro Tsujikawa <tatsuhiro.t@gmail.com>
-source=("git+https://github.com/ngtcp2/nghttp3.git?signed#tag=v${pkgver}"
+source=("git+https://github.com/ngtcp2/nghttp3.git?signed#tag=v1.20.0"
         'git+https://github.com/ngtcp2/munit.git'
         'git+https://github.com/ngtcp2/sfparse.git')
-sha256sums=('5e0c2de58014f949291cf70cba926c6435658652d681eee085226274b26e5062'
+sha256sums=('6b30cc734bc126e4c778309059f6a8ba3e7dc12ec62b83ae85602e96c499a7f3'
             'SKIP'
             'SKIP')
 
