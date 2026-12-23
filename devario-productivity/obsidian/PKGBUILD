@@ -4,7 +4,7 @@
 # Contributor: Xuanwo <xuanwo@archlinuxcn.org>
 
 pkgname=obsidian
-pkgver=1.15.1
+pkgver=1.16.2
 pkgrel=1
 pkgdesc="A powerful knowledge base that works on top of a local folder of plain text Markdown files"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ sha256sums=('d12ea32dba35955f5468c6faaacbb74904eb1529d853b3297c96af692d3f3c4e'
             '55a5d7fa8a1cbbc2c857836cb1504a64235eef071302e203f193c267ce4d997d'
             'f016fa35f25b7220690f8030bec1514b662bbcb231d3507ec3751d2ade42ba7e'
             'd9fdc14f9c2fb95bb38310281268fdad413c1b49fa93213df3184f9b0ca1175c')
-sha256sums_x86_64=('09074f0635ecf366307d808d0fec06c01a87a0bcc66da6d34126ceece0eb8519')
-sha256sums_aarch64=('acc219e57e2630c4936e7655126572b62167ea02c2e66f8c25c948ad072b4e70')
+sha256sums_x86_64=('22c9fb2747ce7c960e030087cc3d6fc2a1e4402a09fdb82ec131485a348527bd')
+sha256sums_aarch64=('d70c630c179119f6f8916e6bdd3ea419cadf2d910fe1d4f0626be74d32bae0b8')
 
 package() {
     local _arch=''
