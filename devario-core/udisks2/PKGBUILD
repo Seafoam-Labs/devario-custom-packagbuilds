@@ -8,8 +8,8 @@ pkgname=(
   udisks2-lvm2
   udisks2-docs
 )
-pkgver=2.11.2
-pkgrel=3
+pkgver=2.12.1
+pkgrel=1
 pkgdesc="Daemon, tools and libraries to access and manipulate disks, storage devices and technologies"
 arch=(x86_64)
 url="https://www.freedesktop.org/wiki/Software/udisks/"
@@ -44,8 +44,8 @@ makedepends=(
   util-linux-libs
 )
 source=($pkgbase::git+https://github.com/storaged-project/udisks#tag=udisks-$pkgver)
-sha512sums=('862aa3b2365c9772126da84ffa4680d8ceac4b536850629078941b38093c0f7f5b77d8215441745b8e85de5fad239656a90702cab9287e8dd2a06a171ddb540c')
-b2sums=('09b5d0ee35fbc2ee62cfbffb3f0fea91866208f6638654144a3e75e90ca4d470fbca455e78e82609950bfae07847ee2db4c39cb08a79ee67fab4392eb004b4ee')
+sha512sums=('3b6c960d91cb4096cfd1a370102d8f90baafd5ec612d7da96e341d9d3ec10ae7f46fb0c00e05c5b22c10d7453ccd222cc64ad31fe83782c717462ff7a4958d8c')
+b2sums=('2d4a8d24a4c102731458ea2cebfbba70413c423988744bad68508ecbce971d8c78b4abaacfbce003333295e84a114c6efd0f2287574e252607479b6567dd428a')
 
 _pick() {
   local p="$1" f d; shift
