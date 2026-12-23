@@ -1,5 +1,5 @@
 pkgname=strace
-pkgver=7.3
+pkgver=7.4
 pkgrel=1
 pkgdesc='Trace system calls and signals'
 arch=('x86_64')
@@ -7,7 +7,7 @@ url='https://strace.io/'
 license=('LGPL-2.1-or-later')
 depends=('glibc' 'libunwind')
 source=("https://strace.io/files/${pkgver}/${pkgname}-${pkgver}.tar.xz")
-sha256sums=('529634c40910895a9a1f3c5c1e65da2ca9ed72fb158dfc4bcc89efdf05e39b72')
+sha256sums=('0f25f761009ddf1da342570ee30ebcda48306a30a88c3689aa99f7ee8f4ec2b4')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
