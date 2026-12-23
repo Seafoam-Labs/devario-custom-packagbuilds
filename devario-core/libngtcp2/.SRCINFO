@@ -1,7 +1,7 @@
 pkgbase = libngtcp2
 	pkgdesc = Implementation of IETF QUIC protocol
-	pkgver = 1.26.0
-	pkgrel = 3
+	pkgver = 1.27.0
+	pkgrel = 1
 	url = https://github.com/ngtcp2/ngtcp2
 	arch = x86_64
 	license = MIT
@@ -17,14 +17,14 @@ pkgbase = libngtcp2
 	provides = libngtcp2_crypto_gnutls.so=8-64
 	provides = libngtcp2_crypto_ossl.so
 	provides = libngtcp2_crypto_ossl.so=0-64
-	source = git+https://github.com/ngtcp2/ngtcp2.git?signed#tag=v1.26.0
+	source = git+https://github.com/ngtcp2/ngtcp2.git?signed#tag=v1.27.0
 	source = git+https://github.com/ngtcp2/munit.git
 	source = git+https://github.com/ngtcp2/urlparse.git
 	validpgpkeys = F4F3B91474D1EB29889BD0EF7E8403D5D673C366
-	sha256sums = 3d832aaffcce0d8204b811c2ae8be4d3428b75136f04a61ac92d5f874d4b3747
+	sha256sums = aba06f1c45521105adb9f89d9af3a456d9a133bf53dd7a884dc7f418ec33b3fb
 	sha256sums = SKIP
 	sha256sums = SKIP
-	b2sums = 8e3a12f1f8cb2d7f29dfd443b007f353c41038e0d527c95f9d5c1d07ef793321a2da0ffd003d94c6369fc69e40910e024cc757b11bd9101ec77d6f062b2ff634
+	b2sums = 523201846722ac082da0ddeeba1433da536be0e7e5cc3624ccafd38a3a9cfd73aed210b43ccc32192165ac5e36e1889a393fe5965c7a4edaf1dd8a32d3d888a9
 	b2sums = SKIP
 	b2sums = SKIP
 
