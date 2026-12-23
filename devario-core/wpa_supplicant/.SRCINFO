@@ -1,7 +1,7 @@
 pkgbase = wpa_supplicant
 	pkgdesc = A utility providing key negotiation for WPA wireless networks
-	pkgver = 2.12
-	pkgrel = 2
+	pkgver = 2.12.2
+	pkgrel = 1
 	epoch = 2
 	url = https://w1.fi/wpa_supplicant/
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = wpa_supplicant
 	depends = openssl
 	depends = pcsclite
 	depends = readline
-	source = git+https://git.w1.fi/hostap.git?signed#tag=hostap_2_12
+	source = git+https://git.w1.fi/hostap.git?signed#tag=hostap_2_12_2
 	source = wpa_supplicant_config
 	source = 0001-Enable-TLSv1.0-by-default.patch
 	source = 0002-Disable-Werror-for-eapol_test.patch
@@ -27,7 +27,7 @@ pkgbase = wpa_supplicant
 	source = 0007-nl80211-add-extra-ies-only-if-allowed-by-driver.patch
 	source = 0008-Revert-Mark-authorization-completed-on-driver-indica.patch
 	validpgpkeys = EC4AA0A991A5F2464582D52D2B6EF432EFC895FA
-	b2sums = 632b255467f1c7b52fccaf217ff471a89a59943b74bef3536f7b5eb6146527dc9e86c67e8c40162a3809f14a97dc94c3a339bc77d356c9ef16cfcf41fcd00208
+	b2sums = SKIP
 	b2sums = 5ae5c1ece9a4b81db5048c84ecff7427bc474a6db0a4a1c8cf43a0e89e15932df8494dbea39b571026f77daca98cc71418440f17d1885b87eb8d5266d8c4dc7b
 	b2sums = ec738735c4e820f87082b8bd86f07c458cf9c8137734f65b01cbc88ead66c90d7c362a88465cedaff1eacad3e6d43bc97d846e3d7c22132038b026c28c70a63a
 	b2sums = df0cebf38b8c9c03055db2d5a60d21b64b277165d7238173ef21e7bdbffca883795b9fa517bdfd4ab1eb9d288d1237f339d9e6bdb92d679e662eefe98843e42c
