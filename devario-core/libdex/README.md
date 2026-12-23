@@ -1,8 +1,8 @@
 # Libdex for Devario
 
-Builds `libdex` and `libdex-docs` 1.2.0-1 for x86_64, adapted from
+Builds `libdex` and `libdex-docs` 1.2.1-1 for x86_64, adapted from
 [Arch packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/libdex/-/blob/main/PKGBUILD).
-The source is the [GNOME 1.2.0 release archive](https://download.gnome.org/sources/libdex/1.2/),
+The source is the [GNOME 1.2.1 release archive](https://download.gnome.org/sources/libdex/1.2/),
 verified against its published SHA-256 checksum.
 
 The runtime package includes headers, pkg-config metadata, GIR/typelib
@@ -31,7 +31,7 @@ Source checksum, Bash syntax, makepkg/Shelly metadata generation, and Shelly
 review passed with no findings. A native build including documentation,
 all 20 upstream tests, and staged installation of both packages passed.
 The library SONAME, headers, bindings, code generator extension, and
-`libdex-1.pc` version 1.2.0 were verified. Runtime and documentation packages
+`libdex-1.pc` version 1.2.1 were verified. Runtime and documentation packages
 have no overlapping files.
 
 Missing development/documentation tools were extracted into `/tmp`; no host

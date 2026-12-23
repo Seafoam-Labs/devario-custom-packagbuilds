@@ -1,6 +1,6 @@
 pkgbase = libdex
 	pkgdesc = A library supporting deferred execution
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/libdex
 	arch = x86_64
@@ -22,8 +22,8 @@ pkgbase = libdex
 	depends = libsysprof-capture
 	depends = python
 	depends = python-gobject
-	source = https://download.gnome.org/sources/libdex/1.2/libdex-1.2.0.tar.xz
-	sha256sums = 69f5b244c21f6402831c3ab8af85a01772f72fb118677388436f12f32bfb06d9
+	source = https://download.gnome.org/sources/libdex/1.2/libdex-1.2.1.tar.xz
+	sha256sums = 04097471d43fa726de39174f550a4a05470c5b063403a84a6fb43238986cba6f
 
 pkgname = libdex
 	provides = libdex-1.so=1-64
