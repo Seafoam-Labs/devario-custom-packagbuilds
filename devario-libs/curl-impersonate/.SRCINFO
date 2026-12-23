@@ -1,6 +1,6 @@
 pkgbase = curl-impersonate
 	pkgdesc = A build of curl that impersonates four major browsers: Chrome, Edge, Safari & Firefox
-	pkgver = 2.4.2
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://github.com/lexiforest/curl-impersonate
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = curl-impersonate
 	noextract = zlib-1.4.tar.gz
 	noextract = zstd-1.6.0.tar.gz
 	noextract = libidn2-2.3.7.tar.gz
-	source = curl-impersonate::git+https://github.com/lexiforest/curl-impersonate#tag=v2.4.2
+	source = curl-impersonate::git+https://github.com/lexiforest/curl-impersonate#tag=v2.5.0
 	source = brotli-1.2.1.tar.gz::https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz
 	source = boringssl-156c7b75ae9b8c3b3f847acf264f17594c3859fb.zip::https://github.com/google/boringssl/archive/156c7b75ae9b8c3b3f847acf264f17594c3859fb.zip
 	source = nghttp2-1.63.0.tar.bz2::https://github.com/nghttp2/nghttp2/releases/download/v1.63.0/nghttp2-1.63.0.tar.bz2
@@ -38,7 +38,7 @@ pkgbase = curl-impersonate
 	source = libidn2-2.3.7.tar.gz::https://ftp.gnu.org/gnu/libidn/libidn2-2.3.7.tar.gz
 	source = c-ares-1.34.9.tar.gz::https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz
 	source = no-download.patch
-	sha512sums = e2c9c3c19e954e561f42aa873818c1fd799f270d5a33e3a2034c53610fdb10d26ea723991db1b78a56a88c478d86daab3bcd2528010511a86c8209dfea9e4b06
+	sha512sums = b95392c2d3ea651a0f88d1d0cce5d922c2636378dab1d9e3d2b85f6d03ca3264b0ff5b3ab594b30a5fe074ff0400904d009a202c96f0065064b3880b3d14db3f
 	sha512sums = 460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69
 	sha512sums = 1bd18f7344d6b30ff58f7e4319d7932ba915f235ee7552a997fc59977a863fc66ab3bbcc5020584cf0ef0b17af0bc2bcc87e083c7cd71993c9fc78e5af469767
 	sha512sums = a328b4642c6ca4395adfcaaf4e6eb6dbd39fa7bd86f872a76260af59a5a830e0ff5ad015865d6bc00e0baa8e4d0d9a67b4b97e9d78e5e05d1c53522364e5e235
@@ -50,7 +50,7 @@ pkgbase = curl-impersonate
 	sha512sums = eab5702bc0baed45492f8dde43a4d2ea3560ad80645e5f9e0cfa8d3b57bccd7fd782d04638e000ba07924a5d9f85e760095b55189188c4017b94705bef9b4a66
 	sha512sums = f4be5818d14cec48e96cc66d3f7dea3de60e3ae3d990972cf2e055140ad995a3bbf38f2a6ffd5c671f04b5f105f28ef022af721477a2d126be0803355c7c297a
 	sha512sums = 216fc3b01d56bfa38009b16dd4376954e932c5aa1bde4f57de59db313be86b28012135ed4e574ef4219d3ce4ff55ddf1a8f228c02e46e22f74abeac93d698a39
-	b2sums = e82819677577e6b99628536f579d23dd93fbc2d47a778403a34ef2a3cb2b9a19c6f3ef1b379bcec9cd3731da9cb4dcda414b32e1bd0d048ea3b11b63ba4bf11e
+	b2sums = a793834291544e003bb91ab9f00b49c46ae05af7a510eb2e5505583ee8647eaf118f846c5ab3f61bba84ab4e6e874f2a8a1610e25c9db194365306f849b419b9
 	b2sums = e8fc427aabd83fd688eef6484b4a551f9590ba07293ff328c5b86a9fadd4b354773f3e2cd684ebd80fca1ff4e6cc3cf165eb5e33204d637798a618f1261bc897
 	b2sums = 65a466046a3e24e36d810afc18c700e6e41bbf1f683be858cf973e85a48126ec1562cfd9f7f91dba50f4c78591bdfc0af823587c30d75bc79d9bd2991a3d2999
 	b2sums = 8caab3602d79abe03f0b266feba07edbdcc95288824d41b39c672a74a9ef9c97e9421138eba4fc04c87aaaa0f26a7ce3779831825629f421f293481fa9f315e3
