@@ -19,6 +19,11 @@ _dirname="rocm-libraries-rocm-$pkgver/projects/$pkgname"
 options=(!lto !buildflags !strip)
 
 build() {
+  # amdclang++ lives in /opt/rocm/bin, which rocm-core only puts on PATH through
+  # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d, so
+  # CMake cannot resolve the bare compiler name below.
+  export PATH="/opt/rocm/bin:$PATH"
+
   # hip::device links with --hip-link, which makes the clang driver append
   # -lamdhip64 itself. The driver has to infer the ROCm installation to emit
   # the matching -L, and it cannot here: amdclang++ really lives in
@@ -47,6 +52,11 @@ build() {
 }
 
 package() {
+  # The CMake cache holds CMAKE_CXX_COMPILER as the bare name "amdclang++", and
+  # each PKGBUILD function runs in its own shell under Shelly, so a regeneration
+  # during install would fail to find it again.
+  export PATH="/opt/rocm/bin:$PATH"
+
   DESTDIR="$pkgdir" cmake --install build
   install -Dm644 "$_dirname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

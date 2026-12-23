@@ -36,8 +36,14 @@ build() {
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   CXXFLAGS+=" -fcf-protection=none"
-  export CC=/opt/rocm/llvm/bin/amdclang
-  export CXX=/opt/rocm/llvm/bin/amdclang++
+  # rocm-llvm installs the compiler under /opt/rocm/lib/llvm and links its
+  # drivers into /opt/rocm/bin; the upstream /opt/rocm/llvm path does not exist.
+  export PATH="/opt/rocm/bin:$PATH"
+  export CC=/opt/rocm/bin/amdclang
+  export CXX=/opt/rocm/bin/amdclang++
+  # The clang driver infers the ROCm root from its invocation path, which misses
+  # /opt/rocm/lib when reached through the /opt/rocm/bin symlinks.
+  export ROCM_PATH=/opt/rocm
   local cmake_args=(
     -Wno-dev
     -S "$_dirname"

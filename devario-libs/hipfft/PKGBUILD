@@ -26,6 +26,13 @@ sha256sums=('cf2cf7b650895a3abf2a84ca478006d8b4852f53d630d7db89fd1a0a948dba4d')
 options=(!lto)
 
 build() {
+  # amdclang++ lives in /opt/rocm/bin, which rocm-core only puts on PATH through
+  # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d, so
+  # CMake cannot resolve the bare compiler name below; ROCM_PATH lets the clang
+  # driver find the HIP runtime under /opt/rocm.
+  export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
+
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   local cmake_args=(
@@ -37,11 +44,16 @@ build() {
     -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none"
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
   )
-  ROCM_PATH=/opt/rocm cmake "${cmake_args[@]}"
+  cmake "${cmake_args[@]}"
   cmake --build build
 }
 
 package() {
+  # The CMake cache holds CMAKE_CXX_COMPILER as the bare name "amdclang++", and
+  # each PKGBUILD function runs in its own shell under Shelly, so a regeneration
+  # during install would fail to find it again.
+  export PATH="/opt/rocm/bin:$PATH"
+
   DESTDIR="$pkgdir" cmake --install build
 
   install -Dm644 "$srcdir/$pkgname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

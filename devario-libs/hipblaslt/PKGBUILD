@@ -68,7 +68,12 @@ prepare() {
 }
 
 build() {
+  # amdclang lives in /opt/rocm/bin, which rocm-core only puts on PATH through
+  # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d.
   export PATH="/opt/rocm/bin:$PATH"
+  # hip::device adds --hip-link, whose driver lookup needs the explicit ROCm
+  # root when the compiler is reached through /opt/rocm/bin.
+  export ROCM_PATH=/opt/rocm
 
   local cmake_args=(
     -Wno-dev
@@ -91,6 +96,11 @@ build() {
 }
 
 package() {
+  # The CMake cache holds the compiler names as bare "amdclang"/"amdclang++",
+  # and each PKGBUILD function runs in its own shell under Shelly, so a
+  # regeneration during install would fail to find them again.
+  export PATH="/opt/rocm/bin:$PATH"
+
   DESTDIR="$pkgdir" cmake --install build
 
   install -Dm644 "$_dirname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
