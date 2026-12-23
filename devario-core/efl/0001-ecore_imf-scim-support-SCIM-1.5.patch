@@ -1,0 +1,50 @@
+Subject: [PATCH] ecore_imf: scim: support SCIM 1.5
+
+SCIM 1.5's headers use C++17 in the signal templates, and
+PanelClient::open_connection() no longer takes a display name because
+SCIM reads the display from the environment itself. Build the module as
+C++17 and pick the matching call shape from the scim pkg-config version.
+
+--- a/src/modules/ecore_imf/scim/meson.build
++++ b/src/modules/ecore_imf/scim/meson.build
+@@ -9,6 +9,11 @@
+   scim_dep = dependency('scim-1.0')
+ endif
+ 
++scim_cpp_args = []
++if scim_dep.version().version_compare('>= 1.5.0')
++  scim_cpp_args += ['-DSCIM_OPEN_CONNECTION_WITHOUT_DISPLAY']
++endif
++
+ mod_deps = [ecore, ecore_imf, ecore_x, ecore_x_ext_deps, ecore_evas, scim_dep, dependency('glib-2.0')]
+ 
+ shared_module(mod_name,
+@@ -16,5 +21,7 @@
+     dependencies: mod_deps,
+     install: true,
+     install_dir : mod_install_dir,
+-    name_suffix : sys_mod_extension
++    name_suffix : sys_mod_extension,
++    cpp_args : scim_cpp_args,
++    override_options : ['cpp_std=c++17']
+ )
+--- a/src/modules/ecore_imf/scim/scim_imcontext.cpp
++++ b/src/modules/ecore_imf/scim/scim_imcontext.cpp
+@@ -1695,6 +1695,9 @@
+ {
+    SCIM_DEBUG_FRONTEND(1) << __func__ << "...\n";
+ 
++#ifdef SCIM_OPEN_CONNECTION_WITHOUT_DISPLAY
++   if (_panel_client.open_connection(_config->get_name()) >= 0)
++#else
+    String display_name;
+      {
+         const char *p = getenv("DISPLAY");
+@@ -1702,6 +1705,7 @@
+      }
+ 
+    if (_panel_client.open_connection(_config->get_name(), display_name) >= 0)
++#endif
+      {
+         int fd = _panel_client.get_connection_number();
+ 

@@ -1,7 +1,7 @@
 pkgbase = efl
 	pkgdesc = Enlightenment Foundation Libraries
 	pkgver = 1.29.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.enlightenment.org
 	arch = x86_64
 	license = BSD
@@ -81,7 +81,9 @@ pkgbase = efl
 	optdepends = scim: IM module for SCIM
 	options = !emptydirs
 	source = https://download.enlightenment.org/rel/libs/efl/efl-1.29.0.tar.xz
+	source = 0001-ecore_imf-scim-support-SCIM-1.5.patch
 	sha256sums = 248bc76141f2b8b006ccba9e0bb2cb46cbcb1be4181a1cf2728187f778853654
+	sha256sums = 1f69c1eb5b620688573bdc80fdcfae73c06a75639b6f4b46cf57263d46e564d0
 
 pkgname = efl
 	replaces = elementary
