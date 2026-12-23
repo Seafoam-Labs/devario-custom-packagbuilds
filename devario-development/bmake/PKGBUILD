@@ -6,7 +6,7 @@
 # Contributor: Imanol Celaya <ilcra1989@gmail.com>
 
 pkgname=bmake
-pkgver=20260912
+pkgver=20261212
 pkgrel=1
 pkgdesc='Portable version of the NetBSD make build tool'
 arch=(x86_64)
@@ -19,7 +19,7 @@ optdepends=('python: for meta2deps.py script')
 # archive and .asc with a correct chain, so it is the fetched source here.
 source=("https://ftp.netbsd.org/pub/NetBSD/misc/sjg/bmake-$pkgver.tar.gz"{,.asc})
 #source=("https://www.crufty.net/ftp/pub/sjg/bmake-$pkgver.tar.gz"{,.asc})
-sha256sums=('b6bd32964cbe451be2838822c9d200b7c7e76a2a5947c03feb71dc6bd72988bd'
+sha256sums=('7f4e0b4dc948ab9bfa8d77f773faa589b1a3f61223c394a1b5e97003efd66556'
             'SKIP')
 validpgpkeys=(7E228507C26D8DC164F531BFBA54C8AF755A2A99)
 

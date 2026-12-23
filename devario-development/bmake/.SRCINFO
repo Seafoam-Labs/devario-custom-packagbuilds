@@ -1,16 +1,16 @@
 pkgbase = bmake
 	pkgdesc = Portable version of the NetBSD make build tool
-	pkgver = 20260912
+	pkgver = 20261212
 	pkgrel = 1
 	url = https://www.crufty.net/help/sjg/bmake.html
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = bc
 	optdepends = python: for meta2deps.py script
-	source = https://ftp.netbsd.org/pub/NetBSD/misc/sjg/bmake-20260912.tar.gz
-	source = https://ftp.netbsd.org/pub/NetBSD/misc/sjg/bmake-20260912.tar.gz.asc
+	source = https://ftp.netbsd.org/pub/NetBSD/misc/sjg/bmake-20261212.tar.gz
+	source = https://ftp.netbsd.org/pub/NetBSD/misc/sjg/bmake-20261212.tar.gz.asc
 	validpgpkeys = 7E228507C26D8DC164F531BFBA54C8AF755A2A99
-	sha256sums = b6bd32964cbe451be2838822c9d200b7c7e76a2a5947c03feb71dc6bd72988bd
+	sha256sums = 7f4e0b4dc948ab9bfa8d77f773faa589b1a3f61223c394a1b5e97003efd66556
 	sha256sums = SKIP
 
 pkgname = bmake
