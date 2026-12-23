@@ -1,6 +1,6 @@
 pkgbase = ladybird
 	pkgdesc = Independent web browser with its own rendering engine
-	pkgver = 2026.51.2
+	pkgver = 2026.52.0
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/LadybirdBrowser/ladybird
@@ -47,13 +47,13 @@ pkgbase = ladybird
 	options = !debug
 	options = !staticlibs
 	options = !emptydirs
-	source = ladybird-2026.51.2.tar.gz::https://github.com/LadybirdBrowser/ladybird/archive/refs/tags/2026.51.2.tar.gz
+	source = ladybird-2026.52.0.tar.gz::https://github.com/LadybirdBrowser/ladybird/archive/refs/tags/2026.52.0.tar.gz
 	source = git+https://github.com/microsoft/vcpkg.git#commit=50148a28eff131ab790ec49383ac5d27ebb2ea59
 	source = hb-fc-whole-archive.patch
 	source = gcc-build.patch
 	source = respect-packager-flags.patch
 	source = static-build-rust-tests.patch
-	sha256sums = 6b22986dbe69848ea83197ceb19d389d840c10d92f4c02bbd20ae87658b7a61d
+	sha256sums = acc29fe79d86ec21d0ad8276922c2c4b9f31f68ed26ac54404d488653ac87be8
 	sha256sums = bb2e4d149c88c9d046050a663f755f090103d3b16e57844c1546f6d4feac4bbb
 	sha256sums = e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268
 	sha256sums = 4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d

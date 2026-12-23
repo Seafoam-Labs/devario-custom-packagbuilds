@@ -4,7 +4,7 @@
 # Contributor: Brian <brain@derelict.garden>
 
 pkgname=ladybird
-pkgver=2026.51.2
+pkgver=2026.52.0
 pkgrel=1
 epoch=1
 pkgdesc='Independent web browser with its own rendering engine'
@@ -28,7 +28,8 @@ optdepends=(
 )
 options=('!lto' '!debug' '!staticlibs' '!emptydirs')
 
-_commit='6ba5e96cb7fbc75ae4035f74a63fa1b402059fb9' # commit of the signed release tag
+# Release metadata only (written to REVISION); the source below is the tag itself.
+_commit='839165a3e293f736395ac4268ce3c5ea1f489e99' # commit of the signed release tag
 _vcpkg_url='https://github.com/microsoft/vcpkg.git'
 # Pinned to the release's vcpkg.json:builtin-baseline, and prepare() checks that
 # it still is. A stale pin leaves the ports tree and the version database
@@ -46,7 +47,7 @@ source=(
 # `git archive --format=tar <commit>` with no prefix. It has to move whenever
 # _vcpkg_commit does; the baseline check in prepare() cannot see this one, and a stale
 # value stops the build as SourceChecksumMismatch without naming the source.
-sha256sums=('6b22986dbe69848ea83197ceb19d389d840c10d92f4c02bbd20ae87658b7a61d'
+sha256sums=('acc29fe79d86ec21d0ad8276922c2c4b9f31f68ed26ac54404d488653ac87be8'
             'bb2e4d149c88c9d046050a663f755f090103d3b16e57844c1546f6d4feac4bbb'
             'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
             '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
