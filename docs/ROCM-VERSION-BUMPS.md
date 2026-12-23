@@ -193,7 +193,9 @@ The tree's policy is therefore a few generic targets:
 
 - A recipe that does not support both may use one generic target (`rocsolver` and
   `composable-kernel` use `gfx11-generic`), or, where generic targets are not
-  accepted, the smallest concrete RDNA3/RDNA4 set (`hipblaslt`).
+  accepted, the smallest concrete RDNA3/RDNA4 set
+  (`gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201`, used by `hipblaslt`,
+  `rocblas`, `rocfft` and `hiprt`).
 
 - Audit every recipe that compiles device code:
 

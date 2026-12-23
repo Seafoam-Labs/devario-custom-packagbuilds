@@ -27,7 +27,10 @@ build() {
     -G Ninja
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_CXX_COMPILER=amdclang++
-    -D GPU_TARGETS="$(rocm-supported-gfx)"
+    # rocFFT's AOT helper compiles kernels through hipRTC, which cannot resolve
+    # device libraries for generic target IDs. Use the same concrete
+    # RDNA3/RDNA4 set as hipblaslt; runtime RTC compiles for gcnArchName.
+    -D GPU_TARGETS="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201"
     -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none"
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D SQLITE_USE_SYSTEM_PACKAGE=ON

@@ -50,7 +50,7 @@ build() {
     -D SUPPORT_OMP=ON
     -D SUPPORT_MPI=ON
     -D BUILD_SHARED_LIBS=ON
-    -D GPU_TARGETS=$(rocm-supported-gfx -e gfx950)
+    -D GPU_TARGETS="gfx11-generic;gfx12-generic"
   )
   cmake "${cmake_args[@]}"
   cmake --build build

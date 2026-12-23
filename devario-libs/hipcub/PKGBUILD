@@ -28,7 +28,7 @@ build() {
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D CMAKE_TOOLCHAIN_FILE="$srcdir/$pkgname/toolchain-linux.cmake"
-    -D GPU_TARGETS=$(rocm-supported-gfx)
+    -D GPU_TARGETS="gfx11-generic;gfx12-generic"
   )
   cmake "${cmake_args[@]}"
   cmake --build build

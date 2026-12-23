@@ -1,8 +1,9 @@
 # Maintainer: Torsten Keßler <tpkessler@archlinux.org>
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 #
-# Local adaptation of Arch's hiprt 3.1.0.cb09c56-3 (local revision 3.2).
-# Retains the user's HIP header include and precompile ordering fixes.
+# Local adaptation of Arch's hiprt 3.1.0.cb09c56-3 (local revision 3.3).
+# Retains the user's HIP header include and precompile ordering fixes, and
+# narrows the precompiled kernels to the RDNA3/RDNA4 target set.
 # Invoke the upstream bake script through Bash and check its exit status.
 # This also works when isolated source extraction drops its executable bit.
 
@@ -13,7 +14,7 @@ pkgver=3.1.0.cb09c56
 # For zero padding, see
 # https://github.com/GPUOpen-LibrariesAndSDKs/HIPRT/blob/8602b8c475255fb922c2792654aae0a6bcdeb0af/CMakeLists.txt#L265-L266
 _libver=$(awk -F "." '{printf "%05d\n", $1 * 1000 + $2}' <<< $pkgver)
-pkgrel=3.2
+pkgrel=3.3
 pkgdesc="Ray Tracing Library for HIP"
 arch=('x86_64')
 url="https://gpuopen.com/hiprt/"
@@ -27,6 +28,9 @@ prepare() {
 	cd "$pkgname-$pkgver"
 	mkdir -p hiprt/cache contrib/Orochi/ParallelPrimitives/cache
 
+	# HIPRT's precompile scripts default to a 27-architecture list. Its kernels
+	# select RTIP by concrete __gfx macros, so generic targets would disable
+	# ray tracing. Limit the build to the RDNA3/RDNA4 set used by hipblaslt.
 	# Avoid relying on executable permissions or a missing upstream shebang.
 	# Generate headers in the source tree, which is already on the include path.
 	python - <<'PYTHON'
@@ -50,6 +54,14 @@ new = """\t\texecute_process(
 if text.count(old) != 1:
     raise SystemExit("HIPRT bake command changed upstream; review this local patch")
 path.write_text(text.replace(old, new))
+
+arch_path = Path("scripts/bitcodes/common_tools.py")
+arch_text = arch_path.read_text()
+arch_old = "def getAMDGPUArchs(hip_sdk_version_num):\n"
+arch_new = arch_old + "    return ['gfx1100', 'gfx1101', 'gfx1102', 'gfx1151', 'gfx1200', 'gfx1201']\n"
+if arch_text.count(arch_old) != 1:
+    raise SystemExit("HIPRT target selection changed upstream; review this local patch")
+arch_path.write_text(arch_text.replace(arch_old, arch_new, 1))
 PYTHON
 }
 

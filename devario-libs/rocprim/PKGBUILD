@@ -4,7 +4,7 @@
 
 pkgname=rocprim
 pkgver=10.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Header-only library providing HIP parallel primitives'
 arch=('any')
 url='https://rocm.docs.amd.com/projects/rocPRIM/en/latest/index.html'
@@ -33,7 +33,7 @@ build() {
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_TOOLCHAIN_FILE="$srcdir/$pkgname"/toolchain-linux.cmake
-    -D AMDGPU_TARGETS=$(rocm-supported-gfx)
+    -D AMDGPU_TARGETS="gfx11-generic;gfx12-generic"
   )
   cmake "${cmake_args[@]}"
   cmake --build build

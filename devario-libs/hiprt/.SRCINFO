@@ -1,7 +1,7 @@
 pkgbase = hiprt
 	pkgdesc = Ray Tracing Library for HIP
 	pkgver = 3.1.0.cb09c56
-	pkgrel = 3.2
+	pkgrel = 3.3
 	url = https://gpuopen.com/hiprt/
 	arch = x86_64
 	license = MIT
