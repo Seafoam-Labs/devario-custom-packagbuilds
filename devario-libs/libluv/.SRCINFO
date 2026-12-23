@@ -1,6 +1,6 @@
 pkgbase = libluv
 	pkgdesc = Bare libuv bindings for lua
-	pkgver = 1.52.1
+	pkgver = 1.53.0
 	pkgrel = 1
 	url = https://github.com/luvit/luv
 	arch = x86_64
@@ -16,8 +16,8 @@ pkgbase = libluv
 	makedepends = lua53
 	makedepends = lua54
 	depends = libuv
-	source = https://github.com/luvit/luv/releases/download/1.52.1-0/luv-1.52.1-0.tar.gz
-	sha256sums = 3e6eb820a3aee034f85f9cce9bd77b5d42f34d128a1ccec877adf28c913577c7
+	source = https://github.com/luvit/luv/releases/download/1.53.0-1/luv-1.53.0-1.tar.gz
+	sha256sums = 569b488d5d31609ea466a6c70e008a42661ec773ea1584d3d766d46280ab7cf4
 
 pkgname = libluv
 	depends = libuv
