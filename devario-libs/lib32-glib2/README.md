@@ -1,7 +1,7 @@
 # lib32-glib2 for Shelly
 
 Based on [Arch's lib32-glib2 recipe](https://gitlab.archlinux.org/archlinux/packaging/packages/lib32-glib2/-/blob/main/PKGBUILD),
-built at `2.91.0-1` to match the published `glib2` `2.91.0-1`. Deviations from Arch: there is
+built at `2.91.1-1` to match the published `glib2` `2.91.1-1`. Deviations from Arch: there is
 no `check()` function, so `checkdepends` and Arch's `lib32-dbus` makedepend are dropped; the
 two hooks install under `/usr/share/rlpm/hooks`; and Arch's `0003` timer-test patch is gone,
 because 2.91.0 marks that test `can_fail` on x86 itself
@@ -20,7 +20,7 @@ gnupg: pinentry · shared-mime-info: glib2
 ```
 
 `glib2` links libmount, and Shelly versions a declared bare `.so` **depend** against the staged
-library, so the published `glib2` 2.91.0-1 archive carries `libmount.so=1-64`. But
+library, so the published `glib2` archive carries `libmount.so=1-64`. But
 `util-linux-libs` 2.42.4-3 published only the bare provision, and Shelly keeps a declared bare
 **provision** as written. Nothing answered the pin, so glib2 could not enter a build root and
 every recipe reaching it — here `shared-mime-info`, `libsecret`, `pinentry` and `gnupg` through
@@ -35,7 +35,7 @@ these provisions.
 | --- | --- | --- | --- |
 | 1 | [devario-core/util-linux](../../devario-core/util-linux/PKGBUILD) | `util-linux-libs 2.42.4-4` | `libmount.so=1-64` |
 | 2 | [devario-libs/lib32-util-linux](../lib32-util-linux/PKGBUILD) | `lib32-util-linux 2.42.4-2` | `libmount.so=1-32` |
-| 3 | this recipe | `lib32-glib2 2.91.0-1` | — |
+| 3 | this recipe | `lib32-glib2 2.91.1-1` | — |
 
 Both new provisions match the strings Arch publishes for the same libraries. Stage 2 is needed
 because this recipe's own `depends+=(libffi.so libmount.so)` entries are versioned the same way
@@ -64,13 +64,13 @@ shelly build --isolated --no-check ./devario-libs/lib32-glib2/PKGBUILD
 - Replacing the published `lib32-glib2` record with what this recipe now publishes, a probe plan
   for `libmount.so=1-32` stays unsatisfied until stage 2's provision is present; with both stages
   a lib32 consumer (`lib32-json-glib`) resolves to 180 packages.
-- `git verify-tag 2.91.0` succeeds against a keyring built only from the shipped `keys/pgp`
+- `git verify-tag` succeeds against a keyring built only from the shipped `keys/pgp`
   exports: signature made by subkey `0E48FD29BACF7A8145D2C51A58647FAF55AC01EF` of primary
   `923B7025EE03C1C59F42684CF0942E894B2EAFA0`, which that file was refreshed to on 2026-12-02.
-- Both remaining patches apply cleanly to tag commit `2641aecc10f9686b0711465b1198e79d56317b18`,
-  whose `subprojects/gvdb` gitlink is the GVDB clone tip, so `prepare()` needs no extra fetch.
-  `shelly build --updpkgsums` writes `9464cc270ecf…` for the glib source, the same digest the
-  glib2 recipe records for that tag.
+- Both remaining patches must be re-checked against tag `2.91.1` (commit
+  `d4fbf728ceb9d938724377aa4ddd0fefb949ec83`), whose `subprojects/gvdb` gitlink must be present in
+  the GVDB clone so `prepare()` needs no extra fetch. `shelly build --updpkgsums` writes the
+  current digest for the glib source, the same digest the `glib2` recipe records for that tag.
 - Shelly review reports no findings, and `--makesrcinfo` regenerates each touched `.SRCINFO`
   unchanged. The stale `checkdepends` and `lib32-dbus` rows this folder's `.SRCINFO` still carried
   from before the `check()` removal are gone with it.
