@@ -1,7 +1,7 @@
 # Based on Arch Linux packaging by Laurent Carlier <lordheavym@gmail.com>.
 # Devario: OpenCL C++ headers for consumers including GGML's OpenVINO backend.
 pkgname=opencl-clhpp
-pkgver=2026.05.29
+pkgver=2026.12.21
 pkgrel=1
 pkgdesc='OpenCL C++ header files'
 arch=(any)
@@ -9,8 +9,8 @@ url='https://github.com/KhronosGroup/OpenCL-CLHPP'
 license=(Apache-2.0)
 depends=(opencl-headers)
 makedepends=(cmake ninja)
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/KhronosGroup/OpenCL-CLHPP/archive/v${pkgver}.tar.gz")
-sha256sums=('fafb4fd202d113992c009d46e6358e70076167e62a5baeb377fe813033a2655e')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/KhronosGroup/OpenCL-CLHPP/archive/refs/tags/v2026.12.21.tar.gz")
+sha256sums=('188f7dce0c5d1392252a50eb49ab878852a367029c0d78af4129c99584b19a5c')
 
 build() {
   # Header-only SDK; examples/tests require an OpenCL loader, and docs need Doxygen.
