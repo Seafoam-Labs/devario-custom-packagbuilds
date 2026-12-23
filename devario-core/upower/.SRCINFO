@@ -1,7 +1,7 @@
 pkgbase = upower
 	pkgdesc = D-Bus service for monitoring power devices, battery history and statistics
-	pkgver = 1.91.5
-	pkgrel = 7
+	pkgver = 1.91.6
+	pkgrel = 1
 	url = https://upower.freedesktop.org
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -30,7 +30,7 @@ pkgbase = upower
 	optdepends = usbmuxd: read charge status of iOS devices
 	provides = libupower-glib.so
 	backup = etc/UPower/UPower.conf
-	source = upower-1.91.5.tar.gz::https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.5/upower-v1.91.5.tar.gz
-	sha256sums = d900f175e39fbc0dfd8632f7c70606e10f79903ee4171d199aa777dfa3a396e2
+	source = upower-1.91.6.tar.gz::https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.6/upower-v1.91.6.tar.gz
+	sha256sums = dc86cc0ce71cc76f8b9bdab1dbdab4c2d3ca467444d483f4135fe4e7ee9e7dec
 
 pkgname = upower
