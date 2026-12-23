@@ -1,16 +1,16 @@
 # Maintainer: Konstantin Gizdov <arch at kge dot pw>
 _pkgname='csexp'
 pkgname="ocaml-${_pkgname}"
-pkgver=1.5.2
-pkgrel=10
+pkgver=1.6.0
+pkgrel=1
 pkgdesc="OCaml canonical S-expressions"
 arch=(x86_64)
 url="https://github.com/ocaml-dune/csexp"
 license=('MIT')
 makedepends=(dune)
 depends=(glibc ocaml ocaml-findlib ocaml-result)
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}/${pkgname}-${pkgver}.tar.gz")
-b2sums=('67d5c037e015af91b17af30147e0e4f246ee7e03e724d4c93bc22109cceec82d03ec954c8dfb2b7ca472a4cd69f69209aa719bb0f27176942965fd2bd15fe3f9')
+source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+b2sums=('8e99668260cfca14199a8313ec43b76404a12ff2480711ec0a3155803b76b8999fdd3de645cbfb4c7480809ddf943b48a64337067221d01fd11fc13baed1abc1')
 
 build() {
     cd "${srcdir}/${_pkgname}-${pkgver}"
