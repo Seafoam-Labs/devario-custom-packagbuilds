@@ -1,6 +1,6 @@
 pkgbase = fast_float
 	pkgdesc = Fast and exact implementation of the C++ from_chars functions for float and double types
-	pkgver = 9.0.1
+	pkgver = 9.0.2
 	pkgrel = 1
 	url = https://github.com/fastfloat/fast_float
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = fast_float
 	makedepends = cmake
 	makedepends = doctest
 	makedepends = git
-	source = git+https://github.com/fastfloat/fast_float.git#tag=v9.0.1
-	b2sums = 0f5aba89ea01553f0aeaa4b335c4e37f4836c9d2433f3af6cd1f63bacafc496a4e88da1e67eb5e374eeb57e6875c90c89b5a3e91b498c01ed8d7254d421e65fa
+	source = git+https://github.com/fastfloat/fast_float.git#tag=v9.0.2
+	b2sums = 1437d6bec7776af83cea068ae4b75ea24cc4ca5f2812aba6edf144e93360eaa3a43c48cf27d92b94fd0ea4e0fea645f84853eca90cbe5baad9ecaaee1f3c70d3
 
 pkgname = fast_float
