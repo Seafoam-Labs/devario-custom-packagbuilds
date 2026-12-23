@@ -1,8 +1,8 @@
 # The release/CLI version and Terminal bundle build number are different.
 pkgname=strata-bin
-pkgver=0.2.40
+pkgver=0.2.41
 pkgrel=1
-_bundlever=0.1.92
+_bundlever=0.1.93
 pkgdesc='Strata Terminal for local LLM inference, with an easy NVIDIA setup helper'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -18,10 +18,10 @@ source=("$url/releases/download/v$pkgver/strata-control-$_bundlever-linux-x86_64
         'setup-strata'
         'README.md')
 noextract=("strata-control-$_bundlever-linux-x86_64.tar.gz")
-sha256sums=('bf4d707dd44727da0789d29b1146a1c6cbb96d2cb8ae969b940d916c6e0277c5'
+sha256sums=('eb37a1659b203476f105cb4e023d47969affa92e31d10fe1b9c85b37beecaf59'
             '949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0'
             '0267df7a12e2f36a0b6b95b71e50b69fdecb4234e03604a1553abf0ebe8e1a39'
-            'ba543de42993402c0c4f72753daab493dc6c9bd3bef50881effe2b27bcd13a59')
+            'cc4390f355dea76c2364f0712f0571d7042d65bcc33be3062fbb826dea6f7257')
 
 package() {
   install -dm755 "$pkgdir/opt/strata" "$pkgdir/usr/bin"
