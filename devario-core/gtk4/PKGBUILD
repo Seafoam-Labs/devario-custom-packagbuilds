@@ -11,8 +11,8 @@ pkgname=(
   gtk4-docs
   gtk-update-icon-cache
 )
-pkgver=4.24.1
-pkgrel=2
+pkgver=4.24.2
+pkgrel=1
 epoch=1
 pkgdesc="GObject-based multi-platform GUI toolkit"
 url="https://www.gtk.org/"
@@ -83,15 +83,15 @@ makedepends=(
   wayland-protocols
 )
 source=(
-  "git+https://gitlab.gnome.org/GNOME/gtk.git#tag=$pkgver"
+  "git+https://gitlab.gnome.org/GNOME/gtk.git#tag=4.24.2"
   gtk-update-icon-cache.{hook,script}
   gtk4-querymodules.{hook,script}
 )
-b2sums=('824667f399ee085521f149f5ed2bffeb52a72034dc59f25fc88beeefb567a37e70f30ec911e39a9b5b29ca8961795555c46d50a3b1d4e8dd5d9dd0b2e021ef5b'
-        '8808fb7a351cb5c3cc4eb245f01deef8189334bcdddb54a49c08bf9eec0f06ade5baee719e15e32b564ec69db9091c7e08c1a4dadef84f1c8a05b333d77f0e0d'
-        '6bcd839ef82296d864587e0cc7acc0145bdea8e5235af304747cf3c0e564c2757cc67c0373dc044bec83dccfc57dc899546c2fccea96cff2bba22f09978a3814'
-        'a8bb27ca556d2d07385e4f438f37731705543764c0b37c0f0dfbab5b9a01a99d83f0e55eebab25473c58222d2e464a4a28d3941a533a7c9b8a1012bfaaf00878'
-        '4b90eb8d582509b09aab401313d4399cc139ad21b5dd7d45d79860d0764c7494c60714e0794e09823e51d1894ac032a994f27d79d1499abf24ee6f59bdb0c243')
+b2sums=('68ce0b331bdd0e4b9508dac785322a7919683ddfa22741800e401f0f5cc24d1e7ef9e1beab6b01245bae6d3a86a1eed4d6ebd9b08848da392d38e711f742df3a'
+            '8808fb7a351cb5c3cc4eb245f01deef8189334bcdddb54a49c08bf9eec0f06ade5baee719e15e32b564ec69db9091c7e08c1a4dadef84f1c8a05b333d77f0e0d'
+            '6bcd839ef82296d864587e0cc7acc0145bdea8e5235af304747cf3c0e564c2757cc67c0373dc044bec83dccfc57dc899546c2fccea96cff2bba22f09978a3814'
+            'a8bb27ca556d2d07385e4f438f37731705543764c0b37c0f0dfbab5b9a01a99d83f0e55eebab25473c58222d2e464a4a28d3941a533a7c9b8a1012bfaaf00878'
+            '4b90eb8d582509b09aab401313d4399cc139ad21b5dd7d45d79860d0764c7494c60714e0794e09823e51d1894ac032a994f27d79d1499abf24ee6f59bdb0c243')
 
 prepare() {
   cd gtk
