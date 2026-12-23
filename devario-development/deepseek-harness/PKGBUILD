@@ -1,5 +1,5 @@
 pkgname=deepseek-harness
-pkgver=0.3.0rc.4
+pkgver=0.3.0rc.5
 pkgrel=1
 pkgdesc='DeepSeek Harness desktop AI agent with an integrated workspace and terminal'
 arch=('x86_64')
@@ -19,13 +19,13 @@ provides=("dsh=${pkgver}")
 conflicts=('dsh')
 # Keep the upstream Electron ABI and the sealed runtime's bytes intact.
 options=('!strip' '!debug')
-_upstreamver=0.3.0-rc.4
-_commit=22a53e17f6b4c38096bfa655da76c46f2f9887b3
+_upstreamver=0.3.0-rc.5
+_commit=42235f1263a2e7bd2e07617d27f498dcbb77a261
 _srcname="deepseek-harness-dsh-v${_upstreamver}"
-source=("${pkgname}-${_upstreamver}.tar.gz::https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v${_upstreamver}.tar.gz"
+source=("${pkgname}-${_upstreamver}.tar.gz::https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.3.0-rc.5.tar.gz"
         'tarball-build-commit.patch'
         'deepseek-harness.desktop')
-sha256sums=('b572e809f36f597a37d9a4fb6071e75f808b499607458b6e5708f4e910fdb35e'
+sha256sums=('e06766beb53aaeaaf2a699cc100d2f3c30036c0c3cb04d0aad1e3647e4bbb5e5'
             'e9173a12eac9b8d2e77bd9b99fbbe0fc5829a0fc7c38c655549c9806f257caf6'
             '42567b92d12db5d1356d6b1fe8d5346c6b4fdf23067d9eb8236a0acc8685861a')
 
