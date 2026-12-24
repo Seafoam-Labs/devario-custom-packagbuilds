@@ -1,7 +1,7 @@
 pkgbase = hidapi
 	pkgdesc = Simple library for communicating with USB and Bluetooth HID devices
-	pkgver = 0.15.0
-	pkgrel = 2
+	pkgver = 0.16.0
+	pkgrel = 1
 	url = https://github.com/libusb/hidapi
 	arch = x86_64
 	license = GPL3
@@ -15,7 +15,7 @@ pkgbase = hidapi
 	provides = libhidapi-hidraw.so=0-64
 	provides = libhidapi-libusb.so
 	provides = libhidapi-libusb.so=0-64
-	source = https://github.com/libusb/hidapi/archive/hidapi-0.15.0.tar.gz
-	sha512sums = a4ddd13a80a84956872fa52aa861b40e4959f301d8d91afe0feaf9dbd87394561e1fdd20cbf8cf47200845f80a8db8a934bc2e3025fe6f16435e37c17621e7b6
+	source = https://github.com/libusb/hidapi/archive/refs/tags/hidapi-0.16.0.tar.gz
+	sha512sums = 071d00eab861a18a05664e5a2e81beb332df06fb40feeba72b64e3f70c1e0772e2556f8ae5677e2340a5417fc6109ef450bcb67e74f5529d3984d4a7c10b433e
 
 pkgname = hidapi
