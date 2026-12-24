@@ -1,0 +1,17 @@
+pkgbase = iperf3
+	pkgdesc = TCP, UDP, and SCTP network bandwidth measurement tool
+	pkgver = 3.22.2
+	pkgrel = 1
+	url = https://github.com/esnet/iperf
+	arch = x86_64
+	license = BSD-3-Clause
+	depends = glibc
+	depends = openssl
+	depends = lksctp-tools
+	provides = libiperf.so
+	provides = libiperf.so=0-64
+	source = https://github.com/esnet/iperf/archive/refs/tags/3.22.2/iperf3-3.22.2.tar.gz
+	sha512sums = 1108298f222fc14492c66125750fd08545c52f4f8822ded06c30cf23e934fbbe99770388d21fa1f5f5317e54712ad0c4a318630253a9d65ec0543b315907d5c8
+	b2sums = e51e95a0343b1bba927ab50c41fdbe92dd898384290264b6d483a0b1f795d64716f208eeee937f31b5ee9d14f675ea406d819fdb1ea1fdd8f2bf724d7bf4294f
+
+pkgname = iperf3
