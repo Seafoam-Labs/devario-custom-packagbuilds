@@ -1,6 +1,6 @@
 pkgbase = aws-sdk-cpp
 	pkgdesc = AWS SDK for C++
-	pkgver = 1.11.956
+	pkgver = 1.11.957
 	pkgrel = 1
 	url = https://github.com/aws/aws-sdk-cpp
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = aws-sdk-cpp
 	makedepends = libpulse
 	makedepends = libstdc++
 	makedepends = zlib
-	source = https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.956.tar.gz
-	b2sums = e46a92d3fed3fe88527731ba4ce85c0500ef706107d10ca7541dd8e5b1b8a5de99523af45dfd620b5efb0626eb2161f2b3cf4a51d51e0c92b4470fbe12d406a2
+	source = https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.957.tar.gz
+	b2sums = 220b51a21049e0744192bcfd6729624fd67fdb46b0affa40579a417c857bf0bbd941774775130a97082fc8fb9c61e4b4e0771e080ee5762b1947097da15b6258
 
 pkgname = aws-sdk-cpp
 	depends = aws-c-common
