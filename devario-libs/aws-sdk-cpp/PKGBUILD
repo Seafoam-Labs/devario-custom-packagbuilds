@@ -30,6 +30,7 @@ makedepends=(
   glibc
   libpulse
   libstdc++
+  ninja
   zlib
 )
 source=("$url/archive/refs/tags/$pkgver.tar.gz")
@@ -43,6 +44,7 @@ prepare() {
 
 build() {
   cmake -S $pkgbase-$pkgver -B build \
+    -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -Wno-dev \
@@ -71,11 +73,11 @@ check() {
       | awk -F'/' '{print $3}'
   )
 
+  # Generated tests are bare phony aliases; skip CMake's order-only targets.
   local generated_unit_tests=()
   mapfile -t generated_unit_tests < <(
-    cmake --build build --target help \
-      | grep gen-tests \
-      | awk '{print $2}'
+    ninja -C build -t targets all \
+      | awk -F: '$2 ~ /phony$/ && $1 ~ /-gen-tests$/ && $1 !~ /^cmake_object_order_depends_target_/ {print $1}'
   )
 
   cmake --build build --target "${unit_tests[@]}" "${generated_unit_tests[@]}"

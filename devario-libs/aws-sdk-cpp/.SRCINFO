@@ -17,6 +17,7 @@ pkgbase = aws-sdk-cpp
 	makedepends = glibc
 	makedepends = libpulse
 	makedepends = libstdc++
+	makedepends = ninja
 	makedepends = zlib
 	source = https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.957.tar.gz
 	b2sums = 220b51a21049e0744192bcfd6729624fd67fdb46b0affa40579a417c857bf0bbd941774775130a97082fc8fb9c61e4b4e0771e080ee5762b1947097da15b6258
