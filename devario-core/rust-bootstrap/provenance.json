@@ -1,29 +1,29 @@
 {
-  "manifest": "https://static.rust-lang.org/dist/channel-rust-1.100.1.toml",
+  "manifest": "https://static.rust-lang.org/dist/channel-rust-1.101.0.toml",
   "manifest_signer": "108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE",
-  "rust_source_stage0": "rustc-1.99.1-src/src/stage0",
-  "note": "Provenance for rust-bootstrap 1.100.1. Component URLs point at the release-neutral dist root because the dated dist directory for this patch release was not verifiable at edit time; validation must confirm each URL resolves on the 1.100.1 channel and regenerate sha256sums from the fetched bytes. Per-component and manifest hashes from the 1.100.0 snapshot were removed instead of being carried over, and are not restated here because they do not cover the 1.100.1 artifacts. The signed channel manifest recorded above (verified against the pinned PGP key in keys/pgp/) remains the upstream integrity authority.",
+  "rust_source_stage0": "rustc-<stage0-version>-src/src/stage0",
+  "note": "Provenance for rust-bootstrap 1.101.0 (upstream tag 1.101.0 of https://github.com/rust-lang/rust.git). Component URLs point at the release-neutral dist root because the dated dist directory for this release was not verifiable at edit time; validation must confirm each URL resolves on the 1.101.0 channel and regenerate sha256sums from the fetched bytes. The 1.100.1 per-component hashes were not carried over as covering the 1.101.0 artifacts; the sha256sums arrays in PKGBUILD and .SRCINFO still hold the previous 1.100.1 values only so the non-Git source list stays complete, and validation must replace them before review or build. The stage0 bootstrap compiler version for 1.101.0 is deliberately left as a placeholder: the release-evidence lockfiles supplied for this tag are truncated and do not state it, so validation must resolve it from the signed 1.101.0 channel manifest rather than a guessed version. The signed channel manifest recorded above (verified against the pinned PGP key in keys/pgp/) remains the upstream integrity authority.",
   "components": [
     {
-      "url": "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+      "url": "https://static.rust-lang.org/dist/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
     },
     {
-      "url": "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+      "url": "https://static.rust-lang.org/dist/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
     },
     {
-      "url": "https://static.rust-lang.org/dist/rustfmt-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+      "url": "https://static.rust-lang.org/dist/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
     },
     {
-      "url": "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+      "url": "https://static.rust-lang.org/dist/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
     },
     {
-      "url": "https://static.rust-lang.org/dist/rust-std-1.100.1-wasm32-unknown-unknown.tar.xz"
+      "url": "https://static.rust-lang.org/dist/rust-std-1.101.0-wasm32-unknown-unknown.tar.xz"
     },
     {
-      "url": "https://static.rust-lang.org/dist/rust-std-1.100.1-wasm32-wasip1.tar.xz"
+      "url": "https://static.rust-lang.org/dist/rust-std-1.101.0-wasm32-wasip1.tar.xz"
     },
     {
-      "url": "https://static.rust-lang.org/dist/rust-std-1.100.1-wasm32-wasip2.tar.xz"
+      "url": "https://static.rust-lang.org/dist/rust-std-1.101.0-wasm32-wasip2.tar.xz"
     }
   ]
 }

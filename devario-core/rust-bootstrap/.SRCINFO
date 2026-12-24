@@ -1,6 +1,6 @@
 pkgbase = rust-bootstrap
 	pkgdesc = Temporary official Rust compiler, Cargo, rustfmt and standard libraries for bootstrapping
-	pkgver = 1.100.1
+	pkgver = 1.101.0
 	pkgrel = 1
 	epoch = 1
 	url = https://www.rust-lang.org/
@@ -10,10 +10,10 @@ pkgbase = rust-bootstrap
 	depends = libgcc
 	depends = zlib
 	depends = gcc-libs
-	provides = rust=1:1.100.1
-	provides = cargo=1.100.1
+	provides = rust=1:1.101.0
+	provides = cargo=1.101.0
 	provides = rustfmt
-	provides = rust-wasm=1:1.100.1
+	provides = rust-wasm=1:1.101.0
 	conflicts = rust
 	conflicts = cargo
 	conflicts = rustfmt
@@ -23,19 +23,19 @@ pkgbase = rust-bootstrap
 	options = !debug
 	options = !lto
 	options = staticlibs
-	source = https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz
-	source = https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz
-	source = https://static.rust-lang.org/dist/rustfmt-1.100.1-x86_64-unknown-linux-gnu.tar.xz
-	source = https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz
-	source = https://static.rust-lang.org/dist/rust-std-1.100.1-wasm32-unknown-unknown.tar.xz
-	source = https://static.rust-lang.org/dist/rust-std-1.100.1-wasm32-wasip1.tar.xz
-	source = https://static.rust-lang.org/dist/rust-std-1.100.1-wasm32-wasip2.tar.xz
-	sha256sums = e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e
-	sha256sums = f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638
-	sha256sums = 26c96dbf9253c9be9c340233d91ca9e385095335fd8a97a2698373e188620461
-	sha256sums = 27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1
-	sha256sums = 8021de8ffd8f11cd1f745fc9ea3cb3f48f6f4de453684aea7fd6e6d75c37a1f1
-	sha256sums = e5510b89296c6a546228f5b7355226774cb25591109682249b649215e844760f
-	sha256sums = 02c3a3669db66716b1b0eb2b2c713f3e120cd606b3132b156dc5e3159030b1b8
+	source = https://static.rust-lang.org/dist/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz
+	source = https://static.rust-lang.org/dist/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz
+	source = https://static.rust-lang.org/dist/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz
+	source = https://static.rust-lang.org/dist/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz
+	source = https://static.rust-lang.org/dist/rust-std-1.101.0-wasm32-unknown-unknown.tar.xz
+	source = https://static.rust-lang.org/dist/rust-std-1.101.0-wasm32-wasip1.tar.xz
+	source = https://static.rust-lang.org/dist/rust-std-1.101.0-wasm32-wasip2.tar.xz
+	sha256sums = e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed
+	sha256sums = 3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e
+	sha256sums = e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05
+	sha256sums = 6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4
+	sha256sums = 1ab16d107993f17138ce172dcb414fa9d382b05e937e6467847008dff3bf801a
+	sha256sums = 1c3f2ed2d67298a7eb30cda94c782005558855d56c8ef64990301a656f4bce62
+	sha256sums = 770077f904cdcb0b10b07d5906c892547c220b540695f5a5563263e24de94c50
 
 pkgname = rust-bootstrap
