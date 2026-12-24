@@ -15,7 +15,7 @@ makedepends=(
 )
 optdepends=('tree-sitter: core library')
 provides=("lib$pkgname.so")
-source=("git+$url.git#commit=v$pkgver")
+source=("git+$url.git#tag=v$pkgver")
 b2sums=('b80b90986546e20321ec963f8e1c94d9b978b5cea6a39e03774ad02c7b3dd56170069043aaf28f6e877657407cb8e96a8875950ec24f17995f7d346a1c94cbad')
 #validpgpkeys=(FCC13F47A6900D64239FF13BE67890ADC4227273) # Amaan Qureshi <amaanq12@gmail.com>
 
