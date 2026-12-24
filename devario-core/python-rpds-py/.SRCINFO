@@ -1,6 +1,6 @@
 pkgbase = python-rpds-py
 	pkgdesc = Python bindings for Rust persistent data structures
-	pkgver = 2026.11.1
+	pkgver = 2026.12.2
 	pkgrel = 1
 	url = https://github.com/crate-py/rpds
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = python-rpds-py
 	depends = python>=3.11
 	depends = gcc-libs
 	depends = glibc
-	source = https://github.com/crate-py/rpds/archive/refs/tags/v2026.11.1.tar.gz
-	sha256sums = 7bc144d53398a21ec8863bc0a70e7179cdb60f59859e27198a75aa1a9808c942
+	source = https://github.com/crate-py/rpds/archive/refs/tags/v2026.12.2.tar.gz
+	sha256sums = 5e8fe02a39391430050295f450cfadf6bfe0c660f23b618a52612cc47a50d141
 
 pkgname = python-rpds-py
