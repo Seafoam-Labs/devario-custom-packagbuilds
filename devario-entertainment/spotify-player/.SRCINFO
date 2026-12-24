@@ -1,6 +1,6 @@
 pkgbase = spotify-player
 	pkgdesc = A command driven spotify player
-	pkgver = 0.25.2
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/aome510/spotify-player
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = spotify-player
 	optdepends = libnotify: Notification support
 	optdepends = fzf: Fuzzy search support
 	options = !lto
-	source = spotify-player-0.25.2.tar.gz::https://github.com/aome510/spotify-player/archive/v0.25.2.tar.gz
-	sha512sums = 1608eb636db6fe39f10246575bece994714edffc555137b1f73991fc7f96f732733bb01a381d4880e1aa31df10fdf5031cb05488c7b52ceb42e110c47f572093
+	source = spotify-player-0.26.0.tar.gz::https://github.com/aome510/spotify-player/archive/refs/tags/v0.26.0.tar.gz
+	sha512sums = 7795ac00f0e2651fa6e2b39723009e573ee7f5a0b79a7b2798a9fc2476c4dae3dffb6f0befe3b59ffdba39f8f6c7d02fb32424a8f554b9b01e0defec562614a4
 
 pkgname = spotify-player
