@@ -87,7 +87,8 @@ build() {
     -G Ninja
     -W no-dev
     # one pyarrow test fails when the build type is none of 'debug', 'release', 'minsizerel', 'relwithdebinfo'
-    -DCMAKE_BUILD_TYPE=RelWithDebInfo
+    # packages do not ship debug info; Arrow lowers Release -O3 to -O2, keeping RelWithDebInfo's optimization
+    -DCMAKE_BUILD_TYPE=Release
     -DCMAKE_INSTALL_PREFIX="/usr"
     -DCMAKE_INSTALL_LIBDIR="lib"
     -DARROW_SIMD_LEVEL=NONE
@@ -121,10 +122,30 @@ build() {
     -DPARQUET_REQUIRE_ENCRYPTION=ON
   )
   cmake "${cmake_options[@]}"
-  cmake --build build
+
+  # Build only packaged targets; check() builds the test binaries.
+  local targets=(
+    arrow_shared
+    arrow_compute_shared
+    arrow_acero_shared
+    arrow_dataset_shared
+    arrow_flight_shared
+    arrow_flight_sql_shared
+    arrow_s3_shared
+    arrow_substrait_shared
+    parquet_shared
+    arrow-file-to-stream
+    arrow-stream-to-file
+    # installed then removed by package(); built so cmake --install still succeeds
+    arrow_testing_shared
+    arrow_flight_testing_shared
+  )
+  cmake --build build --target "${targets[@]}"
 }
 
 check() {
+  cmake --build build --target all-tests
+
   local excluded_tests=""
   # arrow-s3fs-test requires minio (dropped to AUR)
   excluded_tests+="arrow-s3fs-test"
