@@ -1,5 +1,5 @@
 pkgname=openchamber-bin
-pkgver=2.11.2
+pkgver=2.12.0
 pkgrel=1
 pkgdesc='OpenChamber desktop workspace for AI coding with bundled OpenCode'
 arch=('x86_64' 'aarch64')
@@ -57,8 +57,8 @@ options=('!strip' '!debug')
 _release="https://github.com/openchamber/openchamber/releases/download/v$pkgver"
 source=("openchamber-$pkgver-LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v$pkgver/LICENSE")
 sha256sums=('1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
-sha256sums_x86_64=('c8ccb681f4e1fa43eb616adbf4477824140c15d09cf6e7b1053cae69a95049a5')
-sha256sums_aarch64=('273d27c3794c6ae1a4e8828b85f1a87774984e7e0c1a04bf8402c54e52c5452a')
+sha256sums_x86_64=('f69fdbd949b9c8c688108133936e08f53e3b0ce6594f39b0c6fbd0a02065cfa8')
+sha256sums_aarch64=('cf92ca7b3107cfe577a121a66e04c4d8b559c10105edecaca97a397340510930')
 source_x86_64=("$_release/OpenChamber-$pkgver-linux-amd64.deb")
 source_aarch64=("$_release/OpenChamber-$pkgver-linux-arm64.deb")
 
