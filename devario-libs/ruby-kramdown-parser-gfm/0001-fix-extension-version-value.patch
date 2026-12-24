@@ -1,0 +1,24 @@
+From ebe0015106aa5a3810693d4fd20d66c676347fef Mon Sep 17 00:00:00 2001
+From: Ashwin Maroli <ashmaroli@users.noreply.github.com>
+Date: Sun, 24 Oct 2021 18:37:24 +0530
+Subject: [PATCH] Fix extension version value
+
+The REL_1_1_0 tag still carries the previous version constant; upstream
+corrected it immediately after tagging.
+---
+ lib/kramdown/parser/gfm.rb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/kramdown/parser/gfm.rb b/lib/kramdown/parser/gfm.rb
+index 911a804..8517537 100644
+--- a/lib/kramdown/parser/gfm.rb
++++ b/lib/kramdown/parser/gfm.rb
+@@ -18,7 +18,7 @@ module Kramdown
+     # This class provides a parser implementation for the GFM dialect of Markdown.
+     class GFM < Kramdown::Parser::Kramdown
+ 
+-      VERSION = '1.0.1'
++      VERSION = '1.1.0'
+ 
+       attr_reader :paragraph_end
+ 

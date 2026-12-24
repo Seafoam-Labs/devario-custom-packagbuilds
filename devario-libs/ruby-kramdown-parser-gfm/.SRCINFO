@@ -1,7 +1,7 @@
 pkgbase = ruby-kramdown-parser-gfm
 	pkgdesc = A kramdown parser that converts GitHub Flavoured Markdown to HTML
 	pkgver = 1.1.0
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/kramdown/parser-gfm
 	arch = any
 	license = MIT
@@ -11,7 +11,9 @@ pkgbase = ruby-kramdown-parser-gfm
 	depends = ruby
 	depends = ruby-kramdown
 	options = !emptydirs
-	source = ruby-kramdown-parser-gfm::git+https://github.com/kramdown/parser-gfm#commit=bb3a2b2572b3b5a290465c0d6976f0e02628b207
+	source = ruby-kramdown-parser-gfm::git+https://github.com/kramdown/parser-gfm#tag=REL_1_1_0
+	source = 0001-fix-extension-version-value.patch
 	b2sums = SKIP
+	b2sums = 8f1974456f84a60bca57b9ecfc10ee0455613fe0ac8078e2d1a0ced9f2e2385e0e5306acf54a1894ffc23efefa85527da668887526cbc072af1baa47a94c86f5
 
 pkgname = ruby-kramdown-parser-gfm
