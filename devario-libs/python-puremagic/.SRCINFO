@@ -1,6 +1,6 @@
 pkgbase = python-puremagic
 	pkgdesc = A Python module that will identify a file based off it's magic numbers
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/cdgriffith/puremagic
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-puremagic
 	makedepends = python-setuptools-scm
 	makedepends = python-wheel
 	depends = python
-	source = python-puremagic::git+https://github.com/cdgriffith/puremagic#tag=2.3.0
+	source = python-puremagic::git+https://github.com/cdgriffith/puremagic#tag=2.3.1
 	sha512sums = SKIP
 	b2sums = SKIP
 
