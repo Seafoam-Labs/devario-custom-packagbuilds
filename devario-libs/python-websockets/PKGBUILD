@@ -4,7 +4,7 @@
 # Contributor: user6553591 <Message on Reddit>
 
 pkgname=python-websockets
-pkgver=17.2
+pkgver=17.4
 pkgrel=1
 pkgdesc='Python implementation of the WebSocket Protocol (RFC 6455)'
 arch=('x86_64')
@@ -27,9 +27,9 @@ optdepends=(
   'python-trio: trio backend support'
   'python-werkzeug: routing support'
 )
-source=("$url/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha512sums=('682e2006873e405885469c50a5babf5c503b1d361fab7a7fb30846563f30a488e884f92444717717c3e8529b69af92c59dfdbdf536e8d27857b41375a278b7ce')
-b2sums=('5ae95f12dd3974253607b8e42e3eaafbd1e393b70694413190637423e591a6314fc6cc19294591171fddeeb240ca42d2272e73838744c7c49c0f1a04938bb0c3')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
+sha512sums=('db7d9e516860d4f00aea533fa1ff991132c272d9ae0e5df402e0bc64c844dc48c79981b7dfa131c1c5101bd357e4070a4d2c4a7c42796d958ea0c6e37bc6c8db')
+b2sums=('e19fbada24764ebbe341cb1b5e933f90694fbc8b19be50ad8310cfa6bf2f906a05ef5e1f716c627d0ef295ac617d95ac033d3945004b46f54767e256df6aff27')
 
 prepare() {
   cd ${pkgname#python-}-${pkgver}
