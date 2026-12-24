@@ -1,7 +1,7 @@
 pkgbase = pcsclite
 	pkgdesc = PC/SC Architecture smartcard middleware library
-	pkgver = 2.5.3
-	pkgrel = 3
+	pkgver = 2.5.5
+	pkgrel = 1
 	url = https://pcsclite.apdu.fr/
 	arch = x86_64
 	license = BSD-3-Clause
@@ -24,8 +24,8 @@ pkgbase = pcsclite
 	provides = libpcscspy.so
 	provides = libpcscspy.so=0-64
 	backup = etc/default/pcscd
-	source = git+https://github.com/LudovicRousseau/PCSC.git?signed#tag=2.5.3
+	source = git+https://github.com/LudovicRousseau/PCSC.git?signed#tag=2.5.5
 	validpgpkeys = F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E
-	sha256sums = 483083f36069b21e38f923dbd68dcabfbc669ced97c779deb691631d7e26932f
+	sha256sums = ea3a15257e02680b247e7ad60c4f91c8bd520a112b2fd70539c239607f21556b
 
 pkgname = pcsclite
