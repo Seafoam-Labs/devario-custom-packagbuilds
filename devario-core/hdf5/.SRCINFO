@@ -1,6 +1,6 @@
 pkgbase = hdf5
 	pkgdesc = General purpose library and file format for storing scientific data
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://www.hdfgroup.org/hdf5
 	arch = x86_64
@@ -20,8 +20,8 @@ pkgbase = hdf5
 	depends = zlib
 	provides = hdf5-java
 	replaces = hdf5-java
-	source = git+https://github.com/HDFGroup/hdf5.git#tag=2.3.0
-	b2sums = be1e73cffdf40619e71797c821e7e6997ffbc5814152a5d9551e1aa915d2f8b977716aea69457b73910afcb7bc06329ca5673a7e884f1819e545c1777cb5404d
+	source = git+https://github.com/HDFGroup/hdf5.git#tag=2.3.1
+	b2sums = 6e4e4585c08deac0c8d8be5ab0586ac308727cec40523421c49387306ba56a5ecc15196186446ebc1f0301f80d1b481db2857983f4a57d6d17e0fb12591f2607
 
 pkgname = hdf5
 
