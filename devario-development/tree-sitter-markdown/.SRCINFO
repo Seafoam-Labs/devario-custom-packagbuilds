@@ -13,7 +13,7 @@ pkgbase = tree-sitter-markdown
 	optdepends = tree-sitter: core library
 	provides = libtree-sitter-markdown.so
 	provides = libtree-sitter-markdown-inline.so
-	source = git+https://github.com/tree-sitter-grammars/tree-sitter-markdown.git#commit=v0.5.4
+	source = git+https://github.com/tree-sitter-grammars/tree-sitter-markdown.git#tag=v0.5.4
 	b2sums = d8770879e459895c14b4ca216a2ae4499ba7bf0d9ccc73d8546c855616a0b1b177ca92e32a7be64585bd910ece2f66e7ab1fac239d5b60428d3b5692ce804565
 
 pkgname = tree-sitter-markdown
