@@ -6,8 +6,8 @@
 
 pkgname=python-sphinx
 _name=${pkgname#python-}
-pkgver=9.1.0
-pkgrel=2
+pkgver=9.2.0
+pkgrel=1
 pkgdesc='Python documentation generator'
 arch=(any)
 url=http://www.sphinx-doc.org/
@@ -37,7 +37,7 @@ optdepends=(
   'texlive-latexextra: for generation of PDF documentation'
 )
 source=("git+https://github.com/$_name-doc/$_name.git#tag=v$pkgver")
-b2sums=('725daf78cbde4d81034927bd50530d426dd6a119416d8984568e252b8b5e546ba8f4e5bba61a303e38e723af75cd38114b37605f1a1b22882f0ae85302fc58f3')
+b2sums=('83bcb51b32803cb9f22a5af7e8826a7aec725bb6ee1cf67b8c53b78a13de3b16f656ae6c5435f009960749323de52bfada74471b05c44242100a992ea8ee6eb6')
 
 build() {
   cd "$_name"

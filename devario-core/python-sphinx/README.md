@@ -1,6 +1,6 @@
 # python-sphinx for Shelly
 
-Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/python-sphinx/-/blob/main/PKGBUILD), pinned to `9.1.0-2`. Copy the whole directory to the worker, including local patches and `keys/` where present.
+Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/python-sphinx/-/blob/main/PKGBUILD), pinned to `9.2.0-1`. Copy the whole directory to the worker, including local patches and `keys/` where present.
 
 Retains upstream man-page generation. Install its declared Python runtime dependencies before building. Package tests and their TeX dependencies are omitted.
 
