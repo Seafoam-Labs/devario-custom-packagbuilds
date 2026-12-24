@@ -12,7 +12,6 @@ makedepends=('acl' 'pam' 'gnutls' 'cups-filters' 'colord'
              'libusb' 'avahi'  'systemd' 'libpaper') # 'git')
 #checkdepends=('valgrind')
 source=(https://github.com/OpenPrinting/cups/releases/download/v${pkgver}/cups-${pkgver}-source.tar.gz{,.sig}
-        #"git+https://github.com/OpenPrinting/cups.git#tag=v$pkgver"
         cups.logrotate
         cups.pam
         cups.sysusers
