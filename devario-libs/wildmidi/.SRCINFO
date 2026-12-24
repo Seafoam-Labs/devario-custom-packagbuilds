@@ -1,6 +1,6 @@
 pkgbase = wildmidi
 	pkgdesc = Simple software MIDI player which has a core softsynth library
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/Mindwerks/wildmidi
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = wildmidi
 	makedepends = ninja
 	depends = alsa-lib
 	depends = glibc
-	source = git+https://github.com/Mindwerks/wildmidi.git#tag=wildmidi-0.5.1
-	b2sums = 936a82e0af33d987515f83e8643d6446721cc836079afa3ddc593095276294a924dd4ad8ec60262bc3ab0c35198b4de9bcfb8feffe29acbb09fbd860d98c525f
+	source = git+https://github.com/Mindwerks/wildmidi.git#tag=wildmidi-0.5.2
+	b2sums = 4052beecb16d2f174755024d1174a5a57c0cf67b70b49c88635da3b8b3d8bd475a694341b3737faf358a53498993645e76c78b26da73f1f59af83fbc44b05dda
 
 pkgname = wildmidi
