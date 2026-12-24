@@ -1,7 +1,7 @@
 pkgbase = python-msgpack
 	pkgdesc = MessagePack serializer implementation for Python
-	pkgver = 1.1.2
-	pkgrel = 3
+	pkgver = 1.2.4
+	pkgrel = 1
 	url = https://github.com/msgpack/msgpack-python
 	arch = x86_64
 	license = Apache-2.0
@@ -11,7 +11,7 @@ pkgbase = python-msgpack
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	source = msgpack-python-1.1.2.tar.gz::https://github.com/msgpack/msgpack-python/archive/v1.1.2.tar.gz
-	sha512sums = bd5bc3498875fd17fcfaeb1a79c49e61313976341950c385cacbe3c6cf85bf1acfc9ccf06046ddeb1848f52929f1d71aac6b67bac41479c1333e42bd1d461542
+	source = msgpack-python-1.2.4.tar.gz::https://github.com/msgpack/msgpack-python/archive/refs/tags/v1.2.4.tar.gz
+	sha512sums = 44fc9ed30c719c7b95947a217e870975f0b7cddadd1b2de767701c5dbf99cedb461b6457d4acff9d03d2fbb5b5a5c719295c5abb42d874bf88ffa72050666777
 
 pkgname = python-msgpack
