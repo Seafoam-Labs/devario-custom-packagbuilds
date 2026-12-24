@@ -6,7 +6,7 @@
 # Contributor: Balwinder S "bsd" Dheeman (bdheeman AT gmail.com)
 
 pkgname=dkms
-pkgver=3.4.5
+pkgver=3.5.2
 pkgrel=1
 pkgdesc='Dynamic Kernel Modules System'
 arch=('any')
@@ -30,12 +30,12 @@ optdepends=('linux-headers: build modules against the Arch kernel'
             'linux-zen-headers: build modules against the ZEN kernel'
             'linux-hardened-headers: build modules against the HARDENED kernel')
 backup=('etc/dkms/framework.conf')
-source=("git+https://github.com/dkms-project/dkms.git#tag=v3.4.5"
+source=("git+https://github.com/dkms-project/dkms.git#tag=v3.5.2"
         'hook.install'
         'hook.remove'
         'hook.upgrade'
         'hook.sh')
-sha256sums=('e90aa29a82ed7852518817ea00eca3948fe585ab0e2a59be809103f68fa7bb06'
+sha256sums=('d9d63c0fe8f3926d7f1c2fe94ce8f8f7056d3a3f05839be991cd62ceebdcccc6'
             '77acc23f486de2fbfc71de3c42f958fe2c7e4d62bcc4d76cbedef1ee3d32a32d'
             '23a12189f01bb9129dfa45a693589bb2a4973b2b260e9e4a38da8a616474d3ed'
             '6de1594204f5ea4c576acd63af7ab78b0e0b2876273e71902446029b6408f860'
