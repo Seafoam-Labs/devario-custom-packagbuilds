@@ -2,8 +2,8 @@
 # Contributor: Jan de Groot <jgc@archlinux.org>
 
 pkgname=libpwquality
-pkgver=1.4.5
-pkgrel=7
+pkgver=1.5.0
+pkgrel=1
 pkgdesc='Library for password quality checking and generating random passwords'
 arch=(x86_64)
 url='https://github.com/libpwquality/libpwquality'
@@ -16,19 +16,16 @@ depends=(
 optdepends=('python: Python bindings')
 makedepends=(
   git
+  python-build
+  python-installer
   python-setuptools
 )
 backup=(etc/security/pwquality.conf)
 source=("git+https://github.com/libpwquality/libpwquality.git#tag=$pkgname-$pkgver")
-b2sums=(640d13a93fd577ddd1396e3839f8fef85dbdcfb8f77af1f9817109ae03849e273c97b578de5c210491eb7e2292367e6bc64615315d09bb70c2bc848041f3c9a7)
+b2sums=('68ede7010730dc0df6678d50c6cdcfe9d76ce50d0b9d82d84d3ebcb284ffc0651137751e0467e00430eae6cec8763b86fe8495f0decb7e55376c725e93760168')
 
 prepare() {
   cd $pkgname
-
-  # Use setuptools instead of distutils
-  # https://github.com/libpwquality/libpwquality/pull/74
-  git cherry-pick -n 7b5e0f0097faebdcc6a8b783237bbba7a983147a
-
   autoreconf -fiv
 }
 
@@ -38,7 +35,6 @@ build() {
     --prefix=/usr \
     --sysconfdir=/etc \
     --localstatedir=/var
-  sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
   make
 }
 
