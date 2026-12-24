@@ -1,6 +1,6 @@
 # Devario live USB and installer packages
 
-This folder contains the eight OS-owned recipes and their supporting files:
+This folder contains the seven OS-owned recipes and their supporting files:
 
 `devario-base` 3-20 requires `pam>=1.7.3-4`. Build and publish
 [`devario-core/pam`](../devario-core/pam/PKGBUILD) 1.7.3-4 first, then base, and
@@ -39,7 +39,7 @@ live user and Calamares-created accounts.
 | [devario-boot](devario-boot/PKGBUILD) | After devario-dracut; before devario-base |
 | [devario-system-integration](devario-system-integration/PKGBUILD) | Publish before Aqueous devario-desktop 1.0.5-2 |
 | [devario-base](devario-base/PKGBUILD) | After filesystem, boot, devario-keyring, Fish, and Shadow |
-| [ckbcomp](ckbcomp/PKGBUILD) | Before Calamares |
+| [ckbcomp](../devario-core/ckbcomp/PKGBUILD) | Before Calamares |
 | [calamares](calamares/PKGBUILD) | After ckbcomp and inter-font |
 
 `devario-filesystem` 1-3 is synchronized with the current OS checkout,
@@ -65,8 +65,8 @@ Copy complete recipe directories to a worker. From this repository's root,
 review and build a recipe with:
 
 ```sh
-shelly build --review-only --json ./devario-installer/ckbcomp/PKGBUILD
-shelly build --isolated --check ./devario-installer/ckbcomp/PKGBUILD
+shelly build --review-only --json ./devario-core/ckbcomp/PKGBUILD
+shelly build --isolated --check ./devario-core/ckbcomp/PKGBUILD
 ```
 
 General runtime dependencies remain in `../devario-core/`. The source folder

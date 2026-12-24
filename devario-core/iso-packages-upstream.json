@@ -9,7 +9,7 @@
   "ckbcomp": {
     "commit": "63f329223e0851a5f05519b849bb250d560833e2",
     "path": "packages/ckbcomp",
-    "recipeDirectory": "devario-installer/ckbcomp",
+    "recipeDirectory": "devario-core/ckbcomp",
     "upstream": "https://github.com/Seafoam-Labs/devario-os"
   },
   "composefs": {
