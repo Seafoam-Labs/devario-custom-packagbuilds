@@ -1,6 +1,6 @@
 pkgbase = brave-origin-beta-bin
 	pkgdesc = The minimalist browser from the makers of Brave (beta binary release).
-	pkgver = 1.103.53
+	pkgver = 1.103.55
 	pkgrel = 1
 	url = https://brave.com/origin/download-beta
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = brave-origin-beta-bin
 	options = !strip
 	source = brave-origin-beta-bin.sh
 	sha512sums = d29202fe9c1433cc70f2f8032c1d3c8d61d4eac88324c4ddd475f59ce9198e1ff6b6ec2c6005e932960dda83439aae5092251c7dd90321c91b9775b31c4f5d51
-	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.103.53/brave-origin-beta_1.103.53_amd64.deb
-	sha512sums_x86_64 = fb15727eef4b6ab3b2e729c29e6c5f38a2e96214fe1a15e8b9a9fc9fe4e9fff63167629552c9e177085d4c8de89c14ce6a0f03d2128dc36a5b476dac9b17008f
-	source_aarch64 = https://github.com/brave/brave-browser/releases/download/v1.103.53/brave-origin-beta_1.103.53_arm64.deb
-	sha512sums_aarch64 = e8d8eb4042c55c41455739b0a0510b7b1ceddccdc3a6f64e1799ba904b52d863e052be16bb820cb452338859589ac180feeb634a65b69d4c41eab1bb11cfaed0
+	source_x86_64 = https://github.com/brave/brave-browser/releases/download/v1.103.55/brave-origin-beta_1.103.55_amd64.deb
+	sha512sums_x86_64 = add90f7bbf7d03fe436c44d51bee8659f6d8008a071f890cf3b569630481b9c4f21b1b789dbf1e00d4198f40364ee4c9bb632a726180e8e25b1d9903cd478df0
+	source_aarch64 = https://github.com/brave/brave-browser/releases/download/v1.103.55/brave-origin-beta_1.103.55_arm64.deb
+	sha512sums_aarch64 = 82add78b284d9928a4c3c07178ae5532e00dbf7c216a879a17ce60c26895e0ddee29135dd352481d140072ce192ff6d6c8ffdd5651318a390ab85294885ba8b5
 
 pkgname = brave-origin-beta-bin
