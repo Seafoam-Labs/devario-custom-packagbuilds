@@ -6,8 +6,8 @@
 
 pkgname=devario-dracut-git
 _pkgname=dracut
-pkgver='113.r6.ge91daebed'
-pkgrel=2
+pkgver='113.r167.gb61780a1f'
+pkgrel=1
 pkgdesc="An event driven initramfs infrastructure"
 arch=('x86_64')
 url="https://github.com/dracut-ng/dracut"
