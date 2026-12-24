@@ -2,7 +2,7 @@
 # Based on Arch Linux's openbsd-netcat recipe and Debian's Linux port.
 
 pkgname=netcat
-pkgver=1.238_1
+pkgver=1.239_1
 pkgrel=1
 pkgdesc='TCP/IP networking utility (OpenBSD variant)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('openbsd-netcat' 'gnu-netcat')
 _sourcever="${pkgver/_/-}"
 _sourcedir="netcat-openbsd-debian-$_sourcever"
 source=("$url/-/archive/debian/$_sourcever/$_sourcedir.tar.gz")
-sha256sums=('ca2fed5e3e0e9841af812bd7ad2ed9e094f5c4cb72817e91323c75e14858af4a')
+sha256sums=('2a5c1304047a69a680a45834756136bde6fb1f73f9e8610b18e9c1dbff09259f')
 
 prepare() {
   cd "$srcdir/$_sourcedir"

@@ -1,6 +1,6 @@
 pkgbase = netcat
 	pkgdesc = TCP/IP networking utility (OpenBSD variant)
-	pkgver = 1.238_1
+	pkgver = 1.239_1
 	pkgrel = 1
 	url = https://salsa.debian.org/debian/netcat-openbsd
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = netcat
 	makedepends = pkgconf
 	depends = glibc
 	depends = libbsd
-	provides = openbsd-netcat=1.238_1
+	provides = openbsd-netcat=1.239_1
 	conflicts = openbsd-netcat
 	conflicts = gnu-netcat
-	source = https://salsa.debian.org/debian/netcat-openbsd/-/archive/debian/1.238-1/netcat-openbsd-debian-1.238-1.tar.gz
-	sha256sums = ca2fed5e3e0e9841af812bd7ad2ed9e094f5c4cb72817e91323c75e14858af4a
+	source = https://salsa.debian.org/debian/netcat-openbsd/-/archive/debian/1.239-1/netcat-openbsd-debian-1.239-1.tar.gz
+	sha256sums = 2a5c1304047a69a680a45834756136bde6fb1f73f9e8610b18e9c1dbff09259f
 
 pkgname = netcat
