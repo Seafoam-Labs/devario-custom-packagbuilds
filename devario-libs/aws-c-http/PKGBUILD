@@ -2,7 +2,7 @@
 # Maintainer: Carl Smedstad <carsme@archlinux.org>
 
 pkgname=aws-c-http
-pkgver=1.2.0
+pkgver=1.3.3
 pkgrel=1
 pkgdesc='C99 implementation of the HTTP/1.1 and HTTP/2 specifications'
 arch=(x86_64)
@@ -16,8 +16,8 @@ depends=(
   glibc
 )
 makedepends=(cmake)
-source=("$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-b2sums=('391242de535944f61363fdd52884f7819c064037a2f8b5e61f50810b2b1264cd6e1443e0b0aa018da67b4c4344f3c0ad14cfd9d51731100dfb996bd4a255a1ad')
+source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('122c9d3bdc8c097ef383dec1242b77fb8f7df2f11af65b8118b29b141eb950f4b176cb9859cf8aa096293672db5d00f0f40eb0be6424014556debde928a99b22')
 
 build() {
   cmake -S $pkgname-$pkgver -B build \
