@@ -2,7 +2,7 @@
 
 pkgname=python-pytest-mock
 _name=pytest_mock
-pkgver=3.16.0
+pkgver=3.17.0
 pkgrel=1
 pkgdesc='Thin wrapper around unittest.mock for easier use with pytest'
 arch=(any)
@@ -17,7 +17,7 @@ makedepends=(
   python-wheel
 )
 source=("https://files.pythonhosted.org/packages/source/p/pytest-mock/$_name-$pkgver.tar.gz")
-sha256sums=('5a8395528b8f498205f3718f575228d0edaed7425fff638f87d1a6c3e0383636')
+sha256sums=('e36576e0985e01027e999891e7a966c67822d40c89ef1b4c8b6e22737e3590b4')
 
 build() {
   cd "$_name-$pkgver"
