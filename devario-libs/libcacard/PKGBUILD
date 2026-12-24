@@ -1,7 +1,7 @@
 # Maintainer:   
 
 pkgname=libcacard
-pkgver=2.8.1
+pkgver=2.8.2
 pkgrel=1
 pkgdesc='CAC (Common Access Card) library that provides emulation of smart cards to a virtual card reader running in a guest virtual machine'
 arch=(x86_64)
@@ -19,11 +19,10 @@ source=("https://www.spice-space.org/download/libcacard/$pkgname-$pkgver.tar.xz"
 validpgpkeys=(
   F7DC50A57DFD52B94253295EF64907AC15B5C33D # Jakub Jelen <jjelen@redhat.com>
   EFC9937E969FD53E718D0DD4CB6BE1D0D7D1594A # Jakub Jelen <jjelen@redhat.com>
+  206D3B352F566F3B0E6572E997D9123DE37A484F # Victor Toso <victortoso@redhat.com>
 )
-b2sums=(
-  49b1c0c9184f0a926df85de6146dd31a7127ee5e40a172e3d9e47f33ef4cdef57ee85f34c9c53719b4a8c5a1de695b8936cfcfce141cd558e6d53d215421621b
-  SKIP
-)
+b2sums=('9c0a8f8fbaf6307252967cc328853bb888040082707336d2a9d58bc1a244fcb00b98cfb0b2be882f620caad88efd534c5261be05af18e557215aab22d872aa42'
+            'SKIP')
 
 build() {
   arch-meson $pkgname-$pkgver build

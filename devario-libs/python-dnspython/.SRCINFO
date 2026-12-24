@@ -1,13 +1,13 @@
 pkgbase = python-dnspython
 	pkgdesc = A DNS toolkit for Python
-	pkgver = 2.8.0
-	pkgrel = 4
+	pkgver = 2.9.2
+	pkgrel = 1
 	epoch = 1
 	url = http://www.dnspython.org
 	arch = any
 	license = ISC
 	makedepends = python-build
-	makedepends = python-hatchling
+	makedepends = python-uv-build
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
@@ -17,7 +17,7 @@ pkgbase = python-dnspython
 	optdepends = python-curio: async support
 	optdepends = python-trio: async support
 	optdepends = python-sniffio: async support
-	source = https://github.com/rthalley/dnspython/archive/v2.8.0/dnspython-2.8.0.tar.gz
-	sha256sums = 8b21c64bd780d461aa96c5e082db78537c675813b58ef5753056907a602ef2ce
+	source = https://github.com/rthalley/dnspython/archive/refs/tags/v2.9.2.tar.gz
+	sha256sums = 6b187bdd3e4838ea0920a7c6580040f707004cdb94a500c76bfaa471bd91b78f
 
 pkgname = python-dnspython

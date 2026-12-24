@@ -1,12 +1,13 @@
 pkgbase = python-inflect
 	pkgdesc = Correctly generate plurals, singular nouns, ordinals, indefinite articles
-	pkgver = 7.5.0
-	pkgrel = 2
+	pkgver = 7.6.0
+	pkgrel = 1
 	url = https://github.com/jaraco/inflect
 	arch = any
 	license = MIT
 	checkdepends = python-pytest
 	makedepends = python-build
+	makedepends = python-coherent-licensed
 	makedepends = python-installer
 	makedepends = python-setuptools-scm
 	makedepends = python-toml
@@ -15,8 +16,8 @@ pkgbase = python-inflect
 	depends = python-more-itertools
 	depends = python-typeguard
 	depends = python-typing_extensions
-	source = inflect-7.5.0.tar.gz::https://github.com/jaraco/inflect/archive/refs/tags/v7.5.0.tar.gz
-	sha512sums = 139ddfc73ce2f62e781eb2eefe1dc56d51e2af8380b23af1f542f63ec125921ce6cdacfcaf26b0221776ff83d9e4bea728df2dd58e3a2f25e32c6a5f0cc07d25
-	b2sums = 81f31bc89abd1d0d0b6f5774b5c83586dab68721f9a77394a3b6f5f0ba3380574e2261bbe7d2086503e6643b70a26e8d9efb46643660dc5125cf4ef9d5b8d8a3
+	source = inflect-7.6.0.tar.gz::https://github.com/jaraco/inflect/archive/refs/tags/v7.6.0.tar.gz
+	sha512sums = a4176688074f1087fc4945910150bf37b57956ee90dd8d4928ea87dd137e572da9f80b1733af96d1cf2de3423d35a92bb5654ebb11bc9ff8a3ea045de5778e7a
+	b2sums = d5f1b56ca3ef2b94e25f3e19e88f5e8bdaaece798205627f9e17e25f334f5f1d5a2cba2f6a209538ddd37d242bcaf09d71b5370233208114317794e67834f69f
 
 pkgname = python-inflect
