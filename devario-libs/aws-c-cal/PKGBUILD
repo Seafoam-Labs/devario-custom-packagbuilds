@@ -25,11 +25,12 @@ build() {
     -DCMAKE_PREFIX_PATH=/usr \
     -Wno-dev \
     -DBUILD_SHARED_LIBS=ON
-  cmake --build build
+  cmake --build build --target aws-c-cal
 }
 
 check() {
   cd $pkgname-$pkgver
+  cmake --build build --target aws-c-cal-tests
   cmake --build build --target test
 }
 

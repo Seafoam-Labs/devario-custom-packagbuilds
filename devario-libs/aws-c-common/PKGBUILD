@@ -20,11 +20,12 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -Wno-dev \
     -DBUILD_SHARED_LIBS=ON
-  cmake --build build
+  cmake --build build --target aws-c-common
 }
 
 check() {
   cd $pkgname-$pkgver
+  cmake --build build --target aws-c-common-tests aws-c-common-assert-tests
   ctest --test-dir build --output-on-failure \
     -E test_file_path_read_from_offset_direct_io
 }

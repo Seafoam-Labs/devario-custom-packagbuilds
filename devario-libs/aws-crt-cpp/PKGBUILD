@@ -34,10 +34,11 @@ build() {
     -Wno-dev \
     -DBUILD_SHARED_LIBS=ON \
     -DBUILD_DEPS=OFF
-  cmake --build build
+  cmake --build build --target aws-crt-cpp elasticurl_cpp mqtt5_app mqtt5_canary
 }
 
 check() {
+  cmake --build build --target aws-crt-cpp-tests
   cmake --build build --target test
 }
 

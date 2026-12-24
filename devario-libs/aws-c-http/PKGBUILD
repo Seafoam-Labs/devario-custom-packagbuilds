@@ -26,10 +26,11 @@ build() {
     -DCMAKE_PREFIX_PATH=/usr \
     -Wno-dev \
     -DBUILD_SHARED_LIBS=ON
-  cmake --build build
+  cmake --build build --target aws-c-http elasticurl h2benchmark
 }
 
 check() {
+  cmake --build build --target aws-c-http-tests
   cmake --build build --target test
 }
 

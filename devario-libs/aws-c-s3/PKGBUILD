@@ -29,10 +29,11 @@ build() {
     -Wno-dev \
     -DBUILD_SHARED_LIBS=ON \
     -DENABLE_NET_TESTS=OFF
-  cmake --build build
+  cmake --build build --target aws-c-s3 s3
 }
 
 check() {
+  cmake --build build --target aws-c-s3-tests
   local skip_tests=(
     # These requires an AWS account with a specially configure S3 bucket.
     parallel_read_stream_from_file_sanity_test

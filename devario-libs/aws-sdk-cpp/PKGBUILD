@@ -50,28 +50,40 @@ build() {
     -DBUILD_DEPS=OFF \
     -DCUSTOM_MEMORY_MANAGEMENT=OFF \
     -DAUTORUN_UNIT_TESTS=OFF
-  cmake --build build
+
+  # Build only the packaged SDK libraries and testing-resources; the test
+  # executables run by check() are built there.
+  local targets=()
+  mapfile -t targets < <(
+    find "$pkgbase-$pkgver/src" "$pkgbase-$pkgver/generated/src" \
+      -mindepth 1 -maxdepth 1 -type d -printf '%f\n'
+    printf '%s\n' testing-resources
+  )
+  cmake --build build --target "${targets[@]}"
 }
 
 check() {
   # Infer non-generated unit test targets by if their CMakeLists.txt contain
   # the variable AUTORUN_UNIT_TESTS:
-  local unit_tests=$(
-    grep AUTORUN_UNIT_TESTS -l -r $pkgbase-$pkgver/tests/ \
+  local unit_tests=()
+  mapfile -t unit_tests < <(
+    grep AUTORUN_UNIT_TESTS -l -r "$pkgbase-$pkgver/tests/" \
       | awk -F'/' '{print $3}'
   )
-  for test in $unit_tests; do
-    cmake --build build --target "$test"
-    "./build/tests/$test/$test"
-  done
 
-  local generated_unit_tests=$(
+  local generated_unit_tests=()
+  mapfile -t generated_unit_tests < <(
     cmake --build build --target help \
       | grep gen-tests \
       | awk '{print $2}'
   )
-  for test in $generated_unit_tests; do
-    cmake --build build --target "$test"
+
+  cmake --build build --target "${unit_tests[@]}" "${generated_unit_tests[@]}"
+
+  for test in "${unit_tests[@]}"; do
+    "./build/tests/$test/$test"
+  done
+  for test in "${generated_unit_tests[@]}"; do
     "./build/generated/tests/$test/$test"
   done
 }
