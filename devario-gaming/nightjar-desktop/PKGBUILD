@@ -1,0 +1,210 @@
+# Source build of the Nightjar desktop client. Upstream's Linux packages repack a
+# release tarball (built with a bundled decode-only FFmpeg and the PyroWave SDK);
+# this recipe builds the release tag against Devario's FFmpeg 9, builds the pinned
+# PyroWave SDK from source, and installs the binary under /usr/lib/nightjar so the
+# client finds libpyrowave-shared.so and the USB helper beside it.
+
+pkgname=nightjar-desktop
+pkgver=8.1.2
+pkgrel=1
+pkgdesc="Moonlight-protocol game-streaming client"
+arch=('x86_64')
+url="https://github.com/RamazanKara/nightjar"
+license=('GPL-3.0-only')
+depends=(
+  'alsa-lib'
+  'ffmpeg'
+  'gcc-libs'
+  'glibc'
+  'hicolor-icon-theme'
+  'libde265'
+  'libdrm'
+  'libva'
+  'libx11'
+  'libxext'
+  'opus'
+  'systemd-libs'
+)
+makedepends=(
+  'alsa-lib'
+  'clang'
+  'cmake'
+  'dbus'
+  'ffmpeg'
+  'gcc'
+  'libdecor'
+  'libde265'
+  'libdrm'
+  'libglvnd'
+  'libpipewire'
+  'libpulse'
+  'libva'
+  'libx11'
+  'libxcursor'
+  'libxext'
+  'libxfixes'
+  'libxi'
+  'libxkbcommon'
+  'libxrandr'
+  'libxss'
+  'libxtst'
+  'mesa'
+  'nasm'
+  'ninja'
+  'opus'
+  'patch'
+  'pkgconf'
+  'rust'
+  'systemd-libs'
+  'vulkan-headers'
+  'wayland'
+  'wayland-protocols'
+)
+optdepends=(
+  'vulkan-icd-loader: PyroWave GPU decoding (also needs a vulkan-*-driver)'
+  'mesa: hardware decoding on AMD and Intel GPUs'
+  'libpulse: PulseAudio and PipeWire audio'
+  'pipewire: PipeWire audio'
+  'libxkbcommon: Wayland keyboard handling'
+  'wayland: Wayland video'
+  'libdecor: window decorations on Wayland'
+  'usbip: USB forwarding (USB/IP userspace tools)'
+  'polkit: USB forwarding (pkexec for the root helper)'
+)
+provides=('nightjar')
+conflicts=('nightjar' 'nightjar-desktop-bin' 'nightjar-bin')
+options=('!debug')
+
+_sdlver=3.4.20
+# PyroWave SDK pin (protocol/desktop-media/pyrowave-sdk.pin) and the Granite
+# commit its checkout_granite.sh selects; volk and Vulkan-Headers are the two
+# Granite submodules that a standalone SDK build uses.
+_pyrowave_commit=a32b05e03d70826b19d4d11ff74fe166ed74371b
+_granite_commit=53090429539bf3404250d18fe58db971f0907c04
+_volk_commit=47cddf7ed97b94118a08aacb548a411188e016cc
+_vkheaders_commit=6802bb4733b63ed5efd3adb308a6c885ef180ea1
+
+source=(
+  "nightjar-$pkgver.tar.gz::https://github.com/RamazanKara/nightjar/archive/refs/tags/v$pkgver.tar.gz"
+  "SDL-$_sdlver.tar.gz::https://github.com/libsdl-org/SDL/archive/refs/tags/release-$_sdlver.tar.gz"
+  "pyrowave-$_pyrowave_commit.tar.gz::https://github.com/Themaister/pyrowave/archive/$_pyrowave_commit.tar.gz"
+  "Granite-$_granite_commit.tar.gz::https://github.com/Themaister/Granite/archive/$_granite_commit.tar.gz"
+  "volk-$_volk_commit.tar.gz::https://github.com/zeux/volk/archive/$_volk_commit.tar.gz"
+  "Vulkan-Headers-$_vkheaders_commit.tar.gz::https://github.com/KhronosGroup/Vulkan-Headers/archive/$_vkheaders_commit.tar.gz"
+  # Patch 0002 lives in the Rubylight host, not the Nightjar repository; the
+  # other PyroWave patches (0003-0006) are in the Nightjar source.
+  '0002-payload-data-444-sizing.patch'
+)
+sha256sums=('da4a418241240197d60fbdaf4486f1cc5e431fc2ffda40fac250cb20a3159b72'
+            '5cb56d4223a41283f3c2baf6f1263fba171692409ae405a50417a7c8e7e28deb'
+            '38245f2e76c6656907d39cd50b13dcb3d73ea8cc174eb28b6b38d7106db3e2f8'
+            '51765130fa3a476e1a7c82d1656d9d5f58a53a2e7642483df9b09d0d7dd8d7a8'
+            'ed771f9132ea077af0abc74d29f415a81f181f83c3ac5e0f67b2f2149976fe2d'
+            '9044fbb356160e43201dc2094acb44c8a906722a63a35f48fc0f051579db9bb6'
+            '8a3c3e71ee6bd73d71ef4845aef5a7b9fe88249d8c97c9f58aa5c35f0fdd4d38')
+
+prepare() {
+  cd "nightjar-$pkgver"
+
+  # GitHub's source archives omit the SDL submodule; sdl3-src builds and patches
+  # SDL from protocol/vendor/sdl3-src/SDL.
+  mkdir -p protocol/vendor/sdl3-src/SDL
+  cp -a "$srcdir/SDL-release-$_sdlver/." protocol/vendor/sdl3-src/SDL/
+
+  local pwx="$srcdir/pyrowave-$_pyrowave_commit"
+  cp -a "$srcdir/Granite-$_granite_commit" "$pwx/Granite"
+  mkdir -p "$pwx/Granite/third_party/volk" \
+    "$pwx/Granite/third_party/khronos/vulkan-headers"
+  cp -a "$srcdir/volk-$_volk_commit/." "$pwx/Granite/third_party/volk/"
+  cp -a "$srcdir/Vulkan-Headers-$_vkheaders_commit/." \
+    "$pwx/Granite/third_party/khronos/vulkan-headers/"
+
+  local patches=(
+    "$srcdir/0002-payload-data-444-sizing.patch"
+    "$srcdir/nightjar-$pkgver"/app/src/main/jni/pyrowave-renderer/patches/000{3,4,5,6}-*.patch
+  )
+  for patchfile in "${patches[@]}"; do
+    patch -d "$pwx" -Np1 -i "$patchfile"
+  done
+
+  # The isolated build has no network.
+  cd protocol
+  cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+build() {
+  cmake -S "$srcdir/pyrowave-$_pyrowave_commit" -B "$srcdir/pyrowave-build" \
+    -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$srcdir/pyrowave-install" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DPYROWAVE_DEVEL=OFF \
+    -DPYROWAVE_UTILS=OFF
+  cmake --build "$srcdir/pyrowave-build" --parallel
+  cmake --install "$srcdir/pyrowave-build" --strip
+
+  cd "nightjar-$pkgver/protocol"
+  cargo build --release --locked --offline -p nightjar-desktop
+}
+
+check() {
+  "$srcdir/nightjar-$pkgver/protocol/target/release/nightjar" --version \
+    > "$srcdir/nightjar-version.txt"
+  grep -qx "Nightjar $pkgver" "$srcdir/nightjar-version.txt"
+}
+
+package() {
+  local nj="$srcdir/nightjar-$pkgver"
+  local app_id=io.github.ramazankara.nightjar
+  local libdir="$pkgdir/usr/lib/nightjar"
+
+  install -Dm755 "$nj/protocol/target/release/nightjar" "$libdir/nightjar"
+  install -Dm755 "$srcdir/pyrowave-install/lib/libpyrowave-shared.so" \
+    "$libdir/libpyrowave-shared.so"
+  # The client loads libpyrowave-shared.so from the directory its own resolved
+  # executable is in; the /usr/bin symlink resolves to /usr/lib/nightjar/nightjar.
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/lib/nightjar/nightjar "$pkgdir/usr/bin/nightjar"
+
+  install -Dm755 "$nj/protocol/desktop/packaging/linux/usb/nightjar-usb-helper" \
+    "$libdir/nightjar-usb-helper"
+  install -Dm644 "$nj/protocol/desktop/packaging/linux/usb/$app_id.usb.policy" \
+    "$pkgdir/usr/share/polkit-1/actions/$app_id.usb.policy"
+  install -Dm644 "$nj/protocol/desktop/packaging/linux/usb/90-nightjar-usb.rules" \
+    "$pkgdir/usr/lib/udev/rules.d/90-nightjar-usb.rules"
+  install -Dm644 \
+    "$nj/protocol/desktop/packaging/linux/udev/70-nightjar-steam-controller.rules" \
+    "$pkgdir/usr/lib/udev/rules.d/70-nightjar-steam-controller.rules"
+
+  install -Dm644 "$nj/protocol/desktop/packaging/linux/$app_id.desktop" \
+    "$pkgdir/usr/share/applications/$app_id.desktop"
+  install -Dm644 "$nj/protocol/desktop/packaging/linux/$app_id.metainfo.xml" \
+    "$pkgdir/usr/share/metainfo/$app_id.metainfo.xml"
+  local icon size
+  for icon in "$nj"/protocol/desktop/packaging/icons/[0-9]*.png; do
+    size=${icon##*/}
+    size=${size%.png}
+    install -Dm644 "$icon" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$app_id.png"
+  done
+
+  local licensedir="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 "$nj/LICENSE.txt" "$licensedir/LICENSE"
+  install -Dm644 "$nj/CONTRIBUTORS.md" "$licensedir/CONTRIBUTORS.md"
+  install -Dm644 "$nj/protocol/desktop/assets/Figtree-OFL.txt" \
+    "$licensedir/Figtree-OFL.txt"
+  install -Dm644 "$nj/protocol/desktop/assets/NOTICE-DECODERS.txt" \
+    "$licensedir/NOTICE-DECODERS.txt"
+  install -Dm644 "$nj/protocol/desktop/assets/NOTICE-SONORA.txt" \
+    "$licensedir/NOTICE-SONORA.txt"
+  local notice
+  for notice in pyrowave_notices.txt NOTICE-FSR1.txt NOTICE-SGSR1.txt; do
+    install -Dm644 "$nj/app/src/main/assets/$notice" "$licensedir/$notice"
+  done
+  install -Dm644 "$srcdir/pyrowave-$_pyrowave_commit/LICENSE" \
+    "$licensedir/LICENSE.pyrowave"
+  install -Dm644 "$srcdir/Granite-$_granite_commit/LICENSE" \
+    "$licensedir/LICENSE.Granite"
+  install -Dm644 "$srcdir/volk-$_volk_commit/LICENSE.md" \
+    "$licensedir/LICENSE.volk.md"
+}
