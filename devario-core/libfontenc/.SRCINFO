@@ -1,6 +1,6 @@
 pkgbase = libfontenc
 	pkgdesc = X11 font encoding library
-	pkgver = 1.1.9
+	pkgver = 1.1.10
 	pkgrel = 1
 	url = https://gitlab.freedesktop.org/xorg/lib/libfontenc
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = libfontenc
 	depends = zlib
 	depends = glibc
 	depends = xorg-fonts-encodings
-	source = https://xorg.freedesktop.org/releases/individual/lib/libfontenc-1.1.9.tar.xz
-	source = https://xorg.freedesktop.org/releases/individual/lib/libfontenc-1.1.9.tar.xz.sig
-	validpgpkeys = 3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2
-	sha512sums = 19050c4c9ea1143b555b92faec641fd6b4976de463ad1fb67d20a7bf2f610bbc3debd3c65925cd8329691a9fb0435d004a05b6486e1dc600719e8c479812b912
+	source = https://xorg.freedesktop.org/releases/individual/lib/libfontenc-1.1.10.tar.xz
+	source = https://xorg.freedesktop.org/releases/individual/lib/libfontenc-1.1.10.tar.xz.sig
+	validpgpkeys = 3C2C43D9447D5938EF4551EBE23B7E70B467F0BF
+	sha512sums = 5908e6a68cdf2af2078454086f408ccff82d08ca7b9a49213d7a1fd6fbd5682742bd000b354e961d1be0654ab73fd59707bdcb4f1b9e19743e2e8fd1b9806e71
 	sha512sums = SKIP
 
 pkgname = libfontenc
