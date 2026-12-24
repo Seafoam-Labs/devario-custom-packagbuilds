@@ -3,8 +3,8 @@
 
 pkgname=('lact')
 pkgbase=lact
-pkgver=0.10.1
-pkgrel=2
+pkgver=0.10.2
+pkgrel=1
 pkgdesc="Linux GPU Configuration Tool"
 arch=('x86_64')
 url="https://github.com/ilya-zlobintsev/LACT"
@@ -29,12 +29,9 @@ checkdepends=(
   fuse3
 )
 install="$pkgbase.install"
-source=("git+https://github.com/ilya-zlobintsev/LACT.git#tag=v$pkgver"
-        'switch_to_libdisplay-info-rs_0.4.0_fork.patch')
-sha256sums=('0b46c49da3b54bc05992bbae0ef0c022da60485f411891b8d2f5e60c33ead07d'
-            '1d9c760e01f97b6cd1c7eab510dd051628f57fbafe7f7c3346fdac331b8d00ce')
-b2sums=('05166815dfaf40c9cc170f6c431411454b65e94072520fb26a6953542bd3da1872907c8e341b017eb5d50702640d2411fd65b8224ab4c8cde2c46c1cbe0e6a86'
-        'd7eff5058cb5e438af5ea149d1ffe1ff25769d4d681350247d4d4c2722fd10239e9041ce68925966a37c9fa679146b2f0a3a4369255201acf5aecb76f3a95a89')
+source=("git+https://github.com/ilya-zlobintsev/LACT.git#tag=v0.10.2")
+sha256sums=('b5a41de00a6601e74a38ac2ab3dc06851aac50d2bd4747d2fcd641018bb22910')
+b2sums=('c8f7f6083d3149ee1f812fc0215e9bf1413f06ee47294e500c8195e999be79767ee056f3ca0737b3751906e9c4b6f25302228c915731e2cd141a06f3edef807b')
 
 _backports=(
 )
@@ -44,10 +41,9 @@ _reverts=(
 
 prepare() {
   cd "LACT"
-  # Patch to switch to a libdisplay-info-rs fork with support for libdisplay 0.4.0
-  # See https://github.com/Smithay/libdisplay-info-rs/issues/19#issuecomment-7752252866
-  # and https://github.com/ilya-zlobintsev/LACT/pull/1280
-  patch -Np1 -i "${srcdir}/switch_to_libdisplay-info-rs_0.4.0_fork.patch"
+  # Since 0.10.2 upstream itself pins libdisplay-info to the PolyMeilex fork
+  # branch supporting libdisplay-info 0.4.0 (see LACT PR #1280), so the old
+  # switch_to_libdisplay-info-rs_0.4.0_fork.patch is no longer needed.
 
   local _c
   for _c in "${_backports[@]}"; do
