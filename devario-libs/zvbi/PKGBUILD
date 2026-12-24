@@ -3,7 +3,7 @@
 # Contributor: dorphell <dorphell@archlinux.org>
 
 pkgname=zvbi
-pkgver='0.2.46'
+pkgver='0.2.47'
 pkgrel=1
 pkgdesc='VBI capture and decoding library'
 url=http://zapping.sourceforge.net/cgi-bin/view/ZVBI/WebHome
@@ -20,7 +20,7 @@ license=(
   MIT
 )
 # Floating upstream reference: track the upstream default branch and let the
-# pkgver() function below derive the released version (upstream v0.2.46 is
+# pkgver() function below derive the released version (upstream v0.2.47 is
 # picked up automatically). Do not pin this source to a release tag or commit
 # and do not convert it to a release archive.
 source=(git+https://github.com/zapping-vbi/zvbi.git)

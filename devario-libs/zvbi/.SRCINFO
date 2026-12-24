@@ -1,6 +1,6 @@
 pkgbase = zvbi
 	pkgdesc = VBI capture and decoding library
-	pkgver = 0.2.46
+	pkgver = 0.2.47
 	pkgrel = 1
 	url = http://zapping.sourceforge.net/cgi-bin/view/ZVBI/WebHome
 	arch = x86_64
