@@ -1,5 +1,5 @@
 pkgname=ffmpegthumbnailer
-pkgver=2.4.2
+pkgver=2.4.3
 pkgrel=1
 pkgdesc="Lightweight video thumbnailer that can be used by file managers"
 url="https://github.com/dirkvdb/ffmpegthumbnailer"
@@ -9,7 +9,7 @@ depends=('ffmpeg' 'libjpeg-turbo' 'libpng')
 makedepends=('cmake')
 optdepends=('gvfs: support for gio uris')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('56816a9e3f9fc2a86d37cbc970933f826937ddc4e48733748085ca72ffa776d6')
+sha256sums=('40b3fd64ee01ead3cdce4f8da7d69e4136c2926d6bed9ae911cfa9c63e7a9c49')
 
 build() {
 	cmake -B build \
