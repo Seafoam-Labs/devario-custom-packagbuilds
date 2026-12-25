@@ -1,6 +1,6 @@
 pkgbase = libsidplayfp
 	pkgdesc = Library to play Commodore 64 music
-	pkgver = 3.2.0
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/libsidplayfp/libsidplayfp
 	arch = x86_64
@@ -26,13 +26,13 @@ pkgbase = libsidplayfp
 	provides = libsidplayfp.so=7-64
 	provides = libstilview.so
 	provides = libstilview.so=0-64
-	source = libsidplayfp::git+https://github.com/libsidplayfp/libsidplayfp#tag=v3.2.0
+	source = libsidplayfp::git+https://github.com/libsidplayfp/libsidplayfp#tag=v3.3.0
 	source = github.com-libsidplayfp-exsid-driver::git+https://github.com/libsidplayfp/exsid-driver
 	source = github.com-LouDnl-USBSID-Pico-driver::git+https://github.com/LouDnl/USBSID-Pico-driver
-	sha512sums = 5e3fad06f602fa5807d04f987af11a37f0758f49dbb4f987fe186fa107645d659e09dd3b27e761684ab6d764ce4ec567b720140af819011997de0643455e351c
+	sha512sums = 66190598c8ac5af371e6ead9a6adc8cae0933bdae1ad1f438e51ea03b0599aee459f11c82f0cf893334105d477a6e72e395108d5864df9150d459aea5bdc7b52
 	sha512sums = SKIP
 	sha512sums = SKIP
-	b2sums = aab028cf26a35a15096bdd44946e0a34345adf2c92a13607adfe71108046348f2bbd21d89cc7823e8474b00b8bd9ba076f3a732ecd13831935e1caa047fed447
+	b2sums = 31103d6b6a4a471aac818396db0954859046f1f2e76524b06a32513bc3d0e3d5351ad499392383df5e3766ef0966657d1521143cc567a5a515f6e46e969ccd8b
 	b2sums = SKIP
 	b2sums = SKIP
 
