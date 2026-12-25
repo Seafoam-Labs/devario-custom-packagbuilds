@@ -1,6 +1,6 @@
 pkgbase = python-markdown
 	pkgdesc = Python implementation of John Gruber's Markdown
-	pkgver = 3.11.4
+	pkgver = 3.11.5
 	pkgrel = 1
 	url = https://python-markdown.github.io/
 	arch = any
@@ -13,8 +13,8 @@ pkgbase = python-markdown
 	depends = python
 	optdepends = python-yaml: parse Python in YAML metadata
 	optdepends = python-pygments: Code highlighting
-	source = python-markdown::git+https://github.com/Python-Markdown/markdown#tag=3.11.4
-	sha512sums = 8e8a79b914eeba31e9bf5d69eb6c516af0afd349ed5d206dc2e713eff9c611c571dca5bc7e90281bfd2a5fd5f5779967136d947f8ea7d66d57ef8b2b57b3b829
-	b2sums = ada7d98f621adaa8cf928b9e4187daa1d20ffbe4a2c1df0174ec6cc8111ea6e08e3ae17fcce2c33e93aa41d57d03d09241729c55278edc582c842f98da276baf
+	source = python-markdown::git+https://github.com/Python-Markdown/markdown#tag=3.11.5
+	sha512sums = 5cea64eab56b67b048604bb279735cb060e987c05ca727d50dba9fab5fbd34351964f4b4c17a3008c5d68c154b3db692aefbb231491154dd6b271a98e6216442
+	b2sums = 9f8fc0fc990fa3abc5713ed481b9aff228d45b30db227898b8e816fc3f6804069a747bd48059608e49e366b24090f7f369d02d9032b66869672a43bdedeef4c6
 
 pkgname = python-markdown
