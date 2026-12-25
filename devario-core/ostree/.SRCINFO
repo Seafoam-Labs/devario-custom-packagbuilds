@@ -1,7 +1,7 @@
 pkgbase = ostree
 	pkgdesc = Operating system and container binary deployment and upgrades
-	pkgver = 2026.6
-	pkgrel = 2
+	pkgver = 2026.8
+	pkgrel = 1
 	url = https://ostreedev.github.io/ostree/
 	arch = x86_64
 	license = LGPL-2.0-or-later
@@ -42,11 +42,11 @@ pkgbase = ostree
 	depends = zlib
 	provides = libostree-1.so
 	provides = libostree-1.so=1-64
-	source = git+https://github.com/ostreedev/ostree#tag=v2026.6
+	source = git+https://github.com/ostreedev/ostree#tag=v2026.8
 	source = git+https://github.com/mendsley/bsdiff
 	source = git+https://gitlab.gnome.org/GNOME/libglnx.git
 	source = ostree-2023.1-use_fuse3.patch
-	b2sums = 3e816177bae876085953e429648f83f079d90494072227553d0fbebe5446eb1a4d0a4ce27f4be08e4338f139d7f6699ed185ba01c954c25c36136d1ddcd1a2d6
+	b2sums = 14206c1b2284be47db106d93706db0e14e074d47c509b33c51146e45ca2be488b56b651d60e36526bb7646fdc6e087bc8be54ce9cd5e68ca7ec7f432b44b5861
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = 94f49d08e18500752a573c2e57339a1bcdc969e821d93fbdf07b7dda4e7f246709fcb7e1456b5f875706be5d073dad32a35282c0abcc686b1ea0cd9af678c483

@@ -5,8 +5,8 @@
 # Contributor: Mirco Tischler <mt-ml at gmx dot de>
 
 pkgname=ostree
-pkgver=2026.6
-pkgrel=2
+pkgver=2026.8
+pkgrel=1
 pkgdesc="Operating system and container binary deployment and upgrades"
 url="https://ostreedev.github.io/ostree/"
 arch=(x86_64)
@@ -54,15 +54,15 @@ checkdepends=(
 )
 provides=(libostree-1.so 'libostree-1.so=1-64')
 source=(
-  git+https://github.com/ostreedev/ostree#tag=v$pkgver
+  git+https://github.com/ostreedev/ostree#tag=v2026.8
   git+https://github.com/mendsley/bsdiff
   git+https://gitlab.gnome.org/GNOME/libglnx.git
   $pkgname-2023.1-use_fuse3.patch
 )
-b2sums=('3e816177bae876085953e429648f83f079d90494072227553d0fbebe5446eb1a4d0a4ce27f4be08e4338f139d7f6699ed185ba01c954c25c36136d1ddcd1a2d6'
-        'SKIP'
-        'SKIP'
-        '94f49d08e18500752a573c2e57339a1bcdc969e821d93fbdf07b7dda4e7f246709fcb7e1456b5f875706be5d073dad32a35282c0abcc686b1ea0cd9af678c483')
+b2sums=('14206c1b2284be47db106d93706db0e14e074d47c509b33c51146e45ca2be488b56b651d60e36526bb7646fdc6e087bc8be54ce9cd5e68ca7ec7f432b44b5861'
+            'SKIP'
+            'SKIP'
+            '94f49d08e18500752a573c2e57339a1bcdc969e821d93fbdf07b7dda4e7f246709fcb7e1456b5f875706be5d073dad32a35282c0abcc686b1ea0cd9af678c483')
 
 prepare() {
   cd $pkgname
