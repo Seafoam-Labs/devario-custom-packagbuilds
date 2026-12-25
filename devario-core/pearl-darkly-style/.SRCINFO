@@ -1,6 +1,6 @@
 pkgbase = pearl-darkly-style
 	pkgdesc = Darkly application styles for Qt 5 and Qt 6, without KWin decorations
-	pkgver = 0.6.2
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/Bali10050/Darkly
 	arch = x86_64
@@ -30,13 +30,13 @@ pkgbase = pearl-darkly-style
 	depends = frameworkintegration5>=5.102.0
 	depends = frameworkintegration>=6.10.0
 	depends = kirigami>=6.10.0
-	provides = darkly=0.6.2
+	provides = darkly=0.6.3
 	conflicts = darkly
 	conflicts = darkly-bin
 	conflicts = darkly-git
-	source = darkly::git+https://github.com/Bali10050/Darkly.git#tag=v0.6.2
+	source = darkly::git+https://github.com/Bali10050/Darkly.git#tag=v0.6.3
 	source = application-style.patch
-	sha256sums = 22e9b3ac5b5be0c784ac72038c33533f6864515f1fc83d50b46450fde9b5f340
+	sha256sums = c5c22f6379990c12dda76ff349b7f26a9feb9f13d35880678b707ba3426cb3f3
 	sha256sums = 4d955f537ba9d04f9ca1f4007ac39f23a68bbeeeb7cbb380aa8abcc9d0627763
 
 pkgname = pearl-darkly-style
