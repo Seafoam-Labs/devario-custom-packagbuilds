@@ -2,7 +2,7 @@
 # Contributor: Eli Schwartz <eschwartz@archlinux.org>
 
 pkgname=python-py7zr
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc='Pure Python 7-zip library'
 arch=(any)
@@ -40,8 +40,8 @@ checkdepends=(
 optdepends=()
 options=(!lto)
 source=("$pkgname::git+$url#tag=v$pkgver")
-sha512sums=('8dbd9c94e30159ebc29a6436d7fd2467452f0ff3f188b3cfa7065301cc5f90ea60a0549df117fb11240e97c8368882d7f6d409bc6d4670d1c9eb6b204f7635b1')
-b2sums=('fe65cdb1fb84e52b2d3676b83095b226476a5befda5efe464a824f4da398b947a0260f787f0bc157848f4b35372ad0df0a8683e791232ce3a6ba9a06a3af3b07')
+sha512sums=('aafa5edde9e5eeb466526a9cdec033b831b7100c924da61f57b135e60d53560960460fe0048c8f1a4ff2c7700b5677899feac368795b7382b9949d2324b455c1')
+b2sums=('fcc59d864e916fe0a5d347c335aea71fe40367ddaa236c83cba919b21015eae240e3de898f9ae6df5c52301dfae00bb97c3970bd7c9536515fadf70bf335b64b')
 
 build() {
   cd "$pkgname"
