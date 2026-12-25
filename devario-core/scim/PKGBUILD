@@ -4,7 +4,7 @@
 # Contributor: Gan Lu <rhythm.gan@gmail.com>
 
 pkgname=scim
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc='Input method user interface and development platform'
 url='https://github.com/scim-im/scim'
@@ -12,21 +12,14 @@ license=('LGPL')
 arch=('x86_64')
 depends=('libltdl' 'gtk3')
 makedepends=('intltool')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/scim-im/scim/archive/refs/tags/1.5.0.tar.gz"
-        # GCC 16 treats an empty parameter list as a prototype, which breaks i18nMethod.c.
-        # The patch gives the IMdkit transport address callback its three-argument
-        # prototype and drops the obsolete function-pointer cast on the table sentinel,
-        # rather than changing compiler defaults or suppressing diagnostics.
-        '0001-imdkit-prototype-transport-address-callback.patch')
-sha512sums=('4432d62fd1e51c0bad85864d030c37ffb34e573e51111f81fa98d2f1f0b95b2c6585e8747d14047176e197c7d75b0b5bda55885d69676966d9bae9354b6a93b8'
-            'c05309334898f9b45e4689311f5caac93193cb5eb1170f998014abb90aeb7b8d548eb485e3982631b29d0473102198f1c6437a4b3739fd6ecdc48eebf394b757')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/scim-im/scim/archive/refs/tags/1.5.1.tar.gz")
+sha512sums=('6b4f44f141e1a051c5a753acabc5ebe01123b0d100db6b131939533c520aa28c6732514e219e714117473be409025b1ead6d1edab02ef46c79a7403a525fe369')
 
 backup=('etc/scim/config' 'etc/scim/global')
 install=install
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
-	patch -Np1 -i "${srcdir}/0001-imdkit-prototype-transport-address-callback.patch"
 	./bootstrap
 }
 
