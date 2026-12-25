@@ -439,12 +439,12 @@ PINNED = {
         "libvte-2.91-gtk4.so": "libvte-2.91-gtk4.so=0-64",
     },
     "xdp-tools": {"libxdp.so": "libxdp.so=1-64"},
-    # Protobuf publishes three SONAME families; the pins match the published
-    # 36.2-1 archive read with readelf -d.
+    # Protobuf publishes three SONAME families; the recipe checks these pins
+    # against the 37.1 ELF SONAMEs with readelf -d.
     "protobuf": {
-        "libprotoc.so": "libprotoc.so=36.2.0-64",
-        "libprotobuf.so": "libprotobuf.so=36.2.0-64",
-        "libprotobuf-lite.so": "libprotobuf-lite.so=36.2.0-64",
+        "libprotoc.so": "libprotoc.so=37.1.0-64",
+        "libprotobuf.so": "libprotobuf.so=37.1.0-64",
+        "libprotobuf-lite.so": "libprotobuf-lite.so=37.1.0-64",
     },
 }
 

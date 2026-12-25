@@ -6,8 +6,8 @@
 pkgbase='grpc'
 pkgname=('grpc' 'python-grpcio' 'python-grpcio-tools' 'php-grpc' 'php-legacy-grpc' 'grpc-cli')
 pkgver=1.86.1
-pkgrel=1
-_protobuf_ver=36.2
+pkgrel=2
+_protobuf_ver=37.1
 pkgdesc="High performance, open source, general RPC framework that puts mobile and HTTP/2 first."
 arch=('x86_64')
 url='https://grpc.io'
@@ -25,7 +25,7 @@ makedepends=(
   'openssl>=1.1.0'
   'php'
   'php-legacy'
-  'protobuf=36.2'
+  'protobuf=37.1'
   'pkgconf'
   'python-build'
   'python-installer'
@@ -46,7 +46,7 @@ source=(
 sha256sums=('5ba8c574134f948d81ff984637d9f4e088201ab1cf7841b311b761cbd5280358'
             'SKIP'
             'SKIP'
-            '7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530'
+            '8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7'
             '4864e9ac189865bf1a012eea05fd4cf6eb11516150e73739bff536eae848099e'
             '8b5016a346a53fcde6621a2d41a64060a1b40f8c1ca36c5e6284bfb1d1cc4c21')
 

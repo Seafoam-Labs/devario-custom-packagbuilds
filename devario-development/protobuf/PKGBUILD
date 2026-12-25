@@ -10,8 +10,8 @@
 
 pkgbase='protobuf'
 pkgname=('protobuf' 'python-protobuf' 'ruby-google-protobuf')
-pkgver=36.2
-pkgrel=2
+pkgver=37.1
+pkgrel=1
 pkgdesc="Protocol Buffers - Google's data interchange format"
 arch=('x86_64')
 url='https://developers.google.com/protocol-buffers/'
@@ -46,7 +46,7 @@ source=(
   git+https://github.com/protocolbuffers/protobuf.git#tag=v$pkgver
   protobuf-fix-build-type-none.patch
 )
-sha512sums=('d6b5e43bf5b63a45011ea7b3645ee3a06a913e41173ade58b35b344871cbc54ba27fabcbd620176fdd3270a35fe608cc1e655c1aea3199354d7cb8560ea76efb'
+sha512sums=('3c4c35bbe59e0c694311fbaad35b6898c89a7c539e17c49f1bf84a67f7f72296d34bd0835b4777f5c1b6b844ab6e99c2d5e567ee139f338a2274b8f837e9c708'
             '18bc71031bbcbc3810a9985fa670465040f06a6c104ab8079b56bdfc499bb6cec40805a0cefd455031142490a576dc60aa8000523877ac0353b93558e9beabbd')
 
 options=(!lto)
@@ -65,6 +65,8 @@ build() {
     -B build
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_INSTALL_PREFIX=/usr
+    # GNUInstallDirs selects lib64 on Devario; keep the published /usr/lib layout.
+    -D CMAKE_INSTALL_LIBDIR=lib
     -D CMAKE_C_FLAGS="$CFLAGS -ffat-lto-objects"
     -D CMAKE_CXX_FLAGS="$CXXFLAGS -ffat-lto-objects"
     -D protobuf_BUILD_SHARED_LIBS=ON
@@ -153,17 +155,17 @@ package_protobuf() {
   # Shelly keeps bare .so provisions unexpanded; pair them with the ELF SONAME.
   provides=(
     'libprotoc.so'
-    'libprotoc.so=36.2.0-64'
+    'libprotoc.so=37.1.0-64'
     'libprotobuf.so'
-    'libprotobuf.so=36.2.0-64'
+    'libprotobuf.so=37.1.0-64'
     'libprotobuf-lite.so'
-    'libprotobuf-lite.so=36.2.0-64'
+    'libprotobuf-lite.so=37.1.0-64'
   )
 
   DESTDIR="$pkgdir" cmake --install build
-  _verify_soname "$pkgdir/usr/lib/libprotoc.so" libprotoc.so.36.2.0 || return 1
-  _verify_soname "$pkgdir/usr/lib/libprotobuf.so" libprotobuf.so.36.2.0 || return 1
-  _verify_soname "$pkgdir/usr/lib/libprotobuf-lite.so" libprotobuf-lite.so.36.2.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libprotoc.so" libprotoc.so.37.1.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libprotobuf.so" libprotobuf.so.37.1.0 || return 1
+  _verify_soname "$pkgdir/usr/lib/libprotobuf-lite.so" libprotobuf-lite.so.37.1.0 || return 1
 
   cd $pkgbase
   install -vDm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
