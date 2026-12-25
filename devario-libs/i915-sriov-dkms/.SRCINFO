@@ -1,0 +1,18 @@
+pkgbase = i915-sriov-dkms
+	pkgdesc = Linux i915 module patched with SR-IOV support
+	pkgver = 2026.11.26
+	pkgrel = 1
+	url = https://github.com/strongtz/i915-sriov-dkms
+	install = i915-sriov-dkms.install
+	arch = x86_64
+	license = GPL-2.0-only
+	depends = dkms
+	optdepends = linux-devario-headers: build the module against the Devario kernel
+	optdepends = linux-devario-lts-headers: build the module against the Devario LTS kernel
+	conflicts = i915-sriov-dkms-git
+	options = !debug
+	backup = etc/tmpfiles.d/i915-set-sriov-numvfs.conf
+	source = i915-sriov-dkms-2026.11.26.tar.gz::https://codeload.github.com/strongtz/i915-sriov-dkms/tar.gz/2026.11.26
+	b2sums = 26bf20777d33308e7cd4aed0d4dd4d66b575de45bd0de68a392edef4ab08b604d857fa8616169df1f50524c66bfc9e3c3a35fa8d153ff0639e8038b639e14d65
+
+pkgname = i915-sriov-dkms

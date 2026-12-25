@@ -23,7 +23,7 @@ pkgbase = borg
 	depends = python
 	depends = python-packaging
 	depends = python-msgpack>=1.0.3
-	depends = python-msgpack<=1.2.1
+	depends = =1.2.1
 	depends = xxhash
 	optdepends = openssh: repositories on remote hosts
 	optdepends = python-pyfuse3: mounting backups as a FUSE file system

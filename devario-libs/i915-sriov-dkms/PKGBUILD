@@ -1,0 +1,38 @@
+# Adapted for Devario: fetch the release tarball with pinned checksums,
+# reference Devario kernel headers, and disable debug splitting.
+# Packaging source: https://github.com/strongtz/i915-sriov-dkms/blob/2026.11.26/PKGBUILD
+# Maintainer: bbaa <bbaa@bbaa.me>
+# Upstream maintainer: Xilin Wu <strongtz@yeah.net>
+
+pkgname=i915-sriov-dkms
+pkgver=2026.11.26
+pkgrel=1
+pkgdesc='Linux i915 module patched with SR-IOV support'
+arch=(x86_64)
+url='https://github.com/strongtz/i915-sriov-dkms'
+license=(GPL-2.0-only)
+depends=(dkms)
+optdepends=(
+  'linux-devario-headers: build the module against the Devario kernel'
+  'linux-devario-lts-headers: build the module against the Devario LTS kernel'
+)
+options=(!debug)
+conflicts=(i915-sriov-dkms-git)
+backup=(etc/tmpfiles.d/i915-set-sriov-numvfs.conf)
+install=$pkgname.install
+source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/strongtz/i915-sriov-dkms/tar.gz/$pkgver")
+b2sums=('26bf20777d33308e7cd4aed0d4dd4d66b575de45bd0de68a392edef4ab08b604d857fa8616169df1f50524c66bfc9e3c3a35fa8d153ff0639e8038b639e14d65')
+
+package() {
+  cd "$pkgname-$pkgver"
+
+  local dest="$pkgdir/usr/src/$pkgname-$pkgver"
+  install -dm755 "$dest"
+  cp -dr --no-preserve=ownership compat drivers include "$dest"
+  install -Dm644 dkms.conf "$dest/dkms.conf"
+  install -Dm644 Makefile "$dest/Makefile"
+  install -Dm755 conftest.sh "$dest/conftest.sh"
+  install -Dm644 i915-set-sriov-numvfs.conf \
+    "$pkgdir/etc/tmpfiles.d/i915-set-sriov-numvfs.conf"
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
