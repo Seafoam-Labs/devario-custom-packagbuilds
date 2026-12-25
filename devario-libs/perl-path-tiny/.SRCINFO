@@ -1,6 +1,6 @@
 pkgbase = perl-path-tiny
 	pkgdesc = File path utility
-	pkgver = 0.151
+	pkgver = 0.152
 	pkgrel = 1
 	url = https://github.com/dagolden/Path-Tiny
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = perl-path-tiny
 	makedepends = git
 	depends = perl
 	options = !emptydirs
-	source = perl-path-tiny::git+https://github.com/dagolden/Path-Tiny#tag=release-0.151
-	sha512sums = 0424db8f441714abdbf010c589ccaccb9c4ab3ffd1b3dcc6b78ed6795d4500fc4a3e46a9ce5d18c8aef653ce76867ae97b1fc3195400034f2769e72abab84107
-	b2sums = 99a6c1c2849969abbc5db587fb9696a6f58ee98fb0313501e7a05d13bf2728c41dcdcba3c5cd5ed1b44670b68c28be62bb0e8ea412991ffe0c07bf12c464da1f
+	source = perl-path-tiny::git+https://github.com/dagolden/Path-Tiny#tag=release-0.152
+	sha512sums = fe3328798ffc101e25a06d24bd5013774473b5c1c1b351ec70b547f8480e11932926f11792cb6744fc0ceda06436211b4383a880b622754f1da51c5bffcf86e2
+	b2sums = 9a92e2b304e31fb9d47fd7a1626162b087ea6787f0cab567bb72b51891798caa65fbfdb03fce99db7f14c1bf245e458d1b9cf580ae1272a91f793e4d999e97dd
 
 pkgname = perl-path-tiny
