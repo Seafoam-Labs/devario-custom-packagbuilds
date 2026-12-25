@@ -5,7 +5,7 @@
 
 pkgname=libtorrent-rasterbar
 pkgver=2.1.3
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc='An efficient and feature complete C++ BitTorrent library implementation'
 url='https://www.rasterbar.com/products/libtorrent/'
@@ -33,7 +33,8 @@ source=('libtorrent-rasterbar'::"git+https://github.com/arvidn/libtorrent.git#ta
         'git+https://github.com/paullouisageneau/usrsctp.git'
         'git+https://github.com/paullouisageneau/libjuice.git'
         'git+https://github.com/nlohmann/json.git'
-        'git+https://github.com/cisco/libsrtp.git')
+        'git+https://github.com/cisco/libsrtp.git'
+        'boost-1.93.patch')
 sha512sums=('d052f3245dcab9307f98e3b03096b8d3b9201a5fb9c830a90bb9184857a74ef19102564b995576b1945a2c8a5c66a41e0a29b7d9d1ebdc26184cb7687e85dd78'
             'SKIP'
             'SKIP'
@@ -43,7 +44,8 @@ sha512sums=('d052f3245dcab9307f98e3b03096b8d3b9201a5fb9c830a90bb9184857a74ef1910
             'SKIP'
             'SKIP'
             'SKIP'
-            'SKIP')
+            'SKIP'
+            '979a737c549c4f4491225054b46402747dd782d2192241bf35387c8bd5a20adde074a2c1f936f5c706919f2eea1df69a21a16a8ceb0a64ca1e59788e0e0c0342')
 
 prepare() {
     git -C libtorrent-rasterbar submodule init
@@ -61,6 +63,9 @@ prepare() {
     git -C libtorrent-rasterbar/deps/libdatachannel config --local submodule.deps/json.url "${srcdir}/json"
     git -C libtorrent-rasterbar/deps/libdatachannel config --local submodule.deps/libsrtp.url "${srcdir}/libsrtp"
     git -C libtorrent-rasterbar/deps/libdatachannel -c protocol.file.allow='always' submodule update
+
+    # Boost 1.93 requires linking Boost.JSON instead of header-only mode.
+    patch -d libtorrent-rasterbar -p1 < boost-1.93.patch
 }
 
 build() {

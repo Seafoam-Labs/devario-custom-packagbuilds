@@ -1,0 +1,23 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1ce212437..801ab0df8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -892,8 +892,8 @@ if (webtorrent)
+ endif()
+ 
+ # Boost
+-find_public_dependency(Boost REQUIRED)
+-target_link_libraries(torrent-rasterbar PUBLIC Boost::headers)
++find_public_dependency(Boost REQUIRED COMPONENTS json)
++target_link_libraries(torrent-rasterbar PUBLIC Boost::json)
+ if (Boost_MAJOR_VERSION LESS_EQUAL 1 AND Boost_MINOR_VERSION LESS 69)
+ 	find_public_dependency(Boost REQUIRED COMPONENTS system)
+ 	target_link_libraries(torrent-rasterbar PUBLIC Boost::system)
+@@ -990,7 +990,6 @@ if(webtorrent)
+     else()
+         target_link_libraries(torrent-rasterbar PUBLIC datachannel-static)
+     endif()
+-    target_compile_definitions(torrent-rasterbar PRIVATE BOOST_JSON_HEADER_ONLY)
+ endif()
+ 
+ if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
