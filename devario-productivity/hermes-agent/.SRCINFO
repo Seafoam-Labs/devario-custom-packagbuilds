@@ -1,6 +1,6 @@
 pkgbase = hermes-agent
 	pkgdesc = Locally-run AI agent with tool use, web browsing, and automation
-	pkgver = 1.0.8
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/NousResearch/hermes-agent
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = hermes-agent
 	noextract = pnpm-12.15.0.tgz
 	options = !debug
 	options = !strip
-	source = hermes-agent-1.0.8.tar.gz::https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.8.tar.gz
+	source = hermes-agent-1.1.1.tar.gz::https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.1.1.tar.gz
 	source = keep-venv-interpreter.patch
 	source = release-date-from-stamp.patch
 	source = system-browser-fallback.patch
@@ -34,7 +34,7 @@ pkgbase = hermes-agent
 	source = harden-hud-modifier-monitor.patch
 	source = hermes-desktop
 	source = launcher.test.cjs
-	sha256sums = fd71bb59a1edd44c2cb88786d63055535694d7edce086c5616db7b6a33ce9307
+	sha256sums = 81b51aadea437b8b11c4f92f508d8858b547265c966471d94e11fa858423429a
 	sha256sums = db079e95aec3eb91febb896a59afd7f4d10fe2227a13c371e8771906f46e0362
 	sha256sums = 0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d
 	sha256sums = 67a67935038e0aa88842d110fb4a5bc8dd29fe12c62cb063450464a5d31062d2
@@ -80,7 +80,7 @@ pkgname = hermes-agent
 pkgname = hermes-agent-desktop
 	pkgdesc = Desktop UI for Hermes Agent (chat, voice, files, settings)
 	depends = electron44
-	depends = hermes-agent>=1.0.8
+	depends = hermes-agent>=1.1.1
 	depends = hicolor-icon-theme
 	depends = libnotify
 	depends = libsecret
