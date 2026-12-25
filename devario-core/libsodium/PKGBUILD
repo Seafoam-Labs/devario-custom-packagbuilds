@@ -3,8 +3,8 @@
 # Contributor: Alessio Sergi <asergi at archlinux dot us>
 
 pkgname=libsodium
-pkgver=1.0.22
-pkgrel=2
+pkgver=1.0.23
+pkgrel=1
 pkgdesc="A modern, portable, easy to use crypto library"
 arch=('x86_64')
 url="https://github.com/jedisct1/libsodium"
@@ -14,7 +14,7 @@ makedepends=('git')
 # Shelly keeps a bare .so provision without expanding it to the SONAME.
 provides=('libsodium.so' 'libsodium.so=26-64')
 source=("git+${url}.git?signed#tag=${pkgver}-RELEASE")
-sha512sums=('d7329ac93a33a5d231432c3a7d05f66089a0eb4e5c7c1924e41f8da7f611e93930559eb42f59d3541d7b4a4039c2a5fb625ac1c9297c5530736fde1a40712b72')
+sha512sums=('8fb893911ef36fd0edc59a812462165eb0a19e933acb56840eab3e009432f75e2477cc50988d60e0e8ddb6d6b93418f72234a78497e13925e3d69c65ab75a22f')
 validpgpkeys=('54A2B8892CC3D6A597B92B6C210627AABA709FE1') # Frank Denis
 
 build() {
