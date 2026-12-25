@@ -489,7 +489,7 @@ GROUP = {
     "vte3": "devario-libs",
     "xdp-tools": "devario-utilities",
     "brltty": "devario-utilities",
-    "protobuf": "devario-development",
+    "protobuf": "devario-libs",
 }
 
 # brltty 6.9.1-4 pairs libbrlapi.so=0.8-64, but its ten bare .so depends stay bare because
