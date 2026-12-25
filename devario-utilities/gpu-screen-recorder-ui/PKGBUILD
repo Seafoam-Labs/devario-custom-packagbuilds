@@ -1,0 +1,67 @@
+# Maintainer: Peter Jung <ptr1337@archlinux.org>
+# Contributor: dec05eba <dec05eba@protonmail.com>
+
+pkgname=gpu-screen-recorder-ui
+pkgver=2.0.5
+pkgrel=1
+pkgdesc='A fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay'
+arch=('x86_64')
+url="https://git.dec05eba.com/gpu-screen-recorder-ui"
+license=('GPL-3.0-only')
+makedepends=(
+  git
+  meson
+  patch
+  libcap
+  linux-api-headers
+  gtk-update-icon-cache
+  desktop-file-utils
+)
+depends=(
+  libstdc++
+  libgcc
+  glibc
+  dbus
+  gpu-screen-recorder
+  gpu-screen-recorder-notification
+  libglvnd
+  libx11
+  libxkbcommon
+  libxrandr
+  libxrender
+  libxcomposite
+  libxfixes
+  libxext
+  libxi
+  libxcursor
+  libpulse
+  libdrm
+  wayland
+  pango
+  freetype2
+  glib2
+  ffmpeg
+  libva
+)
+
+source=(git+https://repo.dec05eba.com/gpu-screen-recorder-ui#tag=${pkgver}
+        aqueous-support.patch)
+sha512sums=('6ea9b6dc7c5e176a442a9ada61132e940d25837b48536b2f4a5eec23af43d60bf55367caf6ae8a468352362a00a6c8fa1c22a02d3ee74e7cb2969059c9156a92'
+            '2e54af3214c63274c3fc6b681d88b6f528a058ad463586d4408821e40099147bf491f475b32d0efd43e7350b17f80e1fc0b43c01236232ad1c3ff1f75eda5950')
+install="${pkgname}.install"
+
+prepare() {
+  cd "$srcdir"/$pkgname
+  patch -Np1 -i "$srcdir/aqueous-support.patch"
+}
+
+build() {
+  cd "$srcdir"/$pkgname
+  arch-meson build --buildtype=release -Dstrip=true
+  meson compile -C build
+}
+
+package() {
+  cd "$srcdir"/$pkgname
+  meson install -C build --destdir "$pkgdir"
+}

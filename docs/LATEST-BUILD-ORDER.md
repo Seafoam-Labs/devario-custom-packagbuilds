@@ -99,7 +99,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `xmlto` | Added recipe | [devario-development/xmlto](../devario-development/xmlto/PKGBUILD) | — |
 | `xorg-util-macros` | Added recipe | [devario-development/xorg-util-macros](../devario-development/xorg-util-macros/PKGBUILD) | — |
 | `zip` | Added recipe | [devario-development/zip](../devario-development/zip/PKGBUILD) | — |
-| `gpu-screen-recorder` | Added recipe | [devario-entertainment/gpu-screen-recorder](../devario-entertainment/gpu-screen-recorder/PKGBUILD) | — |
+| `gpu-screen-recorder` | Added recipe | [devario-utilities/gpu-screen-recorder](../devario-utilities/gpu-screen-recorder/PKGBUILD) | — |
 | `potrace` | Added recipe | [devario-entertainment/potrace](../devario-entertainment/potrace/PKGBUILD) | — |
 | `discord` | Added recipe | [devario-entertainment/discord](../devario-entertainment/discord/PKGBUILD) | — |
 | `fluxer-canary` | Added recipe | [devario-entertainment/fluxer-canary](../devario-entertainment/fluxer-canary/PKGBUILD) | — |

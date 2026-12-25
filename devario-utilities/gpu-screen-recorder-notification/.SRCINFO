@@ -1,0 +1,28 @@
+pkgbase = gpu-screen-recorder-notification
+	pkgdesc = Notification in the style of ShadowPlay
+	pkgver = 1.3.12
+	pkgrel = 1
+	url = https://git.dec05eba.com/gpu-screen-recorder-notification
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = meson
+	makedepends = patch
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libglvnd
+	depends = libx11
+	depends = libxkbcommon
+	depends = libxrandr
+	depends = libxrender
+	depends = libxext
+	depends = wayland
+	depends = pango
+	depends = freetype2
+	source = git+https://repo.dec05eba.com/gpu-screen-recorder-notification#tag=1.3.12
+	source = aqueous-support.patch
+	sha512sums = db9acf3ff1c6fe29586479563a25c9ccc526c01ac0f446417a1cd4acad392d74bba3a02ab2f078d709e653cf2a535131d352343978b6a95ea48a23a4c0bc17eb
+	sha512sums = d6d01151e42f680636e548fadbae8058ef4cc614a972c145339a53838075bf475876541aa9e2719c9db75a1e158fa8aea7589d561679c03614b1dbc7fd6886b6
+
+pkgname = gpu-screen-recorder-notification

@@ -1,0 +1,8 @@
+diff --git a/src/Utils.cpp b/src/Utils.cpp
+index e7174ab..5559f4b 100644
+--- a/src/Utils.cpp
++++ b/src/Utils.cpp
+@@ -566 +566,2 @@ namespace gsr {
+-               strstr(xdg_current_desktop, "river");
++               strstr(xdg_current_desktop, "river") ||
++               strstr(xdg_current_desktop, "Aqueous");

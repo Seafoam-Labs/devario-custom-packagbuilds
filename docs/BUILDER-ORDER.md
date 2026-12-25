@@ -98,7 +98,7 @@ Jump to stage: [01](#stage-01) · [02](#stage-02) · [03](#stage-03) · [04](#st
 | `go-tools` | [devario-development/go-tools](../devario-development/go-tools/PKGBUILD) | — |
 | `gperf` | [devario-development/gperf](../devario-development/gperf/PKGBUILD) | — |
 | `gpgmepp` | [devario-libs/gpgmepp](../devario-libs/gpgmepp/PKGBUILD) | — |
-| `gpu-screen-recorder` | [devario-entertainment/gpu-screen-recorder](../devario-entertainment/gpu-screen-recorder/PKGBUILD) | — |
+| `gpu-screen-recorder` | [devario-utilities/gpu-screen-recorder](../devario-utilities/gpu-screen-recorder/PKGBUILD) | — |
 | `grabit-git` | [devario-utilities/grabit-git](../devario-utilities/grabit-git/PKGBUILD) | — |
 | `gsl` | [devario-libs/gsl](../devario-libs/gsl/PKGBUILD) | — |
 | `half` | [devario-libs/half](../devario-libs/half/PKGBUILD) | — |

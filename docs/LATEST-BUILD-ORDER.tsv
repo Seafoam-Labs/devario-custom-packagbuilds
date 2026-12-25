@@ -69,7 +69,7 @@ stage	package	change	version	recipe_directory	bootstrap
 01	go-tools	Added recipe	0.51.0-1	devario-development/go-tools	—
 01	gperf	Added recipe	3.3-2	devario-development/gperf	—
 01	gpgmepp	Added recipe	2.2.0-1	devario-libs/gpgmepp	—
-01	gpu-screen-recorder	Added recipe	6.1.3-1	devario-entertainment/gpu-screen-recorder	—
+01	gpu-screen-recorder	Added recipe	6.2.4-1	devario-utilities/gpu-screen-recorder	—
 01	grabit-git	Added recipe	0.8.0.r344.ge573305-2	devario-utilities/grabit-git	—
 01	gsl	Added recipe	2.8-1	devario-libs/gsl	—
 01	half	Added recipe	2.2.1-1	devario-libs/half	—
