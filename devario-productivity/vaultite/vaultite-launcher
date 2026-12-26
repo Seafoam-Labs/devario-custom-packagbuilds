@@ -3,4 +3,4 @@
 : "${VAULTITE_USER_DATA:=${XDG_CONFIG_HOME:-$HOME/.config}/Vaultite-Devario}"
 export VAULTITE_USER_DATA
 export ELECTRON_FORCE_IS_PACKAGED=1
-exec /usr/bin/electron44 /usr/lib/vaultite "$@"
+exec /usr/bin/electron45 /usr/lib/vaultite "$@"
