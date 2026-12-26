@@ -3,7 +3,7 @@
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 
 pkgname=python-pycryptodomex
-pkgver=4.8.0
+pkgver=4.8.1
 pkgrel=1
 
 pkgdesc='A self-contained Python package of low-level cryptographic primitives'
@@ -14,8 +14,8 @@ license=('BSD-2-Clause')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.8.0.tar.gz")
-sha512sums=('e2a481397bf44593c3ed1f3c4f15ad6265d40042581be930acfdf77e8e5512b916b3e13d5db6242f6fc24c6ccfe3cef0e492dc7443f5fa4403aa4fb01130b872')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.8.1.tar.gz")
+sha512sums=('e01b3f282af39e1b1aaa0b2757fa22233c287a56f2c5943f11914ac46eb6759bebaed570ad36dab0bcf2befd86d097aa36b732dbff8a42a93282bb7824c4ad7e')
 
 build() {
     cd "pycryptodome-${pkgver}"
