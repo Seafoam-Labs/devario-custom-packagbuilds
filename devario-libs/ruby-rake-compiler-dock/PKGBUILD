@@ -2,7 +2,7 @@
 
 _gemname='rake-compiler-dock'
 pkgname="ruby-${_gemname}"
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc='Easy to use and reliable cross compiler environment for building Windows, Linux, Mac and JRuby binary gems'
 arch=('any')
@@ -21,8 +21,8 @@ checkdepends=(
   ruby-erb
 )
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('a0e7c8d2cab1a520b8f17f29aa4897794f1364a96f50684c476a8da628daca8fbcb7edaf3bf83b1fea4025fe64060d3241b429db8ba6703775b2d407e3c26905')
-b2sums=('c2bfb9031f8f4d1333b5db42a6f55ca07766c20bad9229f4104f60da6ebdb692f488e6b8813627b95751733bc78978554c3c8376765dd8950172cffb9b29c720')
+sha512sums=('db57b0857d0c8b7bd755aaa7f85be4774bf7d182038472704f65c3928b03f6f222644f0f29ba3afe7f33152e4f30a7610ece40677d983298c214a987b5e095b0')
+b2sums=('3cad1740b483aef0a40c23095bbca95a4e5bb5c87001aaa25780b3c5feb58928b258cba8fe11989595e6a2af7a4529e2ae5e16fa1971ad0a70bdc9a4dd720ce7')
 
 prepare() {
   cd "${_gemname}-${pkgver}"
