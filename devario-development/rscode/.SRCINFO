@@ -1,6 +1,6 @@
 pkgbase = rscode
 	pkgdesc = Visual Studio Code rebuilt in Rust and GPUI, without Electron
-	pkgver = 1.151.0.5
+	pkgver = 1.151.0.6
 	pkgrel = 1
 	url = https://github.com/rokartur/rscode
 	arch = x86_64
@@ -50,10 +50,10 @@ pkgbase = rscode
 	options = !lto
 	options = !strip
 	options = !debug
-	source = rscode::git+https://github.com/rokartur/rscode.git#tag=v1.151.0.5
+	source = rscode::git+https://github.com/rokartur/rscode.git#tag=v1.151.0.6
 	source = vscode::git+https://github.com/microsoft/vscode.git#commit=b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
 	source = ghostty::git+https://github.com/ghostty-org/ghostty.git#commit=573c4a21e02311ae87844af26b6a7a179f82858e
-	sha256sums = 9198ac44d2af20760d8f20452d4f43382e0632116b3c44097cfa3f01b9e584ef
+	sha256sums = d6902f9da29252bfa175a7efb6673014b270204e44066c16986613b927c627a2
 	sha256sums = 507f9ff97bdf268901566a91dcfb050a2503380f1b2e9ddac1c29a9119c6ea25
 	sha256sums = 090d196ab61d728110352ae2d4f041d61b5aa1e0948431c4f40c15631be72ac6
 	source_x86_64 = https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
