@@ -4,7 +4,7 @@
 # Contributor: Douglas Soares de Andrade <dsa@aur.archlinux.org>
 
 pkgname=libfbclient
-pkgver=5.0.4
+pkgver=5.0.5
 pkgrel=1
 pkgdesc='Client library for Firebird'
 arch=(x86_64)
@@ -24,9 +24,9 @@ makedepends=(
   cmake
 )
 options=(!lto) # segfaults with LTO
-source=("$pkgname::git+https://github.com/FirebirdSQL/firebird#tag=v$pkgver")
-sha512sums=('cd9093b0f3fc4120ac9cfcef1647c0c49bdba6fae73ea22ad0827460a5d5f3296c5ca51934ea351727a228f28558062bc0f3974c9c776dabddfda0db93f0a95d')
-b2sums=('6fe5b3cb50d58a493c88f53ce68aab6d65bd0afbbdf829f89a405b4b9c423abe9e2ae8e677f66c0fbf4c41a10d617b4ef0359b72e9c7fcebeb6f45e6b0a362cf')
+source=("$pkgname::git+https://github.com/FirebirdSQL/firebird#tag=v5.0.5")
+sha512sums=('ce79aa225fca351e1638f589d36357e16145bd6a569e69b5641f3ed87f0f04c432c62dcf02728836f85f6683bfd1a67c1843e40c6928601b19f288bad841d9ad')
+b2sums=('a9f489f5d1a2e9f463499b759f5af61994965aaff8c64ce74414210eeabf893ea5aeb14d8479024cac51e0b19d65ec89a7b77543a1c509a3a5bc00c26c667a9d')
 
 
 prepare() {
