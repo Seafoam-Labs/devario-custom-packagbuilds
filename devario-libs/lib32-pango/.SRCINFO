@@ -1,0 +1,32 @@
+pkgbase = lib32-pango
+	pkgdesc = A library for layout and rendering of text (32-bit)
+	pkgver = 1.58.3
+	pkgrel = 1
+	epoch = 1
+	url = https://www.pango.org/
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = meson
+	depends = lib32-cairo
+	depends = lib32-fontconfig
+	depends = lib32-freetype2
+	depends = lib32-fribidi
+	depends = lib32-gcc-libs
+	depends = lib32-glib2
+	depends = lib32-glibc
+	depends = lib32-harfbuzz
+	depends = lib32-libthai
+	depends = lib32-libx11
+	depends = lib32-libxft
+	depends = lib32-libxrender
+	depends = pango
+	source = git+https://gitlab.gnome.org/GNOME/pango.git#tag=1.58.3
+	b2sums = 9f0e6a7eea2e8f90de706d3affe2857c0a3d244a092187afd23c5229fd974d6cbf4e909644e7fa1c8d06d54e55b225348f77f750a327ae20b7fbed002e01e14d
+
+pkgname = lib32-pango
+	provides = libpango-1.0.so
+	provides = libpangocairo-1.0.so
+	provides = libpangoft2-1.0.so
+	provides = libpangoxft-1.0.so

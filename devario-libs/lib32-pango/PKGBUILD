@@ -7,7 +7,7 @@ pkgbase=lib32-pango
 pkgname=(
   lib32-pango
 )
-pkgver=1.58.2
+pkgver=1.58.3
 pkgrel=1
 epoch=1
 pkgdesc="A library for layout and rendering of text (32-bit)"
@@ -34,8 +34,8 @@ makedepends=(
   glib2-devel
   meson
 )
-source=("git+https://gitlab.gnome.org/GNOME/pango.git#tag=$pkgver")
-b2sums=('4f5c5f63dc741f9357028863052ee5065f6198fe8e0e9720d6ed0a8c04452c693defb13d688cc3151a9efc0c41392f3c224fac6b0b75f8519682236764152d7d')
+source=("git+https://gitlab.gnome.org/GNOME/pango.git#tag=1.58.3")
+b2sums=('9f0e6a7eea2e8f90de706d3affe2857c0a3d244a092187afd23c5229fd974d6cbf4e909644e7fa1c8d06d54e55b225348f77f750a327ae20b7fbed002e01e14d')
 
 prepare() {
   cd pango
