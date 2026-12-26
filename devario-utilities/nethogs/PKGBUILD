@@ -17,7 +17,7 @@ depends=(
 )
 arch=('x86_64')
 install=nethogs.install
-source=("nethogs-$pkgver.tgz::https://github.com/raboof/nethogs/archive/v$pkgver.tar.gz")
+source=("nethogs-$pkgver.tgz::https://github.com/raboof/nethogs/archive/refs/tags/v0.9.0.tar.gz")
 sha256sums=('5961bef2155c05695d2fe7e79aa11194981b5afd1cad9bf1f259c7f30d5487c3')
 
 prepare() {
