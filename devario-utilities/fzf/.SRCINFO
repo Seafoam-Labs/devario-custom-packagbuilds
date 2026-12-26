@@ -1,6 +1,6 @@
 pkgbase = fzf
 	pkgdesc = Command-line fuzzy finder
-	pkgver = 0.76.0
+	pkgver = 0.77.0
 	pkgrel = 1
 	url = https://github.com/junegunn/fzf
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = fzf
 	optdepends = vim: plugin
 	optdepends = zsh: zsh keybindings
 	options = !lto
-	source = git+https://github.com/junegunn/fzf.git#tag=v0.76.0
+	source = git+https://github.com/junegunn/fzf.git#tag=v0.77.0
 	validpgpkeys = B5FB4AB5F32EC1A0C9DE9637254BC280FEF9C627
 	validpgpkeys = 23F9CCD32FBC4A8D4E822AB8D9770615D226D94C
-	sha512sums = 993598fd720a71995a8ef7de23ba112470f4a9f502275629ceb08d7a00bfefc1d4f618bba0995f6ae9234632b9383c80d46d110a2817568c478d3694350c036e
+	sha512sums = 1b597dbd9908367f3ab98bbc7ce64a0f8f50559bc563a52e4ab6d5367078ef05dd0f25cfb64352ffe4a4d5f266dc9cc17a1fda52199fe45d0a225d8fa84c9b38
 
 pkgname = fzf
