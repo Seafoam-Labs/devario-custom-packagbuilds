@@ -1,6 +1,6 @@
 pkgbase = python-regex
 	pkgdesc = Alternative python regular expression module.
-	pkgver = 2026.12.25
+	pkgver = 2026.12.27
 	pkgrel = 1
 	url = https://github.com/mrabarnett/mrab-regex
 	arch = x86_64
@@ -11,8 +11,8 @@ pkgbase = python-regex
 	makedepends = python-wheel
 	depends = python>=3.11
 	options = !emptydirs
-	source = https://github.com/mrabarnett/mrab-regex/archive/refs/tags/2026.12.25.tar.gz
-	sha256sums = 2f0983d7bca1dffae04eaafe2313a995296a91bbecddf9406ead42a058e22cc8
-	b2sums = 40f5e8adf50b02984a1cf874e90ad12590a70b3c5d063057c7188014d34d916b5f9a6c420e920cc870566179b2918306e0b673ea9293e87248a46872c45eb08b
+	source = https://github.com/mrabarnett/mrab-regex/archive/refs/tags/2026.12.27.tar.gz
+	sha256sums = b748a2d4ceb0d0f1d07dfcdc3bcaf983cd02cf7340e6ec718fb9e3459629b829
+	b2sums = 334216c8bd2edf6d258115d02920bc63434c8be24a83e42fb46a5fb2dfb22c725bf0a7bc567eba9a38a7dcfead7a0e16dea6b68d1691b5fa758587127dbc6bda
 
 pkgname = python-regex
