@@ -1,0 +1,38 @@
+# Adapted for Devario from AUR packaging (skwd-deck-steamworks).
+# The component archive vendors its Rust dependencies and Steamworks runtime;
+# distribution/build.sh builds only the Steam Client Workshop backend.
+
+pkgname=skwd-deck-steamworks
+pkgver=1.0.0_beta.29
+pkgrel=1
+_pkgver=${pkgver//_/-}
+pkgdesc="Optional Steam Client Workshop backend for Skwd Deck"
+arch=(x86_64)
+url="https://github.com/liixini/skwd-wall"
+# The Skwd helper is MIT-licensed, but the bundled Valve runtime is proprietary.
+license=(LicenseRef-Proprietary)
+depends=(gcc-libs glibc "skwd-deck=$pkgver-$pkgrel")
+makedepends=(cargo gcc lld)
+optdepends=('steam: running Steam client used by the backend')
+# cargo handles stripping and LTO itself (thin LTO in the release profile)
+options=(!debug !lto)
+source=("$pkgname-$_pkgver.tar.xz::https://github.com/liixini/skwd-wall/releases/download/v$_pkgver/skwd-deck-steamworks-x86_64-$_pkgver.tar.xz")
+sha256sums=('479fa84b265fc7192e7ca833fa1f9b443254b8da445a30dcc19a96c8a2ceddc1')
+
+build() {
+  cd "$pkgname-$_pkgver"
+  export CARGO_PROFILE_RELEASE_STRIP=symbols
+  export SKWD_USE_LLD=1
+  ./distribution/build.sh steamworks
+}
+
+check() {
+  cd "$pkgname-$_pkgver"
+  .skwd-package/bin/skwd-steam --version | grep -Fx "skwd-steam $_pkgver"
+  test -s skwd-deck/LICENSES/companion/Steamworks.txt
+}
+
+package() {
+  cd "$pkgname-$_pkgver"
+  ./distribution/install.sh steamworks "$pkgdir"
+}
