@@ -1,0 +1,39 @@
+pkgbase = lib32-libxkbcommon
+	pkgdesc = Keymap handling library for toolkits and window systems (32-bit)
+	pkgver = 1.13.3
+	pkgrel = 1
+	url = https://xkbcommon.org/
+	arch = x86_64
+	license = MIT
+	checkdepends = libgl
+	checkdepends = xorg-server-xvfb
+	makedepends = git
+	makedepends = lib32-glibc
+	makedepends = lib32-libxcb
+	makedepends = lib32-libxml2
+	makedepends = lib32-wayland
+	makedepends = meson
+	makedepends = wayland-protocols
+	makedepends = xkeyboard-config
+	makedepends = xorgproto
+	source = git+https://github.com/xkbcommon/libxkbcommon#tag=xkbcommon-1.13.3
+	b2sums = 831eca83b0b7ed1016a2762c9a5a0a51515b566e4fae4fa69b6e55b03e5cbee6acffd188ff793cf53ef019203ddc178c895cce5cfb541c62b124ca00feb8a980
+
+pkgname = lib32-libxkbcommon
+	depends = lib32-gcc-libs
+	depends = lib32-glibc
+	depends = lib32-libxml2
+	depends = xkeyboard-config
+	depends = libxkbcommon
+	provides = libxkbcommon.so
+	provides = libxkbregistry.so
+
+pkgname = lib32-libxkbcommon-x11
+	pkgdesc = Keyboard handling library using XKB data for X11 XCB clients (32-bit)
+	depends = lib32-gcc-libs
+	depends = lib32-glibc
+	depends = lib32-libxcb
+	depends = lib32-libxkbcommon
+	depends = libxkbcommon.so
+	depends = libxkbcommon-x11
+	provides = libxkbcommon-x11.so
