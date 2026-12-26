@@ -7,7 +7,7 @@
 # Contributor: Bogdan Burlacu <bogdan.burlacu AT pm.me>
 
 pkgname=onetbb
-pkgver=2023.2.0
+pkgver=2023.3.0
 pkgrel=1
 pkgdesc='oneAPI Threading Building Blocks - a high level abstract threading library'
 arch=('x86_64')
@@ -29,20 +29,8 @@ makedepends=(
 conflicts=('intel-tbb' 'tbb')
 provides=("intel-tbb=${pkgver}" "tbb=${pkgver}")
 replaces=('intel-tbb' 'tbb')
-source=("https://github.com/uxlfoundation/oneTBB/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
-        '010-onetbb-fix-linkage-of-test-malloc-pure-c.patch'
-        '020-onetbb-fix-python-test.patch'::'https://github.com/uxlfoundation/oneTBB/commit/518d57b48adb48fec3aaf18b931d11d868ec646b.patch')
-sha512sums=('4a960b9a8011e30887c71ce6bc7be429d57bc0de22435b5d6c3247e6b3d783c0a053adc6fa189a41076c6e913733bab417456a21d98633cc2f33283e1be58c87'
-            'a54db2c8f5381c4172e9c5b02b425618f8e5773ced8befa5ac7af4f924c79db549f0e56677683dd7aab4ffa3f12ed376260fe5b32d365267051775e03a7b915f'
-            '02ffc1d0d1ed0e7b7d9c04e9e4d7591568ea71b830b590ee78c38928ccd2b5f43b244755e9436e9814c2ebc17c2060ad6dc15185fd800d1c8337f20e3158466b')
-
-prepare() {
-    # https://github.com/uxlfoundation/oneTBB/issues/1735
-    # https://gitlab.archlinux.org/archlinux/packaging/packages/onetbb/-/merge_requests/2
-    patch -d "oneTBB-${pkgver}" -Np1 -i "${srcdir}/010-onetbb-fix-linkage-of-test-malloc-pure-c.patch"
-    
-    patch -d "oneTBB-${pkgver}" -Np1 -i "${srcdir}/020-onetbb-fix-python-test.patch"
-}
+source=("https://github.com/uxlfoundation/oneTBB/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
+sha512sums=('c0a1bad3c2926890127775c7437fe78de90beab2456325a5717aca10765a38eb8044e0a1e140a8789968cc812303dfdc6c4441f6e13e821e26a5600237471ec5')
 
 build() {
     cmake -B build -S "oneTBB-${pkgver}" \
