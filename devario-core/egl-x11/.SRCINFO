@@ -1,6 +1,6 @@
 pkgbase = egl-x11
 	pkgdesc = NVIDIA XLib and XCB EGL Platform Library
-	pkgver = 1.0.6
+	pkgver = 1.0.7
 	pkgrel = 1
 	url = https://github.com/NVIDIA/egl-x11
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = egl-x11
 	depends = libx11
 	depends = libxcb
 	depends = mesa
-	source = git+https://github.com/NVIDIA/egl-x11#tag=v1.0.6
-	sha256sums = 087e9d1daca1a467305af8cde8fde8f7b2310cbae6be0a89d770d0eea2eee1fa
+	source = git+https://github.com/NVIDIA/egl-x11#tag=v1.0.7
+	sha256sums = cba5a1500cc97ff6c648c2c0d6c60b8d8de9f0b24aafc50f44098983bca3076a
 
 pkgname = egl-x11
