@@ -1,7 +1,7 @@
 pkgbase = egl-wayland2
 	pkgdesc = EGLStream-based Wayland external platform (2)
-	pkgver = 1.0.2
-	pkgrel = 2
+	pkgver = 1.0.3
+	pkgrel = 1
 	url = https://github.com/NVIDIA/egl-wayland2
 	arch = x86_64
 	license = Apache-2.0
@@ -16,7 +16,7 @@ pkgbase = egl-wayland2
 	depends = wayland
 	provides = libnvidia-egl-wayland2.so
 	provides = libnvidia-egl-wayland2.so=1-64
-	source = git+https://github.com/NVIDIA/egl-wayland2#tag=v1.0.2
+	source = git+https://github.com/NVIDIA/egl-wayland2#tag=v1.0.3
 	b2sums = SKIP
 
 pkgname = egl-wayland2
