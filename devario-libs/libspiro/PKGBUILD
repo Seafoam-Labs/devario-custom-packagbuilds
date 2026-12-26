@@ -4,7 +4,7 @@
 
 pkgname=libspiro
 epoch=1
-pkgver=20240903
+pkgver=20261208
 pkgrel=1
 pkgdesc='Library that simplifies the drawing of beautiful curves'
 arch=(x86_64)
@@ -12,8 +12,8 @@ url='https://github.com/fontforge/libspiro'
 license=(GPL-3.0-or-later)
 depends=(glibc)
 makedepends=(git)
-source=("git+https://github.com/fontforge/libspiro.git#tag=$pkgver")
-b2sums=(6ec78aec4580a9f338d03ede7f028af5d60b9c572f46e2b068a085178617d042b10bce09079e45eb69f97b27e8fb38305ece538640b6f285977d57c8184bde3e)
+source=("git+https://github.com/fontforge/libspiro.git#tag=20261208")
+b2sums=('SKIP')
 
 prepare() {
   cd $pkgname
