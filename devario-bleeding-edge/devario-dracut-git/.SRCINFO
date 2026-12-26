@@ -1,6 +1,6 @@
 pkgbase = devario-dracut-git
 	pkgdesc = An event driven initramfs infrastructure
-	pkgver = 113.r168.g5dbb35d80
+	pkgver = 113.r169.g0c42d81a8
 	pkgrel = 1
 	url = https://github.com/dracut-ng/dracut
 	arch = x86_64
