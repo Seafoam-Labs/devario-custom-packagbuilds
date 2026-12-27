@@ -4,8 +4,8 @@
 
 pkgbase=poppler
 pkgname=('poppler' 'poppler-glib' 'poppler-qt5' 'poppler-qt6')
-pkgver=26.11.0
-pkgrel=2
+pkgver=26.12.0
+pkgrel=1
 arch=(x86_64)
 license=('GPL-2.0-only'
          'GPL-3.0-or-later'
@@ -19,10 +19,10 @@ makedepends=('libjpeg-turbo' 'libgcc' 'libstdc++' 'cairo' 'fontconfig' 'openjpeg
              'cmake' 'python' 'boost' 'glib2-devel')
 options=('!emptydirs')
 url="https://poppler.freedesktop.org/"
-source=("git+https://gitlab.freedesktop.org/poppler/poppler.git#tag=poppler-26.11.0"
+source=("git+https://gitlab.freedesktop.org/poppler/poppler.git#tag=poppler-26.12.0"
         test::git+https://gitlab.freedesktop.org/poppler/test.git#commit=46785c9a414d8918d8d4c55d3498258c7eac86c3
 )
-sha256sums=('36abd9009d9eb1c10e86d682d0d216ee3cad10fdfeb23d87ff248af78c64084d'
+sha256sums=('7dd0c48d36e8b4b0c241fc6c5340995261225a63d4e6135634186d40051ebcde'
             '982f8d137e8210a699a22b3615cafef85ded5810a9ac4a6d145944e764f29b9b')
 validpgpkeys=('CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7') # Albert Astals Cid <aacid@kde.org>
 
