@@ -5,7 +5,7 @@
 # Contributor: juantascon
 
 pkgname=python-peewee
-pkgver=4.5.4
+pkgver=4.5.5
 pkgrel=1
 pkgdesc="A small, expressive orm"
 arch=('x86_64')
@@ -45,7 +45,7 @@ optdepends=(
   'python-pymysql: for MySQL database support'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-b2sums=('e1b3464a3c927d4ed097cb3760c7b9130eb1b8d58bf98b43bba8a00fdee47ae64e07b1089adf319e6a0ad25f7bb02b9972a0002db6c657e8b46a954bfc770412')
+b2sums=('ba29e81f23203128a72922a4ad8718ff559070a6436cb48730559f03f611242bbc88c5663152ba85a44fda26a6aecfe18759132c6708dae4738c1bda249839e8')
 
 build() {
   cd ${pkgname#python-}-$pkgver
