@@ -1,0 +1,14 @@
+pkgbase = tachtop
+	pkgdesc = Fast, friendly terminal system monitor
+	pkgver = 1.1
+	pkgrel = 1
+	url = https://github.com/Orizon-Software-Foundation/tachtop
+	arch = x86_64
+	license = EUPL-1.2
+	makedepends = go>=1.27.1
+	depends = glibc
+	options = !lto
+	source = tachtop-1.1.tar.gz::https://github.com/Orizon-Software-Foundation/tachtop/archive/refs/tags/1.1.tar.gz
+	sha256sums = f8a832a94f15237fb31e372bd6d0fbf4b91663ff3ebeb8cca3e6abe89172e403
+
+pkgname = tachtop
