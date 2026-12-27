@@ -4,7 +4,7 @@
 # Contributor: Gan Lu <rhythm.gan@gmail.com>
 
 pkgname=scim
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc='Input method user interface and development platform'
 url='https://github.com/scim-im/scim'
@@ -12,8 +12,8 @@ license=('LGPL')
 arch=('x86_64')
 depends=('libltdl' 'gtk3')
 makedepends=('intltool')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/scim-im/scim/archive/refs/tags/1.5.2.tar.gz")
-sha512sums=('f297fa57f069aea102032fd13de6397b7f1b957e09d6061c0750db44e1d954a9be964f4b5acf5796efe983174d645ccc984a8ecc759a2098e1df34ecd0e36dd6')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/scim-im/scim/archive/refs/tags/1.5.3.tar.gz")
+sha512sums=('48494577fe1058405875ddb8e948c15aad9d6ef1fc62122597f4d1aa19ac57e062dbdbfc72fc0fd4538673eb81c5fd87132953e6b16ddb3d860b3086cf42e95d')
 
 backup=('etc/scim/config' 'etc/scim/global')
 install=install
