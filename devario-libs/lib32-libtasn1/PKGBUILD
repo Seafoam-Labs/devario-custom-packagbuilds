@@ -5,14 +5,14 @@
 _pkgbase=libtasn1
 pkgname=lib32-${_pkgbase}
 pkgver=4.21.0
-pkgrel=2
+pkgrel=3
 pkgdesc="The ASN.1 library used in GNUTLS (32 bit)"
 arch=('x86_64')
 license=('GPL-3.0-or-later AND LGPL-2.1-or-later')
 url="https://www.gnu.org/software/libtasn1/"
 depends=('lib32-gcc-libs' 'lib32-glibc' ${_pkgbase})
 makedepends=('gcc-multilib')
-provides=('libtasn1.so')
+provides=('libtasn1.so' 'libtasn1.so=6-32')
 source=(https://ftp.gnu.org/gnu/libtasn1/${_pkgbase}-${pkgver}.tar.gz{,.sig})
 sha256sums=('1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87'
             'SKIP')
@@ -36,6 +36,13 @@ package() {
   cd ${_pkgbase}-${pkgver}
 
   make DESTDIR="${pkgdir}" install
+  _verify_soname "$pkgdir/usr/lib32/libtasn1.so" libtasn1.so.6 || return 1
 
   rm -rf "${pkgdir}/usr/"{bin,include,share}
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

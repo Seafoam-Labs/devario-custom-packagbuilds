@@ -157,6 +157,10 @@ PINNED = {
     "lib32-libnghttp2": {"libnghttp2.so": "libnghttp2.so=14-32"},
     # The 32-bit providers below publish the ELF32 provisions their lib32 consumers
     # name, read off the published archives with `readelf -d`.
+    "lib32-gnutls": {
+        "libgnutls.so": "libgnutls.so=30-32",
+        "libgnutlsxx.so": "libgnutlsxx.so=30-32",
+    },
     "lib32-krb5": {
         "libgssapi_krb5.so": "libgssapi_krb5.so=2-32",
         "libkrb5.so": "libkrb5.so=3-32",
@@ -170,6 +174,8 @@ PINNED = {
     },
     "lib32-libpsl": {"libpsl.so": "libpsl.so=5-32"},
     "lib32-libssh2": {"libssh2.so": "libssh2.so=1-32"},
+    "lib32-libtasn1": {"libtasn1.so": "libtasn1.so=6-32"},
+    "lib32-p11-kit": {"libp11-kit.so": "libp11-kit.so=0-32"},
     "lib32-nettle": {
         "libnettle.so": "libnettle.so=9-32",
         "libhogweed.so": "libhogweed.so=7-32",
@@ -454,6 +460,7 @@ PINNED = {
 # libcbor, spice and vte3 join the devario-libs set, while xdp-tools and brltty live in
 # devario-utilities.
 GROUP = {
+    "lib32-gnutls": "devario-libs",
     "lib32-libnghttp2": "devario-libs",
     "lib32-krb5": "devario-libs",
     "lib32-libidn2": "devario-libs",
@@ -461,6 +468,8 @@ GROUP = {
     "lib32-libngtcp2": "devario-libs",
     "lib32-libpsl": "devario-libs",
     "lib32-libssh2": "devario-libs",
+    "lib32-libtasn1": "devario-libs",
+    "lib32-p11-kit": "devario-libs",
     "lib32-nettle": "devario-libs",
     "lib32-openssl": "devario-libs",
     "lib32-zstd": "devario-libs",

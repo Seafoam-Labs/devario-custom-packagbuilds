@@ -1,7 +1,7 @@
 pkgbase = lib32-libtasn1
 	pkgdesc = The ASN.1 library used in GNUTLS (32 bit)
 	pkgver = 4.21.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.gnu.org/software/libtasn1/
 	arch = x86_64
 	license = GPL-3.0-or-later AND LGPL-2.1-or-later
@@ -10,6 +10,7 @@ pkgbase = lib32-libtasn1
 	depends = lib32-glibc
 	depends = libtasn1
 	provides = libtasn1.so
+	provides = libtasn1.so=6-32
 	source = https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz
 	source = https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz.sig
 	validpgpkeys = B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE
