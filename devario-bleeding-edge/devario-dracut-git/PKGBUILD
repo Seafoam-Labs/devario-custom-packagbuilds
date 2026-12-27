@@ -6,7 +6,7 @@
 
 pkgname=devario-dracut-git
 _pkgname=dracut
-pkgver='113.r169.g0c42d81a8'
+pkgver='113.r172.g30c14e033'
 pkgrel=1
 pkgdesc="An event driven initramfs infrastructure"
 arch=('x86_64')
@@ -145,7 +145,7 @@ prepare() {
     patch -Np1 < "../$src"
   done
 
-  # remove dracut modules not meant for arch x86_64
+  # remove dracut modules not meant for Devario on x86_64
   for f in cms cio_ignore ppcmac zipl \
     dasd dasd_mod dasd_rules dcssblk fcoe* \
     qeth_rules zfcp zfcp_rules znet; do
