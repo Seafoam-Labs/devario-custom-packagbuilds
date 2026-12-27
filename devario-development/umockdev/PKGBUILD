@@ -3,7 +3,7 @@
 # Contributor: Xiao-Long Chen <chenxiaolong@cxl.epac.to>
 
 pkgname=umockdev
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Record/mock hardware devices for bug reports and regression tests"
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('LGPL-2.1-or-later')
 depends=('systemd' 'libgudev' 'libpcap')
 makedepends=('meson' 'gobject-introspection' 'gtk-doc' 'vala')
 source=(https://github.com/martinpitt/umockdev/releases/download/$pkgver/$pkgname-$pkgver.tar.xz)
-sha256sums=('c6ea246c457d29d5892c6622bf4812737aee975153497f3462c572e61b0404be')
+sha256sums=('0b50956d502b7deb4582e40eed8f0e3298c9cd0c97ddb5256eb691fd5474aa57')
 
 build() {
   cd $pkgname-$pkgver
