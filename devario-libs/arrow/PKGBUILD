@@ -4,7 +4,7 @@
 
 pkgname=arrow
 pkgver=27.0.0
-pkgrel=3
+pkgrel=4
 # parquet-testing and arrow-testing projects have no releases, commits may need to be updated on pkgver bumps
 _parquet_testing_commit=dd09f3582a7aa86ad6cc6d8445972c845b7b9698
 _arrow_testing_commit=9ff285c88565f0f6abc855918c6a342e70e4909c
