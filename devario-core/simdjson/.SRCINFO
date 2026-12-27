@@ -1,6 +1,6 @@
 pkgbase = simdjson
 	pkgdesc = A fast JSON parser with complete validation
-	pkgver = 5.5.0
+	pkgver = 5.6.0
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/simdjson/simdjson
@@ -12,8 +12,8 @@ pkgbase = simdjson
 	depends = libgcc
 	depends = libstdc++
 	provides = libsimdjson.so
-	provides = libsimdjson.so=40-64
-	source = simdjson-5.5.0.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v5.5.0.tar.gz
-	sha256sums = 303efabe8349b54ff0cb01e2b90d95a5df818680aaa203961d71b0d99a4673ea
+	provides = libsimdjson.so=41-64
+	source = simdjson-5.6.0.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v5.6.0.tar.gz
+	sha256sums = c06a2f5a9d06affb1e6025203eb0b3fd7312ff7d69ab0cbd784cf1630a7b5c95
 
 pkgname = simdjson
