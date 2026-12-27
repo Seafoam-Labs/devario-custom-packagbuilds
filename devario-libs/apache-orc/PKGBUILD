@@ -4,7 +4,7 @@
 _pkg=orc
 pkgname=apache-${_pkg}
 pkgver=2.3.1
-pkgrel=5
+pkgrel=6
 pkgdesc="Columnar storage for Hadoop workloads."
 arch=(x86_64)
 url="https://orc.apache.org"
@@ -52,6 +52,7 @@ build(){
     -S ${pkgname}
     -DCMAKE_BUILD_TYPE=None
     -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_INSTALL_LIBDIR=lib
     -DSTOP_BUILD_ON_WARNING=OFF
     -DLZ4_HOME=/usr  # needed to use orc's FindLZ4Alt.cmake
     -DORC_PREFER_STATIC_PROTOBUF=OFF
