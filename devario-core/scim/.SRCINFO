@@ -1,6 +1,6 @@
 pkgbase = scim
 	pkgdesc = Input method user interface and development platform
-	pkgver = 1.5.1
+	pkgver = 1.5.2
 	pkgrel = 1
 	url = https://github.com/scim-im/scim
 	install = install
@@ -11,7 +11,7 @@ pkgbase = scim
 	depends = gtk3
 	backup = etc/scim/config
 	backup = etc/scim/global
-	source = scim-1.5.1.tar.gz::https://github.com/scim-im/scim/archive/refs/tags/1.5.1.tar.gz
-	sha512sums = 6b4f44f141e1a051c5a753acabc5ebe01123b0d100db6b131939533c520aa28c6732514e219e714117473be409025b1ead6d1edab02ef46c79a7403a525fe369
+	source = scim-1.5.2.tar.gz::https://github.com/scim-im/scim/archive/refs/tags/1.5.2.tar.gz
+	sha512sums = f297fa57f069aea102032fd13de6397b7f1b957e09d6061c0750db44e1d954a9be964f4b5acf5796efe983174d645ccc984a8ecc759a2098e1df34ecd0e36dd6
 
 pkgname = scim
