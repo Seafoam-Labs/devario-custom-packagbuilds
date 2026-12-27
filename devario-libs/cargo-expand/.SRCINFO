@@ -1,6 +1,6 @@
 pkgbase = cargo-expand
 	pkgdesc = Subcommand to show result of macro expansion
-	pkgver = 1.0.130
+	pkgver = 1.0.131
 	pkgrel = 1
 	url = https://github.com/dtolnay/cargo-expand
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = cargo-expand
 	depends = cargo
 	depends = glibc
 	depends = libgcc
-	source = cargo-expand-1.0.130.tar.gz::https://github.com/dtolnay/cargo-expand/archive/refs/tags/1.0.130.tar.gz
-	sha256sums = 0b76148a916ea2af5ccd62d259aee5501b99726e9052a1db017ab1763893ecc9
+	source = cargo-expand-1.0.131.tar.gz::https://github.com/dtolnay/cargo-expand/archive/refs/tags/1.0.131.tar.gz
+	sha256sums = 1fbff1fb93f708df48b216fe66e51e84d7c9af0d3e243e9a27e96a3c727c98bc
 
 pkgname = cargo-expand
