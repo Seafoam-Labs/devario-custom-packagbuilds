@@ -1,4 +1,4 @@
 [cmark-gfm]
 source = "github"
-github = "github/cmark"
+github = "github/cmark-gfm"
 use_max_tag = true
