@@ -17,7 +17,6 @@ depends=(libgcc libstdc++ glibc)
 makedepends=(cmake
              git
              go
-             rocm-toolchain
              hipblas
              cuda
              clblast
@@ -56,7 +55,10 @@ build() {
     -D CMAKE_BUILD_TYPE=Release
     -D CMAKE_INSTALL_PREFIX=/usr
     -D OLLAMA_LLAMA_BACKENDS="cuda_v13;rocm_v7_2;vulkan"
-    -D AMDGPU_TARGETS="$(rocm-supported-gfx)"
+    # Generic RDNA3/RDNA4 targets keep llama.cpp's device compilation far
+    # below the builder timeout; its HIP headers map them through __GFX11__
+    # and __GFX12__.
+    -D AMDGPU_TARGETS="gfx11-generic;gfx12-generic"
     # Sync GPU targets from CMakePresets.json
     # For CUDA 12
     # -D CMAKE_CUDA_ARCHITECTURES="50;52;53;60;61;62;70;72;75;80;86;87;89;90;90a"

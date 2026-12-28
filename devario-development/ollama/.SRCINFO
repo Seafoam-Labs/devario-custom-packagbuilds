@@ -8,7 +8,6 @@ pkgbase = ollama
 	makedepends = cmake
 	makedepends = git
 	makedepends = go
-	makedepends = rocm-toolchain
 	makedepends = hipblas
 	makedepends = cuda
 	makedepends = clblast
