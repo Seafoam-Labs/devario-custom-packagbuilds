@@ -8,14 +8,14 @@ _pkgbasename=libpng
 pkgname=lib32-$_pkgbasename
 pkgver=1.6.59
 _libversion=16
-pkgrel=1
+pkgrel=2
 pkgdesc='A collection of routines used to create PNG format graphics files (32-bit)'
 arch=('x86_64')
 url='http://www.libpng.org/pub/png/libpng.html'
 license=('libpng-2.0')
 depends=('lib32-gcc-libs' 'lib32-zlib' $_pkgbasename)
 makedepends=('git')
-provides=('libpng16.so')
+provides=('libpng16.so' 'libpng16.so=16-32')
 source=("git+https://github.com/pnggroup/libpng.git?signed#tag=v${pkgver}")
 sha256sums=('885040a9e7a2c16eec433c32ab760cbb6bc6283734f4014368a386a2b4eae340')
 validpgpkeys=('F57A55036A4D45837074FD92C9E384533403C2F8'  # Cosmin Truta <ctruta@gmail.com>
@@ -46,6 +46,7 @@ package() {
   cd libpng
 
   make DESTDIR="${pkgdir}" install
+  _verify_soname "$pkgdir/usr/lib32/libpng16.so" libpng16.so.16 || return 1
 
   rm -rf "${pkgdir}"/usr/{include,share}
 
@@ -54,4 +55,10 @@ package() {
 
   mkdir -p "$pkgdir/usr/share/licenses"
   ln -s $_pkgbasename "$pkgdir/usr/share/licenses/$pkgname"
+}
+
+# Shelly preserves explicit ABI provisions. Refuse to publish stale values.
+_verify_soname() {
+  LC_ALL=C readelf -h "$1" | grep -Eq 'Class:[[:space:]]+ELF32' || return 1
+  LC_ALL=C readelf -d "$1" | grep -Fq "Library soname: [$2]" || return 1
 }

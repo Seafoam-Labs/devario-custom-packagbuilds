@@ -1,14 +1,16 @@
 pkgbase = lib32-libpng
 	pkgdesc = A collection of routines used to create PNG format graphics files (32-bit)
 	pkgver = 1.6.59
-	pkgrel = 1
+	pkgrel = 2
 	url = http://www.libpng.org/pub/png/libpng.html
 	arch = x86_64
 	license = libpng-2.0
 	makedepends = git
+	depends = lib32-gcc-libs
 	depends = lib32-zlib
 	depends = libpng
 	provides = libpng16.so
+	provides = libpng16.so=16-32
 	source = git+https://github.com/pnggroup/libpng.git?signed#tag=v1.6.59
 	validpgpkeys = F57A55036A4D45837074FD92C9E384533403C2F8
 	validpgpkeys = 1FED507E3236B4A6E53E922BB292C64843FF5BCF
