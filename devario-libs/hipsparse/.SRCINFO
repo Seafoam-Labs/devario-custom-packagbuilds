@@ -1,6 +1,6 @@
 pkgbase = hipsparse
 	pkgdesc = rocSPARSE marshalling library.
-	pkgver = 7.2.4
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/hipSPARSE/en/latest/index.html
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = hipsparse
 	depends = rocm-core
 	depends = rocsparse
 	options = !lto
-	source = rocm-libraries::git+https://github.com/ROCm/rocm-libraries.git#tag=rocm-7.2.4
-	sha256sums = b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623
+	source = hipsparse-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/hipsparse.tar.gz
+	sha256sums = 6428fdc369b9974dd53ed14b9e80356538aa0c855de9d33c2e8f7bb0b1be44e0
 
 pkgname = hipsparse

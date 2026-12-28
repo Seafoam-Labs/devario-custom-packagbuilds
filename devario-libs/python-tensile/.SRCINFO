@@ -16,6 +16,16 @@ pkgbase = python-tensile
 	depends = python-pyaml
 	depends = python-joblib
 	source = rocm-libraries::git+https://github.com/ROCm/rocm-libraries.git#tag=therock-10.2
-	sha256sums = SKIP
+	source = tensile-asm-caps-warning.patch::https://github.com/ROCm/rocm-libraries/commit/2e2aeb071a42901c336c7351dc1c1cab5ca078b4.patch
+	source = tensile-generic-solution-index.patch::https://github.com/ROCm/rocm-libraries/commit/12b510b561fa2e198b51715ac2677e20cb7e6b6c.patch
+	source = 0002-add-generic-gpu-targets.patch
+	source = 0001-tensile-add-gfx1170.patch
+	source = tensile-fallback-generic-codeobject-lookup.patch
+	sha256sums = 960cacc3e77176493d285031b6ee2f8f5ef1f75118479d691c761276d2590be1
+	sha256sums = be3bfe4c21ef3df4b05c3789c5b4894f63ce1d925f0525f85f402ed28bf007cc
+	sha256sums = 7908c1fe38e433da2eade3e47db587104c5bef9f8671a5738d9781a893c04699
+	sha256sums = eb0e1b763d3158b5ab56e6c46a4fc8ebde1494e4a74e5292a93cb8ee2ce6b6fc
+	sha256sums = 7894d8b63c70157f519ccc9b56a03127cf563b9498a1e11b5c75067c335442b4
+	sha256sums = 370172a3e8ebb75256523af742125f1670a02b7acbc773fa7aac5eeb8321ed3b
 
 pkgname = python-tensile

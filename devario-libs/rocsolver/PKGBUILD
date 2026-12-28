@@ -2,8 +2,8 @@
 # Maintainer: Christian Heusel <gromit@archlinux.org>
 
 pkgname=rocsolver
-pkgver=7.2.4
-pkgrel=1
+pkgver=10.2
+pkgrel=3
 pkgdesc='Subset of LAPACK functionality on the ROCm platform'
 arch=('x86_64')
 url='https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/index.html'
@@ -12,45 +12,49 @@ depends=(
     'glibc'
     'hip-runtime-amd'
     'libgcc'
+    'libstdc++'
     'rocblas'
     'rocm-core'
+    # Loaded with dlopen
     'rocsparse'
 )
 makedepends=(
+    'cmake'
     'fmt'
-    'python-pyaml'
+    'ninja'
     'rocm-cmake'
+    'rocm-llvm'
     'rocm-toolchain'
+    'rocprim'
 )
 _git='https://github.com/ROCm/rocm-libraries'
-source=("rocm-libraries-$pkgver.tar.gz::https://github.com/ROCm/rocm-libraries/archive/refs/tags/rocm-$pkgver.tar.gz")
-sha256sums=('50a4090b4ad18b34c375f666e5f71816cf55f89bc2175dc3eba9a7b80f65a15d')
+source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
+sha256sums=('7f4271546c1dfc960f2f02f5a5a2cd6cf27ffed1699fee685c13bb764908feaa')
 options=(!lto)
-_dirname="rocm-libraries-rocm-$pkgver/projects/$pkgname"
 
 build() {
-    # Compile source code for supported GPU archs in parallel
-    export HIPCC_COMPILE_FLAGS_APPEND="-parallel-jobs=$(nproc)"
-    export HIPCC_LINK_FLAGS_APPEND="-parallel-jobs=$(nproc)"
-    # The clang driver derives the HIP runtime dir from the path it was invoked
-    # through, so going via /opt/rocm/bin leaves -lamdhip64 with a -L that has no
-    # libamdhip64.so. rocm-core exports ROCM_PATH for login shells only, which a
-    # build root never sources, so name the root and the driver stops guessing.
+    # Shelly does not source /etc/profile.d/rocm.sh; keep the ROCm drivers
+    # and HIP runtime discoverable through /opt/rocm.
+    export PATH="/opt/rocm/bin:$PATH"
     export ROCM_PATH=/opt/rocm
+
+    # -g also emits DWARF for every GPU target into .hip_fatbin, which strip
+    # does not remove. Keep host debug info only.
+    CXXFLAGS+=" -Xarch_device -g0"
+
     # -fcf-protection is not supported by HIP, see
     # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
     local cmake_args=(
         -Wno-dev
-        -S "$_dirname"
+        -S "$pkgname"
         -B build
+        -G Ninja
         -D CMAKE_BUILD_TYPE=Release
-        -D CMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc
+        -D CMAKE_CXX_COMPILER=/opt/rocm/lib/llvm/bin/amdclang++
         -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none"
         -D CMAKE_INSTALL_PREFIX=/opt/rocm
         -D ROCSOLVER_EMBED_FMT=ON
-        # Device code is emitted once per target, so the 22 arch list from
-        # rocm-supported-gfx dominates the compile. One generic target still
-        # covers all of RDNA3: gfx1100-1103 and gfx1150-1153.
+        # One generic target covers the local RDNA3 family.
         -D AMDGPU_TARGETS="gfx11-generic"
     )
     cmake "${cmake_args[@]}"
@@ -60,5 +64,5 @@ build() {
 package() {
     DESTDIR="$pkgdir" cmake --install build
 
-    install -Dm644 "$_dirname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$pkgname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

@@ -1,7 +1,7 @@
 pkgbase = rocfft
 	pkgdesc = Next generation FFT implementation for ROCm
-	pkgver = 10.0
-	pkgrel = 1
+	pkgver = 10.2
+	pkgrel = 4
 	url = https://rocm.docs.amd.com/projects/rocFFT/en/latest/index.html
 	arch = x86_64
 	license = MIT
@@ -16,7 +16,7 @@ pkgbase = rocfft
 	depends = libgcc
 	depends = sqlite
 	options = !lto
-	source = rocfft-10.0.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.0/rocfft.tar.gz
-	sha256sums = 88dde0f395b0bb1f31af39e5b2ebb1dc56c8d262f3b077361bd554f8a5d552b9
+	source = rocfft-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/rocfft.tar.gz
+	sha256sums = 6e693ecbc3161ea23ba46a1a1777f6db0a4da39353cb5a6ac82bb3075d6c3c26
 
 pkgname = rocfft

@@ -15,8 +15,8 @@ stack's open publication gaps are tracked), [KDE-VERSION-BUMPS.md](KDE-VERSION-B
 
 The stack is the `rocm*`, `hip*`, `roc*`, `hsa*`, `miopen*`, `rccl*`,
 `composable*`, `migraphx*` and `python-tensile*` recipes across `devario-core`,
-`devario-libs` and `devario-development` (currently 36 recipe folders: 10 in
-`devario-core`, 24 in `devario-libs`, 2 in `devario-development`). Published names
+`devario-libs` and `devario-development` (currently 35 recipe folders: 10 in
+`devario-core`, 23 in `devario-libs`, 2 in `devario-development`). Published names
 outnumber folders because three recipes are split pkgbases:
 
 - `rocm-llvm` (c): nine outputs — `rocm-llvm`, `rocm-llvm-libs`, `rocm-mlir-libs`,
@@ -37,8 +37,8 @@ it is the audio streaming toolkit. Every scoping command below excludes it.
 Most recipes are derived from Arch's packaging repositories; the maintainer headers
 and the `DEVARIO-UPSTREAM.json` files (where present) record the Arch snapshot each
 was forked from. Some pieces move deliberately rather than by mechanical re-sync:
-`rocmlir` is a local package with no Arch counterpart (its README records how its
-consumers pin it), `rocm-toolchain` packages the Arch maintainer's
+`rocmlir` no longer has a standalone recipe (MIGraphX builds its pinned
+`rocmlirTriton` source inline), `rocm-toolchain` packages the Arch maintainer's
 `rocm-supported-gfx` helper, and `hiprt` tracks its own upstream stream with local
 adaptations. Plan those packages explicitly at each wave.
 
@@ -62,7 +62,7 @@ current recipe and the local READMEs before planning those reworks.
 Version watches differ. Some recipes ship `.nvchecker.toml` (watching `therock-*`
 tags on `rocm-libraries` or `rocm-systems`, `rocm-*` tags on `AMDMIGraphX`, TheRock
 GitHub releases, or `v` tags for `rocm-toolchain`); others have none and follow
-Arch, or are pinned by their consumers (`rocmlir`). Read the recipe's source and
+Arch, or are pinned by their consumers. Read the recipe's source and
 `.nvchecker.toml` instead of assuming one watch.
 
 No recipe in the stack uses `.sig` sources or `validpgpkeys` today; checksums carry
@@ -104,7 +104,7 @@ curl -s "https://api.github.com/repos/ROCm/rocm-libraries/releases/tags/$release
 
 The wave is the set of members below the target version; members already at the target
 drop out of the pending set and can publish ahead of the rest. Decide explicitly for
-packages that do not move mechanically: local `rocmlir` and the consumers that pin it
+packages that do not move mechanically: the consumer-specific MLIR integration
 (`migraphx`, `miopen-hip`), `hiprt` (own stream), and `rocm-toolchain` (usually
 static). Read Arch's target recipe and the local READMEs before committing to a plan
 for them.
@@ -149,23 +149,23 @@ The tree carries changes that a plain re-sync to Arch would drop. Before committ
 a bumped recipe, diff it against Arch and check the local adaptations are still
 there (update this list when a workaround is dropped or replaced):
 
-- `rocblas`: the gfx103X/gfx115X cherry-picks in `prepare()`; the bundled Tensile
-  (`Tensile_DIR`, `Tensile_ROOT`, `PYTHONPATH`); `BUILD_WITH_HIPBLASLT=OFF`;
-  `ROCM_PATH=/opt/rocm`; `!strip`.
-- `rocm-llvm`: keep its existing `epoch` and the
-  `0001-compiler-rt-sanitizer-Remove-linux-scc.h.patch`.
+- `rocblas`: `BUILD_WITH_HIPBLASLT=OFF`, the `ROCM_PATH`/`PATH` exports, `!strip`,
+  and the 10.2 generic-architecture Tensile patches. Use the installed
+  `python-tensile`; the selected TheRock recipe replaces the old gfx103X/gfx115X
+  cherry-picks and bundled Tensile test path.
+- `rocm-llvm`: keep its existing `epoch`; retain the compiler-rt sanitizer patch
+  only while the selected source still needs it.
 - `miopen-hip`: the pinned `frugally-deep` version (`_fdeep_ver`, upstream issue
-  3588), the `MIFin` and `half` sources, `rocmlir` as makedepend with
-  `rocMLIR_DIR`, its license copies, test removal, `!lto` and the `ROCM_PATH`
-  export.
-- `migraphx`: the hipBLASLt guard patch, `rocmlir` as makedepend with `rocMLIR_DIR`
-  plus license copies, disabled tests, Python bindings, Composable Kernel and
-  hipBLASLt integration, LTO (`options=(!lto)`), and the `ROCM_PATH`/`PATH` exports.
+  3588), the `half` sources, test removal, `!lto`, the `ROCM_PATH` export, and
+  the upstream-selected MLIR backend setting; no standalone `rocmlir` dependency.
+- `migraphx`: the consumer-pinned inline MLIR source and license copies, disabled
+  tests, Python bindings, Composable Kernel and hipBLASLt integration, LTO
+  (`options=(!lto)`), generic GPU targets, and the `ROCM_PATH`/`PATH` exports.
 - `hipblaslt`: the retained patch set, `HIPBLASLT_ENABLE_ROCROLLER=OFF`, and the
   minimal concrete RDNA3/RDNA4 target list.
 - `hip-runtime`: both outputs; `cuda` stays in `makedepends` for the NVIDIA output.
-- `DEVARIO-UPSTREAM.json`: refresh it when a recipe is re-synced from a new Arch
-  snapshot.
+- Legacy `DEVARIO-UPSTREAM.json` and `REUSE.toml` copies are not required for a
+  re-sync; do not create them for a new or updated recipe.
 
 Shelly's build shell does not source `/etc/profile.d/rocm.sh`, so recipes that
 invoke `amdclang`/`hipcc` need `PATH="/opt/rocm/bin:$PATH"` and often
@@ -188,14 +188,13 @@ The tree's policy is therefore a few generic targets:
 
 - `gfx11-generic` covers RDNA3 (gfx1100-1103, gfx1150-1153); `gfx12-generic` covers
   RDNA4 (gfx1200/1201). Use `gfx11-generic;gfx12-generic` where a recipe supports
-  both generic targets (for example `migraphx`, `miopen-hip`, `rccl`, `rocrand`,
-  `rocsparse`).
+  both generic targets (for example `migraphx`, `rccl`, `rocrand`,
+  `rocsparse`, `rocalution`, and `rocthrust`).
 
-- A recipe that does not support both may use one generic target (`rocsolver` and
-  `composable-kernel` use `gfx11-generic`), or, where generic targets are not
-  accepted, the smallest concrete RDNA3/RDNA4 set
-  (`gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201`, used by `hipblaslt`,
-  `rocblas`, `rocfft` and `hiprt`).
+- A recipe may deliberately use one generic target (`rocsolver` retains the local
+  RDNA3-only selection), or, where concrete target names are required, the
+  smallest concrete RDNA3/RDNA4 set (`gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201`, used by `hipblaslt`,
+  `rocblas`, `rocfft`, `composable-kernel`, and MIOpen through `$_gpu_targets`).
 
 - Audit every recipe that compiles device code:
 
@@ -213,8 +212,9 @@ The tree's policy is therefore a few generic targets:
   `GPU_ARCHS`); a recipe that builds no device code needs no list.
 
 - The trade is device code: narrowing drops the baked kernels outside the generic
-  families (gfx9, gfx10, and any newer targets absent from the generic set). Build
-  time dominates, so the trade is accepted; widening the list back pays it in build
+  families (gfx10 and any newer targets absent from the generic set), except that
+  rocFFT explicitly retains `gfx908` and `gfx90a` for its AOT helper. Build time
+  dominates, so the trade is accepted; widening the list back pays it in build
   hours.
 
 - Keep `rocm-toolchain` a makedepend wherever `rocm-supported-gfx` is still called,
@@ -234,30 +234,29 @@ Reference tiers for the current graph; recompute after recipe edits. Names are
 
 | Tier | Packages |
 | --- | --- |
-| 0 | `rocm-core` (c), `rocm-toolchain` (d), `python-tensile` (l) |
+| 0 | `python-tensile` (l), `rocm-core` (c), `rocm-toolchain` (d) |
 | 1 | `rocm-cmake` (c) |
-| 2 | `rocm-llvm` (c), `hipblas-common` (l), `rocprofiler-register` (c) |
+| 2 | `rocm-llvm` (c), `rocprofiler-register` (c) |
 | 3 | `hipify-clang` (c), `hsa-rocr` (c) |
 | 4 | `rocm-opencl-runtime` (l), `rocm-smi-lib` (c), `rocminfo` (c) |
 | 5 | `hip-runtime` (c) |
-| 6 | `composable-kernel` (l), `hiprt` (l), `rccl` (c), `rocfft` (l), `rocmlir` (l), `rocprim` (l), `rocrand` (l), `roctracer` (l) |
-| 7 | `hipcub` (l), `hipfft` (l), `hiprand` (l), `rocblas` (l), `rocthrust` (l) |
+| 6 | `composable-kernel` (l), `hipblas-common` (l), `hiprt` (l), `rocfft` (l), `rocprim` (l), `rocrand` (l), `roctracer` (l) |
+| 7 | `hipblaslt` (l), `hipcub` (l), `hipfft` (l), `hiprand` (l), `rccl` (c), `rocblas` (l), `rocthrust` (l) |
 | 8 | `rocsparse` (l) |
 | 9 | `hipsparse` (l), `rocsolver` (l) |
 | 10 | `hipblas` (l), `hipsolver` (l), `rocalution` (l) |
-| 11 | `hipblaslt` (l) |
-| 12 | `miopen-hip` (l) |
-| 13 | `migraphx` (l), `rocm-hip-sdk` (d) |
+| 11 | `miopen-hip` (l) |
+| 12 | `migraphx` (l), `rocm-hip-sdk` (d) |
 
 A critical path through the tiers (other tier dependencies such as
-`composable-kernel`, `rocmlir` and `rocrand` must also be published before
-`miopen-hip`):
+`composable-kernel` and `rocrand` must also be published before `miopen-hip`):
 
 ```text
 rocm-core, rocm-toolchain -> rocm-cmake -> rocm-llvm
   -> rocprofiler-register, hsa-rocr -> rocminfo -> hip-runtime
-  -> roctracer, rocprim -> rocblas -> rocsparse -> hipsparse, rocsolver
-  -> hipblas -> hipblaslt -> miopen-hip -> migraphx -> rocm-hip-sdk
+  -> hipblas-common, roctracer, rocprim -> rocblas, hipblaslt
+  -> rocsparse -> hipsparse, rocsolver -> hipblas -> miopen-hip
+  -> migraphx, rocm-hip-sdk
 ```
 
 `rocm-hip-sdk` is last and is the wave's payoff: its plan and its install closure only
@@ -316,11 +315,11 @@ others, so publishing only the `rocm-llvm` leaf leaves those plans short;
 
 Build times are dominated by compiler and device-code stages; start the long pole of
 each tier first and check Remora's `BuildJobs` history for current durations. A
-narrowed `composable-kernel` `gfx11-generic` build has run close to 4 h; the compiler
-and device-heavy recipes (`rocm-llvm`, `rocmlir`, `rocblas`, `composable-kernel`,
-`hipblaslt`, `miopen-hip`) are the ones to watch. `rocmlir`'s fat `librockCompiler.a`
-stage builds once and is linked by `migraphx` and `miopen-hip`; a `migraphx` pkgrel
-bump must not rebuild it (see its README). Build the early chain with `--no-check`:
+narrowed `composable-kernel` build has run close to 4 h; the compiler and
+device-heavy recipes (`rocm-llvm`, `rocblas`, `composable-kernel`, `hipblaslt`,
+`miopen-hip`) are the ones to watch. MIGraphX's inline MLIR compiler stage is also
+a long pole and must be included in its build schedule. Build the early chain with
+`--no-check`:
 `rocm-cmake`'s checks need a published `rocm-llvm`. Separately, `hip-runtime` plans
 `cuda` even for AMD-only runs because its NVIDIA output is in `makedepends`.
 

@@ -4,7 +4,7 @@
 # Contributor: JP-Ellis <josh@jpellis.me>
 
 pkgname=miopen-hip
-pkgver=7.2.4
+pkgver=10.2
 pkgrel=2
 # pin frugally-deep version as workaround workaround for https://github.com/ROCm/MIOpen/issues/3588
 _fdeep_ver=0.15.31
@@ -28,60 +28,45 @@ depends=(
   'sqlite'
 )
 makedepends=(
-  'boost'
-  'boost-libs'
   'cmake'
   'eigen'
   'functional-plus'
   'git'
-  'git-lfs'
   'lbzip2'
   'ninja'
   'nlohmann-json'
   'rocm-cmake'
   'rocm-toolchain'
   'rocm-llvm'
-  'rocmlir'
 )
 provides=('miopen')
 conflicts=('miopen')
 _git='https://github.com/ROCm/rocm-libraries'
 source=(
-  "rocm-libraries::git+$_git.git#tag=rocm-$pkgver"
-  "${pkgname}-MIFin::git+https://github.com/ROCm/MIFin.git"
-  "${pkgname}-half::git+https://github.com/ROCm/half#tag=rocm-$pkgver"
+  "$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/miopen.tar.gz"
+  "${pkgname}-half-$pkgver.tar.gz::https://github.com/ROCm/half/archive/therock-$pkgver.tar.gz"
   "${pkgname}-frugally-deep::git+https://github.com/Dobiasd/frugally-deep#tag=v$_fdeep_ver"
 )
-sha256sums=('b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623'
-            'SKIP'
-            'f21d7a04cae40af1d843ad9ca81416bb469f0540607f68b2e35b642362c89b42'
+sha256sums=('45bdde6ba1dcdd2d4f1610006d335799b62081f1b63be8ac5ba8430992fea277'
+            'c51c8f742fad26d9bbe0466735ac03378df06cab659b802fe851ba1e2022a31c'
             'd1e1d55945eded7219c50f59f55967327118d6792df5a283c01131b18a3f061f')
 options=(!lto)
-_dirname="rocm-libraries/projects/miopen"
+_dirname=miopen
 
 prepare() {
   cd "$_dirname"
-  git submodule init
-
-  git config submodule."fin".url "${srcdir}/${pkgname}"-MIFin
-
-  git -c protocol.file.allow=always submodule update --init --recursive
 
   # Disable tests as they require an AMD GPU at build time
   sed -i '/add_subdirectory(test)/d' CMakeLists.txt
 
-  # All 'return {var};' patterns that cause Boost::optional errors and fix them
-  sed -i 's/return {ovr_rec};/return ovr_rec;/g' src/include/miopen/sqlite_db.hpp
-  sed -i 's/return {rec};/return rec;/g' src/include/miopen/sqlite_db.hpp
-  sed -i 's/return {res};/return res;/g' src/find_controls.cpp
+  # MIOpen includes half/half.hpp
+  install -Dm644 "$srcdir/half-therock-$pkgver/include/half.hpp" "$srcdir/half/half/half.hpp"
 }
 
 build() {
-  # amdclang lives in /opt/rocm/bin, which rocm-core only puts on PATH through
-  # /etc/profile.d/rocm.sh; Shelly's build shell does not source profile.d.
+  # Shelly does not source /etc/profile.d/rocm.sh; the HIP compiler and
+  # runtime must be discoverable through the /opt/rocm prefix.
   export PATH="/opt/rocm/bin:$PATH"
-  # --hip-link makes the driver append -lamdhip64; it infers the ROCm root
-  # from the compiler path and misses /opt/rocm/lib without ROCM_PATH.
   export ROCM_PATH=/opt/rocm
 
   local fdeep_args=(
@@ -96,56 +81,53 @@ build() {
   cmake --build build-frugally-deep
   DESTDIR="$srcdir/deps" cmake --install build-frugally-deep
 
-  local half_args=(
-    -Wno-dev
-    -G Ninja
-    -B build-half
-    -S "$pkgname-half"
-    -D CMAKE_INSTALL_PREFIX=/usr
-    -D CMAKE_BUILD_TYPE=None
-    -D CMAKE_POLICY_VERSION_MINIMUM=3.5
-  )
-  cmake "${half_args[@]}"
-  cmake --build build-half
-  DESTDIR="$srcdir/deps" cmake --install build-half
+  # The CK plugin loader filters concrete target names. Keep the local
+  # RDNA3/RDNA4 set so the plugins and composable-kernel archives match.
+  local _gpu_targets="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201"
 
+  # -g also emits DWARF for every GPU target into .hip_fatbin, which strip
+  # does not remove. Keep host debug info only.
   # define NDEBUG to silence internal logging (mimics cmake release build)
   # https://rocmsoftwareplatform.github.io/MIOpen/doc/html/DebugAndLogging.html
+  local _flags="${CXXFLAGS} -Xarch_device -g0 -fcf-protection=none -DNDEBUG"
   local cmake_args=(
     -Wno-dev
     -G Ninja
     -B build
     -S "$_dirname"
-    -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none -DNDEBUG"
+    -D CMAKE_CXX_FLAGS="$_flags"
+    # The vendored hipconv uses the HIP language. Its gfx950 kernels need
+    # optimization and more constexpr steps for their static_asserts.
+    -D CMAKE_HIP_FLAGS="$_flags -fconstexpr-steps=2097152"
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D CMAKE_BUILD_TYPE=None
-    -D CMAKE_C_COMPILER=amdclang
     -D CMAKE_CXX_COMPILER=amdclang++
+    # The standalone build fetches missing dependencies from the internet
+    -D MIOPEN_STANDALONE_BUILD=OFF
+    # MIOpen 10.2 made the MLIR backend optional; keep it disabled.
+    -D MIOPEN_USE_MLIR=OFF
     -D MIOPEN_BACKEND=HIP
-    -D HALF_INCLUDE_DIR="$srcdir/deps/usr/include"
+    -D HALF_INCLUDE_DIR="$srcdir/half"
     -D CMAKE_PREFIX_PATH="$srcdir/deps/usr/lib/cmake"
-    -D rocMLIR_DIR=/opt/rocm/lib/cmake/rocmlir
     -D CMAKE_POLICY_VERSION_MINIMUM=3.5
-    # Device code is emitted once per target; the two generic targets cover
-    # gfx1100-1103/gfx1150-1153 and gfx1200/1201, as migraphx uses.
-    -D GPU_TARGETS="gfx11-generic;gfx12-generic"
+    # The assembler path is compiled into libMIOpen
+    -D MIOPEN_AMDGCN_ASSEMBLER_PATH=/opt/rocm/lib/llvm
+    # Link each MIOpenCKGroupedConv_<gfx>.so only against the CK code of its
+    # target, not against all targets in libdevice_conv_operations.a
+    -D MIOPEN_CK_UNBUNDLE_PER_ARCH=ON
+    -D MIOPEN_OFFLOAD_BUNDLER=/opt/rocm/lib/llvm/bin/clang-offload-bundler
+    -D MIOPEN_LLVM_OBJCOPY=/opt/rocm/lib/llvm/bin/llvm-objcopy
+    -D GPU_TARGETS="$_gpu_targets"
   )
   cmake "${cmake_args[@]}"
   cmake --build build
 }
 
 package() {
-  # The CMake cache holds the bare compiler names, so an install-time
-  # regeneration needs the same PATH as the build.
+  # The CMake cache contains the bare amdclang++ compiler name.
   export PATH="/opt/rocm/bin:$PATH"
 
   DESTDIR="$pkgdir" cmake --install build
 
   install -Dm644 "$_dirname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 /usr/share/licenses/rocmlir/LICENSE \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rocMLIR"
-  install -Dm644 /usr/share/licenses/rocmlir/LICENSE.llvm-project \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.llvm-project"
-  install -Dm644 /usr/share/licenses/rocmlir/LICENSE.rocmlir-lib \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rocmlir-lib"
 }

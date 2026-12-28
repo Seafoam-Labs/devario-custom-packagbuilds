@@ -1,6 +1,6 @@
 pkgbase = hipfft
 	pkgdesc = rocFFT marshalling library.
-	pkgver = 10.0
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/hipFFT/en/latest/index.html
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = hipfft
 	depends = rocfft
 	depends = rocm-core
 	options = !lto
-	source = hipfft-10.0.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.0/hipfft.tar.gz
-	sha256sums = cf2cf7b650895a3abf2a84ca478006d8b4852f53d630d7db89fd1a0a948dba4d
+	source = hipfft-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/hipfft.tar.gz
+	sha256sums = 3f6d7ac4fceea6fddd3fe8326e011f2f46dc0822dd75cdcec52e05c00dd1c71e
 
 pkgname = hipfft

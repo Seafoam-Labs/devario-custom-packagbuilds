@@ -1,6 +1,6 @@
 pkgbase = rocprofiler-register
 	pkgdesc = Helper library for the ROCprofiler (v2) library
-	pkgver = 7.2.4
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://github.com/ROCm/rocm-systems
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = rocprofiler-register
 	depends = libgcc
 	depends = fmt
 	depends = google-glog
-	source = rocm-7.2.4.tar.gz::https://github.com/ROCm/rocm-systems/archive/refs/tags/rocm-7.2.4.tar.gz
-	sha256sums = 817f9c136125b8d162757a18cdc25b18b1efeb8ef36a948c85e4a672fd149de5
+	source = rocm-10.2.tar.gz::https://github.com/ROCm/rocm-systems/archive/refs/tags/therock-10.2.tar.gz
+	sha256sums = 8559e088a7ac9f9c28399c714f6c18afc5fdd443f1da0ba209c6aa195196afb1
 
 pkgname = rocprofiler-register

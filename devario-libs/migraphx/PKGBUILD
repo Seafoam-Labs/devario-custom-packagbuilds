@@ -2,8 +2,8 @@
 # Maintainer: Christian Heusel <gromit@archlinux.org>
 
 pkgname=migraphx
-pkgver=7.2.3
-pkgrel=8
+pkgver=10.2
+pkgrel=4
 pkgdesc="AMD's graph optimization engine"
 arch=('x86_64')
 url="https://rocm.docs.amd.com/projects/AMDMIGraphX/en/latest/"
@@ -22,35 +22,64 @@ makedepends=(
   cmake
   ninja
   rocm-cmake
+  rocm-toolchain
   rocm-llvm
-  half
+  eigen
   nlohmann-json
-  rocmlir
+  pybind11
 )
 _git='https://github.com/ROCm/AMDMIGraphX'
+_mlir="https://github.com/ROCm/rocmlirTriton"
+# HACK https://github.com/ROCm/AMDMIGraphX/blob/rocm-10.1/requirements.txt
+# names the branch release/rocm-rel-10.1. Pin its head.
+_mlir_commit=f347064fea12aa0ab325e1244b65766652a2530c
 source=(
   "$pkgname::git+$_git#tag=rocm-$pkgver"
-  "0001-migraphx-check-if-use_hipblaslt-before-call-gfx_defa.patch"
+  "$pkgname-rocmlir::git+$_mlir#commit=$_mlir_commit"
 )
-sha256sums=('2c30c6185c141291e041b80f3ee90b1459c731aa9f86cbc496fd32dcb253a887'
-            'd1ef55d9b38e923567b8195d8e577ff59c3c939cbdf2451e27472d03ee5a851b')
+sha256sums=('d8f1d291fb0b89aa664159f1c9254d7dae5bbc9934417968883484ff3b2d7631'
+            'd9efa5218d5b1282dcd78389a938beb0e244408a249fe0ee91731dff19047781')
 options=(!lto)
 
 prepare() {
   cd $pkgname
-  patch -p1 -i "$srcdir"/0001-migraphx-check-if-use_hipblaslt-before-call-gfx_defa.patch
+  # rocm-cmake 10.1 lacks rocm_add_version_resource, which only adds a
+  # Windows version resource
+  sed -i '/^include(ROCMSetupVersion)$/a function(rocm_add_version_resource)\nendfunction()' \
+    CMakeLists.txt
 }
 
 build() {
-  # amdclang lives in /opt/rocm/bin, which rocm-core only puts on PATH through
-  # /etc/profile.d/rocm.sh; Shelly's build shell does not source profile.d.
+  # Shelly does not source /etc/profile.d/rocm.sh; both compiler stages use
+  # the ROCm drivers and the HIP runtime under /opt/rocm.
   export PATH="/opt/rocm/bin:$PATH"
-  # --hip-link makes the driver append -lamdhip64; it infers the ROCm root
-  # from the compiler path and misses /opt/rocm/lib without ROCM_PATH.
   export ROCM_PATH=/opt/rocm
+
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   CXXFLAGS+=" -fcf-protection=none"
+  local mlir_args=(
+    -Wno-dev
+    -G Ninja
+    -B build-mlir
+    -S "$pkgname-rocmlir"
+    -D CMAKE_INSTALL_PREFIX=/usr
+    -D CMAKE_BUILD_TYPE=Release
+    -D CMAKE_C_COMPILER=amdclang
+    -D CMAKE_CXX_COMPILER=amdclang++
+    -D BUILD_FAT_LIBROCKCOMPILER=ON
+    -D BUILD_SHARED_LIBS=OFF
+    # Options from requirements.txt.
+    -D LLVM_INCLUDE_TESTS=OFF
+    -D MLIR_ENABLE_ROCM_RUNNER=OFF
+    -D MLIR_INCLUDE_TESTS=OFF
+    -D LLVM_TARGETS_TO_BUILD="host;AMDGPU"
+  )
+  echo "Build MLIR"
+  cmake "${mlir_args[@]}"
+  cmake --build build-mlir
+  DESTDIR="$srcdir/deps" cmake --install build-mlir
+
   local cmake_args=(
     -Wno-dev
     -G Ninja
@@ -60,10 +89,10 @@ build() {
     -D CMAKE_CXX_COMPILER=amdclang++
     -D CMAKE_BUILD_TYPE=None
     -D Boost_USE_STATIC_LIBS=OFF
-    -D BUILD_TESTING=OFF
-    -D rocMLIR_DIR=/opt/rocm/lib/cmake/rocmlir
-    # Generic targets cover gfx1100-1103/gfx1150-1153 and gfx1200/1201, the
-    # same policy rocsolver and composable-kernel use.
+    -D BUILD_TESTING=OFF \
+    -D CMAKE_PREFIX_PATH="${srcdir}"/deps/usr/lib/cmake
+    # Generic targets cover the local RDNA3/RDNA4 families without the
+    # full architecture list that can exceed the builder timeout.
     -D GPU_TARGETS="gfx11-generic;gfx12-generic"
     -D MIGRAPHX_ENABLE_PYTHON=OFF
     -D MIGRAPHX_USE_COMPOSABLEKERNEL=OFF
@@ -75,16 +104,11 @@ build() {
 }
 
 package() {
-  # The CMake cache holds the bare compiler names, so an install-time
-  # regeneration needs the same PATH as the build.
+  # The CMake cache contains bare ROCm compiler names.
   export PATH="/opt/rocm/bin:$PATH"
 
   DESTDIR="$pkgdir" cmake --install build
   install -Dm644 "$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 /usr/share/licenses/rocmlir/LICENSE \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rocMLIR"
-  install -Dm644 /usr/share/licenses/rocmlir/LICENSE.llvm-project \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.llvm-project"
-  install -Dm644 /usr/share/licenses/rocmlir/LICENSE.rocmlir-lib \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rocmlir-lib"
+  install -Dm644 "$pkgname-rocmlir"/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rocMLIR"
+  install -Dm644 "$pkgname-rocmlir"/external/llvm-project/LICENSE.TXT "$pkgdir/usr/share/licenses/$pkgname/LICENSE.llvm-project"
 }

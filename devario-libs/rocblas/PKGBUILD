@@ -4,8 +4,8 @@
 # Contributor: Lubosz Sarnecki <lubosz@gmail.com>
 
 pkgname=rocblas
-pkgver=7.2.4
-pkgrel=6
+pkgver=10.2
+pkgrel=3
 pkgdesc='Next generation BLAS implementation for ROCm platform'
 arch=('x86_64')
 url='https://rocm.docs.amd.com/projects/rocBLAS/en/latest/index.html'
@@ -20,9 +20,11 @@ depends=(
   'roctracer'
 )
 makedepends=(
+  'amdsmi'
   'cmake'
   'ninja'
   'gcc-fortran'
+  # find_package(Git REQUIRED) for the commit ID in the version string
   'git'
   'msgpack-cxx'
   'perl-file-which'
@@ -30,41 +32,42 @@ makedepends=(
   'python-joblib'
   'python-msgpack'
   'python-pyaml'
-  'python-rich'
+  'python-tensile'
+  'python-wheel'
   'rocm-cmake'
   'rocm-toolchain'
   'rocm-llvm'
-  'rocm-smi-lib'
   'gtest'
 )
 optdepends=(
   'python-yaml: for rocblas-bench and rocblas-gemm-tune'
   'gtest: for rocblas-bench and rocblas-gemm-tune'
-  'rocm-smi-lib: for rocblas-bench and rocblas-gemm-tune'
+  'amdsmi: for rocblas-bench and rocblas-gemm-tune'
 )
-source=("rocm-libraries::git+https://github.com/ROCm/rocm-libraries#tag=rocm-$pkgver")
-sha256sums=('b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623')
+_git='https://github.com/ROCm/rocm-libraries'
+source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz"
+        # Generic GPU targets, https://github.com/ROCm/rocm-libraries/pull/5243
+        "rocblas-generic-arch-name.patch::$_git/commit/db802561d56ab4b6303874ccd467c1ec4c5316cf.patch"
+        # Commit 1b4a6a629d0f69dfcdeef85af6cf3dbfad6dcd04 of the same pull request,
+        # rebased by Fedora, see
+        # https://src.fedoraproject.org/rpms/rocblas/tree/6b56d7b0f92f1b66e9d8becc92a61c8214ebc255
+        "0006-rocblas-generalize-finding-tensile-for-generics.patch")
+sha256sums=('903d5d93422eeabe232c27dcae6fb3d6e28facc89dccc10d551f4afbf0746045'
+            'f1634b0a7b6849cb4df8a62a8b608c91c796d05a9d049c521e737534627403ac'
+            'b98d22d9889c335d7e3e648c6fa2f37bc5b79fbb20f8dda6581b03263506d51f')
 options=(!strip)
-_dirname="rocm-libraries/projects/$pkgname"
-_tensile_dir="rocm-libraries/shared/tensile"
 
 prepare() {
-  cd ${_dirname}
-  # Add support for gfx103X
-  git cherry-pick -n 43a79e3aee2319377f2e69fe943b52a0c29215e8
-
-  # Add support for gfx115X
-  git cherry-pick -n 7bc1152aeaeaf9b6c0c7d3450be3d8afc571503b
+  cd $pkgname
+  patch -Np3 -i "$srcdir/rocblas-generic-arch-name.patch"
+  patch -Np3 -i "$srcdir/0006-rocblas-generalize-finding-tensile-for-generics.patch"
 }
 
 build() {
-  # Clang's HIP target probes must find the runtime under /opt/rocm,
-  # even though the compiler is installed in /opt/rocm/lib/llvm/bin.
+  # Shelly does not source /etc/profile.d/rocm.sh; Tensile and hipcc need
+  # the ROCm driver directory on PATH as well as the explicit prefix.
+  export PATH="/opt/rocm/bin:$PATH"
   export ROCM_PATH=/opt/rocm
-
-  # Use the matching Tensile bundled with this ROCm release. Its launcher tries
-  # importing Tensile before falling back to its source tree.
-  export PYTHONPATH="$srcdir/$_tensile_dir${PYTHONPATH:+:$PYTHONPATH}"
 
   # Compile source code for supported GPU archs in parallel
   export HIPCC_COMPILE_FLAGS_APPEND="-parallel-jobs=$(nproc)"
@@ -77,7 +80,7 @@ build() {
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   local cmake_args=(
     -Wno-dev
-    -S "$_dirname"
+    -S "$pkgname"
     -B build
     -G Ninja
     -D CMAKE_BUILD_TYPE=RelWithDebInfo
@@ -86,24 +89,23 @@ build() {
     -D CMAKE_TOOLCHAIN_FILE=toolchain-linux.cmake
     -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none"
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
-    -D CMAKE_PREFIX_PATH="/opt/rocm;/opt/rocm/lib/llvm"
     -D amd_comgr_DIR=/opt/rocm/lib/cmake/amd_comgr
     # Enable rocblas-bench and rocblas-gemm-tune
     -D BUILD_CLIENTS_BENCHMARKS=ON
+    # The clients default to ILP64 OpenBLAS, which CMake's FindBLAS does not
+    # find in Arch. Use LP64 netlib CBLAS and BLAS through pkg-config instead.
+    -D ROCBLAS_CLIENTS_REFERENCE_ILP64=OFF
+    -D BLA_PREFER_PKGCONFIG=ON
+    -D BLA_PKGCONFIG_BLAS=cblas
     -D HIP_PLATFORM=amd
-    -D BLAS_LIBRARY=cblas
     -D BUILD_WITH_TENSILE=ON
     -D Tensile_LIBRARY_FORMAT=msgpack
-    # BUILD_WITH_PIP=OFF ignores Tensile_TEST_LOCAL_PATH.
-    -D Tensile_DIR="$srcdir/$_tensile_dir/Tensile/cmake"
-    -D Tensile_ROOT="$srcdir/$_tensile_dir/Tensile"
     -D Tensile_COMPILER=hipcc
+    # Use the installed python-tensile instead of a virtualenv
     -D BUILD_WITH_PIP=OFF
     # hipblaslt doesn't support all relevant targets
     -D BUILD_WITH_HIPBLASLT=OFF
-    # Tensile validates a concrete-only ISA allowlist and loads
-    # TensileLibrary_<arch> by exact GPU name, so generic aliases are not
-    # supported. Use the same RDNA3/RDNA4 set as hipblaslt.
+    # Keep the local concrete RDNA3/RDNA4 Tensile target set.
     -D GPU_TARGETS="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201"
   )
   cmake "${cmake_args[@]}"
@@ -111,7 +113,10 @@ build() {
 }
 
 package() {
+  # CMake may regenerate Tensile's bare hipcc compiler path during installation.
+  export PATH="/opt/rocm/bin:$PATH"
+
   DESTDIR="$pkgdir" cmake --install build
 
-  install -Dm644 "$_dirname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$pkgname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

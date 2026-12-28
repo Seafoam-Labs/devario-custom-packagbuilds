@@ -2,7 +2,7 @@
 # Maintainer: Christian Heusel <gromit@archlinux.org>
 
 pkgname=hiprand
-pkgver=10.0
+pkgver=10.2
 pkgrel=1
 pkgdesc='rocRAND marshalling library'
 arch=('x86_64')
@@ -23,10 +23,15 @@ makedepends=(
 optdepends=('gcc-fortran: Use Fortran wrapper')
 _git='https://github.com/ROCm/rocm-libraries'
 source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
-sha256sums=('1b3c41fa482088db86be2d6b34d0d7f85356782c6a2533a5ea12910fb90ad117')
+sha256sums=('867648d8553463c42625bf2d2b8b0d266c36ca03ebf9dec8a0ae2d4a9952c066')
 options=(!lto)
 
 build() {
+  # Shelly does not source /etc/profile.d/rocm.sh; keep hipcc and the HIP
+  # runtime discoverable through /opt/rocm.
+  export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
+
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   local cmake_args=(
@@ -48,6 +53,8 @@ build() {
 }
 
 package() {
+  export PATH="/opt/rocm/bin:$PATH"
+
   DESTDIR="$pkgdir" cmake --install build
 
   install -Dm644 "$pkgname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

@@ -1,6 +1,6 @@
 pkgbase = hipcub
 	pkgdesc = Header-only library on top of rocPRIM or CUB
-	pkgver = 10.0
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/hipCUB/en/latest/index.html
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = hipcub
 	depends = rocm-core
 	depends = rocprim
 	depends = hip-runtime-amd
-	source = hipcub-10.0.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.0/hipcub.tar.gz
-	sha256sums = 78c40cb4a11618e984ca150215215f7de23120a0725ef77d8d729bf680a8984c
+	source = hipcub-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/hipcub.tar.gz
+	sha256sums = e3646718f2cf7b621a4bd0268f9703d141fc7f37dcbc4971abd03e1e19be6d35
 
 pkgname = hipcub

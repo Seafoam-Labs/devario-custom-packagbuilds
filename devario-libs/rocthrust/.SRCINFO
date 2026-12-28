@@ -1,7 +1,7 @@
 pkgbase = rocthrust
 	pkgdesc = Port of the Thrust parallel algorithm library atop HIP/ROCm
-	pkgver = 10.0
-	pkgrel = 2
+	pkgver = 10.2
+	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/rocThrust/en/latest/index.html
 	arch = x86_64
 	license = Apache-2.0
@@ -11,8 +11,8 @@ pkgbase = rocthrust
 	makedepends = rocm-llvm
 	depends = rocm-core
 	depends = hip-runtime-amd
-	depends = rocprim>=10.0
-	source = rocthrust-10.0.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.0/rocthrust.tar.gz
-	sha256sums = 87faeb3bb91a7471cdb2aa098209fee6f4cd019badf358fd8e616b0cd23225b1
+	depends = rocprim
+	source = rocthrust-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/rocthrust.tar.gz
+	sha256sums = 4c743b315b27755669cdfbf323edcdc7bb6c6c178a10eefd4358de72c1cee820
 
 pkgname = rocthrust
