@@ -13,9 +13,18 @@ license=('BSD-3-Clause')
 depends=('rocm-core' 'glibc' 'libgcc' 'hip-runtime-amd' 'amdsmi' 'roctracer')
 makedepends=('cmake' 'ninja' 'rocm-cmake' 'rocm-llvm' 'rocm-llvm-static' 'hipify-clang' 'python' 'fmt')
 _git='https://github.com/ROCm/rocm-systems'
-source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
-sha256sums=('85e7c58c209f64b218a9323d715bc4d8f7f7f766200c93a9088f14e6c53336b7')
+source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz"
+        "rccl-device-compile-generic-targets.patch")
+sha256sums=('85e7c58c209f64b218a9323d715bc4d8f7f7f766200c93a9088f14e6c53336b7'
+            '009128cc128cefef7dc90f1c3211dc681dcabc91e814318111707af7588a7538')
 options=(!lto)
+
+prepare() {
+  cd "$pkgname"
+  # Upstream only converts named gfx targets to a generation; generic family
+  # targets parse as generation 1 and abort the device link.
+  patch -Np1 -i "$srcdir/rccl-device-compile-generic-targets.patch"
+}
 
 build() {
   # Shelly does not source /etc/profile.d/rocm.sh; keep the compiler and HIP
@@ -39,8 +48,10 @@ build() {
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_TOOLCHAIN_FILE="$srcdir/$pkgname"/toolchain-linux.cmake
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
-    # Keep device compilation to the generic RDNA3/RDNA4 families.
-    -D GPU_TARGETS="gfx11-generic;gfx12-generic"
+    # RDNA3 stays on its family target to fit the builder timeout. RDNA4 device
+    # code still gates several paths on named gfx1200/gfx1201 macros, so build
+    # concrete targets there.
+    -D GPU_TARGETS="gfx11-generic;gfx1200;gfx1201"
   )
   cmake "${cmake_args[@]}"
   cmake --build build

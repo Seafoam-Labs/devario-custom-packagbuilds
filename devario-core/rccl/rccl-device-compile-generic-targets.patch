@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Devario maintainers
+# SPDX-License-Identifier: 0BSD
+
+tools/rccl-device-compile, tools/asm_extract/patch_dispatcher.py: parse
+generic gfx targets
+
+_gfx_generation() derives the hardware generation by shifting named targets
+(gfx942 -> 9, gfx1100 -> 11), but family targets such as gfx10-3-generic,
+gfx11-generic and gfx12-generic match only the leading generation digits and
+are shifted to generation 1. The device link then aborts in
+aggregate_resources() with
+
+    RuntimeError: Unknown SGPR limit for generation gfx1xx (target 'gfx11-generic')
+
+Generic targets already name their generation (with an optional minor segment)
+before "-generic", so return that number before applying the named-chip shift.
+Apply the same parsing to the dispatcher helper, which duplicates
+_gfx_generation(). Upstream PR #10701 proposes the same change but was closed
+without merging.
+
+--- a/tools/rccl-device-compile
++++ b/tools/rccl-device-compile
+@@ -230,6 +230,13 @@
+ 
+ 
+ def _gfx_generation(gpu_target):
++    # Generic targets are named like 'gfx9-4-generic', 'gfx10-3-generic',
++    # 'gfx11-generic', 'gfx12-generic'. The number right after "gfx" is
++    # already the generation number.
++    m = re.match(r'gfx(\d+)(?:-\d+)?-generic$', gpu_target)
++    if m:
++        return int(m.group(1))
++
+     m = re.match(r'gfx(\d+)', gpu_target)
+     if not m:
+         raise RuntimeError(f"Cannot parse GPU target '{gpu_target}'")
+--- a/tools/asm_extract/patch_dispatcher.py
++++ b/tools/asm_extract/patch_dispatcher.py
+@@ -32,6 +32,13 @@
+ 
+ def _gfx_generation(gpu_target):
+     """Extract the major generation number from a target like 'gfx942' -> 9, 'gfx1200' -> 12."""
++    # Generic targets are named like 'gfx9-4-generic', 'gfx10-3-generic',
++    # 'gfx11-generic', 'gfx12-generic'. The number right after "gfx" is
++    # already the generation number.
++    m = re.match(r'gfx(\d+)(?:-\d+)?-generic$', gpu_target)
++    if m:
++        return int(m.group(1))
++
+     m = re.match(r'gfx(\d+)', gpu_target)
+     if not m:
+         sys.exit(f"ERROR: cannot parse GPU target '{gpu_target}'")
