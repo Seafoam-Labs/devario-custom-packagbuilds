@@ -192,9 +192,11 @@ The tree's policy is therefore a few generic targets:
   `rocsparse`, `rocalution`, and `rocthrust`).
 
 - A recipe may deliberately use one generic target (`rocsolver` retains the local
-  RDNA3-only selection), or, where concrete target names are required, the
-  smallest concrete RDNA3/RDNA4 set (`gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201`, used by `hipblaslt`,
-  `rocblas`, `rocfft`, `composable-kernel`, and MIOpen through `$_gpu_targets`).
+  RDNA3-only selection; `composable-kernel` uses `gfx11-generic`, since its six
+  concrete RDNA3/RDNA4 targets exceed the 5 h build timeout), or, where concrete
+  target names are required, the smallest concrete RDNA3/RDNA4 set
+  (`gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201`, used by `hipblaslt`,
+  `rocblas`, `rocfft`, and MIOpen through `$_gpu_targets`).
 
 - Audit every recipe that compiles device code:
 

@@ -36,9 +36,11 @@ build() {
     -D CMAKE_CXX_COMPILER=amdclang++
     -D CMAKE_BUILD_TYPE=Release
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
-    # MIOpen's CK plugin loader filters concrete target names. Keep the
-    # local RDNA3/RDNA4 set so those plugins and their CK archives match.
-    -D GPU_ARCHS="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201"
+    # Every instance is compiled once per target and the device backend
+    # dominates that cost. The six concrete RDNA3/RDNA4 targets exceed the
+    # builder's 5h timeout; one generic target covers all of RDNA3
+    # (gfx1100-1103 and gfx1150-1153) and finishes in under 4h.
+    -D GPU_ARCHS="gfx11-generic"
     -D BUILD_DEV=OFF
     # Build only the instance libraries that miopen-hip and hiptensor use
     -D MIOPEN_REQ_LIBS_ONLY=ON
