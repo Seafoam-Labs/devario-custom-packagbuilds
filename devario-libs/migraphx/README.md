@@ -1,7 +1,7 @@
 # MIGraphX packaging notes
 
 The recipe tracks ROCm 10.2, package release 4. MIGraphX builds the pinned
-`rocmlirTriton` commit `f347064fea12aa0ab325e1244b65766652a2530c` inline and
+`rocmlirTriton` commit `e0fd0dabcdf377ff32b331e1b116d7b7602867b4` inline and
 installs it into the scratch dependency prefix. There is no standalone
 `rocmlir` makedepend or `rocMLIR_DIR` lookup in `/opt/rocm`.
 

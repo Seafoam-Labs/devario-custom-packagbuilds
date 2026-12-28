@@ -13,9 +13,9 @@ stack's open publication gaps are tracked), [KDE-VERSION-BUMPS.md](KDE-VERSION-B
 
 ## The stack
 
-The stack is the `rocm*`, `hip*`, `roc*`, `hsa*`, `miopen*`, `rccl*`,
+The stack is the `rocm*`, `hip*`, `roc*`, `hsa*`, `amdsmi*`, `miopen*`, `rccl*`,
 `composable*`, `migraphx*` and `python-tensile*` recipes across `devario-core`,
-`devario-libs` and `devario-development` (currently 35 recipe folders: 10 in
+`devario-libs` and `devario-development` (currently 37 recipe folders: 12 in
 `devario-core`, 23 in `devario-libs`, 2 in `devario-development`). Published names
 outnumber folders because three recipes are split pkgbases:
 
@@ -66,19 +66,19 @@ Arch, or are pinned by their consumers. Read the recipe's source and
 `.nvchecker.toml` instead of assuming one watch.
 
 No recipe in the stack uses `.sig` sources or `validpgpkeys` today; checksums carry
-integrity (a few auxiliary git sources use `SKIP`), so a bump normally needs no
-keyring work. If a recipe adds a signature, follow the keyring handling in AGENTS.md.
+integrity even for git sources, so a bump normally needs no keyring work. If a
+recipe adds a signature, follow the keyring handling in AGENTS.md.
 
-In-stack dependencies are mostly bare names. Check any `>=` floors when re-syncing
-(the tree currently has one, `rocthrust` on `rocprim`); update them when Arch's
-target recipe changes them. The real gate on a bump is publication: dependencies
+In-stack dependencies are bare names. Check any `>=` floors when re-syncing;
+update them when Arch's target recipe changes them. The real gate on a bump is
+publication: dependencies
 resolve from the published signed repositories, not the build queue.
 
 ## 1. Scope the wave
 
 ```sh
 # stack members and the versions currently in the tree
-grep -rlE '^pkg(base|name)=(rocm|hip|roc|hsa|miopen|rccl|composable|migraphx|python-tensile)' \
+grep -rlE '^pkg(base|name)=(amdsmi|rocm|hip|roc|hsa|miopen|rccl|composable|migraphx|python-tensile)' \
   --include=PKGBUILD devario-core devario-libs devario-development |
   sort | xargs grep -H -E '^pkg(ver|rel)=' | grep -v roc-toolkit
 
@@ -199,7 +199,7 @@ The tree's policy is therefore a few generic targets:
 - Audit every recipe that compiles device code:
 
   ```sh
-  grep -rlE '^pkg(base|name)=(rocm|hip|roc|hsa|miopen|rccl|composable|migraphx|python-tensile)' \
+  grep -rlE '^pkg(base|name)=(amdsmi|rocm|hip|roc|hsa|miopen|rccl|composable|migraphx|python-tensile)' \
     --include=PKGBUILD devario-core devario-libs devario-development |
     grep -v roc-toolkit |
     xargs grep -nE '(GPU_TARGETS|AMDGPU_TARGETS|GPU_ARCHS)=' |
@@ -235,10 +235,10 @@ Reference tiers for the current graph; recompute after recipe edits. Names are
 | Tier | Packages |
 | --- | --- |
 | 0 | `python-tensile` (l), `rocm-core` (c), `rocm-toolchain` (d) |
-| 1 | `rocm-cmake` (c) |
+| 1 | `amdsmi` (c), `rocm-cmake` (c) |
 | 2 | `rocm-llvm` (c), `rocprofiler-register` (c) |
 | 3 | `hipify-clang` (c), `hsa-rocr` (c) |
-| 4 | `rocm-opencl-runtime` (l), `rocm-smi-lib` (c), `rocminfo` (c) |
+| 4 | `rocm-opencl-runtime` (l), `rocm-openmp` (c), `rocm-smi-lib` (c), `rocminfo` (c) |
 | 5 | `hip-runtime` (c) |
 | 6 | `composable-kernel` (l), `hipblas-common` (l), `hiprt` (l), `rocfft` (l), `rocprim` (l), `rocrand` (l), `roctracer` (l) |
 | 7 | `hipblaslt` (l), `hipcub` (l), `hipfft` (l), `hiprand` (l), `rccl` (c), `rocblas` (l), `rocthrust` (l) |
@@ -247,6 +247,9 @@ Reference tiers for the current graph; recompute after recipe edits. Names are
 | 10 | `hipblas` (l), `hipsolver` (l), `rocalution` (l) |
 | 11 | `miopen-hip` (l) |
 | 12 | `migraphx` (l), `rocm-hip-sdk` (d) |
+
+`amdsmi` and `rocm-openmp` are off the critical path, but tier 7 consumers
+(`rccl`, `rocblas`, `hipblaslt`) need them published first.
 
 A critical path through the tiers (other tier dependencies such as
 `composable-kernel` and `rocrand` must also be published before `miopen-hip`):
@@ -270,7 +273,7 @@ outputs map to their pkgbase, so a dependency on `comgr` tiers against `rocm-llv
 ```sh
 python3 - <<'EOF'
 import os, re
-prefixes = ('rocm','hip','roc','hsa','miopen','rccl','composable','migraphx','python-tensile')
+prefixes = ('amdsmi','rocm','hip','roc','hsa','miopen','rccl','composable','migraphx','python-tensile')
 members = {}
 for root in ('devario-core', 'devario-libs', 'devario-development'):
     for d in sorted(os.listdir(root)):
@@ -359,10 +362,11 @@ One `.tar.gz` per (repository, tier), created outside the checkout:
 ```sh
 ver=X.Y  # replace with the release being packaged
 out=/var/tmp/rocm-$ver; mkdir -p "$out"
+tar czf "$out/rocm-$ver-t7-devario-core.tar.gz" -C devario-core rccl
 tar czf "$out/rocm-$ver-t7-devario-libs.tar.gz" -C devario-libs \
-  hipcub hipfft hiprand rocblas rocthrust
-tar czf "$out/rocm-$ver-t13-devario-libs.tar.gz" -C devario-libs migraphx
-tar czf "$out/rocm-$ver-t13-devario-development.tar.gz" -C devario-development rocm-hip-sdk
+  hipblaslt hipcub hipfft hiprand rocblas rocthrust
+tar czf "$out/rocm-$ver-t12-devario-libs.tar.gz" -C devario-libs migraphx
+tar czf "$out/rocm-$ver-t12-devario-development.tar.gz" -C devario-development rocm-hip-sdk
 ```
 
 The bulk-upload intake rules are shared with KDE; see

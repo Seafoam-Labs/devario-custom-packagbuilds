@@ -22,7 +22,6 @@ makedepends=(
   cmake
   ninja
   rocm-cmake
-  rocm-toolchain
   rocm-llvm
   eigen
   nlohmann-json
@@ -30,21 +29,20 @@ makedepends=(
 )
 _git='https://github.com/ROCm/AMDMIGraphX'
 _mlir="https://github.com/ROCm/rocmlirTriton"
-# HACK https://github.com/ROCm/AMDMIGraphX/blob/rocm-10.1/requirements.txt
-# names the branch release/rocm-rel-10.1. Pin its head.
-_mlir_commit=f347064fea12aa0ab325e1244b65766652a2530c
+# MIGraphX's rocm-10.2 requirements.txt pins this rocmlirTriton commit.
+_mlir_commit=e0fd0dabcdf377ff32b331e1b116d7b7602867b4
 source=(
   "$pkgname::git+$_git#tag=rocm-$pkgver"
   "$pkgname-rocmlir::git+$_mlir#commit=$_mlir_commit"
 )
 sha256sums=('d8f1d291fb0b89aa664159f1c9254d7dae5bbc9934417968883484ff3b2d7631'
-            'd9efa5218d5b1282dcd78389a938beb0e244408a249fe0ee91731dff19047781')
+            '150aed7504864949e8a605889d300658b81a7c477106f97a0013f9b0e1a1b9ba')
 options=(!lto)
 
 prepare() {
   cd $pkgname
-  # rocm-cmake 10.1 lacks rocm_add_version_resource, which only adds a
-  # Windows version resource
+  # rocm-cmake lacks rocm_add_version_resource, which only adds a Windows
+  # version resource
   sed -i '/^include(ROCMSetupVersion)$/a function(rocm_add_version_resource)\nendfunction()' \
     CMakeLists.txt
 }
@@ -89,7 +87,7 @@ build() {
     -D CMAKE_CXX_COMPILER=amdclang++
     -D CMAKE_BUILD_TYPE=None
     -D Boost_USE_STATIC_LIBS=OFF
-    -D BUILD_TESTING=OFF \
+    -D BUILD_TESTING=OFF
     -D CMAKE_PREFIX_PATH="${srcdir}"/deps/usr/lib/cmake
     # Generic targets cover the local RDNA3/RDNA4 families without the
     # full architecture list that can exceed the builder timeout.

@@ -47,8 +47,7 @@ prepare() {
 	sed -i -e 's@opt/rocm@usr@g' Tensile/Common.py
 	sed -i -e 's@opt/rocm@usr@g' Tensile/Tests/yaml_only/test_config.py
 	sed -i -e 's@globalParameters["IgnoreAsmCapCache"] = False@globalParameters["IgnoreAsmCapCache"] = True@' Tensile/Common.py
-	sed -i -e 's@arguments["IgnoreAsmCapCache"] = args.IgnoreAsmCapCache@arguments["IgnoreAsmCapCache"] = True@' Tensile/TensileCreateLibrary.py
-	sed -i -e 's@if not ignoreCacheCheck and derivedAsmCaps@if False and derivedAsmCaps@' Tensile/Common.py
+	sed -i -e 's@"IgnoreAsmCapCache": args.IgnoreAsmCapCache@"IgnoreAsmCapCache": True@' Tensile/TensileCreateLib/ParseArguments.py
 }
 
 build() {
