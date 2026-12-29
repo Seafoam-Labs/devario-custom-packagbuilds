@@ -1,7 +1,7 @@
 # Maintainer: Devario maintainers
 pkgname=python-pydata-sphinx-theme
 _name=pydata_sphinx_theme
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc='Bootstrap-based Sphinx theme from the PyData community'
 arch=(any)
@@ -27,23 +27,23 @@ makedepends=(
   python-installer
   'python-sphinx-theme-builder>=0.3.2'
 )
-source=("https://files.pythonhosted.org/packages/source/p/pydata-sphinx-theme/$_name-$pkgver.tar.gz")
-sha256sums=('d007ed48d20bc6a55440a294e3528f019ec33d8a0b129445d8a6ee41b696c706')
+source=("https://github.com/pydata/pydata-sphinx-theme/archive/refs/tags/v0.26.0.tar.gz")
+sha256sums=('ca766bfeed5fc19149691b48dbb5bcc4e81f7f1f192dd04d8f864d62a80a4196')
 
 prepare() {
-  cd "$_name-$pkgver"
+  cd "pydata-sphinx-theme-$pkgver"
   # Use the packaged Node.js instead of downloading a separate runtime.
   local node_ver=$(node --version)
-  sed -i "s/^node-version = .*/node-version = \"${node_ver#v}\"/" pyproject.toml
+  sed -i "s/^node-version = .*/node-version = \\\"${node_ver#v}\\\"/" pyproject.toml
 }
 
 build() {
-  cd "$_name-$pkgver"
+  cd "pydata-sphinx-theme-$pkgver"
   STB_USE_SYSTEM_NODE=true python -m build --wheel --no-isolation
 }
 
 package() {
-  cd "$_name-$pkgver"
+  cd "pydata-sphinx-theme-$pkgver"
   python -m installer --destdir="$pkgdir" dist/*.whl
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 node_modules/bootstrap/LICENSE \
