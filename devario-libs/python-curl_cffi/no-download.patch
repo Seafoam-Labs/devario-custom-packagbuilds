@@ -4,7 +4,7 @@
  PIP ?= $(PYTHON) -m pip
  
  # this is the upstream libcurl-impersonate version
--VERSION := 2.4.2
+-VERSION := 2.5.0
 -CURL_VERSION := curl-8_23_0
 +VERSION := @CURL_IMPERSONATE_VERSION@
 +CURL_VERSION := @CURL_VERSION@
@@ -16,8 +16,8 @@
 -endif
 -
 -$(CURL_VERSION):
--	curl -fL --retry 3 https://github.com/curl/curl/archive/$(CURL_VERSION).zip -o curl.zip
--	unzip -q -o curl.zip
+-	curl -fL --retry 3 https://github.com/curl/curl/archive/$(CURL_VERSION).tar.gz -o $(CURL_VERSION).tar.gz
+-	tar -xzf $(CURL_VERSION).tar.gz
 -	mv curl-$(CURL_VERSION) $(CURL_VERSION)
 -
 -curl-impersonate-$(VERSION)/patches: $(CURL_VERSION)
