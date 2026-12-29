@@ -5,7 +5,7 @@
 # client finds libpyrowave-shared.so and the USB helper beside it.
 
 pkgname=nightjar-desktop
-pkgver=8.1.6
+pkgver=8.1.7
 pkgrel=1
 pkgdesc="Moonlight-protocol game-streaming client"
 arch=('x86_64')
@@ -85,7 +85,7 @@ _volk_commit=47cddf7ed97b94118a08aacb548a411188e016cc
 _vkheaders_commit=6802bb4733b63ed5efd3adb308a6c885ef180ea1
 
 source=(
-  "nightjar-$pkgver.tar.gz::https://github.com/RamazanKara/nightjar/archive/refs/tags/v8.1.6.tar.gz"
+  "nightjar-$pkgver.tar.gz::https://github.com/RamazanKara/nightjar/archive/refs/tags/v8.1.7.tar.gz"
   "SDL-$_sdlver.tar.gz::https://github.com/libsdl-org/SDL/archive/refs/tags/release-$_sdlver.tar.gz"
   "pyrowave-$_pyrowave_commit.tar.gz::https://github.com/Themaister/pyrowave/archive/$_pyrowave_commit.tar.gz"
   "Granite-$_granite_commit.tar.gz::https://github.com/Themaister/Granite/archive/$_granite_commit.tar.gz"
@@ -95,7 +95,7 @@ source=(
   # other PyroWave patches (0003-0006) are in the Nightjar source.
   '0002-payload-data-444-sizing.patch'
 )
-sha256sums=('b91d9974cbc47482b5287c4f0c644557015f3fb8cb6ab476ffa2f666ab346603'
+sha256sums=('456ea494730a1e023cde934ea825e02abcd9440bd722d41cf9f7b7c79d16fb79'
             '5cb56d4223a41283f3c2baf6f1263fba171692409ae405a50417a7c8e7e28deb'
             '38245f2e76c6656907d39cd50b13dcb3d73ea8cc174eb28b6b38d7106db3e2f8'
             '51765130fa3a476e1a7c82d1656d9d5f58a53a2e7642483df9b09d0d7dd8d7a8'
