@@ -1,6 +1,6 @@
 pkgbase = python-typeguard
 	pkgdesc = Run-time type checker for Python
-	pkgver = 4.7.0
+	pkgver = 4.8.0
 	pkgrel = 1
 	url = https://github.com/agronholm/typeguard
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-typeguard
 	makedepends = python-setuptools-scm
 	makedepends = python-wheel
 	depends = python-typing_extensions
-	source = git+https://github.com/agronholm/typeguard.git#tag=4.7.0
-	b2sums = 6f97f7537c0b62f99b511e430dc0623288dc61436c09b76f5397c49de7b2f3485846664a806dfa5bc93ad1c60c4265bc6be8d1ab5f4de03a22ea15cbfe290b34
+	source = git+https://github.com/agronholm/typeguard.git#tag=v4.8.0
+	b2sums = 3bb7d27011d0097963bc0b9499b8e8fb4a0d656d169a0f9e9b0cd2199416d4ccc0e5c7d289c84d2db4c73b12de3ce8b2c337dfb6c0b96dbea39d8171b02fa926
 
 pkgname = python-typeguard
