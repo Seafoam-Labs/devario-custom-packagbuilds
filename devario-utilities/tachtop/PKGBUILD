@@ -1,11 +1,16 @@
 # The release tarball has no git metadata, so the Makefile's `git describe`
 # fallback would stamp 0.1.0; pass the tagged version through main.version.
+
+# Maintainer(s): Rivermont Software Foundation @ <contact@rivermontsoftwarefoundation.org>
+# (Lead) Yazin Tantawi <yazin-tantawi@tutanota.com> 
+# (Dev)  Reuben Pervial <reubenpercival@tutanota.de>
+
 pkgname=tachtop
 pkgver=1.1
 pkgrel=1
 pkgdesc="Fast, friendly terminal system monitor"
 arch=(x86_64)
-url="https://github.com/Orizon-Software-Foundation/tachtop"
+url="https://github.com/Rivermont-Software-Foundation/tachtop"
 license=(EUPL-1.2)
 depends=(glibc)
 makedepends=('go>=1.27.1')
