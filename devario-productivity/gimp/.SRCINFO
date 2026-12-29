@@ -1,7 +1,7 @@
 pkgbase = gimp
 	pkgdesc = GNU Image Manipulation Program
 	pkgver = 3.2.8
-	pkgrel = 2.3
+	pkgrel = 2.2
 	url = https://www.gimp.org/
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -84,8 +84,8 @@ pkgbase = gimp
 	depends = libjpeg-turbo
 	depends = libjpeg.so=8-64
 	depends = libjxl
-	depends = libjxl.so=0.13-64
-	depends = libjxl_threads.so=0.13-64
+	depends = libjxl.so=0.12-64
+	depends = libjxl_threads.so=0.12-64
 	depends = libmng
 	depends = libpng
 	depends = libpng16.so=16-64
