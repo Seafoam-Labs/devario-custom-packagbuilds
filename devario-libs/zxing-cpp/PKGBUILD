@@ -2,7 +2,7 @@
 # Maintainer: Maxime Arthaud <maxime@arthaud.me>
 
 pkgname=zxing-cpp
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc='An open-source, multi-format linear/matrix barcode image processing library implemented in C++'
 arch=(x86_64)
@@ -22,8 +22,8 @@ makedepends=(cmake
              stb)
 checkdepends=(gtest)
 optdepends=('qt6-multimedia: for ZXingQtCamReader')
-source=(git+https://github.com/zxing-cpp/zxing-cpp#tag=v3.2.2)
-sha256sums=('2f609a3ba5151ef7702969236fd3036feeabf285056cf444e9f863e83587221e')
+source=(git+https://github.com/zxing-cpp/zxing-cpp#tag=v3.2.3)
+sha256sums=('6216529b81445d79b27d3791753b29940724bf866cf7600e5fd6f3b9aa5fe49f')
 
 build() {
   # The builder's LDFLAGS omit --as-needed, so ld keeps every OpenCV module and must
