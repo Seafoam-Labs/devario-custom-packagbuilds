@@ -4,7 +4,7 @@
 pkgname=imagemagick
 pkgver=7.1.2.39
 _pkgver=${pkgver%.*}-${pkgver##*.}
-pkgrel=1
+pkgrel=2
 pkgdesc='An image viewing/manipulation program'
 url='https://www.imagemagick.org/'
 arch=(x86_64)
@@ -116,6 +116,9 @@ build() {
 check() (
   cd ImageMagick
   ulimit -n 4096
+  # cli-fx.tap test 5 reads date:modify, which ImageMagick omits when
+  # SOURCE_DATE_EPOCH is set.
+  unset SOURCE_DATE_EPOCH
   make check
 )
 
