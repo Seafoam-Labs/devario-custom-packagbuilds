@@ -1,6 +1,6 @@
 pkgbase = maturin
 	pkgdesc = Build Python packages containing Rust extensions
-	pkgver = 1.17.2
+	pkgver = 1.17.3
 	pkgrel = 1
 	url = https://github.com/PyO3/maturin
 	arch = x86_64
@@ -16,12 +16,12 @@ pkgbase = maturin
 	depends = glibc
 	depends = xz
 	options = !lto
-	source = https://github.com/PyO3/maturin/archive/refs/tags/v1.17.2.tar.gz
-	sha256sums = d1ee6091d88ca34be686bd1f8b5aa0ae7bc3d2ae2451655b1607d30007f6460b
+	source = https://github.com/PyO3/maturin/archive/refs/tags/v1.17.3.tar.gz
+	sha256sums = d5ba11e9c549415fb8997c5d3cc2576d13a3d0f6c1293d1c330f080abed63d23
 
 pkgname = maturin
 
 pkgname = python-maturin
 	pkgdesc = Python build backend for packages containing Rust extensions
-	depends = maturin=1.17.2
+	depends = maturin=1.17.3
 	depends = python
