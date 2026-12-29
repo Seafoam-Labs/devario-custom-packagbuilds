@@ -1,6 +1,6 @@
 pkgbase = netpbm
 	pkgdesc = A toolkit for manipulation of graphic images
-	pkgver = 10.86.51
+	pkgver = 10.86.52
 	pkgrel = 1
 	url = http://netpbm.sourceforge.net/
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = netpbm
 	depends = libxml2
 	depends = perl
 	depends = zlib
-	source = https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.51/netpbm-10.86.51.tgz
+	source = https://downloads.sourceforge.net/project/netpbm/super_stable/10.86.52/netpbm-10.86.52.tgz
 	source = netpbm-CAN-2005-2471.patch
 	source = netpbm-security-code.patch
 	source = netpbm-security-scripts.patch
-	sha256sums = 17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302
+	sha256sums = 71a7a72ff121327d4de4dea96c6b20a8a6f784aee1d235eb71eb2d16cdbbf65a
 	sha256sums = 7348274b72b8285add042d0f45d124c9833206ee3440bd1846cfc792b9b4d5e5
-	sha256sums = 698645215d46bcee515d75847fc550ce99c5fcb6fae63dacdba1d773f327c80e
+	sha256sums = b63f531e063f2553d6802479d92df64967a7a4d36bef2d0ed11dde4215b40cb3
 	sha256sums = 5ee27b4187577cbb9e85f6b36c5e5a421e03927f9195f888be7be2b647a5ac9d
 
 pkgname = netpbm
