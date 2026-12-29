@@ -1,19 +1,39 @@
 pkgbase = pori
 	pkgdesc = Pori: Systemd Mount Manager
-	pkgver = 0.2.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/Seafoam-Labs/Pori
 	arch = x86_64
 	license = GPL-3.0-only
-	makedepends = zig>=0.17
+	makedepends = zig=0.17.1
+	makedepends = pkgconf
+	makedepends = libpearl>=0.1.1
+	makedepends = gtk4
+	makedepends = glib2
+	makedepends = libpng
+	makedepends = libarchive
+	makedepends = curl
+	options = !strip
+	options = !debug
+	source = pori-1.0.0.tar.gz::https://github.com/Seafoam-Labs/Pori/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = pori
+	pkgdesc = Pori: Systemd Mount Manager (GTK4 graphical interface)
 	depends = gtk4
 	depends = glib2
 	depends = hicolor-icon-theme
 	depends = glibc
 	depends = polkit
 	depends = udisks2
-	provides = pori
-	source = pori-0.2.0.tar.gz::https://github.com/Seafoam-Labs/Pori/archive/v0.2.0.tar.gz
-	sha256sums = 34ca896f1514978473985af30f32168de2407f73a17cc84a780248ab7cb17350
+	depends = libpearl>=0.1.1
+	depends = libpng
+	depends = libarchive
+	depends = curl
 
-pkgname = pori
+pkgname = pori-tui
+	pkgdesc = Pori: Systemd Mount Manager (terminal interface)
+	depends = glib2
+	depends = glibc
+	depends = polkit
+	depends = udisks2
