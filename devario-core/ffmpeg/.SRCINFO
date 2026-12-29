@@ -111,7 +111,7 @@ pkgbase = ffmpeg
 	provides = libavutil.so=61-64
 	provides = libswresample.so=7-64
 	provides = libswscale.so=10-64
-	source = git+https://github.com/FFmpeg/FFmpeg.git?signed#tag=n9.1
+	source = ffmpeg::git+https://github.com/FFmpeg/FFmpeg.git?signed#tag=n9.1
 	source = 0001-Add-av_stream_get_first_dts-for-Chromium.patch
 	source = fix_build_with_vulkan_headers_1.4.370.patch::https://github.com/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc.patch
 	validpgpkeys = DD1EC9E8DE085C629B3E1846B18E8928B3948D64
