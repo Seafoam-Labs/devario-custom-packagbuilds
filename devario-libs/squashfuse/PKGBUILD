@@ -1,7 +1,7 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=squashfuse
-pkgver=0.6.5
+pkgver=0.6.6
 pkgrel=1
 pkgdesc="FUSE filesystem to mount squashfs archives"
 arch=(x86_64)
@@ -14,8 +14,8 @@ depends=(fuse
          zstd
          xz)
 makedepends=(git)
-source=(git+https://github.com/vasi/squashfuse#tag=$pkgver)
-sha256sums=('df479de0800ee9a3a5179ee588d138c475d4c21c1a2c5b723489bf720640458b')
+source=(git+https://github.com/vasi/squashfuse#tag=0.6.6)
+sha256sums=('e760c5d8469b5eba3b3532cf394f9c2556c7f250af41a0eab20e6f4c7727dad4')
 
 prepare() {
   cd $pkgname
