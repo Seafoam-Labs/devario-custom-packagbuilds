@@ -1,0 +1,17 @@
+# Derived from Arch's rocm-hip-sdk split recipe.
+pkgname=rocm-language-runtime
+pkgver=7.14.0
+pkgrel=1
+arch=('any')
+license=('LicenseRef-None')
+url='https://rocm.docs.amd.com/en/latest/'
+source=("git+https://github.com/ROCm/ROCm.git#tag=rocm-7.14.0")
+sha256sums=('SKIP')
+
+package() {
+    pkgdesc='ROCm runtime'
+    depends=('rocm-core'
+             'hsa-rocr'
+             'rocm-device-libs'
+             'comgr')
+}
