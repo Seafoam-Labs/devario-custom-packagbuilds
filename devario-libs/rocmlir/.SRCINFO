@@ -1,0 +1,22 @@
+pkgbase = rocmlir
+	pkgdesc = AMD's MLIR-based compiler for ROCm (rockCompiler)
+	pkgver = 7.2.4
+	pkgrel = 1
+	url = https://github.com/ROCm/rocMLIR
+	arch = x86_64
+	license = MIT AND Apache-2.0 WITH LLVM-exception
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python
+	makedepends = hip-runtime-amd
+	makedepends = rocm-cmake
+	makedepends = rocm-device-libs
+	makedepends = rocm-llvm
+	makedepends = hsa-rocr
+	depends = hsa-rocr
+	options = !lto
+	source = rocmlir::git+https://github.com/ROCm/rocMLIR#tag=rocm-7.2.4
+	sha256sums = 593bc02935804ae7f9ec0baaacbd966b2f5ccb0bb9ee598cb777730793d2c3ef
+
+pkgname = rocmlir
