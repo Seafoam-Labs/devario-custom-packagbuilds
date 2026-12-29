@@ -6,7 +6,7 @@ pkgname=(
   webkit2gtk-4.1
   webkit2gtk-4.1-docs
 )
-pkgver=2.54.3
+pkgver=2.55.2
 pkgrel=1
 pkgdesc="Web content engine for GTK"
 url="https://webkitgtk.org"
@@ -112,9 +112,9 @@ makedepends=(
 source=(
   $url/releases/webkitgtk-$pkgver.tar.xz{,.asc}
 )
-sha256sums=('2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862'
+sha256sums=('4542a6e722307134628e8e71d8c69854902c0755cf2d33b4377abd7072155d48'
             'SKIP')
-b2sums=('935595e275c11ef3599fb929a7bc444af2a6f479c02e82a1b3ddaf91f2f703f2535b29d5c2c846ea83bcc6ae737847c4118d524dc9ebcedb9c054c6b999e6410'
+b2sums=('8854b727bf32f2caadade5465060662ba34e674de6763c8e58471746e6a40fec8b69c3d2716aa84507ae5361fb9de22091264f7861621d169494462601903cee'
             'SKIP')
 validpgpkeys=(
   # https://www.webkitgtk.org/verifying.html
