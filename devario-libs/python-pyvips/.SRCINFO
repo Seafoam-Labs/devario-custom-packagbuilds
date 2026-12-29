@@ -1,0 +1,26 @@
+pkgbase = python-pyvips
+	pkgdesc = Python binding for libvips using cffi
+	pkgver = 3.2.0
+	pkgrel = 1
+	url = https://github.com/libvips/pyvips
+	arch = x86_64
+	license = MIT
+	makedepends = imagemagick
+	makedepends = libheif
+	makedepends = libjxl
+	makedepends = openslide
+	makedepends = poppler-glib
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = glib2
+	depends = glibc
+	depends = libvips
+	depends = python-cffi
+	depends = python-numpy
+	depends = python-pkgconfig
+	source = pyvips-3.2.0.tar.gz::https://github.com/libvips/pyvips/archive/refs/tags/v3.2.0.tar.gz
+	sha256sums = 3a503a14a84c2b7de6c347c9f4e7c706d98c7077c1d63a38bb5b5470a4c233a1
+
+pkgname = python-pyvips
