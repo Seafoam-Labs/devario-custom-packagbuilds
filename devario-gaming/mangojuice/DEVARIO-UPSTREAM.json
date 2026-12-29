@@ -5,6 +5,6 @@
   "bytes": 793,
   "retrieved_on": "2026-11-21",
   "local_adaptation": true,
-  "note": "Reference only; final source inputs use upstream project URLs, not AUR. Updated to upstream 1.0.0 (AUR recipe is stale at 0.9.0) and named the source archive mangojuice-1.0.0.tar.gz.",
+  "note": "Reference only; final source inputs use upstream project URLs, not AUR. Tracks upstream release tags directly (AUR recipe is stale at 0.9.0); currently at upstream 1.0.1, with the source archive named mangojuice-1.0.1.tar.gz.",
   "commit": "3d5fcf399d926e9f8fa73c388f2df41360ac17ad"
 }
