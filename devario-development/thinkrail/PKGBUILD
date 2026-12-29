@@ -9,7 +9,7 @@
 # route through that wrapper so no launch path can skip the workaround.
 
 pkgname=thinkrail
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='JetBrains agentic IDE around the pi coding agent: thinkrail CLI and Electrobun desktop app'
 arch=('x86_64')
@@ -37,10 +37,10 @@ source=(
   'thinkrail-desktop.sh'
   'thinkrail.desktop'
 )
-sha256sums=('eea28c4cfbe1126335ab828c189e045c4734c586df659a66e02ece561fc45dbe'
-            '0d4f9eab18f585097231a8f67bbc48840c124e3f0afe81fed4cf183d0f78652c'
+sha256sums=('4d12547d09f2e5fc62f7a9168517b76ffd174800cf5f01d77c96baeea1ce415a'
+            '5ae641d77495f3cef7c404ebf3f0550419ceab37442e00b9a99e377a6d9c4060'
             '8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579'
-            'edff2697d71836d1cbe109a52329e10e991cc21b811e90570639c7710ebd0139'
+            'd4eeafb12f1f4227baaaf4e67419926315b6508e11af5a77617860bb84da911a'
             '21cf2bc9027484e879f30f380dda987d2f630853ea45d48d00bc554e1d49a182'
             '17d84f961dbe240e4c83d0def21f9dec126b6c67b9a6598af9083a721ac40a3f')
 
