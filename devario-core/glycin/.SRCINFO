@@ -1,7 +1,7 @@
 pkgbase = glycin
 	pkgdesc = Sandboxed and extendable image decoding
 	pkgver = 2.2.6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gnome.pages.gitlab.gnome.org/glycin/
 	arch = x86_64
 	license = MPL-2.0 OR LGPL-2.1-or-later
@@ -44,7 +44,7 @@ pkgname = glycin-gtk4
 	depends = fontconfig
 	depends = glib2>=2.68
 	depends = glibc
-	depends = glycin=2.2.6-1
+	depends = glycin=2.2.6-2
 	depends = gtk4>=4.16.0
 	depends = lcms2
 	depends = libgcc
