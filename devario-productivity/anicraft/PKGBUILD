@@ -1,7 +1,7 @@
 # Maintainer: Anton Ždanov <anton@azdanov.dev>
 
 pkgname=anicraft
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Draw and animate 2D vector art on a timeline"
 arch=('x86_64' 'aarch64')
@@ -39,10 +39,10 @@ source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz"
     "craft-fonts-$_fontsrev.tar.gz::https://github.com/storytold/craft-fonts/archive/$_fontsrev.tar.gz"
 )
-sha256sums=('a0c43156a4ee4b4c2bc541f0dca7e580c78e26ae64680b67a8e44264b3dda448'
+sha256sums=('298bde1e8304642e0e1fc99334256b915af9d009accb4804df3a5cacdb5b57e3'
             '35eadfeb7e4217a933f24b73a3d190b90fed81e6c933266f092c161746c0a9eb')
 
-_commit=e2e8a68d6791d088553fb295d6820f2eb72015b7
+_commit=7d1f5c7881b156f70706359502947d20b9d0d2d5
 _releasedate=2026-11-12
 _appid=ai.storyteller.anicraft
 
