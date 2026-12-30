@@ -1,6 +1,6 @@
 # glibc for Shelly
 
-Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/glibc/-/blob/main/PKGBUILD), pinned to `2.44+r95+ga19add984c22-1`. Copy the entire directory, including supporting files and keys.
+Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/glibc/-/blob/main/PKGBUILD), pinned to `2.44+r98+gdbfe61f146a2-1`. Copy the entire directory, including supporting files and keys.
 
 Builds `glibc`, `lib32-glibc`, and `glibc-locales` together. Install the native and 32-bit libc packages at matching versions. Requires existing multilib GCC libraries to bootstrap.
 
