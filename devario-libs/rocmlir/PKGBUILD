@@ -1,5 +1,5 @@
 pkgname=rocmlir
-pkgver=7.2.3
+pkgver=7.2.4
 pkgrel=1
 pkgdesc="AMD's MLIR-based compiler for ROCm (rockCompiler)"
 arch=('x86_64')
@@ -17,10 +17,11 @@ makedepends=(
   rocm-llvm
   hsa-rocr
 )
-# Tags rocm-7.2.2 and rocm-7.2.3 point at the same commit, which is the tree
-# MIGraphX 7.2.3 pins and MIOpen 7.2.4 already uses.
-source=("$pkgname::git+https://github.com/ROCm/rocMLIR#tag=rocm-$pkgver")
-sha256sums=('674cf03c6d5d0fb65e7b57c71cb0671cc29e1672446f4abb39c13cd9296aa9ef')
+# Pinned to the upstream release tag rocm-$pkgver (rocm-7.2.4), the tree the
+# ROCm 7.2.4 consumers such as MIOpen select; bump it when AMDMIGraphX or
+# MIOpen changes its rocMLIR requirements.txt pin.
+source=("$pkgname::git+https://github.com/ROCm/rocMLIR#tag=rocm-7.2.4")
+sha256sums=('593bc02935804ae7f9ec0baaacbd966b2f5ccb0bb9ee598cb777730793d2c3ef')
 options=(!lto)
 
 build() {

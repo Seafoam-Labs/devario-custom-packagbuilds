@@ -1,6 +1,6 @@
 pkgbase = rocm-opencl-runtime
 	pkgdesc = OpenCL implementation for AMD
-	pkgver = 10.0
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://github.com/ROCm/clr
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = rocm-opencl-runtime
 	depends = opencl-icd-loader
 	depends = rocm-core
 	provides = opencl-driver
-	source = rocm-systems::git+https://github.com/ROCm/rocm-systems#tag=therock-10.0
-	sha256sums = 3d90b4be5dc38a7bc818c58ea71d59639d29be4f620528955c6c0337594fa9c9
+	source = rocm-systems::git+https://github.com/ROCm/rocm-systems#tag=therock-10.2
+	sha256sums = cde1c80b729bc6ab16c00967ca049e40fa38a630b8d31fc1d5bc7b9821b7bad3
 
 pkgname = rocm-opencl-runtime

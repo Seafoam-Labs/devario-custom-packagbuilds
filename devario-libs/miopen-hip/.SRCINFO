@@ -1,24 +1,20 @@
 pkgbase = miopen-hip
 	pkgdesc = AMD's Machine Intelligence Library (HIP backend)
-	pkgver = 7.2.4
+	pkgver = 10.2
 	pkgrel = 2
 	url = https://rocm.docs.amd.com/projects/MIOpen/en/latest/index.html
 	arch = x86_64
 	license = MIT
-	makedepends = boost
-	makedepends = boost-libs
 	makedepends = cmake
 	makedepends = eigen
 	makedepends = functional-plus
 	makedepends = git
-	makedepends = git-lfs
 	makedepends = lbzip2
 	makedepends = ninja
 	makedepends = nlohmann-json
 	makedepends = rocm-cmake
 	makedepends = rocm-toolchain
 	makedepends = rocm-llvm
-	makedepends = rocmlir
 	depends = bzip2
 	depends = comgr
 	depends = composable-kernel
@@ -35,13 +31,11 @@ pkgbase = miopen-hip
 	provides = miopen
 	conflicts = miopen
 	options = !lto
-	source = rocm-libraries::git+https://github.com/ROCm/rocm-libraries.git#tag=rocm-7.2.4
-	source = miopen-hip-MIFin::git+https://github.com/ROCm/MIFin.git
-	source = miopen-hip-half::git+https://github.com/ROCm/half#tag=rocm-7.2.4
+	source = miopen-hip-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/miopen.tar.gz
+	source = miopen-hip-half-10.2.tar.gz::https://github.com/ROCm/half/archive/therock-10.2.tar.gz
 	source = miopen-hip-frugally-deep::git+https://github.com/Dobiasd/frugally-deep#tag=v0.15.31
-	sha256sums = b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623
-	sha256sums = SKIP
-	sha256sums = f21d7a04cae40af1d843ad9ca81416bb469f0540607f68b2e35b642362c89b42
+	sha256sums = 45bdde6ba1dcdd2d4f1610006d335799b62081f1b63be8ac5ba8430992fea277
+	sha256sums = c51c8f742fad26d9bbe0466735ac03378df06cab659b802fe851ba1e2022a31c
 	sha256sums = d1e1d55945eded7219c50f59f55967327118d6792df5a283c01131b18a3f061f
 
 pkgname = miopen-hip

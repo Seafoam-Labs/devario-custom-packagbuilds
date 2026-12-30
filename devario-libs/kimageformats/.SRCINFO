@@ -1,7 +1,7 @@
 pkgbase = kimageformats
 	pkgdesc = Image format plugins for Qt 6
 	pkgver = 6.33.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://develop.kde.org/products/frameworks/
 	arch = x86_64
 	groups = kf6

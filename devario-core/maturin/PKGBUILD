@@ -1,7 +1,7 @@
 # Maintainer: Devario maintainers
 pkgbase=maturin
 pkgname=(maturin python-maturin)
-pkgver=1.17.1
+pkgver=1.17.3
 pkgrel=1
 pkgdesc='Build Python packages containing Rust extensions'
 arch=(x86_64)
@@ -11,8 +11,8 @@ url='https://github.com/PyO3/maturin'
 license=('MIT OR Apache-2.0')
 depends=('python' 'gcc-libs' 'glibc' 'xz')
 makedepends=('rust' 'python-build' 'python-installer' 'python-setuptools' 'python-setuptools-rust' 'python-wheel')
-source=('https://github.com/PyO3/maturin/archive/refs/tags/v1.17.1.tar.gz')
-sha256sums=('f951f7477ef10544f31993c7993be2e1206909e341941870cb58f1967a2b475d')
+source=('https://github.com/PyO3/maturin/archive/refs/tags/v1.17.3.tar.gz')
+sha256sums=('d5ba11e9c549415fb8997c5d3cc2576d13a3d0f6c1293d1c330f080abed63d23')
 
 prepare() {
   cd "maturin-$pkgver"

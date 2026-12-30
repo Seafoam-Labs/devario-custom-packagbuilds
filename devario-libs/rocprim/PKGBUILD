@@ -3,8 +3,8 @@
 # Contributor: Markus Näther <naetherm@informatik.uni-freiburg.de>
 
 pkgname=rocprim
-pkgver=10.0
-pkgrel=3
+pkgver=10.2
+pkgrel=1
 pkgdesc='Header-only library providing HIP parallel primitives'
 arch=('any')
 url='https://rocm.docs.amd.com/projects/rocPRIM/en/latest/index.html'
@@ -13,13 +13,14 @@ depends=('rocm-core' 'hip-runtime-amd')
 makedepends=('cmake' 'rocm-cmake' 'rocm-toolchain' 'rocm-llvm')
 _git='https://github.com/ROCm/rocm-libraries'
 source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
-sha256sums=('f4e864b5147f1d50d94117529dd056d0ce3ea2c747bd91a1606ac67bad87223e')
+sha256sums=('eb82add0b6b83ed5470e2e9bc28b0cdd387f0be222a05cdaf3b2db4302fd260a')
 
 build() {
   # amdclang lives in /opt/rocm/bin, which rocm-core only puts on PATH through
   # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d, so
   # CMake cannot resolve the bare compiler names below.
   export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
 
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options

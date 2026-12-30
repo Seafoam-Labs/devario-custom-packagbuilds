@@ -1,24 +1,27 @@
 pkgbase = hipsolver
 	pkgdesc = rocSOLVER marshalling library.
-	pkgver = 7.2.4
+	pkgver = 10.2
 	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/hipSOLVER/en/latest/index.html
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	makedepends = gcc-fortran
-	makedepends = git
 	makedepends = rocm-cmake
-	makedepends = rocm-toolchain
+	makedepends = rocm-llvm
 	depends = glibc
 	depends = hip-runtime-amd
+	depends = lapack
 	depends = libgcc
+	depends = libgfortran
+	depends = libstdc++
 	depends = rocblas
 	depends = rocm-core
 	depends = rocsolver
+	depends = rocsparse
 	depends = suitesparse
 	options = !lto
-	source = rocm-libraries::git+https://github.com/ROCm/rocm-libraries.git#tag=rocm-7.2.4
-	sha256sums = b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623
+	source = hipsolver-10.2.tar.gz::https://github.com/ROCm/rocm-libraries/releases/download/therock-10.2/hipsolver.tar.gz
+	sha256sums = ff4b4e3bc550d3c7ef5aa85b22f199286430efd186236127332e1e2b50e05bd7
 
 pkgname = hipsolver

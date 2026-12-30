@@ -1,7 +1,7 @@
 pkgbase = hipify-clang
 	pkgdesc = Convert CUDA to Portable C++ Code
-	pkgver = 7.2.4
-	pkgrel = 2
+	pkgver = 10.2
+	pkgrel = 1
 	url = https://rocm.docs.amd.com/projects/HIPIFY/en/latest
 	arch = x86_64
 	license = MIT
@@ -17,7 +17,7 @@ pkgbase = hipify-clang
 	depends = zlib
 	depends = zstd
 	options = !lto
-	source = hipify-clang-7.2.4.tar.gz::https://github.com/ROCm/HIPIFY/archive/rocm-7.2.4.tar.gz
-	sha256sums = 3ffe18218c5bd0311e4359064da68f0a1d699bdc3b43472060d346a885bf8229
+	source = hipify-clang-10.2.tar.gz::https://github.com/ROCm/HIPIFY/archive/therock-10.2.tar.gz
+	sha256sums = 083b962e3ac5f917c3135cc61e2c1a8e733d70f0cf8c38560ed1a616b1f60a4b
 
 pkgname = hipify-clang

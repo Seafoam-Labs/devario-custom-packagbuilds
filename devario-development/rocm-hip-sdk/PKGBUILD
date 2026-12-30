@@ -9,7 +9,7 @@ pkgname=(rocm-hip-sdk
          rocm-language-runtime
          rocm-ml-sdk
          rocm-ml-libraries)
-pkgver=7.2.4
+pkgver=10.2
 pkgrel=1
 arch=('any')
 license=('LicenseRef-None')

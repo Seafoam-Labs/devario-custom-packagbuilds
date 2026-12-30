@@ -1,0 +1,14 @@
+diff --git a/shared/mxdatagenerator/lib/include/mxDataGenerator/PreSwizzle.hpp b/shared/mxdatagenerator/lib/include/mxDataGenerator/PreSwizzle.hpp
+index 444185b..5c4080b 100644
+--- a/shared/mxdatagenerator/lib/include/mxDataGenerator/PreSwizzle.hpp
++++ b/shared/mxdatagenerator/lib/include/mxDataGenerator/PreSwizzle.hpp
+@@ -9,7 +9,9 @@
+ #include <stdexcept>
+ #include <vector>
+ 
++#ifdef _OPENMP
+ #include <omp.h>
++#endif
+ 
+ namespace DGen
+ {

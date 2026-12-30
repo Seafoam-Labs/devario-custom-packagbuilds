@@ -1,7 +1,7 @@
 # Maintainer: Devario maintainers
 pkgname=python-pydata-sphinx-theme
 _name=pydata_sphinx_theme
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc='Bootstrap-based Sphinx theme from the PyData community'
 arch=(any)
@@ -27,8 +27,8 @@ makedepends=(
   python-installer
   'python-sphinx-theme-builder>=0.3.2'
 )
-source=("https://github.com/pydata/pydata-sphinx-theme/archive/refs/tags/v0.25.0.tar.gz")
-sha256sums=('4349c4f2467436a2a7626866f1b2ae454b8d671fca41e4ba6644ff80a21eba93')
+source=("https://github.com/pydata/pydata-sphinx-theme/archive/refs/tags/v0.26.0.tar.gz")
+sha256sums=('ca766bfeed5fc19149691b48dbb5bcc4e81f7f1f192dd04d8f864d62a80a4196')
 
 prepare() {
   cd "pydata-sphinx-theme-$pkgver"

@@ -3,19 +3,24 @@
 # Contributor: Markus Näther <naetherm@informatik.uni-freiburg.de>
 
 pkgname=rocthrust
-pkgver=10.0
-pkgrel=2
+pkgver=10.2
+pkgrel=1
 pkgdesc='Port of the Thrust parallel algorithm library atop HIP/ROCm'
 arch=('x86_64')
 url='https://rocm.docs.amd.com/projects/rocThrust/en/latest/index.html'
 license=('Apache-2.0')
-depends=('rocm-core' 'hip-runtime-amd' 'rocprim>=10.0')
+depends=('rocm-core' 'hip-runtime-amd' 'rocprim')
 makedepends=('cmake' 'rocm-cmake' 'rocm-toolchain' 'rocm-llvm')
 _git='https://github.com/ROCm/rocm-libraries'
 source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
-sha256sums=('87faeb3bb91a7471cdb2aa098209fee6f4cd019badf358fd8e616b0cd23225b1')
+sha256sums=('4c743b315b27755669cdfbf323edcdc7bb6c6c178a10eefd4358de72c1cee820')
 
 build() {
+  # Shelly does not source /etc/profile.d/rocm.sh; keep the HIP compiler
+  # and runtime discoverable through /opt/rocm.
+  export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
+
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   local cmake_args=(
@@ -41,5 +46,7 @@ build() {
 }
 
 package() {
+  export PATH="/opt/rocm/bin:$PATH"
+
   DESTDIR="$pkgdir" cmake --install build
 }

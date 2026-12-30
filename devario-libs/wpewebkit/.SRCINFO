@@ -1,6 +1,6 @@
 pkgbase = wpewebkit
 	pkgdesc = Embeddable web content engine
-	pkgver = 2.54.3
+	pkgver = 2.55.2
 	pkgrel = 1
 	url = https://wpewebkit.org
 	arch = x86_64
@@ -88,13 +88,13 @@ pkgbase = wpewebkit
 	depends = woff2>=1.0.2
 	depends = xdg-dbus-proxy
 	depends = zlib
-	source = https://wpewebkit.org/releases/wpewebkit-2.54.3.tar.xz
-	source = https://wpewebkit.org/releases/wpewebkit-2.54.3.tar.xz.asc
+	source = https://wpewebkit.org/releases/wpewebkit-2.55.2.tar.xz
+	source = https://wpewebkit.org/releases/wpewebkit-2.55.2.tar.xz.asc
 	validpgpkeys = 5AA3BC334FD7E3369E7C77B291C559DBE4C9123B
 	validpgpkeys = 013A0127AC9C65B34FFA62526C1009B693975393
-	sha256sums = 787afd32ae23eac061621465390f44a462e874a9ebaba0b65521d7237fa8a5e4
+	sha256sums = 724e86995fed40c7b1065ac7f209a35103af7d237b00aff0da71adab9f5e69e3
 	sha256sums = SKIP
-	b2sums = 901416ea3ec8017fc3d6dad6cc2176952397f1aad9e41a4187b34d648e9d083064fdd231f1278394a1ff63d2c0121c25289ee48148a75b4357c6225490edc7a7
+	b2sums = dcd72f841e3c67f48821d38fce156bb28d0de674dabddcd5d31f2d64bc8c5642c0572551c059b204a4b214d6da28030594a0079556cd2a7d7d344f7500396b49
 	b2sums = SKIP
 
 pkgname = wpewebkit

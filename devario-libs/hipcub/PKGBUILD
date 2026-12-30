@@ -3,7 +3,7 @@
 # Contributor: Markus Näther <naetherm@informatik.uni-freiburg.de>
 
 pkgname=hipcub
-pkgver=10.0
+pkgver=10.2
 pkgrel=1
 pkgdesc='Header-only library on top of rocPRIM or CUB'
 arch=('x86_64')
@@ -13,13 +13,14 @@ depends=('rocm-core' 'rocprim' 'hip-runtime-amd')
 makedepends=('cmake' 'rocm-cmake' 'rocm-toolchain' 'rocm-llvm')
 _git='https://github.com/ROCm/rocm-libraries'
 source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
-sha256sums=('78c40cb4a11618e984ca150215215f7de23120a0725ef77d8d729bf680a8984c')
+sha256sums=('e3646718f2cf7b621a4bd0268f9703d141fc7f37dcbc4971abd03e1e19be6d35')
 
 build() {
   # amdclang lives in /opt/rocm/bin, which rocm-core only puts on PATH through
   # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d, so
   # CMake cannot resolve the bare compiler names below.
   export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
 
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options

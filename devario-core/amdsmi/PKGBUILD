@@ -1,0 +1,80 @@
+# Maintainer: Torsten Keßler <tpkessler at archlinux dot org>
+# Maintainer: Christian Heusel <gromit@archlinux.org>
+
+pkgname=amdsmi
+pkgver=10.2
+pkgrel=1
+pkgdesc='AMD System Management Interface library'
+arch=('x86_64')
+url='https://rocm.docs.amd.com/projects/amdsmi/en/latest/'
+license=('MIT' 'NCSA' 'GPL-2.0-only WITH Linux-syscall-note')
+depends=(
+  'rocm-core'
+  'libnl'
+  'libmnl'
+  'glibc'
+  'libgcc'
+  'libdrm'
+  'libstdc++'
+  'python'
+  'python-yaml'
+)
+makedepends=(
+  'cmake'
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+)
+_git='https://github.com/ROCm/rocm-systems'
+_esmi='https://github.com/amd/esmi_ib_library'
+# Must equal ESMI_GIT_HASH in projects/amdsmi/CMakeLists.txt
+_esmi_commit=d494a3194ceb4cc4dbb2debf9fcbe8773c6d3bef
+source=(
+  "$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz"
+  "$pkgname-esmi-$_esmi_commit.tar.gz::$_esmi/archive/$_esmi_commit.tar.gz"
+)
+sha256sums=('2afc1725b8216b488a9d84756516140815e703343ac753b66141f1fe6ff2a25c'
+            '8f9cf10922276ca35872ca0bc27e29e717a472ba704a575c5497622b62049e75')
+options=(!lto)
+_esminame="esmi_ib_library-$_esmi_commit"
+
+prepare() {
+  mv "$_esminame" "$pkgname/esmi_ib_library"
+
+  cd $pkgname
+
+  if ! grep -q "ESMI_GIT_HASH \"$_esmi_commit\"" CMakeLists.txt; then
+    echo "esmi pin changed upstream; update _esmi_commit" >&2
+    return 1
+  fi
+}
+
+build() {
+  local cmake_args=(
+    -Wno-dev
+    -S $pkgname
+    -B build
+    -D CMAKE_INSTALL_PREFIX=/opt/rocm
+    -D CMAKE_BUILD_TYPE=None
+    -D BUILD_TESTS=OFF
+  )
+  cmake "${cmake_args[@]}"
+  cmake --build build
+
+  cd build/py-interface/python_package
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/$pkgname/esmi_ib_library/License.txt" "$pkgdir/usr/share/licenses/$pkgname/esmi_ib_LICENSE"
+
+  # cmake also installs the module without metadata, the wheel replaces it
+  rm -r "$pkgdir"/usr/lib/python3.*/site-packages/amdsmi
+  cd build/py-interface/python_package
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  # cmake also installs python package under share.
+  rm -r "${pkgdir}"/opt/rocm/share/amd_smi
+}

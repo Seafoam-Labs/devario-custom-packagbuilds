@@ -4,68 +4,54 @@
 # Contributor: acxz <akashpatel2008 at yahoo dot com>
 
 pkgname=rccl
-pkgver=7.2.4
-pkgrel=2
+pkgver=10.2
+pkgrel=1
 pkgdesc="ROCm Communication Collectives Library"
 arch=('x86_64')
 url='https://rocm.docs.amd.com/projects/rccl/en/latest/index.html'
 license=('BSD-3-Clause')
-depends=('rocm-core' 'glibc' 'libgcc' 'hip-runtime-amd' 'rocm-smi-lib')
-makedepends=('git' 'cmake' 'rocm-cmake' 'rocm-llvm' 'hipify-clang' 'python')
-source=(
-  "${pkgname}::git+https://github.com/ROCm/rccl#tag=rocm-$pkgver"
-  "${pkgname}-json::git+https://github.com/nlohmann/json.git"
-  "${pkgname}-mscclpp::git+https://github.com/microsoft/mscclpp.git"
-  "trace-hwreg-guard-generic-gfx-targets.patch"
-)
-sha256sums=('c47a838050a0188258fc318a82013d400fcaba661a2a58300bff8e51f77e20ec'
-            'SKIP'
-            'SKIP'
-            'b0971ad7e7a36e3f0fe747d7a9f92e300d49ae7a9d526a28af4296bedb90d06b')
+depends=('rocm-core' 'glibc' 'libgcc' 'hip-runtime-amd' 'amdsmi' 'roctracer')
+makedepends=('cmake' 'ninja' 'rocm-cmake' 'rocm-llvm' 'rocm-llvm-static' 'hipify-clang' 'python' 'fmt')
+_git='https://github.com/ROCm/rocm-systems'
+source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz"
+        "rccl-device-compile-generic-targets.patch")
+sha256sums=('85e7c58c209f64b218a9323d715bc4d8f7f7f766200c93a9088f14e6c53336b7'
+            '009128cc128cefef7dc90f1c3211dc681dcabc91e814318111707af7588a7538')
 options=(!lto)
 
 prepare() {
   cd "$pkgname"
-  git submodule init
-
-  git config submodule."ext-src/json".url "${srcdir}/${pkgname}"-json
-  git config submodule."ext-src/mscclpp".url "${srcdir}/${pkgname}"-mscclpp
-
-  git -c protocol.file.allow=always submodule update --init --recursive
-
-  # Upstream gates the colltrace hw-id read on named gfx11/12 chips, which the generic
-  # targets do not define, so gate it on the gfx11/gfx12 family macros instead.
-  patch -Np1 -i "$srcdir/trace-hwreg-guard-generic-gfx-targets.patch"
+  # Upstream only converts named gfx targets to a generation; generic family
+  # targets parse as generation 1 and abort the device link.
+  patch -Np1 -i "$srcdir/rccl-device-compile-generic-targets.patch"
 }
 
 build() {
+  # Shelly does not source /etc/profile.d/rocm.sh; keep the compiler and HIP
+  # runtime discoverable when the driver is invoked through /opt/rocm/bin.
+  export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
+
   # Compile source code for supported GPU archs in parallel
   export HIPCC_COMPILE_FLAGS_APPEND="-parallel-jobs=$(nproc)"
   export HIPCC_LINK_FLAGS_APPEND="-parallel-jobs=$(nproc)"
-  # rocm-llvm ships its drivers in /opt/rocm/lib/llvm (linked into /opt/rocm/bin);
-  # nothing provides AMD's /opt/rocm/llvm, so the upstream path does not resolve.
-  export CXX=/opt/rocm/bin/amdclang++
-  export CC=/opt/rocm/bin/amdclang
-  # The clang driver derives the HIP runtime dir from the path of the compiler it was
-  # invoked through, so going via the /opt/rocm/bin link leaves -lamdhip64 with a -L
-  # that has no libamdhip64.so. rocm-core exports ROCM_PATH for login shells only,
-  # which a build root never sources, so name the root and the driver stops guessing.
-  export ROCM_PATH=/opt/rocm
+  export CXX=/opt/rocm/lib/llvm/bin/amdclang++
+  export CC=/opt/rocm/lib/llvm/bin/amdclang
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   CXXFLAGS+=" -fcf-protection=none"
   local cmake_args=(
     -Wno-dev
     -S "$pkgname"
+    -G Ninja
     -B build
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_TOOLCHAIN_FILE="$srcdir/$pkgname"/toolchain-linux.cmake
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
-    -D ENABLE_MSCCL_KERNEL=OFF
-    -D ENABLE_MSCCLPP=OFF
-    # Replace the upstream 11-target default; the two generic targets cover
-    # gfx1100-1103/gfx1150-1153 and gfx1200/1201.
-    -D GPU_TARGETS="gfx11-generic;gfx12-generic"
+    # RDNA3 stays on its family target to fit the builder timeout. RDNA4 device
+    # code still gates several paths on named gfx1200/gfx1201 macros, so build
+    # concrete targets there.
+    -D GPU_TARGETS="gfx11-generic;gfx1200;gfx1201"
   )
   cmake "${cmake_args[@]}"
   cmake --build build

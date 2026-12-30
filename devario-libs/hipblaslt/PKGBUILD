@@ -4,30 +4,34 @@
 # Contributor: Lubosz Sarnecki <lubosz@gmail.com>
 
 pkgname=hipblaslt
-pkgver=7.2.4
-pkgrel=5
+pkgver=10.2
+pkgrel=3
 pkgdesc='General matrix-matrix operations beyond a traditional BLAS library'
 arch=('x86_64')
 url='https://rocm.docs.amd.com/projects/hipBLASLt/en/latest/index.html'
 license=('MIT')
 depends=(
+  'comgr'
+  'fmt'
   'glibc'
   'hip-runtime-amd'
-  'hipblas'
+  'rocm-openmp'
+  'hipblas-common'
   'libgcc'
-  'msgpack-cxx'
-  'rocblas'
+  'libstdc++'
   'rocm-core'
-  'rocm-smi-lib'
+  'amdsmi'
+  'roctracer'
   'yaml-cpp'
+  'zlib'
 )
 makedepends=(
   'cmake'
   'gcc-fortran'
   'git'
   'gtest'
-  'hipblas-common'
   'lapack'
+  'msgpack-cxx'
   'ninja'
   'python'
   'python-joblib'
@@ -45,34 +49,34 @@ makedepends=(
   'spdlog'
 )
 _git='https://github.com/ROCm/rocm-libraries'
-source=("rocm-libraries::git+$_git.git#tag=rocm-$pkgver"
+# The hipblaslt release tarball lacks shared/rocroller, shared/origami,
+# shared/stinkytofu and cmake/modules
+source=("rocm-libraries::git+$_git.git#tag=therock-$pkgver"
         "hipblaslt-Don-t-fetch-deps-for-rocroller.patch"
         "rocroller-Always-fetch-libdivide-if-it-s-not-install.patch"
         "hipblaslt-7.2.3-cstdint-include.patch"
-        "rocroller-gcc16-noinline.patch")
-sha256sums=('b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623'
+        "hipblaslt-10.2-optional-omp-include.patch")
+sha256sums=('960cacc3e77176493d285031b6ee2f8f5ef1f75118479d691c761276d2590be1'
             '81c0f9ac1872e34555c2f9d64eecec75c42fd8813c4acf54cd665b03e59cb752'
             'b845a96fee02651f2cad2417fc9e8522ab143849b2049b0010d17401e6000e52'
             '337feb845674f8ec6015c902b27bd01bc51f530035cda769b7dea5ad12d41920'
-            'ad7b043df124907cb3596e1a7406bfdeb0a397b3680fb4f905f0778caccc842b')
+            '40022a91b02545b1131192392948e474c04e56315406f55c0a373f0460285456')
 _dirname="rocm-libraries/projects/$pkgname"
-
-options=(!strip)
 
 prepare() {
   cd rocm-libraries
   patch -Np1 -i "$srcdir/hipblaslt-Don-t-fetch-deps-for-rocroller.patch"
   patch -Np1 -i "$srcdir/rocroller-Always-fetch-libdivide-if-it-s-not-install.patch"
   patch -Np1 -i "$srcdir/hipblaslt-7.2.3-cstdint-include.patch"
-  patch -Np1 -i "$srcdir/rocroller-gcc16-noinline.patch"
+  # tensilelite-host deliberately builds PreSwizzle.hpp without -fopenmp
+  patch -Np1 -i "$srcdir/hipblaslt-10.2-optional-omp-include.patch"
+  # Keep stinkytofu assertions for CMAKE_BUILD_TYPE=None, as for Release
+  sed -i 's/^    CMAKE_CXX_FLAGS_RELEASE$/&\n    CMAKE_CXX_FLAGS_NONE/' \
+    shared/stinkytofu/CMakeLists.txt
 }
 
 build() {
-  # amdclang lives in /opt/rocm/bin, which rocm-core only puts on PATH through
-  # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d.
   export PATH="/opt/rocm/bin:$PATH"
-  # hip::device adds --hip-link, whose driver lookup needs the explicit ROCm
-  # root when the compiler is reached through /opt/rocm/bin.
   export ROCM_PATH=/opt/rocm
 
   local cmake_args=(
@@ -83,10 +87,12 @@ build() {
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_C_COMPILER=amdclang
     -D CMAKE_CXX_COMPILER=amdclang++
+    # rocisa asserts on macro body items that Release builds skip
+    -D CMAKE_CXX_FLAGS_NONE=-DNDEBUG
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D HIPBLASLT_ENABLE_CLIENT=OFF
+    # Keep the local build limited to the concrete RDNA3/RDNA4 set.
     -D HIPBLASLT_ENABLE_ROCROLLER=OFF
-    # RX 7000/9000 discrete GPUs and Strix Halo APUs.
     -D GPU_TARGETS="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201"
   )
   # -fcf-protection is not supported by HIP, see
@@ -96,9 +102,7 @@ build() {
 }
 
 package() {
-  # The CMake cache holds the compiler names as bare "amdclang"/"amdclang++",
-  # and each PKGBUILD function runs in its own shell under Shelly, so a
-  # regeneration during install would fail to find them again.
+  # CMake may regenerate compiler paths during installation.
   export PATH="/opt/rocm/bin:$PATH"
 
   DESTDIR="$pkgdir" cmake --install build

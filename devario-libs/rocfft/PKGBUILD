@@ -4,8 +4,8 @@
 # Contributor: Markus Näther <naetherm@cs.uni-freiburg.de>
 
 pkgname=rocfft
-pkgver=10.0
-pkgrel=1
+pkgver=10.2
+pkgrel=4
 pkgdesc='Next generation FFT implementation for ROCm'
 arch=('x86_64')
 url='https://rocm.docs.amd.com/projects/rocFFT/en/latest/index.html'
@@ -14,7 +14,7 @@ depends=('rocm-core' 'hip-runtime-amd' 'glibc' 'libgcc' 'sqlite')
 makedepends=('cmake' 'ninja' 'rocm-cmake' 'rocm-toolchain' 'rocm-llvm')
 _git='https://github.com/ROCm/rocm-libraries'
 source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
-sha256sums=('88dde0f395b0bb1f31af39e5b2ebb1dc56c8d262f3b077361bd554f8a5d552b9')
+sha256sums=('6e693ecbc3161ea23ba46a1a1777f6db0a4da39353cb5a6ac82bb3075d6c3c26')
 options=(!lto)
 
 build() {
@@ -35,9 +35,9 @@ build() {
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_CXX_COMPILER=amdclang++
     # rocFFT's AOT helper compiles kernels through hipRTC, which cannot resolve
-    # device libraries for generic target IDs. Use the same concrete
-    # RDNA3/RDNA4 set as hipblaslt; runtime RTC compiles for gcnArchName.
-    -D GPU_TARGETS="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201"
+    # device libraries for generic target IDs. Keep the concrete RDNA3/RDNA4
+    # set and the gfx9 targets required by the 10.2 source.
+    -D GPU_TARGETS="gfx1100;gfx1101;gfx1102;gfx1151;gfx1200;gfx1201;gfx908;gfx90a"
     -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none"
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D SQLITE_USE_SYSTEM_PACKAGE=ON

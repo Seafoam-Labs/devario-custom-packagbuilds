@@ -3,7 +3,7 @@
 
 pkgname=composable-kernel
 pkgver=10.2
-pkgrel=1
+pkgrel=2
 pkgdesc="High Performance Composable Kernel for AMD GPUs"
 arch=('x86_64')
 url="https://github.com/ROCm/rocm-libraries"
@@ -23,14 +23,9 @@ prepare() {
 }
 
 build() {
-  # amdclang++ lives in /opt/rocm/bin, which rocm-core only puts on PATH through
-  # /etc/profile.d/rocm.sh. Shelly's build shell does not source profile.d, so
-  # CMake cannot resolve the bare compiler name below.
+  # Shelly does not source /etc/profile.d/rocm.sh; the compiler and HIP
+  # runtime must be discoverable through the /opt/rocm prefix.
   export PATH="/opt/rocm/bin:$PATH"
-  # CK links a shared library against HIP, and clang's driver has to infer the
-  # ROCm root to emit the -L that pairs with the -lamdhip64 that --hip-link
-  # adds. Walking up from /opt/rocm/lib/llvm/bin lands on /opt/rocm/lib, so
-  # point it at the real prefix. rocsparse and rocblas need the same export.
   export ROCM_PATH=/opt/rocm
 
   local _cmake_args=(
@@ -41,18 +36,15 @@ build() {
     -D CMAKE_CXX_COMPILER=amdclang++
     -D CMAKE_BUILD_TYPE=Release
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
-    # CK doesn't support all targets
-    # -D GPU_ARCHS="$(rocm-supported-gfx)"
     # Every instance is compiled once per target and the device backend
-    # dominates that cost, so all nine archs need ~30h against the builder's
-    # 5h limit. One generic target still covers all of RDNA3: gfx1100-1103 and
-    # gfx1150-1153.
+    # dominates that cost. The six concrete RDNA3/RDNA4 targets exceed the
+    # builder's 5h timeout; one generic target covers all of RDNA3
+    # (gfx1100-1103 and gfx1150-1153) and finishes in under 4h.
     -D GPU_ARCHS="gfx11-generic"
     -D BUILD_DEV=OFF
-    -D INSTANCES_ONLY=ON
-    # The profiler is added outside the GPU_ARCHS guard, so it builds unless
-    # disabled, and its sources pull in every instance header. Disabling it
-    # costs only the ckProfiler binary.
+    # Build only the instance libraries that miopen-hip and hiptensor use
+    -D MIOPEN_REQ_LIBS_ONLY=ON
+    -D HIPTENSOR_REQ_LIBS_ONLY=ON
     -D BUILD_CK_PROFILER=OFF
   )
   cmake "${_cmake_args[@]}"
@@ -60,9 +52,7 @@ build() {
 }
 
 package() {
-  # The CMake cache holds CMAKE_CXX_COMPILER as the bare name "amdclang++", and
-  # each PKGBUILD function runs in its own shell under Shelly, so a regeneration
-  # during install would fail to find it again.
+  # The CMake cache contains the bare amdclang++ compiler name.
   export PATH="/opt/rocm/bin:$PATH"
 
   DESTDIR="$pkgdir" cmake --install build

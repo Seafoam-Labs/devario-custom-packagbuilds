@@ -1,6 +1,6 @@
 pkgbase = python-hypercorn
 	pkgdesc = A ASGI Server based on Hyper libraries and inspired by Gunicorn
-	pkgver = 0.18.0
+	pkgver = 0.19.1
 	pkgrel = 1
 	url = https://github.com/pgjones/hypercorn
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-hypercorn
 	depends = python-h2>=4.3.0
 	depends = python-priority
 	depends = python-wsproto>=0.14.0
-	source = https://files.pythonhosted.org/packages/source/h/hypercorn/hypercorn-0.18.0.tar.gz
-	sha256sums = d63267548939c46b0247dc8e5b45a9947590e35e64ee73a23c074aa3cf88e9da
+	source = https://files.pythonhosted.org/packages/source/h/hypercorn/hypercorn-0.19.1.tar.gz
+	sha256sums = 5ca390166f96f72e5bf6a8d384a6b0f1053d9aac8862bc49bc5f8f6f8b82c987
 
 pkgname = python-hypercorn

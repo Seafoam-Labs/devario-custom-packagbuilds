@@ -2,7 +2,7 @@
 # Maintainer: Christian Heusel <gromit@archlinux.org>
 
 pkgname=hipsolver
-pkgver=7.2.4
+pkgver=10.2
 pkgrel=1
 pkgdesc='rocSOLVER marshalling library.'
 arch=('x86_64')
@@ -11,37 +11,47 @@ license=('MIT')
 depends=(
   'glibc'
   'hip-runtime-amd'
+  'lapack'
   'libgcc'
+  'libgfortran'
+  'libstdc++'
   'rocblas'
   'rocm-core'
   'rocsolver'
+  # Loaded with dlopen
+  'rocsparse'
   'suitesparse'
 )
 makedepends=(
   'cmake'
   'gcc-fortran'
-  'git'
   'rocm-cmake'
-  'rocm-toolchain'
+  'rocm-llvm'
 )
 _git='https://github.com/ROCm/rocm-libraries'
-source=("rocm-libraries::git+$_git.git#tag=rocm-$pkgver")
-sha256sums=('b476acbcd0f4017c800e4b05533e6dfb875bde32242729c8df557d4624379623')
+source=("$pkgname-$pkgver.tar.gz::$_git/releases/download/therock-$pkgver/$pkgname.tar.gz")
+sha256sums=('ff4b4e3bc550d3c7ef5aa85b22f199286430efd186236127332e1e2b50e05bd7')
 options=(!lto)
-_dirname="rocm-libraries/projects/$pkgname"
 
 build() {
+  # Shelly does not source /etc/profile.d/rocm.sh; keep hipcc and the HIP
+  # runtime discoverable through /opt/rocm.
+  export PATH="/opt/rocm/bin:$PATH"
+  export ROCM_PATH=/opt/rocm
+
   # -fcf-protection is not supported by HIP, see
   # https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/rocmcc.html#support-status-of-other-clang-options
   local cmake_args=(
     -Wno-dev
-    -S "$_dirname"
+    -S "$pkgname"
     -B build
     -D CMAKE_BUILD_TYPE=None
-    -D CMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc
+    -D CMAKE_CXX_COMPILER=/opt/rocm/lib/llvm/bin/amdclang++
     -D CMAKE_CXX_FLAGS="${CXXFLAGS} -fcf-protection=none"
     -D CMAKE_INSTALL_PREFIX=/opt/rocm
     -D GPU_TARGETS="gfx11-generic;gfx12-generic"
+    # The internal build fetches OpenBLAS from GitHub
+    -D HIPSOLVER_INTERNAL_LAPACK_BUILD=OFF
   )
   cmake "${cmake_args[@]}"
   cmake --build build
@@ -50,5 +60,5 @@ build() {
 package() {
   DESTDIR="$pkgdir" cmake --install build
 
-  install -Dm644 "$srcdir/$_dirname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$pkgname/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

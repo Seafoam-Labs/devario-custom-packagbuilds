@@ -2,7 +2,7 @@
 # Maintainer: Bert Peters <bertptrs@archlinux.org>
 
 pkgname=ruby-cucumber-cucumber-expressions
-pkgver=20.2.0
+pkgver=20.3.0
 pkgrel=1
 pkgdesc="Cucumber Expressions - a simpler alternative to Regular Expressions"
 arch=(any)
@@ -18,8 +18,8 @@ makedepends=(
   ruby-rspec
 )
 options=(!emptydirs)
-source=(git+https://github.com/cucumber/cucumber-expressions.git#tag=v20.2.0)
-sha256sums=('d4367a52c8c9f39db8e92b862237d9cfc9d26ac123fe4a68c5d9a487e0d3d8e3')
+source=(git+https://github.com/cucumber/cucumber-expressions.git#tag=v20.3.0)
+sha256sums=('4f62bbda48481b9bea2fdd933974060038f76edc9d4bde264b072578ac98878c')
 
 build() {
   local _gemdir="$(gem env gemdir)"

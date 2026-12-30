@@ -19,9 +19,7 @@ def package(request):
 def kernel(modules: Path, release: str, identifier: str) -> None:
     tree = modules / release
     tree.mkdir(parents=True)
-    (tree / "devario-kernel").write_text(
-        f"version={release}\nimage=vmlinuz\nid={identifier}\n"
-    )
+    (tree / "devario-kernel").write_text(f"version={release}\nimage=vmlinuz\nid={identifier}\n")
     (tree / "vmlinuz").write_text(release)
 
 
@@ -60,13 +58,11 @@ def run_boot_update(
         f'devario_kernel_prune "$modules_root" {root / "boot"}',
     )
     (helper / "boot-update").write_text(script)
-    (helper / "initramfs-update").write_text(
-        "#!/bin/bash\nexit \"${INITRAMFS_STATUS:-0}\"\n"
-    )
+    (helper / "initramfs-update").write_text('#!/bin/bash\nexit "${INITRAMFS_STATUS:-0}"\n')
     (helper / "systemd-boot-update").write_text(
         "#!/bin/bash\n"
-        "printf '%s\\n' \"$*\" >> \"$STAGE/calls\"\n"
-        "if [[ \"${1:-}\" == --install ]]; then exit \"${SYSTEMD_STATUS:-0}\"; fi\n"
+        'printf \'%s\\n\' "$*" >> "$STAGE/calls"\n'
+        'if [[ "${1:-}" == --install ]]; then exit "${SYSTEMD_STATUS:-0}"; fi\n'
         "exit 0\n"
     )
     for name in ("initramfs-update", "systemd-boot-update"):
@@ -145,9 +141,7 @@ def test_symlinked_boot_subdirectory_is_not_followed(tmp_path, package, subdirec
     external = tmp_path / "external"
     external.mkdir()
     protected = external / (
-        "linux-devario-llm.efi"
-        if subdirectory == "EFI/Linux"
-        else "linux-devario-llm/keep"
+        "linux-devario-llm.efi" if subdirectory == "EFI/Linux" else "linux-devario-llm/keep"
     )
     protected.parent.mkdir(parents=True, exist_ok=True)
     protected.write_text("keep")

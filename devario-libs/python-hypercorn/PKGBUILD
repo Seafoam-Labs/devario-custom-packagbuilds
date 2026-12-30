@@ -1,7 +1,7 @@
 # Maintainer: Devario maintainers
 _name=hypercorn
 pkgname=python-hypercorn
-pkgver=0.18.0
+pkgver=0.19.1
 pkgrel=1
 pkgdesc='A ASGI Server based on Hyper libraries and inspired by Gunicorn'
 arch=(any)
@@ -21,7 +21,7 @@ makedepends=(
   'python-pdm-backend'
 )
 source=("https://files.pythonhosted.org/packages/source/h/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('d63267548939c46b0247dc8e5b45a9947590e35e64ee73a23c074aa3cf88e9da')
+sha256sums=('5ca390166f96f72e5bf6a8d384a6b0f1053d9aac8862bc49bc5f8f6f8b82c987')
 
 build() {
   cd "$_name-$pkgver"

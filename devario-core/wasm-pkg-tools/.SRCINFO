@@ -1,6 +1,6 @@
 pkgbase = wasm-pkg-tools
 	pkgdesc = Tools to package up Wasm Components
-	pkgver = 0.16.3
+	pkgver = 0.16.4
 	pkgrel = 1
 	url = https://github.com/bytecodealliance/wasm-pkg-tools
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = wasm-pkg-tools
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = git+https://github.com/bytecodealliance/wasm-pkg-tools.git#tag=v0.16.3
-	sha256sums = e8efa6cab70e8372132d577b1713db86b8015ec75c5b1746d873e3d75ad5ec34
-	b2sums = 418fbaea878682da7e407e3529b8e505cc1fee0e729b6cf661d1aa4d2bbcdefc071f7733cdba0b7e9b3acc0852e787bebf7daabc0a146903fa6fd3ee79ce0465
+	source = git+https://github.com/bytecodealliance/wasm-pkg-tools.git#tag=v0.16.4
+	sha256sums = d0088063355fc3b10379dda755edeef361c8b8c3b0bb3ac6b79257d673c32f7e
+	b2sums = fa074e4a015cae0835c39fa04ee9d7386a0fa438edacaf7fcde88d3cdba6bb9a6ee347ea7125f232346bd359329b9d276fce43d89c4553775f89789464114063
 
 pkgname = wasm-pkg-tools

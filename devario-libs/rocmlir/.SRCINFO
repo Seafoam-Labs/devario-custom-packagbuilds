@@ -1,6 +1,6 @@
 pkgbase = rocmlir
 	pkgdesc = AMD's MLIR-based compiler for ROCm (rockCompiler)
-	pkgver = 7.2.3
+	pkgver = 7.2.4
 	pkgrel = 1
 	url = https://github.com/ROCm/rocMLIR
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = rocmlir
 	makedepends = hsa-rocr
 	depends = hsa-rocr
 	options = !lto
-	source = rocmlir::git+https://github.com/ROCm/rocMLIR#tag=rocm-7.2.3
-	sha256sums = 674cf03c6d5d0fb65e7b57c71cb0671cc29e1672446f4abb39c13cd9296aa9ef
+	source = rocmlir::git+https://github.com/ROCm/rocMLIR#tag=rocm-7.2.4
+	sha256sums = 593bc02935804ae7f9ec0baaacbd966b2f5ccb0bb9ee598cb777730793d2c3ef
 
 pkgname = rocmlir

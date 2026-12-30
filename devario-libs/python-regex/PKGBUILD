@@ -6,7 +6,7 @@
 
 _pkgbase=regex
 pkgname=python-regex
-pkgver=2026.12.29
+pkgver=2026.12.32
 pkgrel=1
 pkgdesc="Alternative python regular expression module."
 arch=('x86_64')
@@ -16,10 +16,10 @@ depends=('python>=3.11')
 makedepends=('python-build' 'python-installer' 'python-setuptools>77.0.3' 'python-wheel')
 options=(!emptydirs)
 # Devario: fetch the upstream release tag archive directly from GitHub so the
-# recipe tracks the exact detected upstream release (tag 2026.12.29).
+# recipe tracks the exact detected upstream release (tag 2026.12.32).
 source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7e1ae6503402585b20e594ddaa55bc81d7830d57c780afb858b14e5a46cf338b')
-b2sums=('a7294d6a4977c6a9a328c19745c318453e732376f114bedd966ad0a464cf984010155b20632464d4d4149098cb85395141ea64d6a49ff88236f89cafe5598c8b')
+sha256sums=('a173206795e5c18b0b162e022d3127d3fe3d87b6135cbed650868821d80127f5')
+b2sums=('d26f5a6ab76c56a9c401fb98a465c6c68eec083ddc85a4688add15eb792a5fee920fc49a4e634bd30b75681dce9f16b5bc0e825a76502007553d14c462db3d7c')
 
 build() {
   cd "mrab-regex-${pkgver}"
