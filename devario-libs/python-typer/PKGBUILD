@@ -3,7 +3,7 @@
 
 _pkgname=typer
 pkgname=python-typer
-pkgver=0.31.1
+pkgver=0.33.0
 pkgrel=1
 pkgdesc="Build great CLIs. Easy to code. Based on Python type hints"
 arch=('any')
@@ -11,9 +11,9 @@ url="https://typer.tiangolo.com/"
 license=('MIT')
 depends=('python>=3.10' 'python-rich>=13.8.0' 'python-shellingham>=1.3.0' 'python-annotated-doc>=0.0.2')
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-flit-core' 'python-pdm-backend')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/tiangolo/typer/archive/refs/tags/0.31.1.tar.gz")
-# Stale value from the 0.31.0 source; it does not cover 0.31.1. Shelly validation regenerates it from the 0.31.1 source bytes.
-sha512sums=('aa1779a0d0c4fc49f5a65c7fcc4bb67f8bfefe8d5fbd0874c3b464036275935c5e9863d7933b3863d678a934d68e887821d9647f256bd1e53b9ab3990bfd3e42')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/tiangolo/typer/archive/refs/tags/0.33.0.tar.gz")
+# Stale value carried over from the 0.31.1 source; it does not cover 0.33.0. Shelly validation regenerates it from the 0.33.0 source bytes.
+sha512sums=('fd5b380f13121e3e10ec293eaf03f7a67d3a09eafbc93b89ca1614fba11e21300a94386a4ff77fbf7e815c8b8852172c07a7ad8fa4c18b37adbeb8165d932994')
 
 prepare() {
   cd typer-$pkgver
