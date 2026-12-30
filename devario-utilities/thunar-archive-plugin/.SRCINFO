@@ -1,6 +1,6 @@
 pkgbase = thunar-archive-plugin
 	pkgdesc = Adds archive operations to the Thunar file context menus
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/thunar/archive
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = thunar-archive-plugin
 	optdepends = engrampa
 	optdepends = ark
 	optdepends = xarchiver
-	source = git+https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin.git#tag=thunar-archive-plugin-0.6.0
-	sha256sums = 01543943f188c341f2b4c698b99279de81202673a5446ff1b391d51e95fc46f8
+	source = git+https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin.git#tag=thunar-archive-plugin-0.7.0
+	sha256sums = 6e12c8ad31f1a9459e183112e1ce3e6ab608ca921ac6ca971c987e364c084dc9
 
 pkgname = thunar-archive-plugin

@@ -4,7 +4,7 @@
 # Contributor: Tobias Kieslich <tobias (at) archlinux.org>
 
 pkgname=thunar-archive-plugin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Adds archive operations to the Thunar file context menus"
 arch=('x86_64')
@@ -14,8 +14,8 @@ groups=('xfce4-goodies')
 depends=('thunar' 'hicolor-icon-theme')
 makedepends=('git' 'meson' 'xfce4-dev-tools')
 optdepends=('file-roller' 'engrampa' 'ark' 'xarchiver')
-source=("git+https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin.git#tag=$pkgname-$pkgver")
-sha256sums=('01543943f188c341f2b4c698b99279de81202673a5446ff1b391d51e95fc46f8')
+source=("git+https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin.git#tag=thunar-archive-plugin-0.7.0")
+sha256sums=('6e12c8ad31f1a9459e183112e1ce3e6ab608ca921ac6ca971c987e364c084dc9')
 
 build() {
   meson setup build "$pkgname" \
