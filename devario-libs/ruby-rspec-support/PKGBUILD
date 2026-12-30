@@ -3,7 +3,7 @@
 
 _gemname=rspec-support
 pkgname=ruby-${_gemname}
-pkgver=3.13.8
+pkgver=3.13.9
 pkgrel=1
 pkgdesc='Common code needed by the other RSpec gems. Not intended for direct use'
 url='https://github.com/rspec/rspec'
@@ -38,10 +38,10 @@ source=(
   "${pkgname}::git+${url}#tag=${_gemname}-v${pkgver}"
   "${pkgname}_no_version_constraints.patch"
 )
-sha512sums=('35e89c0d7d1873d9490892ee3ff5a2d6f90d8550be86c62b62166020390e19967c4228f18f7b8bf302a730e29cd3ae3e4c66946b47e29895bde0f16b265140fb'
+sha512sums=('d96c2ca2003ea9b7edaa2c1730c9267fa98d4d413052c03c24b701afa9306a4b41c01e0228fbb14e9a0da1bcef47158f6987bc40d727578e7e747d0c0c1494c9'
             'c9da53b7b1564568230d6ee908bc599c4b245451a4dc5fd9276d78c5221f217793d278bf28c51839f49f3b4fe74c4c59e89b4d79d241aa3f0d39750985d25d34')
-b2sums=('51e5c1394b1d206775317d83159b7f97801f354a5bb2397bc26c03e42b49c6f18d9d317b93c0063fb186055d554db5a64e46672f7b8ea90207e2b68b60fcd76a'
-        'ff4218d553171621dcabde2b7807b4c2ac9e95ea3ab1e70b8d99a732d822683f62bf46f7f83054fe56e9e9283d2dec1da8f71a1659e0010174e8fdd080c01f48')
+b2sums=('acd59919d4143a98394234f2ed22b4e4637f0af59d1bc70262b96803c4c9c611050baeadcff4ad2d76bcb9543c65717ee9a91ee00e4ff2c2460da8d18fac4d29'
+            'ff4218d553171621dcabde2b7807b4c2ac9e95ea3ab1e70b8d99a732d822683f62bf46f7f83054fe56e9e9283d2dec1da8f71a1659e0010174e8fdd080c01f48')
 
 prepare() {
   cd "${pkgname}"
