@@ -1,6 +1,6 @@
 pkgbase = electron44-bin
 	pkgdesc = Build cross platform desktop apps with web technologies — prebuilt
-	pkgver = 44.13.3
+	pkgver = 44.13.4
 	pkgrel = 1
 	url = https://electronjs.org
 	arch = x86_64
@@ -38,23 +38,23 @@ pkgbase = electron44-bin
 	optdepends = gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)
 	optdepends = trash-cli: file deletion support (trash-put)
 	optdepends = xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)
-	noextract = electron44-chromedriver-44.13.3-x86_64.zip
-	noextract = electron44-44.13.3-x86_64.zip
+	noextract = electron44-chromedriver-44.13.4-x86_64.zip
+	noextract = electron44-44.13.4-x86_64.zip
 	options = !strip
 	options = !debug
 	source = electron-launcher.sh
 	sha256sums = 13fcf26193f4417fd5dfbc82a3f24e5c7a1cce82f729f6a73f1b1d3a7b580b34
-	source_x86_64 = electron44-chromedriver-44.13.3-x86_64.zip::https://github.com/electron/electron/releases/download/v44.13.3/chromedriver-v44.13.3-linux-x64.zip
-	source_x86_64 = electron44-44.13.3-x86_64.zip::https://github.com/electron/electron/releases/download/v44.13.3/electron-v44.13.3-linux-x64.zip
-	sha256sums_x86_64 = a2de2b924453f2ab2d7c1a4073f01acf0d8a436f8c95d0b41226906d908b6efd
-	sha256sums_x86_64 = a0d99f3d753967b721265ecdd6d53ce57877604add9e63e345559a22e5d28bf2
+	source_x86_64 = electron44-chromedriver-44.13.4-x86_64.zip::https://github.com/electron/electron/releases/download/v44.13.4/chromedriver-v44.13.4-linux-x64.zip
+	source_x86_64 = electron44-44.13.4-x86_64.zip::https://github.com/electron/electron/releases/download/v44.13.4/electron-v44.13.4-linux-x64.zip
+	sha256sums_x86_64 = 4735ab16dbc7cf31855efb666461b036e47ac90e38017b2eeb257d762f772d80
+	sha256sums_x86_64 = eb06337f8f385864c3a3e40b2c49bd6ff79103ccb38183d561ec6a8b7a5f6893
 
 pkgname = electron44-bin
-	provides = electron44=44.13.3
+	provides = electron44=44.13.4
 	conflicts = electron44
 
 pkgname = electron44-bin-chromedriver
 	pkgdesc = Chromedriver matching the prebuilt Electron 44 runtime
-	depends = electron44-bin=44.13.3
-	provides = electron44-chromedriver=44.13.3
+	depends = electron44-bin=44.13.4
+	provides = electron44-chromedriver=44.13.4
 	conflicts = electron44-chromedriver
