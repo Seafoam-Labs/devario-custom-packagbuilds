@@ -4,7 +4,7 @@
 # Contributor: Daniel Plaza <daniel.plaza.espi@gmail.com>
 
 pkgname=pcsclite
-pkgver=2.5.5
+pkgver=2.5.6
 pkgrel=1
 pkgdesc="PC/SC Architecture smartcard middleware library"
 arch=('x86_64')
@@ -46,9 +46,9 @@ backup=(
 )
 validpgpkeys=('F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E') # Ludovic Rousseau <rousseau@debian.org>
 source=(
-  "git+https://github.com/LudovicRousseau/PCSC.git?signed#tag=2.5.5"
+  "git+https://github.com/LudovicRousseau/PCSC.git?signed#tag=2.5.6"
 )
-sha256sums=('ea3a15257e02680b247e7ad60c4f91c8bd520a112b2fd70539c239607f21556b')
+sha256sums=('b1cfc6bba5b82084276d38b07af452500f868873f608992593aa736253f6be7a')
 
 build() {
   local meson_options=(
