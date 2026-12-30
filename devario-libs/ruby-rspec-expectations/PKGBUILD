@@ -4,7 +4,7 @@
 
 _gemname=rspec-expectations
 pkgname=ruby-${_gemname}
-pkgver=3.13.6
+pkgver=3.13.7
 pkgrel=1
 pkgdesc='Provides a readable API to express expected outcomes of a code example'
 url='https://github.com/rspec/rspec'
@@ -41,10 +41,10 @@ source=(
   "${pkgname}::git+${url}#tag=${_gemname}-v${pkgver}"
   "${pkgname}_no_version_constraints.patch"
 )
-sha512sums=('e0b97bb0deb96767656370e943681045ee7eaa0635068bdc4709787010d8a96c6b98e5cc37df1c68ad1fc6722e30141144537d308358c7ea918315d558952d8f'
+sha512sums=('d96c2ca2003ea9b7edaa2c1730c9267fa98d4d413052c03c24b701afa9306a4b41c01e0228fbb14e9a0da1bcef47158f6987bc40d727578e7e747d0c0c1494c9'
             'ef2b0d8901c4a7a444b864ead2013ed943eb4f866db70b2ebdd9ee55d50bef9e305bb915a4eec018d24e0efcccaed9907aa038b1fdef543ece2b0dbdad6ac313')
-b2sums=('59fe3ebff7116677f55c9c996f889694a062d5d38318faec6bcc04cb9c7399a25ff3f7641c8637d2039c765c78e666c12f1b9863fa88183111f4ab58380beb1f'
-        '6295e1992108e79da5b265303a3da4ed227ba7402965a723ad49dcf347c2f7a708231a630ac852357691c4baf942ae91c7663340df9ad3a3ca7e5df9fd941d05')
+b2sums=('acd59919d4143a98394234f2ed22b4e4637f0af59d1bc70262b96803c4c9c611050baeadcff4ad2d76bcb9543c65717ee9a91ee00e4ff2c2460da8d18fac4d29'
+            '6295e1992108e79da5b265303a3da4ed227ba7402965a723ad49dcf347c2f7a708231a630ac852357691c4baf942ae91c7663340df9ad3a3ca7e5df9fd941d05')
 
 prepare() {
   cd "${pkgname}"
