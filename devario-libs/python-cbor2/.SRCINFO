@@ -1,6 +1,6 @@
 pkgbase = python-cbor2
 	pkgdesc = Pure Python CBOR (de)serializer with extensive tag support
-	pkgver = 6.3.0
+	pkgver = 6.4.0
 	pkgrel = 1
 	url = https://github.com/agronholm/cbor2
 	arch = x86_64
@@ -15,8 +15,8 @@ pkgbase = python-cbor2
 	depends = glibc
 	depends = libgcc
 	depends = python>=3.10
-	source = https://github.com/agronholm/cbor2/archive/refs/tags/6.3.0.tar.gz
-	sha512sums = 9a4476148d471eba05144dd7b1f0994a9b7df750ec0f78cfe42377b7dfc3047e2913b6212f64d4af67a6df915c575b87f4541cf81b389bd486a93aa576cf6420
-	b2sums = d35692147708a0666bc7291618e46b722da5ce20ea13e26756c846b6dec165b13e9065675f7b7bdcb6c37f345a39db20e40a483d45531736d1cdf913477dca73
+	source = https://github.com/agronholm/cbor2/archive/refs/tags/6.4.0.tar.gz
+	sha512sums = 25d8f048a1b631f49359c5b6f3be76b11352fb6aec07dbfc6724d74426be07b893548483e156ef17809e8b52f42e1829605856abe3d0bdc91e3550e026cd487d
+	b2sums = a755d29261ab4a90fe9651e08760efb1609cf195b160a54c034bf2e7dfe2b0d51ba3798ac52923515c589607fc749d8ecf0ea281c00af71a1be7b527acd490c2
 
 pkgname = python-cbor2
