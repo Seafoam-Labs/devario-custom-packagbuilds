@@ -1,6 +1,6 @@
 pkgbase = python-attrs
 	pkgdesc = Classes without boilerplate
-	pkgver = 26.1.0
+	pkgver = 26.2.0
 	pkgrel = 1
 	url = https://www.attrs.org
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-attrs
 	makedepends = python-build
 	makedepends = python-installer
 	depends = python
-	source = https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz
-	sha256sums = d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32
+	source = https://pypi.org/packages/source/a/attrs/attrs-26.2.0.tar.gz
+	sha256sums = 6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2
 
 pkgname = python-attrs
