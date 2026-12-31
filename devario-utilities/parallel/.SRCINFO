@@ -1,20 +1,20 @@
 pkgbase = parallel
 	pkgdesc = A shell tool for executing jobs in parallel
-	pkgver = 20261122
+	pkgver = 20261222
 	pkgrel = 1
 	url = https://www.gnu.org/software/parallel/
 	arch = any
 	license = GPL-3.0-only
-	source = https://ftp.gnu.org/gnu/parallel/parallel-20261122.tar.bz2
-	source = https://ftp.gnu.org/gnu/parallel/parallel-20261122.tar.bz2.sig
+	source = https://ftp.gnu.org/gnu/parallel/parallel-20261222.tar.bz2
+	source = https://ftp.gnu.org/gnu/parallel/parallel-20261222.tar.bz2.sig
 	source = 0001-Remove-citation-things.patch
 	validpgpkeys = CDA01A4208C4F74506107E7BD1AB451688888888
-	sha512sums = 08c81ee820afd071b0f21f3d54d6a70b82fec87c9dcff6b99d24557f6f27cdef96a3d585c109e2a77121521057959dd90697b633198ffb82499184b5cfbb49c9
+	sha512sums = d93e0aa17fda4c5e449873ed2c40e6f97e3f576cbe786ffbf6f4b09bd7baedc0bc1697f7aea5119fa677e886fd6ada572d7c7ba68b4df53010ae7603b49138ed
 	sha512sums = SKIP
-	sha512sums = f397914e55d21f8cf78b74dbbc5257516969472fa0363b0f425269585abb9b20133143fbffab31bcc79e37b92ab3a0bd951099fff56cdfef45f82fc2d538658b
-	b2sums = dcfb0541346d730e599745d0a2cc8bada948cee5062bd6d6e0cbda05f9e6ac405aaa0e0874955ab30d81c18ef5443009e934942308e1d50f7c886c1dce2c799a
+	sha512sums = fd04dc00a32a60bb32f1bb852583cdd295fbf4da5395c378b97dd8f1b367ab9f5de072f27306a9247ac0dbf18c440c716f213fa5f0fab867a1e3e5ca119988d7
+	b2sums = 0a84efac90bc42843416fbea9ad628c71c76ff8e2245c1b6f6592a02aed0981bf7f021c6b6be4f8f1af5b7a70e76bcc916e164c1f1493b6911de71b02677185b
 	b2sums = SKIP
-	b2sums = 8781dbcaa4a21e88c7f1699a70d4643b3f4a28fc8efa6ee3b618b6ecbaecb379f795ca052a6d5139913477b8315bb71a5784c53e32de91a81af660f07fb015ad
+	b2sums = 90068ea4cc489cebcc968a7a793db3d6e2c92925aa93dde6b40a110f7c934b2606d16287ec21eb63432e53f11c3eb1eac1482123ee62b01abba9e829fc43f5af
 
 pkgname = parallel
 	depends = perl
