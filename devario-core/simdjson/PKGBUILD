@@ -3,7 +3,7 @@
 
 pkgname=simdjson
 epoch=1
-pkgver=5.6.0
+pkgver=5.6.1
 pkgrel=1
 pkgdesc='A fast JSON parser with complete validation'
 arch=('x86_64')
@@ -12,8 +12,8 @@ license=('Apache-2.0 OR MIT')
 depends=('glibc' 'libgcc' 'libstdc++')
 makedepends=('cmake' 'ninja')
 provides=('libsimdjson.so' 'libsimdjson.so=41-64')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c06a2f5a9d06affb1e6025203eb0b3fd7312ff7d69ab0cbd784cf1630a7b5c95')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v5.6.1.tar.gz")
+sha256sums=('376812f4f80689f085514720f69196fb22a8db839eb64e77c6b8f1e5bd63e742')
 
 build() {
   # Developer mode downloads extra test/benchmark dependencies through CPM.
