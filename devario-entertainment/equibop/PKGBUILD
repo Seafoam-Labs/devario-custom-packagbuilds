@@ -6,10 +6,10 @@
 
 pkgname=equibop
 _pkgname=Equibop
-pkgver=3.3.8
+pkgver=3.3.9
 pkgrel=1
 # Exact version from the release's bun.lock; do not build Chromium separately.
-_electron_ver=45.6.1
+_electron_ver=45.8.2
 pkgdesc='Discord desktop client with Equicord pre-installed'
 arch=(x86_64 aarch64)
 url='https://github.com/Equicord/Equibop'
@@ -24,9 +24,9 @@ optdepends=('libnotify: desktop notifications'
 conflicts=(equibop-bin equibop-git)
 options=(!strip !lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('06729cefc62d80252bb7f486440df89493a38711128561fd88a0720112052944')
-sha256sums_x86_64=('c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c')
-sha256sums_aarch64=('1943c907c218ad10579a0cab7b2a0e19c4ad3c3c0206f571de58b1cdba536213')
+sha256sums=('e118d1d78d093597e102598e2bc617a3ab590709b9885b56ffcbd77ba313b7ca')
+sha256sums_x86_64=('fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3')
+sha256sums_aarch64=('95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc')
 source_x86_64=("https://github.com/electron/electron/releases/download/v$_electron_ver/electron-v$_electron_ver-linux-x64.zip")
 source_aarch64=("https://github.com/electron/electron/releases/download/v$_electron_ver/electron-v$_electron_ver-linux-arm64.zip")
 noextract=("electron-v$_electron_ver-linux-x64.zip" "electron-v$_electron_ver-linux-arm64.zip")
