@@ -1,6 +1,6 @@
 pkgbase = python-httplib2
 	pkgdesc = Comprehensive HTTP client library, supporting many features
-	pkgver = 0.32.1
+	pkgver = 0.33.0
 	pkgrel = 1
 	url = https://github.com/httplib2/httplib2
 	arch = any
@@ -15,11 +15,11 @@ pkgbase = python-httplib2
 	depends = python-pyparsing>=3.1
 	depends = python-pyparsing<4
 	optdepends = python-pysocks: SOCKS proxy client support
-	source = python-httplib2::git+https://github.com/httplib2/httplib2#tag=v0.32.1
+	source = python-httplib2::git+https://github.com/httplib2/httplib2#tag=v0.33.0
 	source = use-system-certificates.patch
-	sha512sums = c7c95227bd601d1ed9eb247fc7400d6ced7e0caa7a1698da4078c6929c6314aae90895715a9bd7db741713ac97e776409a2e61af11d8ae4b2a33274a09e0417d
+	sha512sums = 7e37c38e9b4723ac3516eb3995464d763255f2529cc1ed814e62eb0ae7a603d547d36249510c66a673d69182336a602e2f943f0039d7fe1aae4a5ed6cfdbd44e
 	sha512sums = 99b4d3ad273f531a0ddf429015a59263e7e79754cd404580427cd7a0d8ad6455096ff49a3fbf60009448d066925b9a10255d0d4b3e75d2a9b6c88cbd6da5bb34
-	b2sums = c8095277ea62c0332f14794140ad72818d333558f111749af71e241fed4688527765f4310ce09175d80018999c6d360bc744c129424ad02169a899bdbe0d1ab8
+	b2sums = be563e4dd424d7d05fd60f3004453f89f7b83e9c9199f3d07f619d46f1361582c383c0eeee5f15d4972e5a09ad7c7d4230b1312e46f4d2ff7580b1f658d3160e
 	b2sums = 532f8208a57a2903d804ecda0e7f5076d300a3e1029c4effc29c6bb93683aaa283ae2f658c4be455d001e94afdcfbf331e06f19ac3a4c96db14210d185f5e904
 
 pkgname = python-httplib2
