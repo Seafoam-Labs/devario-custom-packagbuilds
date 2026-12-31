@@ -1,15 +1,15 @@
 # Maintainer: unom <packages@unom.io>
 #
 # Derived from punktfunk's packaging/arch/PKGBUILD at commit 1e6fdab (v0.49.0).
-# Builds the host, native client, shared icons, seat supervisor, and web console for x86_64.
+# Builds the host, native client, shared icons, seat supervisor, web console, and plugin runner for x86_64.
 # Host encoding uses NVENC or VAAPI; the client uses VAAPI with a software fallback.
 # Devario upgrades use Shelly; the Arch-only one-click updater is not shipped.
 pkgbase=punktfunk
-# Web is enabled by default; scripting is optional. Both require bun.
+# Web and scripting are enabled by default. Both require bun.
 pkgname=('punktfunk-host' 'punktfunk-client' 'punktfunk-icons' 'punktfunk-seats')
 # The v0.49.0 workspace version; the source is pinned to the tag's commit.
 pkgver=0.49.0
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url="https://github.com/punktfunk/punktfunk"
 license=('MIT OR Apache-2.0')
@@ -26,18 +26,18 @@ options=('!lto' '!debug')
 makedepends=('rust' 'cargo' 'clang' 'cmake' 'nasm' 'pkgconf' 'git'
              'gtk4' 'libadwaita' 'sdl3' 'pipewire' 'wayland' 'libxkbcommon' 'libei')
 
-# Web is on by default; scripting is opt-in. Both need bun (the build tool AND the vendored
+# Web and scripting are on by default. Both need bun (the build tool AND the vendored
 # runtime). Adding bun twice is harmless (makepkg dedups makedepends). Either one also
 # builds punktfunk-bun, the one runtime both run on.
 if [ "${PF_WITH_WEB:-1}" = 1 ]; then
   pkgname+=('punktfunk-web')
   makedepends+=('bun')
 fi
-if [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
+if [ "${PF_WITH_SCRIPTING:-1}" = 1 ]; then
   pkgname+=('punktfunk-scripting')
   makedepends+=('bun')
 fi
-if [ "${PF_WITH_WEB:-1}" = 1 ] || [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
+if [ "${PF_WITH_WEB:-1}" = 1 ] || [ "${PF_WITH_SCRIPTING:-1}" = 1 ]; then
   pkgname+=('punktfunk-bun')
 fi
 
@@ -99,9 +99,9 @@ build() {
     grep -q 'Bun\.serve' web/.output/server/index.mjs \
       || { echo "ERROR: web build is not a bun bundle — need the 'bun' preset + custom entry" >&2; exit 1; }
   fi
-  # Plugin/script runner (opt-in): one self-contained JS via `bun build --target=bun` (effect + the
+  # Plugin/script runner: one self-contained JS via `bun build --target=bun` (effect + the
   # SDK inlined; the dynamic plugin import stays a runtime import). bun is also its vendored runtime.
-  if [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
+  if [ "${PF_WITH_SCRIPTING:-1}" = 1 ]; then
     ( cd sdk && bun install --frozen-lockfile --ignore-scripts && \
       bun build src/runner-cli.ts --target=bun --outfile="$srcdir/runner-cli.js" )
     grep -q 'attempt=' "$srcdir/runner-cli.js" \

@@ -1,6 +1,6 @@
 pkgbase = punktfunk
 	pkgver = 0.49.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/punktfunk/punktfunk
 	arch = x86_64
 	license = MIT OR Apache-2.0
@@ -18,6 +18,7 @@ pkgbase = punktfunk
 	makedepends = wayland
 	makedepends = libxkbcommon
 	makedepends = libei
+	makedepends = bun
 	makedepends = bun
 	options = !lto
 	options = !debug
@@ -37,7 +38,7 @@ pkgname = punktfunk-host
 	depends = libxkbcommon
 	depends = wayland
 	depends = punktfunk-icons
-	depends = punktfunk-seats=0.49.0-2
+	depends = punktfunk-seats=0.49.0-3
 	optdepends = rtkit: data-plane thread priority without a relogin (else the shipped LimitNICE drop-in applies from next login)
 	optdepends = pipewire-pulse: PulseAudio-API audio from games/apps (real `pulseaudio` also works)
 	optdepends = nvidia-utils: NVENC hardware encode + GPU EGL/CUDA zero-copy (REQUIRED to encode on NVIDIA)
@@ -87,7 +88,16 @@ pkgname = punktfunk-seats
 
 pkgname = punktfunk-web
 	pkgdesc = punktfunk management web console (Nitro SSR on bun, HTTPS/HTTP-1.1 over TLS) — pairing + status in the browser
-	depends = punktfunk-bun=0.49.0-2
+	depends = punktfunk-bun=0.49.0-3
+
+pkgname = punktfunk-scripting
+	pkgdesc = punktfunk plugin/script runner (Effect SDK on bun) — supervises host automation scripts + punktfunk-plugin-* packages
+	install = punktfunk-scripting.install
+	depends = bubblewrap
+	depends = passt
+	depends = util-linux
+	depends = punktfunk-bun=0.49.0-3
+	backup = etc/apparmor.d/punktfunk-scripting
 
 pkgname = punktfunk-bun
 	pkgdesc = Bun runtime for punktfunk-web and punktfunk-scripting (private, not on PATH)
