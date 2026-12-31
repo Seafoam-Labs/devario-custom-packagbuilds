@@ -1,6 +1,6 @@
 pkgbase = gumbo-parser
 	pkgdesc = HTML5 parsing library in pure C99
-	pkgver = 0.14.1
+	pkgver = 0.14.2
 	pkgrel = 1
 	url = https://codeberg.org/gumbo-parser/gumbo-parser/
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = gumbo-parser
 	makedepends = libtool
 	depends = glibc
 	provides = libgumbo.so=4-64
-	source = gumbo-parser-0.14.1.tar.gz::https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.14.1.tar.gz
-	sha256sums = ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365
+	source = gumbo-parser-0.14.2.tar.gz::https://codeberg.org/gumbo-parser/gumbo-parser/archive/0.14.2.tar.gz
+	sha256sums = 69a9b706da7f0f66b646d4a6e115d33bf99ae208c18ce12029eded6d44e19e65
 
 pkgname = gumbo-parser

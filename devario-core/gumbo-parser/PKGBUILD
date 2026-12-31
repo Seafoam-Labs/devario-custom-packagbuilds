@@ -4,7 +4,7 @@
 # Upstream maintainers: Balló György and Carl Smedstad
 
 pkgname=gumbo-parser
-pkgver=0.14.1
+pkgver=0.14.2
 pkgrel=1
 pkgdesc='HTML5 parsing library in pure C99'
 arch=(x86_64)
@@ -15,7 +15,7 @@ makedepends=(autoconf automake libtool)
 checkdepends=(gtest)
 provides=('libgumbo.so=4-64')
 source=("$pkgname-$pkgver.tar.gz::${url}archive/$pkgver.tar.gz")
-sha256sums=('ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365')
+sha256sums=('69a9b706da7f0f66b646d4a6e115d33bf99ae208c18ce12029eded6d44e19e65')
 
 prepare() {
   cd "$srcdir/$pkgname"
