@@ -1,6 +1,6 @@
 pkgbase = cargo-c
 	pkgdesc = A cargo subcommand to build and install C-ABI compatible dynamic and static libraries
-	pkgver = 0.10.28
+	pkgver = 0.10.29
 	pkgrel = 1
 	url = https://github.com/lu-zero/cargo-c/
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = cargo-c
 	depends = openssl
 	depends = libssl.so
 	depends = sqlite
-	source = https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.28.tar.gz
-	source = cargo-c-0.10.28.Cargo.lock::https://github.com/lu-zero/cargo-c/releases/download/v0.10.28/Cargo.lock
-	sha256sums = 1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9
-	sha256sums = 7272f5fdbaa92f4e29750286b6c9f3fde299c306ab21734be879f3b82159c12e
+	source = https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.29.tar.gz
+	source = cargo-c-0.10.29.Cargo.lock::https://github.com/lu-zero/cargo-c/releases/download/v0.10.29/Cargo.lock
+	sha256sums = 019cae4c62cba9fee852b99f8147eda39d702690aa2dd7b1f4069691c3e6c207
+	sha256sums = 103d22fda7b8af1a25186d68fddc616cce5dfd26f93c8c9f575633e7ca777d30
 
 pkgname = cargo-c

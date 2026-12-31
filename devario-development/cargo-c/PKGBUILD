@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=cargo-c
-pkgver=0.10.28
+pkgver=0.10.29
 pkgrel=1
 pkgdesc='A cargo subcommand to build and install C-ABI compatible dynamic and static libraries'
 arch=('x86_64')
@@ -17,10 +17,10 @@ depends=(
   'openssl' 'libssl.so'
   'sqlite'
 )
-source=("https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.28.tar.gz"
+source=("https://github.com/lu-zero/cargo-c/archive/refs/tags/v0.10.29.tar.gz"
         "${pkgname}-${pkgver}.Cargo.lock"::"https://github.com/lu-zero/cargo-c/releases/download/v${pkgver}/Cargo.lock")
-sha256sums=('1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9'
-            '7272f5fdbaa92f4e29750286b6c9f3fde299c306ab21734be879f3b82159c12e')
+sha256sums=('019cae4c62cba9fee852b99f8147eda39d702690aa2dd7b1f4069691c3e6c207'
+            '103d22fda7b8af1a25186d68fddc616cce5dfd26f93c8c9f575633e7ca777d30')
 
 prepare() {
     ln -sf "../${pkgname}-${pkgver}.Cargo.lock" "${pkgname}-${pkgver}/Cargo.lock"
