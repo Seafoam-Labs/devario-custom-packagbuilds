@@ -8,7 +8,7 @@
 # optdepends, so a plain install ships the useful plugins.
 
 pkgname=easyeffects
-pkgver=8.3.3
+pkgver=8.4.0
 pkgrel=1
 pkgdesc='Audio Effects for Pipewire applications'
 arch=('x86_64')
@@ -59,7 +59,7 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "${pkgname}.install"
 )
-sha512sums=('acd5410a5d733cc5bdaa5f1fb195f9fdf511618c8bf988079ca310abfb1f28a92ca64584c79dbeae42d0729e558ad07c6732b50936737d6d56e01fe26c33b39f'
+sha512sums=('06efd71e7cb8aece417ca9daa817bacf153340d107657d1c3249d4d52e280be73556f9b72240a5bfd00e19b25a96d61ea917fb024cae8395ff0308bffaa94245'
             '3ac25bade559dae2c8efd4332df77387adcae413757f0b3814ba0523c17bd2ac3b7479624e4e7bc4e67e8c6961f43ea779de31e2079a7d61887f0033bc0c8101')
 
 build() {
