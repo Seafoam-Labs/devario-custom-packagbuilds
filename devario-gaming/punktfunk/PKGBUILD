@@ -1,14 +1,14 @@
 # Maintainer: unom <packages@unom.io>
 #
-# Derived from punktfunk's packaging/arch/PKGBUILD at commit 79447cfd.
+# Derived from punktfunk's packaging/arch/PKGBUILD at commit 1e6fdab (v0.49.0).
 # Builds the host, native client, shared icons, and seat supervisor for x86_64.
 # Host encoding uses NVENC or VAAPI; the client uses VAAPI with a software fallback.
 # Devario upgrades use Shelly; the Arch-only one-click updater is not shipped.
 pkgbase=punktfunk
 # Optional web and scripting packages require bun and are disabled by default.
 pkgname=('punktfunk-host' 'punktfunk-client' 'punktfunk-icons' 'punktfunk-seats')
-# The upstream CI version placeholder is replaced by the pinned snapshot's workspace version.
-pkgver=1.0.0
+# The v0.49.0 workspace version; the source is pinned to the tag's commit.
+pkgver=0.49.0
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/punktfunk/punktfunk"
@@ -41,8 +41,8 @@ if [ "${PF_WITH_WEB:-0}" = 1 ] || [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
   pkgname+=('punktfunk-bun')
 fi
 
-# Pin the exact upstream main snapshot so the packaging and Cargo workspace stay in sync.
-_source_commit=79447cfd6dc016fc140441828d83ccffeb82ed0a
+# Pin the exact upstream v0.49.0 tag commit so the packaging and Cargo workspace stay in sync.
+_source_commit=1e6fdab64d1d25b85ba917602ef59da1239a1314
 source=(
   "punktfunk::git+https://github.com/punktfunk/punktfunk.git#commit=${_source_commit}"
   "punktfunk-restart.hook"
@@ -143,9 +143,6 @@ package_punktfunk-host() {
               'xdg-desktop-portal-wlr: screen capture portal for a Sway desktop'
               'punktfunk-web: browser management console (device pairing + status)'
               'punktfunk-scripting: plugin/script runner for host automation (bun)')
-  # An installed console must come from this release line: `ctl console-url` opens nothing for
-  # a console that can't answer its check. Version only, so a build's pkgrel never trips it.
-  conflicts=("punktfunk-web<${pkgver}")
   install=punktfunk-host.install
   # User-editable config: the headless game-mode drop-in (see below) — don't clobber local edits.
   backup=('etc/gamescope-session-plus/sessions.d/steam')
@@ -233,6 +230,9 @@ package_punktfunk-host() {
   install -Dm0755 "$T/punktfunk-tray" "$pkgdir/usr/bin/punktfunk-tray"
   install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.starthost.desktop" \
     "$pkgdir/usr/share/applications/io.unom.punktfunk.starthost.desktop"
+  # Opens the web console signed in: a person's own inside their seat, the operator's elsewhere.
+  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.webconsole.desktop" \
+    "$pkgdir/usr/share/applications/io.unom.punktfunk.webconsole.desktop"
   local sz png
   for sz in 22x22 48x48; do
     for png in "$R"/packaging/linux/icons/hicolor/$sz/apps/*.png; do
@@ -292,15 +292,8 @@ package_punktfunk-host() {
   # deliberately (see README.md → Firewall). ufw's equivalent is the punktfunk-web profile above.
   install -Dm0644 "$R/packaging/linux/punktfunk-web.xml" \
     "$pkgdir/usr/lib/firewalld/services/punktfunk-web.xml"
-  # The SteamVR driver folder, linked for glibc 2.31 by scripts/ci/build-steamvr-driver.sh in the
-  # same job and handed over by path. An AUR build has none and ships no folder.
-  if [ -n "${PF_PREBUILT_STEAMVR_DRIVER:-}" ]; then
-    install -d "$pkgdir/usr/lib/punktfunk"
-    cp -R "$PF_PREBUILT_STEAMVR_DRIVER" "$pkgdir/usr/lib/punktfunk/steamvr"
-  fi
   install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-host/LICENSE-MIT"
   install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-host/LICENSE-APACHE"
-  install -Dm0644 "$R/THIRD-PARTY-NOTICES.txt" "$pkgdir/usr/share/licenses/punktfunk-host/THIRD-PARTY-NOTICES.txt"
   install -Dm0644 "$R/README.md"      "$pkgdir/usr/share/doc/punktfunk-host/README.md"
 }
 
@@ -369,7 +362,6 @@ package_punktfunk-seats() {
   for f in punktfunk-seats.service punktfunk-seat@.service; do
     install -Dm0644 "$R/packaging/linux/$f" "$pkgdir/usr/lib/systemd/system/$f"
   done
-  install -Dm0644 "$R/scripts/punktfunk-seat-desk@.service" "$pkgdir/usr/lib/systemd/user/punktfunk-seat-desk@.service"
   install -Dm0644 "$R/packaging/linux/punktfunk-seats-user.conf" "$pkgdir/usr/lib/systemd/system/user@.service.d/50-punktfunk-seats.conf"
   install -Dm0644 "$R/packaging/linux/punktfunk-seat.pam" "$pkgdir/usr/lib/pam.d/punktfunk-seat"
   install -Dm0644 "$R/packaging/linux/punktfunk-seats.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/punktfunk-seats.conf"
@@ -406,9 +398,6 @@ package_punktfunk-web() {
   # host's mgmt token + identity cert via the systemd --user units; enable with
   # `systemctl --user enable --now punktfunk-web`. No nodejs or system bun dependency.
   depends=("punktfunk-bun=${pkgver}-${pkgrel}")
-  # The menu entry this package ships runs the host's `ctl console-url --open`, and an older host
-  # shipped the entry itself.
-  conflicts=("punktfunk-host<${pkgver}")
   local R; R="$(_repo)"
 
   # Pre-built bun-preset bundle (from build()) + a PATH-stable launcher (matches the .deb/.rpm).
@@ -424,10 +413,6 @@ package_punktfunk-web() {
   install -Dm0644 "$R/scripts/punktfunk-web-init.service" "$pkgdir/usr/lib/systemd/user/punktfunk-web-init.service"
   install -Dm0755 "$R/scripts/web-init.sh"                "$pkgdir/usr/share/punktfunk-web/web-init.sh"
   install -Dm0644 "$R/web/web.env.example"                "$pkgdir/usr/share/punktfunk-web/web.env.example"
-  # Opens the web console signed in: a person's own inside their seat, the operator's elsewhere.
-  # Here and not in the host package: the entry opens nothing on a box without the console.
-  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.webconsole.desktop" \
-    "$pkgdir/usr/share/applications/io.unom.punktfunk.webconsole.desktop"
   install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-web/LICENSE-MIT"
   install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-web/LICENSE-APACHE"
 }

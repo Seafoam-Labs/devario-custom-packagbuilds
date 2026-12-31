@@ -1,5 +1,5 @@
 pkgbase = punktfunk
-	pkgver = 1.0.0
+	pkgver = 0.49.0
 	pkgrel = 1
 	url = https://github.com/punktfunk/punktfunk
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = punktfunk
 	makedepends = libei
 	options = !lto
 	options = !debug
-	source = punktfunk::git+https://github.com/punktfunk/punktfunk.git#commit=79447cfd6dc016fc140441828d83ccffeb82ed0a
+	source = punktfunk::git+https://github.com/punktfunk/punktfunk.git#commit=1e6fdab64d1d25b85ba917602ef59da1239a1314
 	source = punktfunk-restart.hook
 	sha256sums = SKIP
 	sha256sums = 65da9e9afa8af09c796ee52723b9c0d5ee87a6a577bb084e991a56cdc217a4b2
@@ -36,7 +36,7 @@ pkgname = punktfunk-host
 	depends = libxkbcommon
 	depends = wayland
 	depends = punktfunk-icons
-	depends = punktfunk-seats=1.0.0-1
+	depends = punktfunk-seats=0.49.0-1
 	optdepends = rtkit: data-plane thread priority without a relogin (else the shipped LimitNICE drop-in applies from next login)
 	optdepends = pipewire-pulse: PulseAudio-API audio from games/apps (real `pulseaudio` also works)
 	optdepends = nvidia-utils: NVENC hardware encode + GPU EGL/CUDA zero-copy (REQUIRED to encode on NVIDIA)
@@ -52,7 +52,6 @@ pkgname = punktfunk-host
 	optdepends = xdg-desktop-portal-wlr: screen capture portal for a Sway desktop
 	optdepends = punktfunk-web: browser management console (device pairing + status)
 	optdepends = punktfunk-scripting: plugin/script runner for host automation (bun)
-	conflicts = punktfunk-web<1.0.0
 	backup = etc/gamescope-session-plus/sessions.d/steam
 
 pkgname = punktfunk-client
