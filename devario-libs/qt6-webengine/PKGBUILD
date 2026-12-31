@@ -4,7 +4,7 @@
 pkgname=qt6-webengine
 _pkgver=6.11.3
 pkgver=6.11.3
-pkgrel=1
+pkgrel=2
 _chromium=
 arch=(x86_64)
 url='https://www.qt.io'
@@ -111,6 +111,11 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
+
+  # Qt 6.12's user-facing tool links point at INSTALL_BINDIR, but this
+  # internal helper installs to INSTALL_LIBEXECDIR (usr/lib/qt6), leaving a
+  # dangling usr/bin/QtWebEngineProcess6 link.
+  rm -f "$pkgdir/usr/bin/QtWebEngineProcess6"
 
   install -Dm644 "$srcdir"/${_pkgfn}/src/3rdparty/chromium/LICENSE "$pkgdir"/usr/share/licenses/${pkgname}/LICENSE.chromium
 }
