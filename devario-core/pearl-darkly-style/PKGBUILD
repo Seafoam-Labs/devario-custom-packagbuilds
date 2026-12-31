@@ -1,6 +1,6 @@
 # Pinned Darkly application styles for Pearl. No KWin decorations or Plasma theme.
 pkgname=pearl-darkly-style
-pkgver=0.6.4
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Darkly application styles for Qt 5 and Qt 6, without KWin decorations'
 arch=('x86_64')
@@ -15,9 +15,9 @@ makedepends=('git' 'cmake>=3.16' 'extra-cmake-modules>=5.102.0' 'gcc' 'make' 'pa
 provides=("darkly=$pkgver")
 conflicts=('darkly' 'darkly-bin' 'darkly-git')
 source=("darkly::git+$url.git#tag=v$pkgver" 'application-style.patch')
-# Git source pinned to tag v$pkgver (v0.6.4); the stored hash below is from an older tag and
-# does not cover v0.6.4. Checksum validation regenerates it from the tagged tree.
-sha256sums=('24beaa53be75a4fd0b472a6bb5147c4c25421792ff065fee4b34bf869c0a6f93'
+# Git source pinned to tag v$pkgver (v0.7.0); the stored hash below is from the previous tag and
+# does not cover v0.7.0. Checksum validation regenerates it from the tagged tree.
+sha256sums=('3dd69a284694d8364f6677b88cfbcf1b223db9d7a650719ca9cbf15182241e3e'
             '4d955f537ba9d04f9ca1f4007ac39f23a68bbeeeb7cbb380aa8abcc9d0627763')
 
 prepare() {
