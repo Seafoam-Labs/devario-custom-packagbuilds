@@ -2,7 +2,7 @@
 # Contributor: dec05eba <dec05eba@protonmail.com>
 
 pkgname=gpu-screen-recorder
-pkgver=6.2.4
+pkgver=6.2.5
 pkgrel=1
 pkgdesc='A shadowplay-like screen recorder for Linux. The fastest screen recorder for Linux'
 arch=('x86_64')
@@ -45,7 +45,7 @@ optdepends=(
     'linux-firmware-intel: Required to record your screen on Intel Skylake or later iGPUs'
 )
 source=(git+https://repo.dec05eba.com/gpu-screen-recorder#tag=$pkgver)
-sha512sums=('e26ecb111e3ee375cbbbc2ffce21c70bf5051ee8f6b1a7c22a7a06906c3ebe82ca8811c0e0076736567496e9dc834e3f474f53d2a43af5c950107a0867124649')
+sha512sums=('e49c508d28684b22ff3bb46e0cb71e5c979d6f651c837b28eab8af2663dde6e43958bdf3c07f7ea7006c9783fa5ef4639ac69db2e73af0f7a92bbf7a4a80a617')
 
 build() {
   cd "$srcdir"/$pkgname
