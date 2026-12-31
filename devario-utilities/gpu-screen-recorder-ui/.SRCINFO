@@ -1,6 +1,6 @@
 pkgbase = gpu-screen-recorder-ui
 	pkgdesc = A fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay
-	pkgver = 2.0.5
+	pkgver = 2.0.6
 	pkgrel = 1
 	url = https://git.dec05eba.com/gpu-screen-recorder-ui
 	install = gpu-screen-recorder-ui.install
@@ -37,9 +37,9 @@ pkgbase = gpu-screen-recorder-ui
 	depends = glib2
 	depends = ffmpeg
 	depends = libva
-	source = git+https://repo.dec05eba.com/gpu-screen-recorder-ui#tag=2.0.5
+	source = git+https://repo.dec05eba.com/gpu-screen-recorder-ui#tag=2.0.6
 	source = aqueous-support.patch
-	sha512sums = 6ea9b6dc7c5e176a442a9ada61132e940d25837b48536b2f4a5eec23af43d60bf55367caf6ae8a468352362a00a6c8fa1c22a02d3ee74e7cb2969059c9156a92
+	sha512sums = ff5d82f3ccecf617e8a67a34f6ca2298ef27a296c25285e58ffd5e0919066c157cba26bb36c6b90469f609813470c62b86395f9ac0e948a94194eaaca078902d
 	sha512sums = 2e54af3214c63274c3fc6b681d88b6f528a058ad463586d4408821e40099147bf491f475b32d0efd43e7350b17f80e1fc0b43c01236232ad1c3ff1f75eda5950
 
 pkgname = gpu-screen-recorder-ui
