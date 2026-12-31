@@ -4,7 +4,7 @@
 # Contributor: Brian <brain@derelict.garden>
 
 pkgname=ladybird
-pkgver=2026.52.1
+pkgver=2026.53.1
 pkgrel=1
 epoch=1
 pkgdesc='Independent web browser with its own rendering engine'
@@ -29,7 +29,7 @@ optdepends=(
 options=('!lto' '!debug' '!staticlibs' '!emptydirs')
 
 # Release metadata only (written to REVISION); the source below is the tag itself.
-_commit='20fa4e74ebbca7b0db7c9ecd9ccc37f28756c649' # commit of the signed release tag
+_commit='bfaa25584bf46c235452176ab9225e4927d68e03' # commit of the signed release tag
 _vcpkg_url='https://github.com/microsoft/vcpkg.git'
 # Pinned to the release's vcpkg.json:builtin-baseline, and prepare() checks that
 # it still is. A stale pin leaves the ports tree and the version database
@@ -41,18 +41,16 @@ source=(
   "hb-fc-whole-archive.patch"
   "gcc-build.patch"
   "respect-packager-flags.patch"
-  "static-build-rust-tests.patch"
 )
 # The vcpkg entry is what shelly verifies a pinned git source against: the sha256 of
 # `git archive --format=tar <commit>` with no prefix. It has to move whenever
 # _vcpkg_commit does; the baseline check in prepare() cannot see this one, and a stale
 # value stops the build as SourceChecksumMismatch without naming the source.
-sha256sums=('5dfa401c1580aa78067e1053b3afd733d04cbda436c800756d279b141de702b6'
+sha256sums=('abf35b7d7df275f1fe485b6f02d2b32759296b95d196de3ee1054afd913b967d'
             'bb2e4d149c88c9d046050a663f755f090103d3b16e57844c1546f6d4feac4bbb'
-            'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
-            '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
-            '4cb511d3b92b2f8d30f1c27b2dd76d8d52bcc3bc70927e5ebd36eb95c09e47e9'
-            'aeef30ade7ce32ba885f799765dee5e4b9f47dbbb5c0eb5640885c1be366c1b8')
+            'f5babaa37a2f71134f854d4be4e71ec193c08b044738a9043b623222d183419d'
+            '50a1ca5f11904984ced437b1ee0ca43b424ea35c5ce95e5c56e6f2936e459c92'
+            'e86d4ebb89ed0bc3ea6b265afb2c2a2a3efd02b28ba120e8753274593abbeee0')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -73,7 +71,6 @@ prepare() {
   patch --batch -Np1 -i "$srcdir/hb-fc-whole-archive.patch"
   patch --batch -Np1 -i "$srcdir/gcc-build.patch"
   patch --batch -Np1 -i "$srcdir/respect-packager-flags.patch"
-  patch --batch -Np1 -i "$srcdir/static-build-rust-tests.patch"
   printf '%s\n' "$_commit" > REVISION
 
   # Versioned ports can refer to Git trees older than the pinned checkout.
