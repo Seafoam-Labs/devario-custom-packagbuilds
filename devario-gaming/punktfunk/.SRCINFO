@@ -1,0 +1,86 @@
+pkgbase = punktfunk
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/punktfunk/punktfunk
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	makedepends = rust
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cmake
+	makedepends = nasm
+	makedepends = pkgconf
+	makedepends = git
+	makedepends = gtk4
+	makedepends = libadwaita
+	makedepends = sdl3
+	makedepends = pipewire
+	makedepends = wayland
+	makedepends = libxkbcommon
+	makedepends = libei
+	options = !lto
+	options = !debug
+	source = punktfunk::git+https://github.com/punktfunk/punktfunk.git#commit=79447cfd6dc016fc140441828d83ccffeb82ed0a
+	source = punktfunk-restart.hook
+	sha256sums = SKIP
+	sha256sums = 65da9e9afa8af09c796ee52723b9c0d5ee87a6a577bb084e991a56cdc217a4b2
+
+pkgname = punktfunk-host
+	pkgdesc = Low-latency desktop/game streaming HOST (Moonlight-compatible + punktfunk/2)
+	install = punktfunk-host.install
+	depends = pipewire
+	depends = wireplumber
+	depends = libei
+	depends = mesa
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = punktfunk-icons
+	depends = punktfunk-seats=1.0.0-1
+	optdepends = rtkit: data-plane thread priority without a relogin (else the shipped LimitNICE drop-in applies from next login)
+	optdepends = pipewire-pulse: PulseAudio-API audio from games/apps (real `pulseaudio` also works)
+	optdepends = nvidia-utils: NVENC hardware encode + GPU EGL/CUDA zero-copy (REQUIRED to encode on NVIDIA)
+	optdepends = gamescope: per-session nested compositor backend (no desktop login needed) — needs >=3.16.22
+	optdepends = kwin: stream a KDE Plasma desktop (kwin VirtualDisplay backend)
+	optdepends = mutter: stream a GNOME desktop (Mutter RecordVirtual backend)
+	optdepends = sway: stream a wlroots desktop (Sway VirtualDisplay backend)
+	optdepends = hyprland: stream a Hyprland desktop (headless-output backend) — Omarchy ships this
+	optdepends = xdg-desktop-portal-hyprland: ScreenCast portal for the Hyprland backend (REQUIRED to capture on Hyprland)
+	optdepends = biri-git: niri host (virtual outputs)
+	optdepends = umbriel-git: Umbriel host (virtual outputs)
+	optdepends = xdg-desktop-portal-kde: portal for the headless KDE session helper
+	optdepends = xdg-desktop-portal-wlr: screen capture portal for a Sway desktop
+	optdepends = punktfunk-web: browser management console (device pairing + status)
+	optdepends = punktfunk-scripting: plugin/script runner for host automation (bun)
+	conflicts = punktfunk-web<1.0.0
+	backup = etc/gamescope-session-plus/sessions.d/steam
+
+pkgname = punktfunk-client
+	pkgdesc = Low-latency desktop/game streaming CLIENT — native GTK4/libadwaita Linux app
+	install = punktfunk-client.install
+	depends = gtk4
+	depends = libadwaita
+	depends = sdl3
+	depends = pipewire
+	depends = wireplumber
+	depends = libglvnd
+	depends = vulkan-icd-loader
+	depends = punktfunk-icons
+	optdepends = libva-mesa-driver: VAAPI hardware decode on AMD (incl. Steam Deck); software fallback otherwise
+	optdepends = intel-media-driver: VAAPI hardware decode on Intel
+	optdepends = vulkan-radeon: Vulkan Video decode + presenter on AMD
+	optdepends = vulkan-nouveau: Vulkan Video decode + presenter on NVIDIA (nvidia-utils for the proprietary ICD)
+	optdepends = gamescope: run the client fullscreen in a Gaming-Mode session
+
+pkgname = punktfunk-icons
+	pkgdesc = Punktfunk brand icons shared by the host and client packages
+	depends = 
+
+pkgname = punktfunk-seats
+	pkgdesc = punktfunk seat supervisor and door — a user, a logind session and a host per profile (root daemon, ships disabled)
+	install = punktfunk-seats.install
+	depends = shadow
+	depends = util-linux
+	depends = acl
+	depends = systemd
+	depends = procps-ng

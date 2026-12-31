@@ -1,0 +1,477 @@
+# Maintainer: unom <packages@unom.io>
+#
+# Derived from punktfunk's packaging/arch/PKGBUILD at commit 79447cfd.
+# Builds the host, native client, shared icons, and seat supervisor for x86_64.
+# Host encoding uses NVENC or VAAPI; the client uses VAAPI with a software fallback.
+# Devario upgrades use Shelly; the Arch-only one-click updater is not shipped.
+pkgbase=punktfunk
+# Optional web and scripting packages require bun and are disabled by default.
+pkgname=('punktfunk-host' 'punktfunk-client' 'punktfunk-icons' 'punktfunk-seats')
+# The upstream CI version placeholder is replaced by the pinned snapshot's workspace version.
+pkgver=1.0.0
+pkgrel=1
+arch=('x86_64')
+url="https://github.com/punktfunk/punktfunk"
+license=('MIT OR Apache-2.0')
+# !lto: makepkg's `lto` option injects -flto=auto into CFLAGS; aws-lc-sys (rustls' crypto)
+# compiles its C with those flags and GCC LTO bitcode objects are unreadable by rust's lld
+# linker -> "undefined symbol: aws_lc_*" at link (reproduced 2026-07-04, Arch + rust 1.90).
+# !debug: skip the -debug split package (debuginfo bloat, not shipped).
+options=('!lto' '!debug')
+
+# All build deps for both packages (Arch runtime packages ship their own headers, so these cover
+# build + link). aws-lc/ring need clang+cmake; nasm is for asm. No vulkan-headers:
+# nothing in the workspace compiles against the system Vulkan headers any more (pyrowave-sys builds
+# against its own vendored copy, and both binaries reach Vulkan through ash, which dlopens it).
+makedepends=('rust' 'cargo' 'clang' 'cmake' 'nasm' 'pkgconf' 'git'
+             'gtk4' 'libadwaita' 'sdl3' 'pipewire' 'wayland' 'libxkbcommon' 'libei')
+
+# Opt-in punktfunk-web / punktfunk-scripting: only then is bun (the build tool AND the vendored
+# runtime) required. Adding bun twice is harmless (makepkg dedups makedepends). Either one also
+# builds punktfunk-bun, the one runtime both run on.
+if [ "${PF_WITH_WEB:-0}" = 1 ]; then
+  pkgname+=('punktfunk-web')
+  makedepends+=('bun')   # `bun-bin` from the AUR if bun isn't in your configured repos
+fi
+if [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
+  pkgname+=('punktfunk-scripting')
+  makedepends+=('bun')
+fi
+if [ "${PF_WITH_WEB:-0}" = 1 ] || [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
+  pkgname+=('punktfunk-bun')
+fi
+
+# Pin the exact upstream main snapshot so the packaging and Cargo workspace stay in sync.
+_source_commit=79447cfd6dc016fc140441828d83ccffeb82ed0a
+source=(
+  "punktfunk::git+https://github.com/punktfunk/punktfunk.git#commit=${_source_commit}"
+  "punktfunk-restart.hook"
+)
+sha256sums=('SKIP'
+            '65da9e9afa8af09c796ee52723b9c0d5ee87a6a577bb084e991a56cdc217a4b2')
+
+_repo() { printf '%s' "$srcdir/punktfunk"; }
+
+build() {
+  cd "$(_repo)"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$srcdir/target"
+  # Pass the package version to the upstream build script.
+  export PUNKTFUNK_BUILD_VERSION="${pkgver}-${pkgrel}"
+  # punktfunk-client-session is the Vulkan/Skia streamer the shell (punktfunk-client) execs for
+  # a connect — both binaries must ship or streaming from the desktop client breaks.
+  # `--features punktfunk-host/nvenc` compiles in the direct-SDK NVENC path (real RFI + recovery
+  # anchor on Linux NVIDIA; design/linux-direct-nvenc.md). AMD/Intel-SAFE: the NVENC/CUDA entry
+  # points are dlopen'd at RUNTIME (libloading), never link-imported — `objdump -p` shows the same
+  # DT_NEEDED as a plain build (no libcuda/libnvidia-encode), so the binary starts fine driver-less
+  # and only touches NVIDIA on a CUDA capture frame. AMD/Intel never reach it — the `cuda` gate
+  # leaves them on VAAPI. Without this feature an NVIDIA box has no NVENC at all.
+  # `punktfunk-host/vulkan-encode` is the AMD/Intel twin: a raw VK_KHR_video_encode_h265 backend with
+  # real RFI (clean P-frame recovery anchor via DPB reference slots; design/linux-vulkan-video-encode.md).
+  # Pure Rust `ash` (no new lib, no link-time deps); default on for HEVC (PUNKTFUNK_VULKAN_ENCODE=0
+  # opts back to the native VAAPI session), and a failed open falls back to it so unsupported
+  # devices are safe.
+  # `-p punktfunk-encode-worker`: the capability-carrying PyroWave encode worker, shipped next to
+  # the host in /usr/bin and setcap'd by punktfunk-host.install. It MUST be its own file — the host
+  # can never carry a capability (KWin identification; see the scriptlet) — and it must ship in the
+  # SAME package as the host, because host and worker version-check each other over their socket
+  # and fall back to the in-process encoder on any mismatch. Co-built here on purpose: v1 accepts
+  # that the worker shares the host's dependency graph (same package, same sonames, no new break
+  # class), so cargo's feature unification across this one invocation is harmless.
+  # `-p punktfunk-seats` is the seat supervisor's binary. punktfunk-host already links its
+  # library and pf-inject, so this adds the one executable and no feature unification.
+  cargo build --release --locked --features punktfunk-host/nvenc,punktfunk-host/vulkan-encode \
+    -p punktfunk-host -p punktfunk-encode-worker \
+    -p punktfunk-client-linux -p punktfunk-client-session -p punktfunk-cli \
+    -p punktfunk-seats
+  # The status tray in its OWN cargo invocation — load-bearing, not tidiness. Cargo unifies features
+  # across everything in one build, so co-building the tray with the host pulls the host's
+  # ashpd -> zbus/tokio onto the tray's shared zbus; the tray (ksni async-io + blocking, no tokio
+  # runtime by design) then panics at startup ("there is no reactor running, must be called from the
+  # context of a Tokio 1.x runtime"). Built alone, its zbus stays on async-io. (Same split the .deb does.)
+  cargo build --release --locked -p punktfunk-tray
+  # Build the optional console with upstream's Bun preset and verify the output.
+  if [ "${PF_WITH_WEB:-0}" = 1 ]; then
+    if [ -f web/.output/server/index.mjs ]; then
+      echo "==> reusing the already-built web console at web/.output"
+    else
+      ( cd web && bun install --frozen-lockfile --ignore-scripts && bun run build )
+    fi
+    grep -q 'Bun\.serve' web/.output/server/index.mjs \
+      || { echo "ERROR: web build is not a bun bundle — need the 'bun' preset + custom entry" >&2; exit 1; }
+  fi
+  # Plugin/script runner (opt-in): one self-contained JS via `bun build --target=bun` (effect + the
+  # SDK inlined; the dynamic plugin import stays a runtime import). bun is also its vendored runtime.
+  if [ "${PF_WITH_SCRIPTING:-0}" = 1 ]; then
+    ( cd sdk && bun install --frozen-lockfile --ignore-scripts && \
+      bun build src/runner-cli.ts --target=bun --outfile="$srcdir/runner-cli.js" )
+    grep -q 'attempt=' "$srcdir/runner-cli.js" \
+      || { echo "ERROR: runner bundle missing the dynamic plugin import — wrong build" >&2; exit 1; }
+  fi
+}
+
+package_punktfunk-host() {
+  pkgdesc="Low-latency desktop/game streaming HOST (Moonlight-compatible + punktfunk/2)"
+  # NVENC + GPU EGL/CUDA come from the NVIDIA driver (nvidia-utils) — kept an optdepend, never a
+  # hard dep, exactly as the RPM (__requires_exclude libcuda) and deb (shlibdeps filter) do.
+  # The host captures the sink monitor through NATIVE PipeWire (pf-audio) — it never
+  # opens a Pulse socket itself, so pipewire-pulse is an OPTdepend, not a depend: it exists
+  # for the GAMES, which commonly emit through the PulseAudio API. Hard-depending on it made
+  # the package uninstallable next to real `pulseaudio`, which serves those games just as well.
+  # punktfunk-icons: the brand mark the Omarchy webapp entry and the tray name. It lives in its
+  # own package because the CLIENT needs the same file — two packages shipping one path is a
+  # pacman file conflict the moment both land on one box (found exactly that way).
+  # punktfunk-seats: profile seats and Reachable without logging in, shipped off. Pinned, as on
+  # apt and dnf: the host and the supervisor speak one socket protocol.
+  depends=('pipewire' 'wireplumber' 'libei'
+           'mesa' 'libglvnd' 'libxkbcommon' 'wayland' 'punktfunk-icons'
+           "punktfunk-seats=${pkgver}-${pkgrel}")
+  optdepends=('rtkit: data-plane thread priority without a relogin (else the shipped LimitNICE drop-in applies from next login)'
+              'pipewire-pulse: PulseAudio-API audio from games/apps (real `pulseaudio` also works)'
+              'nvidia-utils: NVENC hardware encode + GPU EGL/CUDA zero-copy (REQUIRED to encode on NVIDIA)'
+              'gamescope: per-session nested compositor backend (no desktop login needed) — needs >=3.16.22'
+              'kwin: stream a KDE Plasma desktop (kwin VirtualDisplay backend)'
+              'mutter: stream a GNOME desktop (Mutter RecordVirtual backend)'
+              'sway: stream a wlroots desktop (Sway VirtualDisplay backend)'
+              # Owed independently of Omarchy: the Hyprland backend has been first-class for
+              # releases (headless outputs, xdph capture, exclusive topology) with no dependency
+              # naming it, so a Hyprland box could install the host and find capture unavailable.
+              'hyprland: stream a Hyprland desktop (headless-output backend) — Omarchy ships this'
+              'xdg-desktop-portal-hyprland: ScreenCast portal for the Hyprland backend (REQUIRED to capture on Hyprland)'
+              'biri-git: niri host (virtual outputs)'
+              'umbriel-git: Umbriel host (virtual outputs)'
+              'xdg-desktop-portal-kde: portal for the headless KDE session helper'
+              'xdg-desktop-portal-wlr: screen capture portal for a Sway desktop'
+              'punktfunk-web: browser management console (device pairing + status)'
+              'punktfunk-scripting: plugin/script runner for host automation (bun)')
+  # An installed console must come from this release line: `ctl console-url` opens nothing for
+  # a console that can't answer its check. Version only, so a build's pkgrel never trips it.
+  conflicts=("punktfunk-web<${pkgver}")
+  install=punktfunk-host.install
+  # User-editable config: the headless game-mode drop-in (see below) — don't clobber local edits.
+  backup=('etc/gamescope-session-plus/sessions.d/steam')
+  local R; R="$(_repo)"; local T="$srcdir/target/release"
+
+  install -Dm0755 "$T/punktfunk-host"                 "$pkgdir/usr/bin/punktfunk-host"
+  # The PyroWave encode worker — a SEPARATE file in the same bindir (the host resolves it as a
+  # sibling of /proc/self/exe). punktfunk-host.install setcaps this one, and only this one; the
+  # host must stay capability-free or KWin cannot identify it and desktop streaming dies.
+  install -Dm0755 "$T/punktfunk-encode-worker"        "$pkgdir/usr/bin/punktfunk-encode-worker"
+  # /dev/uinput + /dev/uhid -> input group (virtual gamepads + DualSense UHID)
+  install -Dm0644 "$R/scripts/60-punktfunk.rules"     "$pkgdir/usr/lib/udev/rules.d/60-punktfunk.rules"
+  install -Dm0644 "$R/scripts/60-punktfunk-dualsense.conf" \
+                                                      "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/60-punktfunk-dualsense.conf"
+  # ALSA UCM for the DualSense's own sound card — the `SpeakerHaptic` device alsa-ucm-conf has
+  # never carried. Without it the pad's only playback route is a 1-channel `Speaker` split, and a
+  # game that opens GE-Proton's "Sony controller speaker" endpoint overruns it. Keyed by USB
+  # vid:pid, these only redefine which profile the pad resolves to, so nothing alsa-ucm-conf owns
+  # is replaced — no `conflicts=`, no `backup=`. Complements the WirePlumber rules above rather
+  # than overlapping them: those hold the device open and keep it off the graph-driver election,
+  # this decides which sinks the card offers at all. See scripts/alsa-ucm2/.
+  for f in USB-Audio/conf.d/054c-0ce6.conf USB-Audio/conf.d/054c-0df2.conf \
+           USB-Audio/Punktfunk/DualSense-PS5-Haptic.conf \
+           USB-Audio/Punktfunk/DualSense-PS5-Haptic-HiFi.conf; do
+    install -Dm0644 "$R/scripts/alsa-ucm2/$f" "$pkgdir/usr/share/alsa/ucm2/$f"
+  done
+  # Managed gamescope takeover on DM-autologin boxes: root helper + polkit action so the host can
+  # stop/restore the display manager for the stream. Arch has no /usr/libexec — install under
+  # /usr/lib/punktfunk and rewrite the policy's exec.path annotation to match (the host probes both).
+  install -Dm0755 "$R/scripts/pf-dm-helper"           "$pkgdir/usr/lib/punktfunk/pf-dm-helper"
+  install -Dm0644 "$R/scripts/io.unom.punktfunk.dm-helper.policy" \
+    "$pkgdir/usr/share/polkit-1/actions/io.unom.punktfunk.dm-helper.policy"
+  sed -i 's#/usr/libexec/punktfunk/pf-dm-helper#/usr/lib/punktfunk/pf-dm-helper#' \
+    "$pkgdir/usr/share/polkit-1/actions/io.unom.punktfunk.dm-helper.policy"
+  # ...and the other half of stopping a display manager: with it stopped the box has no active
+  # local session, so logind's power actions fall to auth_admin_keep and Steam's power menu goes
+  # quiet mid-stream. No path annotation to rewrite — a .rules file names a group, not a binary.
+  install -Dm0644 "$R/packaging/linux/49-punktfunk-power.rules" \
+    "$pkgdir/usr/share/polkit-1/rules.d/49-punktfunk-power.rules"
+  # Devario uses Shelly for system upgrades. The Arch update helper, update units/rules, and
+  # package-format markers are intentionally omitted; those paths require pacman-specific behavior.
+  # Shared host state and groups are applied by RLPM's native sysusers hook. The update group is
+  # still needed by the seat door's polkit rule.
+  install -Dm0755 "$R/packaging/linux/post-install.sh" "$pkgdir/usr/lib/punktfunk/post-install"
+  install -Dm0644 "$R/packaging/linux/punktfunk.sysusers" "$pkgdir/usr/lib/sysusers.d/punktfunk.conf"
+  # An upgrade of any punktfunk server package restarts the running services, once per transaction.
+  install -Dm0755 "$R/packaging/linux/restart-user-units.sh" "$pkgdir/usr/lib/punktfunk/restart-user-units"
+  install -Dm0644 "$srcdir/punktfunk-restart.hook" \
+    "$pkgdir/usr/share/rlpm/hooks/punktfunk-restart.hook"
+  # vhci-hcd autoload — usbip transport for the virtual Steam Deck pad (Steam only adopts USB pads)
+  install -Dm0644 "$R/scripts/punktfunk-modules.conf" "$pkgdir/usr/lib/modules-load.d/punktfunk.conf"
+  # 32 MB UDP socket buffers (send-side headroom at high bitrate)
+  install -Dm0644 "$R/scripts/99-punktfunk-net.conf"  "$pkgdir/usr/lib/sysctl.d/99-punktfunk-net.conf"
+  # Keeps a connected Steam Frame wireless adapter out of power save, which drops the headset link
+  install -Dm0755 "$R/packaging/linux/90-punktfunk-frame-adapter" \
+    "$pkgdir/usr/lib/NetworkManager/dispatcher.d/90-punktfunk-frame-adapter"
+  # Nice-limit headroom for the host's data-plane threads: raises the user-session RLIMIT_NICE so
+  # pf-frame's setpriority() works on boxes without RealtimeKit (with rtkit the host never needs
+  # it). A limit, not a grant — and NEVER a file capability on the host binary (see the KWin
+  # identification note in punktfunk-host.install). Applies from the next login.
+  install -Dm0644 "$R/packaging/linux/50-punktfunk-nice.conf" \
+    "$pkgdir/usr/lib/systemd/system/user@.service.d/50-punktfunk-nice.conf"
+  # systemd USER units (the host runs in the graphical session, not as root); repoint ExecStart.
+  install -Dm0644 "$R/scripts/punktfunk-host.service" "$pkgdir/usr/lib/systemd/user/punktfunk-host.service"
+  sed -i 's#%h/punktfunk/target/release/punktfunk-host#/usr/bin/punktfunk-host#' \
+    "$pkgdir/usr/lib/systemd/user/punktfunk-host.service"
+  # Optional drop-in for a DESKTOP-LOGIN host: binds the host to graphical-session.target so a
+  # Plasma/GNOME restart restarts it instead of leaving it on a dead compositor connection. Shipped
+  # under /usr/share (NOT as an active drop-in) because it is wrong for the appliance route — the
+  # operator copies it into ~/.config/systemd/user/punktfunk-host.service.d/ when they want it.
+  install -Dm0644 "$R/scripts/punktfunk-host-desktop-session.conf" \
+    "$pkgdir/usr/share/punktfunk/punktfunk-host-desktop-session.conf"
+  # No package-format marker is shipped: the Arch update-check/apply path is disabled on Devario.
+  install -Dm0644 "$R/scripts/punktfunk-kde-session.service" "$pkgdir/usr/lib/systemd/user/punktfunk-kde-session.service"
+  sed -i 's#%h/punktfunk/scripts/headless/run-headless-kde.sh#/usr/share/punktfunk/headless/run-headless-kde.sh#' \
+    "$pkgdir/usr/lib/systemd/user/punktfunk-kde-session.service"
+  # KWin Desktop-mode authorization: non-launcher .desktop whose X-KDE-Wayland-Interfaces lets the
+  # host bind KWin's restricted zkde_screencast (virtual output) + fake_input globals on an
+  # interactive Plasma session. Must ship with the host (KWin caches the per-exe grant on first
+  # connect). See the file's header comment.
+  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.host.desktop" \
+    "$pkgdir/usr/share/applications/io.unom.punktfunk.host.desktop"
+  # Status tray: per-user SNI icon + the hicolor status icons it names. Its autostart entry is per
+  # user, written by the host from the tray_autostart setting.
+  install -Dm0755 "$T/punktfunk-tray" "$pkgdir/usr/bin/punktfunk-tray"
+  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.starthost.desktop" \
+    "$pkgdir/usr/share/applications/io.unom.punktfunk.starthost.desktop"
+  local sz png
+  for sz in 22x22 48x48; do
+    for png in "$R"/packaging/linux/icons/hicolor/$sz/apps/*.png; do
+      install -Dm0644 "$png" "$pkgdir/usr/share/icons/hicolor/$sz/apps/$(basename "$png")"
+    done
+  done
+  # headless session helpers + env templates + OpenAPI doc
+  install -Dm0755 "$R/scripts/headless/run-headless-kde.sh"  "$pkgdir/usr/share/punktfunk/headless/run-headless-kde.sh"
+  install -Dm0644 "$R/scripts/headless/kde-authorized"       "$pkgdir/usr/share/punktfunk/headless/kde-authorized"
+  install -Dm0644 "$R/scripts/headless/punktfunk-sink.conf"  "$pkgdir/usr/share/punktfunk/headless/punktfunk-sink.conf"
+  install -Dm0644 "$R/scripts/host.env.example"              "$pkgdir/usr/share/punktfunk/host.env.example"
+  install -Dm0644 "$R/packaging/bazzite/host.env"            "$pkgdir/usr/share/punktfunk/host.env.bazzite"
+  install -Dm0644 "$R/packaging/kde/host.env"                "$pkgdir/usr/share/punktfunk/host.env.kde"
+  # Headless GAME-mode fix: gamescope-session-plus drop-in that uses the headless backend when no
+  # display is connected (so SteamOS/Bazzite "Switch to Game Mode" works on a display-less streaming
+  # host). No-op on display-attached boxes; sourced as /etc/gamescope-session-plus/sessions.d/steam.
+  install -Dm0644 "$R/packaging/bazzite/gamescope-headless-session" \
+    "$pkgdir/etc/gamescope-session-plus/sessions.d/steam"
+  install -Dm0644 "$R/api/openapi.json"                 "$pkgdir/usr/share/punktfunk/openapi.json"
+  # The session drop-in as a TEMPLATE the Omarchy setup script installs into the user's unit dir.
+  # It is already shipped to /usr/lib/systemd/user/... as a documented no-op elsewhere; here it is
+  # a file `punktfunk-omarchy setup` can copy, because on Omarchy graphical-session.target really
+  # starts and binding to it is what makes the host restart with the session.
+  install -Dm0644 "$R/scripts/punktfunk-host-desktop-session.conf" \
+    "$pkgdir/usr/share/punktfunk/punktfunk-host-desktop-session.conf"
+  # Omarchy integration (design/omarchy-integration.md). The script is INSTALLED, never run: a
+  # package that opened firewall ports or edited a user's config on install would be doing both
+  # behind the operator's back. `punktfunk-omarchy setup` is the consent step.
+  install -Dm0755 "$R/packaging/linux/omarchy/punktfunk-omarchy" \
+    "$pkgdir/usr/bin/punktfunk-omarchy"
+  for h in pairing-pending stream-started stream-stopped idle-guard; do
+    install -Dm0755 "$R/packaging/linux/omarchy/hooks/$h" \
+      "$pkgdir/usr/share/punktfunk/omarchy/hooks/$h"
+  done
+  install -Dm0644 "$R/packaging/linux/omarchy/themed/punktfunk.json.tpl" \
+    "$pkgdir/usr/share/punktfunk/omarchy/themed/punktfunk.json.tpl"
+  # The Quickshell bar widget (see plugin/README.md). Shipped as data only — the shell discovers
+  # plugins in the USER's config dir, so `punktfunk-omarchy setup` copies it there with consent,
+  # the same split as the hooks above.
+  for f in manifest.json Panel.qml Service.qml Model.js README.md; do
+    install -Dm0644 "$R/packaging/linux/omarchy/plugin/$f" \
+      "$pkgdir/usr/share/punktfunk/omarchy/plugin/$f"
+  done
+  # Firewall openers — NOT auto-enabled (an Arch package never touches the admin's running firewall).
+  # Stock Arch ships no firewall; CachyOS ships ufw; some spins (EndeavourOS) enable firewalld — so we
+  # install BOTH a ufw application profile and firewalld service definitions, and the one for whatever
+  # firewall you actually run is a one-liner. See README.md → Firewall.
+  #   ufw:       sudo ufw allow punktfunk-native            (or punktfunk-gamestream)
+  #   firewalld: sudo firewall-cmd --reload && sudo firewall-cmd --permanent --add-service=punktfunk-native && sudo firewall-cmd --reload
+  install -Dm0644 "$R/packaging/linux/punktfunk.ufw" \
+    "$pkgdir/etc/ufw/applications.d/punktfunk"
+  install -Dm0644 "$R/packaging/linux/punktfunk-gamestream.xml" \
+    "$pkgdir/usr/lib/firewalld/services/punktfunk-gamestream.xml"
+  install -Dm0644 "$R/packaging/linux/punktfunk-native.xml" \
+    "$pkgdir/usr/lib/firewalld/services/punktfunk-native.xml"
+  # Web console opener (TCP 47992) — only meaningful with the optional punktfunk-web package; opened
+  # deliberately (see README.md → Firewall). ufw's equivalent is the punktfunk-web profile above.
+  install -Dm0644 "$R/packaging/linux/punktfunk-web.xml" \
+    "$pkgdir/usr/lib/firewalld/services/punktfunk-web.xml"
+  # The SteamVR driver folder, linked for glibc 2.31 by scripts/ci/build-steamvr-driver.sh in the
+  # same job and handed over by path. An AUR build has none and ships no folder.
+  if [ -n "${PF_PREBUILT_STEAMVR_DRIVER:-}" ]; then
+    install -d "$pkgdir/usr/lib/punktfunk"
+    cp -R "$PF_PREBUILT_STEAMVR_DRIVER" "$pkgdir/usr/lib/punktfunk/steamvr"
+  fi
+  install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-host/LICENSE-MIT"
+  install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-host/LICENSE-APACHE"
+  install -Dm0644 "$R/THIRD-PARTY-NOTICES.txt" "$pkgdir/usr/share/licenses/punktfunk-host/THIRD-PARTY-NOTICES.txt"
+  install -Dm0644 "$R/README.md"      "$pkgdir/usr/share/doc/punktfunk-host/README.md"
+}
+
+package_punktfunk-client() {
+  pkgdesc="Low-latency desktop/game streaming CLIENT — native GTK4/libadwaita Linux app"
+  # The GTK4/libadwaita shell + its Vulkan session streamer: SDL3 gamepads, native decode
+  # (Vulkan Video, VAAPI, and openh264 + rav1d in software), PipeWire audio/mic.
+  # No ffmpeg since M10: the client links no libav* at all, and its VAAPI rung dlopens libva
+  # rather than linking it, so the driver optdepends below are all it needs.
+  # vulkan-icd-loader: the session binary loads libvulkan at runtime (ash) for both its decoder
+  # and its ash/Skia presenter.
+  # NOT pipewire-pulse: the client speaks NATIVE PipeWire (audio.rs drives libpipewire-0.3
+  # directly for both playback and the mic uplink) and never opens a Pulse socket, so the
+  # compat shim buys it nothing — while `pipewire-pulse` CONFLICTS with `pulseaudio`, which
+  # made the package uninstallable for anyone keeping real PulseAudio. Matches the .deb
+  # (Recommends) and the RPM (Recommends, "degrade gracefully without it").
+  # punktfunk-icons: the shared brand mark — see the host's depends note.
+  depends=('gtk4' 'libadwaita' 'sdl3' 'pipewire' 'wireplumber'
+           'libglvnd' 'vulkan-icd-loader' 'punktfunk-icons')
+  optdepends=('libva-mesa-driver: VAAPI hardware decode on AMD (incl. Steam Deck); software fallback otherwise'
+              'intel-media-driver: VAAPI hardware decode on Intel'
+              'vulkan-radeon: Vulkan Video decode + presenter on AMD'
+              'vulkan-nouveau: Vulkan Video decode + presenter on NVIDIA (nvidia-utils for the proprietary ICD)'
+              'gamescope: run the client fullscreen in a Gaming-Mode session')
+  install=punktfunk-client.install
+  local R; R="$(_repo)"; local T="$srcdir/target/release"
+
+  install -Dm0755 "$T/punktfunk-client"  "$pkgdir/usr/bin/punktfunk-client"
+  # The session streamer the shell execs for a connect (resolved as its sibling in /usr/bin).
+  install -Dm0755 "$T/punktfunk-session" "$pkgdir/usr/bin/punktfunk-session"
+  # The headless CLI (design/client-architecture-split.md §4).
+  install -Dm0755 "$T/punktfunk" "$pkgdir/usr/bin/punktfunk"
+  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.desktop" \
+    "$pkgdir/usr/share/applications/io.unom.punktfunk.desktop"
+  # Second launcher, straight into the gamepad console (`--browse`) — the couch entry point.
+  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.console.desktop" \
+    "$pkgdir/usr/share/applications/io.unom.punktfunk.console.desktop"
+  # DualSense hidraw access (full pad fidelity through SDL's HIDAPI driver).
+  install -Dm0644 "$R/scripts/70-punktfunk-client.rules" \
+    "$pkgdir/usr/lib/udev/rules.d/70-punktfunk-client.rules"
+  # 32 MB UDP recv buffer (so high-bitrate streams don't overflow the kernel socket buffer).
+  install -Dm0644 "$R/scripts/99-punktfunk-client-net.conf" \
+    "$pkgdir/usr/lib/sysctl.d/99-punktfunk-client-net.conf"
+  # Devario uses Shelly for upgrades. The client ships no Arch update helper, update unit or
+  # polkit rule, update-only sysusers file, or package-format marker.
+  install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-client/LICENSE-MIT"
+  install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-client/LICENSE-APACHE"
+}
+
+package_punktfunk-seats() {
+  pkgdesc="punktfunk seat supervisor and door — a user, a logind session and a host per profile (root daemon, ships disabled)"
+  # What the supervisor and the door helper run: useradd/groupadd/usermod, runuser and setpriv,
+  # setfacl, loginctl/systemctl, pkill. The host depends on this package at its own version; a
+  # depend back would be a cycle pacman warns about.
+  depends=('shadow' 'util-linux' 'acl' 'systemd' 'procps-ng')
+  install=punktfunk-seats.install
+  local R; R="$(_repo)"; local T="$srcdir/target/release"
+
+  # /usr/libexec, not the /usr/lib/punktfunk the host's helpers use: the seat units and
+  # `punktfunk-seats doctor` name this path, so it is the same on every distro.
+  install -Dm0755 "$T/punktfunk-seats" "$pkgdir/usr/libexec/punktfunk/punktfunk-seats"
+  local f
+  for f in seat-session seat-reap; do
+    install -Dm0755 "$R/packaging/linux/$f" "$pkgdir/usr/libexec/punktfunk/$f"
+  done
+  for f in punktfunk-seats.service punktfunk-seat@.service; do
+    install -Dm0644 "$R/packaging/linux/$f" "$pkgdir/usr/lib/systemd/system/$f"
+  done
+  install -Dm0644 "$R/scripts/punktfunk-seat-desk@.service" "$pkgdir/usr/lib/systemd/user/punktfunk-seat-desk@.service"
+  install -Dm0644 "$R/packaging/linux/punktfunk-seats-user.conf" "$pkgdir/usr/lib/systemd/system/user@.service.d/50-punktfunk-seats.conf"
+  install -Dm0644 "$R/packaging/linux/punktfunk-seat.pam" "$pkgdir/usr/lib/pam.d/punktfunk-seat"
+  install -Dm0644 "$R/packaging/linux/punktfunk-seats.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/punktfunk-seats.conf"
+  # A seat's pads: udev hands each one to its seat's user alone.
+  install -Dm0644 "$R/packaging/linux/65-punktfunk-seats.rules" "$pkgdir/usr/lib/udev/rules.d/65-punktfunk-seats.rules"
+  # The door: the box's host as a system service, and the root helper the console turns it on with.
+  install -Dm0755 "$R/packaging/linux/door-helper" "$pkgdir/usr/libexec/punktfunk/door-helper"
+  install -Dm0755 "$R/packaging/linux/door-remove.sh" "$pkgdir/usr/libexec/punktfunk/door-remove"
+  for f in punktfunk-door.service punktfunk-web-door.service punktfunk-door-on@.service punktfunk-door-off@.service; do
+    install -Dm0644 "$R/packaging/linux/$f" "$pkgdir/usr/lib/systemd/system/$f"
+  done
+  install -Dm0644 "$R/packaging/linux/49-punktfunk-door.rules" "$pkgdir/usr/share/polkit-1/rules.d/49-punktfunk-door.rules"
+  install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-seats/LICENSE-MIT"
+  install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-seats/LICENSE-APACHE"
+}
+
+# The brand mark both the host's and the client's desktop entries name (`Icon=io.unom.punktfunk`).
+# Its own package because each side must work STANDALONE (a host-only Omarchy box wants a webapp
+# icon; a client-only laptop wants an app icon), and the same path in two packages is a pacman
+# file conflict on any box that installs both.
+package_punktfunk-icons() {
+  pkgdesc="Punktfunk brand icons shared by the host and client packages"
+  depends=()
+  local R; R="$(_repo)"
+  install -Dm0644 "$R/packaging/linux/icons/hicolor/scalable/apps/io.unom.punktfunk.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.unom.punktfunk.svg"
+  # The CamelCase icon name, which desktop entries users already have still name.
+  ln -s io.unom.punktfunk.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.unom.Punktfunk.svg"
+}
+
+package_punktfunk-web() {
+  pkgdesc="punktfunk management web console (Nitro SSR on bun, HTTPS/HTTP-1.1 over TLS) — pairing + status in the browser"
+  # Runs on punktfunk-bun's private bun (Bun.serve), pinned to this exact build. Auto-wired to the
+  # host's mgmt token + identity cert via the systemd --user units; enable with
+  # `systemctl --user enable --now punktfunk-web`. No nodejs or system bun dependency.
+  depends=("punktfunk-bun=${pkgver}-${pkgrel}")
+  # The menu entry this package ships runs the host's `ctl console-url --open`, and an older host
+  # shipped the entry itself.
+  conflicts=("punktfunk-host<${pkgver}")
+  local R; R="$(_repo)"
+
+  # Pre-built bun-preset bundle (from build()) + a PATH-stable launcher (matches the .deb/.rpm).
+  install -d "$pkgdir/usr/share/punktfunk-web/.output"
+  cp -r "$R/web/.output/server" "$pkgdir/usr/share/punktfunk-web/.output/server"
+  cp -r "$R/web/.output/public" "$pkgdir/usr/share/punktfunk-web/.output/public"
+  install -d "$pkgdir/usr/bin"
+  printf '%s\n' '#!/bin/sh' 'exec /usr/lib/punktfunk-bun/bun /usr/share/punktfunk-web/.output/server/index.mjs "$@"' \
+    > "$pkgdir/usr/bin/punktfunk-web-server"
+  chmod 0755 "$pkgdir/usr/bin/punktfunk-web-server"
+  # systemd USER units: the console runs per-user; web-init generates the login password on first start.
+  install -Dm0644 "$R/scripts/punktfunk-web.service"      "$pkgdir/usr/lib/systemd/user/punktfunk-web.service"
+  install -Dm0644 "$R/scripts/punktfunk-web-init.service" "$pkgdir/usr/lib/systemd/user/punktfunk-web-init.service"
+  install -Dm0755 "$R/scripts/web-init.sh"                "$pkgdir/usr/share/punktfunk-web/web-init.sh"
+  install -Dm0644 "$R/web/web.env.example"                "$pkgdir/usr/share/punktfunk-web/web.env.example"
+  # Opens the web console signed in: a person's own inside their seat, the operator's elsewhere.
+  # Here and not in the host package: the entry opens nothing on a box without the console.
+  install -Dm0644 "$R/packaging/linux/io.unom.punktfunk.webconsole.desktop" \
+    "$pkgdir/usr/share/applications/io.unom.punktfunk.webconsole.desktop"
+  install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-web/LICENSE-MIT"
+  install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-web/LICENSE-APACHE"
+}
+
+package_punktfunk-scripting() {
+  pkgdesc="punktfunk plugin/script runner (Effect SDK on bun) — supervises host automation scripts + punktfunk-plugin-* packages"
+  # bubblewrap builds each plugin's sandbox; the runner starts no plugin without it. A network
+  # plugin's namespace comes from util-linux's unshare, and passt's pasta connects it. The runtime
+  # is punktfunk-bun's private bun (it import()s the operator's .ts plugins), pinned to this build.
+  depends=('bubblewrap' 'passt' 'util-linux' "punktfunk-bun=${pkgver}-${pkgrel}")
+  install=punktfunk-scripting.install
+  backup=('etc/apparmor.d/punktfunk-scripting')
+  local R; R="$(_repo)"
+
+  # Pre-built self-contained bundle (from build()) + a PATH-stable launcher (matches the .deb/.rpm).
+  install -Dm0644 "$srcdir/runner-cli.js" "$pkgdir/usr/share/punktfunk-scripting/runner-cli.js"
+  install -d "$pkgdir/usr/bin"
+  printf '%s\n' '#!/bin/sh' 'exec /usr/lib/punktfunk-bun/bun /usr/share/punktfunk-scripting/runner-cli.js "$@"' \
+    > "$pkgdir/usr/bin/punktfunk-scripting"
+  chmod 0755 "$pkgdir/usr/bin/punktfunk-scripting"
+  # systemd USER unit. The .install scriptlet enables it for every user on a first install;
+  # opt out with `systemctl --user mask punktfunk-scripting`.
+  install -Dm0644 "$R/scripts/punktfunk-scripting.service" "$pkgdir/usr/lib/systemd/user/punktfunk-scripting.service"
+  install -Dm0644 "$R/scripts/punktfunk-scripting-seat@.service" \
+    "$pkgdir/usr/lib/systemd/user/punktfunk-scripting-seat@.service"
+  # Where AppArmor restricts unprivileged user namespaces, the generator trades the unit's namespace
+  # sandbox for this profile.
+  install -Dm0644 "$R/packaging/linux/apparmor/punktfunk-scripting" "$pkgdir/etc/apparmor.d/punktfunk-scripting"
+  install -Dm0755 "$R/packaging/linux/punktfunk-scripting-apparmor.generator" \
+    "$pkgdir/usr/lib/systemd/user-generators/punktfunk-scripting-apparmor"
+  # The generator starts each runner through one of these. A profile attaches by path, so each
+  # profile has a file of its own.
+  install -Dm0755 "$R/packaging/linux/punktfunk-scripting-apparmor-confined" \
+    "$pkgdir/usr/lib/punktfunk-scripting/apparmor-confined"
+  install -Dm0755 "$R/packaging/linux/punktfunk-scripting-apparmor-confined" \
+    "$pkgdir/usr/lib/punktfunk-scripting/apparmor-confined-seat"
+  install -Dm0644 "$R/LICENSE-MIT"    "$pkgdir/usr/share/licenses/punktfunk-scripting/LICENSE-MIT"
+  install -Dm0644 "$R/LICENSE-APACHE" "$pkgdir/usr/share/licenses/punktfunk-scripting/LICENSE-APACHE"
+}
+
+# The build env's bun, vendored once for web and scripting. A private dir, never on PATH, so it
+# never collides with a system-wide bun. A native binary, so the package is arch-specific.
+package_punktfunk-bun() {
+  pkgdesc="Bun runtime for punktfunk-web and punktfunk-scripting (private, not on PATH)"
+  depends=()
+  install -Dm0755 "$(command -v bun)" "$pkgdir/usr/lib/punktfunk-bun/bun"
+}
