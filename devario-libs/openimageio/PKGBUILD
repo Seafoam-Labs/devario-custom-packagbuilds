@@ -2,8 +2,8 @@
 # Contributor: SpepS <dreamspepser at yahoo dot it>
 
 pkgname=openimageio
-pkgver=3.2.3.0
-pkgrel=2
+pkgver=3.2.4.0
+pkgrel=1
 pkgdesc="A library for reading and writing images, including classes, utilities, and applications"
 arch=('x86_64')
 url="http://www.openimageio.org/"
@@ -14,8 +14,8 @@ depends=('openexr' 'openjph' 'giflib' 'openjpeg2' 'libtiff' 'libjpeg-turbo'
 makedepends=('cmake' 'qt6-base' 'python' 'boost' 'mesa' 'fontconfig' 'libxrender' 'ninja' 'robin-map' 'fmt' 'nanobind')
 optdepends=('qt6-base: iv image viewer'
             'python: bindings support')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/OpenImageIO/oiio/archive/refs/tags/v3.2.3.0.tar.gz")
-sha512sums=('59c49f6cee3e11e481b4f33b058487539c5d79d65d84b91c1dc78d667cb5eb45411031a603d058549cfe67abef9d48f10ca8622b7ae14fb86821711d6996d268')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/OpenImageIO/oiio/archive/refs/tags/v3.2.4.0.tar.gz")
+sha512sums=('ee337b00b769314166fa90984ce36c1231ac331d006770e1c4911859a8128c55c60caec2c54358a9ca06db135a67087d60c239127b96b67e5e5cb56980e62f24')
 
 build() {
   cd OpenImageIO-$pkgver

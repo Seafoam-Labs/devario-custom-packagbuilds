@@ -1,7 +1,7 @@
 pkgbase = openimageio
 	pkgdesc = A library for reading and writing images, including classes, utilities, and applications
-	pkgver = 3.2.3.0
-	pkgrel = 2
+	pkgver = 3.2.4.0
+	pkgrel = 1
 	url = http://www.openimageio.org/
 	arch = x86_64
 	license = Apache-2.0
@@ -36,7 +36,7 @@ pkgbase = openimageio
 	depends = libgcc
 	optdepends = qt6-base: iv image viewer
 	optdepends = python: bindings support
-	source = openimageio-3.2.3.0.tar.gz::https://github.com/OpenImageIO/oiio/archive/refs/tags/v3.2.3.0.tar.gz
-	sha512sums = 59c49f6cee3e11e481b4f33b058487539c5d79d65d84b91c1dc78d667cb5eb45411031a603d058549cfe67abef9d48f10ca8622b7ae14fb86821711d6996d268
+	source = openimageio-3.2.4.0.tar.gz::https://github.com/OpenImageIO/oiio/archive/refs/tags/v3.2.4.0.tar.gz
+	sha512sums = ee337b00b769314166fa90984ce36c1231ac331d006770e1c4911859a8128c55c60caec2c54358a9ca06db135a67087d60c239127b96b67e5e5cb56980e62f24
 
 pkgname = openimageio
