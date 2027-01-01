@@ -30,5 +30,10 @@ export MAYA_UPDATE_CHECK=0
 if [[ -d /opt/cuda/bin ]]; then
   export PATH="/opt/cuda/bin:$PATH"
 fi
+# Keep v2 runtime state in the package workspace unless the user chose another data root.
+export MAYA_DATA_DIR="${MAYA_DATA_DIR:-$workspace}"
 cd -- "$workspace"
+if [[ ${0##*/} == setup-maya ]]; then
+  exec /bin/sh ./maya.sh setup "$@"
+fi
 exec /bin/sh ./maya.sh "$@"

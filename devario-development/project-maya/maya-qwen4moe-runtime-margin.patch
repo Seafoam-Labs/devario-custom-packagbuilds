@@ -1,7 +1,6 @@
-diff -ruN a/src/qwen4moe/q4_dev_backend.cpp b/src/qwen4moe/q4_dev_backend.cpp
---- a/src/qwen4moe/q4_dev_backend.cpp	2026-12-15 10:20:40.320243909 +0200
-+++ b/src/qwen4moe/q4_dev_backend.cpp	2026-12-15 10:21:52.893420417 +0200
-@@ -2222,7 +2222,7 @@
+--- a/maya-core/src/exec/blocks/q4_dev_backend.cpp
++++ b/maya-core/src/exec/blocks/q4_dev_backend.cpp
+@@ -2881,7 +2881,7 @@
              fixed += 4 * fitq_scratch_floats(hp, Tc_, (int64_t) k0, &parts_[(size_t) d].di.caps) + 256;
          }
          fixed += tc_need(is_head, has_mtp, parts_[(size_t) d].di).bytes();
@@ -10,7 +9,7 @@ diff -ruN a/src/qwen4moe/q4_dev_backend.cpp b/src/qwen4moe/q4_dev_backend.cpp
          return fixed;
      }
  
-@@ -2265,7 +2265,12 @@
+@@ -2932,7 +2932,12 @@
              n.fixed += 4 * fitq_scratch_floats(hp, Tc_, (int64_t) k0, &pt.di.caps) + 256;
          }
          n.fixed += tc_need(pt.has_head, pt.has_mtp, pt.di).bytes();
@@ -24,7 +23,7 @@ diff -ruN a/src/qwen4moe/q4_dev_backend.cpp b/src/qwen4moe/q4_dev_backend.cpp
          return n;
      }
  
-@@ -4048,7 +4053,7 @@
+@@ -5003,7 +5008,7 @@
                  if ((dis[d].backend == "cuda" || dis[d].backend == "hip") && prefill_ != 0) {
                      f += q4_dev_tc_budget(m_, T, opt.n_ctx, head, opt.mtp && head).bytes();
                  }
