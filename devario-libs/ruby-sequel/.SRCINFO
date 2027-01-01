@@ -1,6 +1,6 @@
 pkgbase = ruby-sequel
 	pkgdesc = Sequel: The Database Toolkit for Ruby
-	pkgver = 5.111.1
+	pkgver = 5.112.0
 	pkgrel = 1
 	url = https://github.com/jeremyevans/sequel
 	arch = any
@@ -15,8 +15,8 @@ pkgbase = ruby-sequel
 	depends = ruby-bigdecimal
 	depends = ruby-csv
 	options = !emptydirs
-	source = git+https://github.com/jeremyevans/sequel.git#tag=5.111.1
-	sha512sums = 86d1fb43f30e11465f08e76a4f1103f7e131eb9e10120eeacf8ed6c32c22829ee7e444471f655923e86fdb4e910cfa328f567c1bf74cd262a0e9c269e70e2fd1
-	b2sums = 1a2a842028a77924fa86d6677a8c68f4879d4df0c579e40814abfd25980b8c523505565ff9fa44e4b9047e2dbc05602603571a49642ddffd3b592741e6552f38
+	source = git+https://github.com/jeremyevans/sequel.git#tag=5.112.0
+	sha512sums = d0ed2e111739f9c65d796efbfda679da482ec4818db2d13cf49e2f1960c01757caaeef695e4a55f25470a500353e3cf9660026edbe444c97a016a945fdb9c373
+	b2sums = fc88ba2a4eb61668d741137468506ec8539717ce32f4ae9dc39d3467bb6903f076fc9bd3c4b5d3e0a1e1a82bc51117d120bb089a76d9305cb6fd1c14ce67f1a5
 
 pkgname = ruby-sequel
