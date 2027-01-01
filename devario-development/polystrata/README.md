@@ -48,17 +48,19 @@ On x86-64 Linux with an NVIDIA driver 580 or newer, upstream's `setup.py` first
 tries a ready-made CUDA 13 engine rather than compiling. Its release asset is
 named after a hash of the engine and vision sources in the checkout, so the
 packaged tree has to be the exact tagged source. For this pin the release
-publishes `strata-poly-linux-x64-cuda13-48f533fef5ea3daa.tar.gz`, alongside the
-HIP builds `strata-poly-linux-x64-hip-{igpu,rdna1,rdna2,rdna3,rdna4}-3232ad0b3c8f8aaf.tar.gz`.
-That suffix is not a checksum of the archive and the recipe does not download
-any of these assets — the package ships the source snapshot and lets
-`setup.py` pick the right engine at first run. An earlier pin
-(`v0.2.20-poly.6`) was verified to replay `terminal/setup.py:source_hash()` to
-the published pair hash; that check has not been replayed for
-`v0.2.20-poly.19`, so the first run may compile the engine locally instead of
-fetching the prebuilt one. Run the check after a version bump if you want the
-first run to skip the compile; with a mismatch upstream falls back to building
-the engine for your card.
+publishes `strata-poly-linux-x64-cuda13-9b8bb75e38333349.tar.gz` (plus
+`strata-poly-linux-aarch64-cuda13-9b8bb75e38333349.tar.gz`,
+`strata-poly-macos-arm64-9b8bb75e38333349.tar.gz` and
+`strata-poly-windows-x64-9b8bb75e38333349.zip`); no prebuilt HIP engine is
+published for this tag, so AMD cards compile locally. That suffix is not a
+checksum of the archive and the recipe does not download any of these assets —
+the package ships the source snapshot and lets `setup.py` pick the right engine
+at first run. An earlier pin (`v0.2.20-poly.6`) was verified to replay
+`terminal/setup.py:source_hash()` to the published pair hash; that check has
+not been replayed for `v0.2.20-poly.20`, so the first run may compile the
+engine locally instead of fetching the prebuilt one. Run the check after a
+version bump if you want the first run to skip the compile; with a mismatch
+upstream falls back to building the engine for your card.
 
 The launcher also guards `POLYSTRATA_HOME`: a folder already there that has no
 version stamp (for example a plain `git clone`) is left alone and `polystrata`
@@ -95,9 +97,9 @@ happens when the user runs `polystrata`, not during the build.
 3. Regenerate the metadata file: `printf 'y\n' | shelly build --makesrcinfo
    PKGBUILD >.SRCINFO`.
 
-Sources: [PolyStrata v0.2.20-poly.19](https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.19),
-[terminal quick start](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.19/docs/TERMINAL_QUICKSTART.md),
-[install notes](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.19/docs/INSTALL.md).
+Sources: [PolyStrata v0.2.20-poly.20](https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.20),
+[terminal quick start](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.20/docs/TERMINAL_QUICKSTART.md),
+[install notes](https://github.com/simplexai-labs/PolyStrata/blob/v0.2.20-poly.20/docs/INSTALL.md).
 Upstream is MIT licensed; the recipe files are 0BSD (see `REUSE.toml`), and
 `polystrata.sh` is the AUR launcher with one local change: the
 unmanaged-directory guard exits instead of running that folder's `setup.sh`.
