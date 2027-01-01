@@ -2,8 +2,8 @@
 
 pkgname=wlroots0.20
 _pkgname=wlroots
-pkgver=0.20.2
-pkgrel=3
+pkgver=0.20.3
+pkgrel=1
 pkgdesc="Modular Wayland compositor library"
 url="https://gitlab.freedesktop.org/wlroots/wlroots"
 license=('MIT')
@@ -20,11 +20,20 @@ optdepends=('xorg-xwayland: Xwayland support'
 # The SONAME upstream ships is the bare file name: it carries no numeric
 # version to derive libfoo.so=N-64 from, and the API series is already in it.
 provides=("libwlroots-${pkgver%.*}.so")
-source=("${pkgname}::git+${url}.git#tag=${pkgver}?signed")
-sha256sums=('6c8595da579a8df74bc307294c2485e90f5379b84390381f500da33ff3f276d2')
+source=(
+	"${pkgname}::git+${url}.git#tag=${pkgver}?signed"
+	'0001-backend-libinput-add-support-for-v1.33.patch'
+)
+sha256sums=('adc0f8f769c3ae755b719e8a3e2ebb7dc95943addd8b9cf43f93a6e5b514b59b'
+            '4eb92405312d31fc52e8d51d4846e19f703f0eb781e632d63f73773a2cbcd15d')
 validpgpkeys=('34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48'  # Simon Ser
               '9DDA3B9FA5D58DD5392C78E652CB6609B22DA89A'  # Drew DeVault
               '4100929B33EEB0FD1DB852797BC79407090047CA') # Sway signing key)
+
+prepare() {
+	cd "${pkgname}"
+	patch -Np1 -i "${srcdir}/0001-backend-libinput-add-support-for-v1.33.patch"
+}
 
 build() {
 	arch-meson "${pkgname}" build

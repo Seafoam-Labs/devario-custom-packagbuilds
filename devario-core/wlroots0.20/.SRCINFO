@@ -1,7 +1,7 @@
 pkgbase = wlroots0.20
 	pkgdesc = Modular Wayland compositor library
-	pkgver = 0.20.2
-	pkgrel = 3
+	pkgver = 0.20.3
+	pkgrel = 1
 	url = https://gitlab.freedesktop.org/wlroots/wlroots
 	arch = x86_64
 	license = MIT
@@ -35,10 +35,12 @@ pkgbase = wlroots0.20
 	optdepends = xorg-xwayland: Xwayland support
 	optdepends = vulkan-validation-layers: validation layers for the experimental vulkan renderer backend
 	provides = libwlroots-0.20.so
-	source = wlroots0.20::git+https://gitlab.freedesktop.org/wlroots/wlroots.git#tag=0.20.2?signed
+	source = wlroots0.20::git+https://gitlab.freedesktop.org/wlroots/wlroots.git#tag=0.20.3?signed
+	source = 0001-backend-libinput-add-support-for-v1.33.patch
 	validpgpkeys = 34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48
 	validpgpkeys = 9DDA3B9FA5D58DD5392C78E652CB6609B22DA89A
 	validpgpkeys = 4100929B33EEB0FD1DB852797BC79407090047CA
-	sha256sums = 6c8595da579a8df74bc307294c2485e90f5379b84390381f500da33ff3f276d2
+	sha256sums = adc0f8f769c3ae755b719e8a3e2ebb7dc95943addd8b9cf43f93a6e5b514b59b
+	sha256sums = 4eb92405312d31fc52e8d51d4846e19f703f0eb781e632d63f73773a2cbcd15d
 
 pkgname = wlroots0.20
