@@ -3,7 +3,7 @@
 
 _name=imagesize_py
 pkgname=python-imagesize
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc='Analyzes JPEG/JPEG 2000/PNG/GIF/TIFF/SVG/Netpbm/WebP image headers and returns image size or DPI'
 url=https://github.com/shibukawa/imagesize_py
@@ -18,7 +18,7 @@ makedepends=(
   python-wheel
 )
 source=("git+$url.git#tag=$pkgver")
-b2sums=('50f691eb8fb52911693f518894dcef357a77f1f0b42ceea7349f04a24faf03229a604ad9bab9b4b4caa41327ac66b061cfdcc62154c5fb300a62bcc310b7d13a')
+b2sums=('a0184ed6f4a45c6364f85dbdedb52e94a03fef7909c429dad9c95ae0451a9685a137fb5d8e439e1102d276b764328aebbfe11faf73de8333581a6ad55d520805')
 
 build() {
   cd $_name
