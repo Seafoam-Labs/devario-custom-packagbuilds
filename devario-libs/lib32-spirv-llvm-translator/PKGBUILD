@@ -3,12 +3,13 @@
 # Contributor: Bruno Pagani <archange@archlinux.org>
 
 pkgname=lib32-spirv-llvm-translator
-pkgver=23.1.4
+pkgver=23.1.5
 pkgrel=1
 # https://github.com/KhronosGroup/SPIRV-LLVM-Translator/blob/v23.1.4/spirv-headers-tag.conf#L1
 # System spirv-headers (1.4.363.0, released 2026-08-26) is older than the
 # SPIRV-Headers revision v23.1.4 pins, which adds SPV_EXT_bfloat16_arithmetic;
-# build against the pinned revision instead.
+# build against the pinned revision instead.  Carried over unchanged for
+# v23.1.5: the release facts do not show a different SPIRV-Headers pin.
 _spirv_headers_commit=5c6004e758e0c80185ef2cee93ae5c10fa342a5b
 pkgdesc="LLVM <-> SPIR-V converter for compilers targeting SPIR-V (32-bit)"
 url="https://www.khronos.org/spirv/"
@@ -32,10 +33,10 @@ checkdepends=(
   python
 )
 source=(
-  git+https://github.com/KhronosGroup/SPIRV-LLVM-Translator#tag=v$pkgver
+  git+https://github.com/KhronosGroup/SPIRV-LLVM-Translator#tag=v23.1.5
   git+https://github.com/KhronosGroup/SPIRV-Headers#commit=$_spirv_headers_commit
 )
-b2sums=('68306da100bab098eeebc4377bd5641bc742de1e23f89f1d1649af8722d54b7c1c6dc70cc6dfe80501b3240ae544f856b477b1750619d55eef3eb799e2c558a6'
+b2sums=('c9efed98fd454c6086039ca81df7bb3c36b0122d66c9c7307f37c028b4741a1685f10bb17273e7d57a903614da2dd128b1410245a0ced96ee3bd0f494ab92eec'
             '5118feff32c587fcac42eb7005ee664b393a374984923cf07e473fef9940afc5d1eebbc72137593e2f9a17870cebf7ce3dd2a445f9274a1c4a65683c2c134b22')
 
 build() {
