@@ -9,10 +9,3 @@ path = [
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
-
-[[annotations]]
-path = [
-    "minizip-install-ints-h.patch",
-]
-SPDX-FileCopyrightText = "Rui Chen"
-SPDX-License-Identifier = "Zlib"
