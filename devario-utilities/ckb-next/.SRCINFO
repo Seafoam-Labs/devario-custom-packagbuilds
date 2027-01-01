@@ -1,12 +1,13 @@
 pkgbase = ckb-next
 	pkgdesc = Corsair Keyboard and Mouse RGB Driver
-	pkgver = 0.6.2
-	pkgrel = 5
+	pkgver = 0.6.3
+	pkgrel = 1
 	url = https://github.com/ckb-next/ckb-next
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = cmake
 	makedepends = qt6-tools
+	makedepends = wayland-protocols>=1.27
 	depends = qt6-base
 	depends = hicolor-icon-theme
 	depends = quazip-qt6
@@ -18,7 +19,7 @@ pkgbase = ckb-next
 	depends = libpulse
 	depends = libgcc
 	depends = libstdc++
-	source = ckb-next-0.6.2.tar.gz::https://github.com/ckb-next/ckb-next/archive/v0.6.2.tar.gz
-	b2sums = bf419ca453735f9ea83483261f675f20c997cb6def323fcb9157509c6ad518b4d8c73c145509c0de9d2c74df14ed6501bb6a35013c4d4575757ce24394419fad
+	source = ckb-next-0.6.3.tar.gz::https://github.com/ckb-next/ckb-next/archive/v0.6.3.tar.gz
+	b2sums = 1c86ae70f70e8ed9dd2f247702d2121d0497bb70b0ce636179bd43815bdf02c85f49bc48d4c93fc077d4b48d23836430678192d66452fabeac9ac634c8e117a8
 
 pkgname = ckb-next

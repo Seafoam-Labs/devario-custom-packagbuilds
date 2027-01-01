@@ -3,8 +3,8 @@
 # Contributor: Light2Yellow <oleksii.vilchanskyi@gmail.com>
 
 pkgname=ckb-next
-pkgver=0.6.2
-pkgrel=5
+pkgver=0.6.3
+pkgrel=1
 pkgdesc="Corsair Keyboard and Mouse RGB Driver"
 arch=(x86_64)
 url='https://github.com/ckb-next/ckb-next'
@@ -22,9 +22,9 @@ depends=(
   libgcc
   libstdc++
 )
-makedepends=(cmake qt6-tools)
+makedepends=(cmake qt6-tools 'wayland-protocols>=1.27')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-b2sums=('bf419ca453735f9ea83483261f675f20c997cb6def323fcb9157509c6ad518b4d8c73c145509c0de9d2c74df14ed6501bb6a35013c4d4575757ce24394419fad')
+b2sums=('1c86ae70f70e8ed9dd2f247702d2121d0497bb70b0ce636179bd43815bdf02c85f49bc48d4c93fc077d4b48d23836430678192d66452fabeac9ac634c8e117a8')
 
 build() {
   local cmake_options=(
