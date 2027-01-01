@@ -1,7 +1,7 @@
 # xz for Shelly
 
 Based on [Arch's packaging](https://gitlab.archlinux.org/archlinux/packaging/packages/xz/-/blob/main/PKGBUILD),
-this recipe builds `xz 5.8.4-2` with explicit `liblzma.so=5-64` and
+this recipe builds `xz 5.8.5-1` with explicit `liblzma.so=5-64` and
 bare `liblzma.so` provisions. The packaging function checks the installed
 library's ELF64 class and SONAME before accepting the declared ABI.
 
