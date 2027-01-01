@@ -1,7 +1,7 @@
 pkgbase = muparser
 	pkgdesc = A fast math parser library
-	pkgver = 2.3.5
-	pkgrel = 2
+	pkgver = 2.4.0
+	pkgrel = 1
 	url = https://github.com/beltoforion/muparser
 	arch = x86_64
 	license = BSD-2-Clause
@@ -10,7 +10,7 @@ pkgbase = muparser
 	depends = libgcc
 	depends = libgomp
 	depends = libstdc++
-	source = https://github.com/beltoforion/muparser/archive/v2.3.5/muparser-2.3.5.tar.gz
-	b2sums = fa315b5d42ff1f63dc001b042fd8dc30d6f08da1964d8ea4cb7741483706c3e74e1e8c75d69c1a5bf2e98937c4dd9dde11d931fbb7039b6749f403c2912fbebd
+	source = muparser-2.4.0.tar.gz::https://github.com/beltoforion/muparser/archive/refs/tags/v2.4.0.tar.gz
+	b2sums = 26138868488da968fb75a6d68b7b9afb14ca87c79d4f0b8c890e712cac3e7cafca3a49ff9a47107f1ba796c750c6e0569df04b82eb95b623761c31933b412b58
 
 pkgname = muparser
