@@ -1,6 +1,6 @@
 pkgbase = deepseek-harness
 	pkgdesc = DeepSeek Harness desktop AI agent with an integrated workspace and terminal
-	pkgver = 0.4.1alpha.1
+	pkgver = 0.4.1alpha.2
 	pkgrel = 1
 	url = https://github.com/deepseek-ai/deepseek-harness
 	arch = x86_64
@@ -44,14 +44,14 @@ pkgbase = deepseek-harness
 	optdepends = git: work with Git repositories and Git-hosted plugins
 	optdepends = xdg-utils: open external links
 	optdepends = zenity: native folder selection
-	provides = dsh=0.4.1alpha.1
+	provides = dsh=0.4.1alpha.2
 	conflicts = dsh
 	options = !strip
 	options = !debug
-	source = deepseek-harness-0.4.1-alpha.1.tar.gz::https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.4.1-alpha.1.tar.gz
+	source = deepseek-harness-0.4.1-alpha.2.tar.gz::https://github.com/deepseek-ai/deepseek-harness/archive/refs/tags/dsh-v0.4.1-alpha.2.tar.gz
 	source = tarball-build-commit.patch
 	source = deepseek-harness.desktop
-	sha256sums = 3379e70bfe75a80e1bce0a9b346d258f8f8c5bb63393dae81f680171e08fa993
+	sha256sums = 4f2dd6102a5fa2819bd2df2ee967b758b6c3d9cb065b8043ac2e121f32ef1b21
 	sha256sums = e9173a12eac9b8d2e77bd9b99fbbe0fc5829a0fc7c38c655549c9806f257caf6
 	sha256sums = 42567b92d12db5d1356d6b1fe8d5346c6b4fdf23067d9eb8236a0acc8685861a
 
