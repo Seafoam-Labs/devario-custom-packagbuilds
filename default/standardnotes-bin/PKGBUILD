@@ -4,7 +4,7 @@
 
 pkgname=standardnotes-bin
 _realname="Standard Notes"
-pkgver=3.203.7
+pkgver=3.203.8
 pkgrel=1
 pkgdesc='Free, open-source encrypted notes app.'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source_x86_64=("$pkgname-$pkgver-amd64.deb::$url/releases/download/%40standardno
 source_aarch64=("$pkgname-$pkgver-aarch64.deb::$url/releases/download/%40standardnotes%2Fdesktop%40$pkgver/standard-notes-$pkgver-linux-arm64.deb")
 
 sha256sums=('71f0811526d428b541ef39ee804b257ed60b1b9b5d620436c79ed77e17eb4d16')
-sha256sums_x86_64=('7cf39295dac557bb38a3fc6c04b650c73fb5054beaacdf3f07f6412bf2aa0ccd')
-sha256sums_aarch64=('221deea6fdf589f16625c625f87c52e1aa263e2ee30c2a5d3223fd963a1e2bee')
+sha256sums_x86_64=('7bfef4222092530d6a8f77ced97c9a08975635ffb41c5ba3bd73a75d901d04d3')
+sha256sums_aarch64=('f40f192b61638a9644469f6ab709fbf4573ff13866f72a5dcde0e0e8c313e9da')
 
 prepare() {
 	ar x "$pkgname-$pkgver-amd64.deb"
