@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=uwsm
-pkgver=0.27.3
+pkgver=0.28.0
 pkgrel=1
 pkgdesc='A standalone Wayland session manager'
 url="https://github.com/Vladimir-csp/$pkgname"
@@ -25,7 +25,7 @@ makedepends=(meson
              scdoc)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4a619365428658afd22ba9adf1b6fc22e757595911ae2e1a0a5cbc595a32f12c')
+sha256sums=('b6a21aadb2fe8169c133f67b9f226a76f7b53a56c1c7774e1190de9190cc03ce')
 
 build() {
 	local meson_opts=(

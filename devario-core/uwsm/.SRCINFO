@@ -1,6 +1,6 @@
 pkgbase = uwsm
 	pkgdesc = A standalone Wayland session manager
-	pkgver = 0.27.3
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/Vladimir-csp/uwsm
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = uwsm
 	optdepends = rofi-wayland: optional picker for uuctl support
 	optdepends = wmenu: optional picker for uuctl support
 	optdepends = wofi: optional picker for uuctl support
-	source = https://github.com/Vladimir-csp/uwsm/archive/refs/tags/v0.27.3.tar.gz
-	sha256sums = 4a619365428658afd22ba9adf1b6fc22e757595911ae2e1a0a5cbc595a32f12c
+	source = https://github.com/Vladimir-csp/uwsm/archive/refs/tags/v0.28.0.tar.gz
+	sha256sums = b6a21aadb2fe8169c133f67b9f226a76f7b53a56c1c7774e1190de9190cc03ce
 
 pkgname = uwsm
