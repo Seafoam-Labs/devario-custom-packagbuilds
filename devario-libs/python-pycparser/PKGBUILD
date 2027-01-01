@@ -4,7 +4,7 @@
 # Contributor: lang2 <wenzhi.liang@gmail.com>
 
 pkgname=python-pycparser
-pkgver=3.12
+pkgver=3.13
 pkgrel=1
 pkgdesc='C parser and AST generator written in Python'
 url='https://github.com/eliben/pycparser'
@@ -12,8 +12,8 @@ depends=('python>=3.11')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools>=77.0.3')
 arch=('any')
 license=('BSD-3-Clause')
-source=("git+https://github.com/eliben/pycparser.git#tag=release_v$pkgver")
-sha512sums=('3b348c09b770d7ac67ee539018545f1c52334370dba4c9a9739ac66cc5c0d0c72b7919cf82e61a5897ef00d83000b1ffff95425559e5886080f875b84a69aa1c')
+source=("git+https://github.com/eliben/pycparser.git#tag=release_v3.13")
+sha512sums=('5f7330b3a81798255b00e5b98ff9de11a9b842f720de0c2721d018025d67865f0d8b72ed13cc8e521f7ccd45a7776d068aac75abbcafc14137529cfb25fd03f0')
 
 build() {
   cd pycparser
