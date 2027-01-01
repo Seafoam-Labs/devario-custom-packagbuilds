@@ -1,6 +1,6 @@
 pkgbase = libspiro
 	pkgdesc = Library that simplifies the drawing of beautiful curves
-	pkgver = 20261208
+	pkgver = 20261231
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/fontforge/libspiro
@@ -8,7 +8,7 @@ pkgbase = libspiro
 	license = GPL-3.0-or-later
 	makedepends = git
 	depends = glibc
-	source = git+https://github.com/fontforge/libspiro.git#tag=20261208
+	source = git+https://github.com/fontforge/libspiro.git#tag=20261231
 	b2sums = SKIP
 
 pkgname = libspiro
