@@ -1,6 +1,6 @@
 pkgbase = python-rapidfuzz
 	pkgdesc = Fast fuzzy string matching for Python
-	pkgver = 4.0.1
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://github.com/rapidfuzz/RapidFuzz
 	arch = x86_64
@@ -9,13 +9,17 @@ pkgbase = python-rapidfuzz
 	makedepends = ninja
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = cython>=3.1.6
+	makedepends = cython<3.4.0
 	makedepends = python-scikit-build-core>=0.11
 	makedepends = python-hatch-fancy-pypi-readme
 	depends = glibc
 	depends = python>=3.11
 	depends = libgcc
 	depends = libstdc++
-	source = python-rapidfuzz-4.0.1.tar.gz::https://files.pythonhosted.org/packages/6a/17/033148c9d1e6564ddd13b942ede94ce389ec21c6034bfcdcc4589e6d3b81/rapidfuzz-4.0.1.tar.gz
-	sha256sums = e8605966c19d216f498e28e8f52ff9f9446dfb2df75666869bf5a8140d50216a
+	source = python-rapidfuzz-4.1.0.tar.gz::https://github.com/rapidfuzz/RapidFuzz/archive/refs/tags/v4.1.0.tar.gz
+	source = rapidfuzz-cpp-d64e373b804dd620ee6abd1fe71bc2e9761c4d6a.tar.gz::https://github.com/rapidfuzz/rapidfuzz-cpp/archive/d64e373b804dd620ee6abd1fe71bc2e9761c4d6a.tar.gz
+	sha256sums = dab72d71a4bd725897fd9714cf9f1cb3e28a529e520c43f9fc61fc37eb483f8f
+	sha256sums = cca0a853be1198dc5e1917d54a1f89abbddfbf608b243089ef8ae7c8915a7a23
 
 pkgname = python-rapidfuzz
