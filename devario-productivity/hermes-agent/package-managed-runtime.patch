@@ -1,7 +1,7 @@
 --- a/apps/desktop/electron/main.ts
 +++ b/apps/desktop/electron/main.ts
-@@ -785,6 +785,9 @@
- 
+@@ -837,6 +837,9 @@
+
  const DEV_SERVER = process.env.HERMES_DESKTOP_DEV_SERVER
  const IS_PACKAGED = app.isPackaged || Boolean(process.env.HERMES_DESKTOP_IS_PACKAGED)
 +const PACKAGE_MANAGED_RUNTIME = process.env.HERMES_DESKTOP_PACKAGE_MANAGED_RUNTIME === '1'
@@ -10,21 +10,21 @@
  const IS_MAC = process.platform === 'darwin'
  const IS_WINDOWS = process.platform === 'win32'
  const IS_WSL = isWslEnvironment()
-@@ -3496,6 +3499,10 @@
+@@ -3358,6 +3361,10 @@
  }
- 
+
  async function resolveCheckoutUpdateStrategy(): Promise<CheckoutStrategy> {
 +  if (PACKAGE_MANAGED_RUNTIME) {
 +    throw new Error(PACKAGE_MANAGED_UPDATE_MESSAGE)
 +  }
 +
-   const [{ createCheckoutStrategy }, { readSourceUpdate }] = await Promise.all([
+   const [{ createCheckoutStrategy }, { readSourceActiveWork, readSourceUpdate }] = await Promise.all([
      import('./updater/checkout'), import('./updater/checkout-source')
    ])
-@@ -4246,6 +4253,14 @@
+@@ -4110,6 +4117,14 @@
  // Detection (checkUpdates / commit changelog / "N behind") stays in the UI;
  // only this apply action changed.
- async function applyUpdates(): Promise<UpdaterApplyResultWire> {
+ async function applyUpdates(opts?: UpdaterApplyOptions): Promise<UpdaterApplyResultWire> {
 +  if (PACKAGE_MANAGED_RUNTIME) {
 +    return {
 +      ok: false,
@@ -34,28 +34,24 @@
 +  }
 +
    return updateOperation.apply(async (): Promise<UpdaterApplyResultWire> => {
-     updateInFlight = true
-     let handedOff: boolean = false
-@@ -4967,6 +4982,17 @@
- 
+     const declined = await declinedRestartForUnsavedEdits()
+
+@@ -4839,6 +4854,13 @@
+
    if (backend.kind === 'bootstrap-needed') {
      getFirstRunSetupGate().refuseReinstallAfterReady(backend, bootstrapRepairRequested)
 +    if (PACKAGE_MANAGED_RUNTIME) {
 +      rememberLog('[bootstrap] REFUSING installer: package-managed runtime uses hermes-agent; will not write an agent tree')
-+      const packagedError: Error & { isBootstrapFailure?: boolean } = new Error(
++      throw (bootstrapFailure = bootstrapFailureError(
 +        'Hermes Agent is provided by the hermes-agent system package. Install hermes-agent with the system package manager. This app will not download or write a runtime under the agent tree.'
-+      )
-+
-+      packagedError.isBootstrapFailure = true
-+      bootstrapFailure = packagedError
-+      throw packagedError
++      ))
 +    }
 +
      rememberLog('[bootstrap] no Hermes install found; starting first-launch bootstrap')
- 
+
      if (await handOffWindowsBootstrapRecovery('bootstrap-needed')) {
-@@ -16346,14 +16372,24 @@
- 
+@@ -15487,14 +15509,24 @@
+
  ipcMain.handle(
    'hermes:updates:check',
 -  async (_event: Electron.IpcMainInvokeEvent, opts?: { force?: boolean }): Promise<UpdaterStatusWire> =>
@@ -79,11 +75,11 @@
      }))
 +  }
  )
- 
+
  ipcMain.handle('hermes:updates:apply', async (_event, payload) =>
-@@ -16365,6 +16401,10 @@
+@@ -15502,6 +15534,10 @@
  )
- 
+
  ipcMain.handle('hermes:updates:channel:set', async (_event, name: unknown): Promise<UpdaterStatusWire> => {
 +  if (PACKAGE_MANAGED_RUNTIME) {
 +    throw new Error(PACKAGE_MANAGED_UPDATE_MESSAGE)
