@@ -1,6 +1,6 @@
 pkgbase = starship
 	pkgdesc = The cross-shell prompt for astronauts
-	pkgver = 1.28.1
+	pkgver = 1.28.2
 	pkgrel = 1
 	url = https://starship.rs/
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = starship
 	depends = libgcc
 	depends = libgcc_s.so
 	optdepends = ttf-font-nerd: Nerd Font Symbols preset
-	source = git+https://github.com/starship/starship.git#tag=v1.28.1
-	sha256sums = e1a14e3cc0720e49c0e821feb1dd116de4f4525cfd66c23e2a5f8b087120c90e
+	source = git+https://github.com/starship/starship.git#tag=v1.28.2
+	sha256sums = 7c718d8a912566d51dbd7eb0a5eca7f67ef709ea8c75f8cfe30a4d480ee74eea
 
 pkgname = starship
