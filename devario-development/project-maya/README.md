@@ -2,7 +2,7 @@
 
 MayaEngine by Peasant Smith / Project Maya - <https://github.com/mw00/MayaEngine>
 
-This package ships upstream version 2.0.2 at tag `v2.0.2`, its source, bundled
+This package ships upstream version 2.0.3 at tag `v2.0.3`, its source, bundled
 Python wheels, and the `project-maya` launcher (`setup-maya` is an alias for
 setup). It is a source/setup package: building this package does not compile GPU
 engines. MayaEngine v2 verifies a signed release index and downloads prebuilt
@@ -69,7 +69,7 @@ This package carries `maya-qwen4moe-runtime-margin.patch`, re-anchored to
   (`q4g_ctx: out of memory before READY`).
 
 The patch is context-based and anchors on the margin lines quoted above; confirm
-it still applies to the `v2.0.2` tree during the build (upstream may have
+it still applies to the `v2.0.3` tree during the build (upstream may have
 recounted the margin itself, in which case the hunk must be re-anchored or
 dropped) before the patched tarball is shipped.
 
@@ -86,4 +86,4 @@ writable workspace. `MAYA_Q4_GPU_VRAM_MIB` still caps the backend's VRAM budget
 if you want one.
 
 Upstream source and instructions:
-<https://github.com/mw00/MayaEngine/tree/v2.0.2>.
+<https://github.com/mw00/MayaEngine/tree/v2.0.3>.

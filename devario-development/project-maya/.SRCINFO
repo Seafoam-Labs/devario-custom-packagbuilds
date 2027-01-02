@@ -1,6 +1,6 @@
 pkgbase = project-maya
 	pkgdesc = Local LLM inference with GPU runtime setup and a browser dashboard
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/mw00/MayaEngine
 	arch = x86_64
@@ -25,13 +25,13 @@ pkgbase = project-maya
 	optdepends = hipblas: AMD BLAS backend
 	optdepends = hipblaslt: AMD BLAS tuning
 	optdepends = rocm-llvm: AMD source-build compiler
-	source = project-maya-v2.0.2.tar.gz::https://github.com/mw00/MayaEngine/archive/refs/tags/v2.0.2.tar.gz
+	source = project-maya-v2.0.3.tar.gz::https://github.com/mw00/MayaEngine/archive/refs/tags/v2.0.3.tar.gz
 	source = project-maya
 	source = README.md
 	source = maya-qwen4moe-runtime-margin.patch
-	sha256sums = 9e49d4dd5444433c7adcf8e5649af37a8b97b811f6756795650a95a4b1ee7ca9
+	sha256sums = f5c564045be086a58a6a921e8d9450372923a288296cf8fdbbfc3f8c4a46db41
 	sha256sums = 39cbc581e331a8a4a74ff4fd2c1cbc2a10b63bf04ef702cccac166f4514b51d6
-	sha256sums = 43cd0ddb9e8e4e0ef51653f7469ec39cac96f0092072a2e58d377320f7d4c70f
+	sha256sums = 79467bb60aff827c67ae16211f8cdb37350142655384c7df10df7e2a0874f74c
 	sha256sums = 7cb6aff0dc7c22c9d02e651124460574f24c19ce3dc50b65f66614739db41281
 
 pkgname = project-maya
